@@ -1,0 +1,14 @@
+<resources>
+    <string name="module.module.template.nav">Showcase</string>
+    <string name="module.module.template.title">Module Showcase</string>
+    <string name="module.module.template.intro">A small end-to-end Cognis module.</string>
+    <string name="module.module.template.label">Item title</string>
+    <string name="module.module.template.name">Module Template</string>
+    <string name="module.module.template.summary">An end-to-end reference module for Cognis contributors.</string>
+    <string name="module.module.template.description">Demonstrates Cognis UI, API, database, CLI, capability, flow, localization, testing, and packaging contracts.</string>
+    <string name="module.module.template.category.developer.tools">Developer Tools</string>
+    <string name="module.module.template.tag.template">Template</string>
+    <string name="module.module.template.tag.development">Development</string>
+    <string name="module.module.template.tag.example">Example</string>
+    <string name="module.module.template.item.created">Item Created</string>
+</resources>

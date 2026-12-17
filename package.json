@@ -1,0 +1,22 @@
+{
+    "name": "@cognis/module-template",
+    "version": "1.0.22",
+    "private": false,
+    "type": "module",
+    "scripts": {
+        "test": "node --test api/tests/*.test.js cli/tests/*.test.js ui/tests/*.test.js",
+        "check:manifest": "node scripts/validate-manifest.js",
+        "manifest:hashes": "node scripts/update-manifest-hashes.js",
+        "check": "npm test && npm run lint && npm run check:docs && npm run check:manifest",
+        "lint": "node ./tooling/scripts/lint-placeholder.mjs && node ./tooling/scripts/lint-readable.mjs",
+        "check:docs": "node scripts/check-documentation.js"
+    },
+    "devDependencies": {
+        "prettier": "^3.9.6"
+    },
+    "documentation": {
+        "readme": "docs/README.en.md",
+        "usage": "docs/USAGE.en.md",
+        "technical": "docs/TECHNICAL.en.md"
+    }
+}

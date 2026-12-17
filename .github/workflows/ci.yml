@@ -1,0 +1,28 @@
+name: Module contracts
+on:
+    pull_request:
+    push:
+        branches: [master]
+permissions:
+    contents: read
+jobs:
+    check:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+              with:
+                  fetch-depth: 0
+            - uses: actions/setup-node@v5
+              with:
+                  node-version: 24
+                  cache: npm
+            - run: npm ci --ignore-scripts
+            - name: Review error log events
+              if: github.event_name == 'pull_request'
+              uses: Cognis-Labs-HQ/Cognis/.github/actions/diagnostic-review@development
+              with:
+                  base: ${{ github.event.pull_request.base.sha }}
+            - run: npm test
+            - run: npm run lint
+            - run: npm run check:docs
+            - run: npm run check:manifest

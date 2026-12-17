@@ -1,0 +1,49 @@
+[
+    {
+        "language": "en",
+        "rejected": [
+            "Public interfaces, configuration and lifecycle of Example.",
+            "The module manifest declares its supported settings and dependencies.",
+            "Provider tests check the public contract, all four translations, availability rules, rollback and rejection of unsupported host versions.",
+            "The shared host provides queued floating actions."
+        ],
+        "accepted": [
+            "The LINE wizard saves channelId, channelSecret and callbackUrl through Authentication."
+        ]
+    },
+    {
+        "language": "de",
+        "rejected": [
+            "Öffentliche Schnittstellen, Konfiguration und Lebenszyklus von Beispiel.",
+            "Das Modulmanifest deklariert Einstellungen und Abhängigkeiten.",
+            "Anbietertests prüfen den öffentlichen Vertrag, alle vier Übersetzungen, Verfügbarkeitsregeln, Fehlerbereinigung und die Ablehnung nicht unterstützter Host-Versionen.",
+            "Der gemeinsame Host stellt schwebende Aktionen über seine Warteschlange bereit."
+        ],
+        "accepted": [
+            "Der LINE-Assistent speichert channelId, channelSecret und callbackUrl über die Authentifizierung."
+        ]
+    },
+    {
+        "language": "id",
+        "rejected": [
+            "Antarmuka publik, konfigurasi, dan siklus hidup Contoh.",
+            "Manifes modul mendeklarasikan pengaturan dan dependensi yang didukung.",
+            "Pengujian penyedia memeriksa kontrak publik, keempat terjemahan, aturan ketersediaan, pembersihan saat gagal, dan penolakan versi host yang tidak didukung.",
+            "Host bersama menyediakan aksi mengambang melalui antreannya."
+        ],
+        "accepted": [
+            "Wizard LINE menyimpan channelId, channelSecret, dan callbackUrl melalui Authentication."
+        ]
+    },
+    {
+        "language": "ja",
+        "rejected": [
+            "例の公開インターフェース、設定、ライフサイクル。",
+            "マニフェストは対応する設定と依存関係を宣言します。",
+            "ホスト共通の待ち行列でフローティング操作を提供します。"
+        ],
+        "accepted": [
+            "LINEウィザードは認証機能を通じてchannelId、channelSecret、callbackUrlを保存します。"
+        ]
+    }
+]

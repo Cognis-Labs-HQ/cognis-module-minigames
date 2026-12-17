@@ -1,0 +1,415 @@
+{
+    "id": "module-template",
+    "uuid": "cc810afb-4fe6-5ef7-8f0b-e23676e01db3",
+    "name": "module.module.template.name",
+    "version": "1.0.22",
+    "class": "extension",
+    "template": true,
+    "coreApiVersion": "v1",
+    "capabilities": ["module-template:listItems"],
+    "entrypoints": {
+        "bootstrap": "./bootstrap.js",
+        "api": "./api/index.js",
+        "ui": "./ui/index.html",
+        "cli": "./cli/index.js"
+    },
+    "ui": { "stringsBaseUrl": "/static/modules/module-template/languages" },
+    "publisher": "Cognis Labs HQ",
+    "requires": [],
+    "requiresCapabilities": [
+        "auth:requireAuth",
+        "db:executor",
+        "ui:reuse",
+        "ui:navbarLinks",
+        "ui:log",
+        "ui:showToast"
+    ],
+    "summary": "module.module.template.summary",
+    "description": "module.module.template.description",
+    "categories": ["module.module.template.category.developer.tools"],
+    "license": "AGPL-3.0-or-later",
+    "repository": "https://github.com/Cognis-Labs-HQ/cognis-module-template",
+    "homepage": "https://github.com/Cognis-Labs-HQ/cognis-module-template#readme",
+    "support": "https://github.com/Cognis-Labs-HQ/cognis-module-template/issues",
+    "assets": {
+        "screenshots": ["assets/screenshots/cognis-logo.png"],
+        "icon": "assets/icon.svg",
+        "banner": "assets/banner.svg"
+    },
+    "tags": [
+        "module.module.template.tag.template",
+        "module.module.template.tag.development",
+        "module.module.template.tag.example"
+    ],
+    "files": [
+        {
+            "path": ".github/copilot-instructions.md",
+            "sha256": "1ce32b675ad9d726226f0b18eb9af87e0ab6e496d54846ececaa6116e4c4f951"
+        },
+        {
+            "path": ".github/documentation/README.de.md",
+            "sha256": "cda70f5bddd9fde56183b1ce06a42122a560df1a71860a7b786f0a3bf5f2d7e2"
+        },
+        {
+            "path": ".github/documentation/README.en.md",
+            "sha256": "423742b235b77691ac44591ed944c8a708fe373477e4f725881044b4f9a3a188"
+        },
+        {
+            "path": ".github/documentation/README.id.md",
+            "sha256": "7c4c7799cf8c1caf5c7c1c87a90d7c2364d7c4475cc1b695d4a90fffbe022386"
+        },
+        {
+            "path": ".github/documentation/README.ja.md",
+            "sha256": "52ec2f1fa362131701c2e72871676337bb1aa06cdc3279aaf242a756f9865980"
+        },
+        {
+            "path": ".github/documentation/TECHNICAL.de.md",
+            "sha256": "658000c968689be71935468a030b6e8af0516733a290bd2b2e96d59d16666567"
+        },
+        {
+            "path": ".github/documentation/TECHNICAL.en.md",
+            "sha256": "d4cb0b92bc8126cbeea9797b42b1715204f2e40a648f6db5e8927ff752102e5d"
+        },
+        {
+            "path": ".github/documentation/TECHNICAL.id.md",
+            "sha256": "0c3d6adff39097303329b520042374fce36f6de160c19c53b1930134e36a2e10"
+        },
+        {
+            "path": ".github/documentation/TECHNICAL.ja.md",
+            "sha256": "25bb263cc8c55594bea1881ba9b010b48b2d319a664ff4c4702501513da0ab1e"
+        },
+        {
+            "path": ".github/documentation/USAGE.de.md",
+            "sha256": "5bbdccbdb263f323a05d44308687a6789a3ef785feef859b1aa1e77e520ee586"
+        },
+        {
+            "path": ".github/documentation/USAGE.en.md",
+            "sha256": "b6b6c47b1d5e1ef1d3278916268dd6cecf03d7c02f26de8ad53de0bf5ffc3858"
+        },
+        {
+            "path": ".github/documentation/USAGE.id.md",
+            "sha256": "64e0bba236a8134e865a303abbac411b867b437fe1c0987cd7493784f8f87f89"
+        },
+        {
+            "path": ".github/documentation/USAGE.ja.md",
+            "sha256": "99fa498d8d85fd98cc2aaa81b4ae81559ca9682df08585c68f4c563e7f618bbd"
+        },
+        {
+            "path": ".github/workflows/ci.yml",
+            "sha256": "09394d1e050580570bb4c77458521e6b55c0673b8c509d4ca648d061b148bcfa"
+        },
+        {
+            "path": ".gitignore",
+            "sha256": "16d30e4462189fb14dd611bdb708c510630c576a1f35b9383e89a4352da36c97"
+        },
+        {
+            "path": ".prettierignore",
+            "sha256": "ebebb0fe677b8152cac2b29c7d7ef39d41527ab1a14b935df9c8f6f6e66ec936"
+        },
+        {
+            "path": ".prettierrc",
+            "sha256": "fa9273146be8edfd6bbddaff9d0654effb7b4cd67c6163b67e971195d796ead3"
+        },
+        {
+            "path": "LICENSE",
+            "sha256": "8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef"
+        },
+        {
+            "path": "README.de.md",
+            "sha256": "435a3e901d8972c2d25fe7d66f670c52ecec71a2d05407e591f106d2183ff78c"
+        },
+        {
+            "path": "README.en.md",
+            "sha256": "42f7c83a709a753461db7bf1108a91de73c91ea82b597b567ed2f2848107b1d9"
+        },
+        {
+            "path": "README.id.md",
+            "sha256": "f939e75f7c0736b04dc775cd7f15a2a1f78b115e183aa7db0d33b9fb11fecb5a"
+        },
+        {
+            "path": "README.ja.md",
+            "sha256": "7fc3c0697e3cca401078f4442af83ec6c63fd915de9adf84ed916829c7ac2082"
+        },
+        {
+            "path": "api/index.js",
+            "sha256": "123d3f405f29d8388bf74147f5559a2dc6c7221db8fd7f052f511f44332d51c3"
+        },
+        {
+            "path": "api/reuse/http.js",
+            "sha256": "6af309497cf411e4d55ae345f75b80d3d4ef2ae76b5353cbc1d8a33d196d6838"
+        },
+        {
+            "path": "api/routes/items/index.js",
+            "sha256": "18e6d51c3ca85183e4ef309e93dc9f7e99eab256da0ce559acefa16b04a4f33f"
+        },
+        {
+            "path": "api/store.js",
+            "sha256": "0f698375223c2f5e3103f3aed834e403dc787a871d05bcbed6081374f44d19f7"
+        },
+        {
+            "path": "api/tests/actions.test.js",
+            "sha256": "5c268aba5b969bd468d98dc864117cb4ecd90b2d7b88d5648d4ac9f100b86b41"
+        },
+        {
+            "path": "api/tests/bootstrap.test.js",
+            "sha256": "d1fa1c443d97ec4815903afce8ba56e223a4ee28ff2a50bf7d52b9445e0944b5"
+        },
+        {
+            "path": "api/tests/documentation-content.test.js",
+            "sha256": "f135881a10789fb50857b1d8e4ebf3b36d4f13d5d7c071dc5248f456887cb53e"
+        },
+        {
+            "path": "api/tests/documentation-convention.test.js",
+            "sha256": "375a23806de49bf8b0ea0a86715efd4ef9444e8826f0be9e09f3a1c5f1a99279"
+        },
+        {
+            "path": "api/tests/documentation-layout.test.js",
+            "sha256": "c34d834bd0f4ab071b8be8b418957065b5d6842f5e9f20435ee5a4886d6e1987"
+        },
+        {
+            "path": "api/tests/fixtures/authoring-markers.json",
+            "sha256": "20e91353e78ec7f824b9f1896537e296d9bf82f9461aa1c2360aaa2a86e578de"
+        },
+        {
+            "path": "api/tests/fixtures/documentation-content.json",
+            "sha256": "7343773012afa38cfdff150e001811f0accbef84f4cb96ab145f1499d6760193"
+        },
+        {
+            "path": "api/tests/fixtures/documentation.js",
+            "sha256": "f235da6994f8b9ee0e384582acff27b32c419c9ab0cb769ef99384ec0f5651a9"
+        },
+        {
+            "path": "api/tests/flow-runtime-fake.js",
+            "sha256": "57a085c1236f0c48bf32df467557e4e479a6cdf5273f212168204d6f7bc725dd"
+        },
+        {
+            "path": "api/tests/http.test.js",
+            "sha256": "1008886fc8722bd499024b815150c7b800e889a5e7d1cd8516339bd609c15054"
+        },
+        {
+            "path": "api/tests/logging-boundary.test.js",
+            "sha256": "4932d2e7198cff80da061f3bbe79511f7839cce31277101256bd0712028962ae"
+        },
+        {
+            "path": "api/tests/manifest-targets.test.js",
+            "sha256": "ead5d55842241939d629b43556cb20f87590b6a6c4b8cd5ae3c3dd4a8f188dd6"
+        },
+        {
+            "path": "api/tests/module-structure.test.js",
+            "sha256": "41296f85eb85d87e338955bd7ba22b0117a09f6f6b0681266a8e4de67849b8e2"
+        },
+        {
+            "path": "api/tests/store.test.js",
+            "sha256": "f293219bdb09b14bb17d822cc8cd31efdabd015b7db10733bc4ac349d9c036dc"
+        },
+        {
+            "path": "api/tests/structural-compliance.test.js",
+            "sha256": "93a25a065da76b086c685d6d5cd507ef9cf1c66eee3e3810a58d7b0d9cf4f1ba"
+        },
+        {
+            "path": "api/ui.js",
+            "sha256": "6442d0802a557aa78bee3374bbbc3caedb8f453b51c2583c1dbf4edbbe5fac9d"
+        },
+        {
+            "path": "assets/banner.svg",
+            "sha256": "157f5636c6c892ac71eb81037ad20bd1005c2778aee3445514762a63ef789dfc"
+        },
+        {
+            "path": "assets/icon.svg",
+            "sha256": "a71eb90ae9528834d16f9fc401d3e98a395da601c149f0c740cb20128ec6c364"
+        },
+        {
+            "path": "assets/screenshots/cognis-logo.png",
+            "sha256": "4ef4d3f734ba671cb380be4c3eac9297ffdb70775a93109257bcd80d0c4dc3e1"
+        },
+        {
+            "path": "bootstrap.js",
+            "sha256": "ce0fa2fe4586cc13b3c1d2d51e04aa02c1cb0a39ff6e66759c39e9f8129a6c8e"
+        },
+        {
+            "path": "cli/index.js",
+            "sha256": "1664c237ebcec91d6e938ed0f4d46737f0d8105f70a4f5f748f346d9f6fd6f92"
+        },
+        {
+            "path": "cli/tests/index.test.js",
+            "sha256": "87bb7269e3fcbcf8c0107b55beb07b3ab023ff436466147205d91a051998ef26"
+        },
+        {
+            "path": "docs/README.de.md",
+            "sha256": "055c6f39f2bac3aa484fe6db9b657801661e701b21803c8a0b0ad6dd4f120419"
+        },
+        {
+            "path": "docs/README.en.md",
+            "sha256": "cbdb14723cc3c20291c8f2420d600673c02df5c713c3a15070c144fd2124bdad"
+        },
+        {
+            "path": "docs/README.id.md",
+            "sha256": "6342677ba6c340a610922a5fc1634ffb6a2844981a9d69825ceca90030a58f31"
+        },
+        {
+            "path": "docs/README.ja.md",
+            "sha256": "1b908aadf6360881ce7037097b534f6dd30c63a19b719ca089950ad68d3be180"
+        },
+        {
+            "path": "docs/TECHNICAL.de.md",
+            "sha256": "772e94949c3487f59eac07795df70deb32d8b885a1ea05627b143c0a8445e0d9"
+        },
+        {
+            "path": "docs/TECHNICAL.en.md",
+            "sha256": "ddf4ac79e75da60c4d1852aff38783029a268b508d37ee0e4e2987c6c3c06a33"
+        },
+        {
+            "path": "docs/TECHNICAL.id.md",
+            "sha256": "b2405fe06904d9a7be30f852b253eee583801ef6781a71818d9b6b3cdafc1d34"
+        },
+        {
+            "path": "docs/TECHNICAL.ja.md",
+            "sha256": "94afecf99fc129c6b7d7d3fcd910fada9a7342d3b4ce264ff6c59672ff2d5518"
+        },
+        {
+            "path": "docs/USAGE.de.md",
+            "sha256": "db9e14e7ace46fd3a0c8135557656142edb9a0d5c0b40ba985f7e4489a2f6fdf"
+        },
+        {
+            "path": "docs/USAGE.en.md",
+            "sha256": "4704e2971185651d9d9e4c4e93f3b0acc0ec8cb47c9d9b6f969d39cb1d88f7af"
+        },
+        {
+            "path": "docs/USAGE.id.md",
+            "sha256": "2961f2e073cca4c4667320fbdcb08a06045202e2ad2e6036158e05094ca85b62"
+        },
+        {
+            "path": "docs/USAGE.ja.md",
+            "sha256": "812b6e70f969eba630f24ad72ec7b019426a5be98a095350a94faf3b66333ce3"
+        },
+        {
+            "path": "package-lock.json",
+            "sha256": "7ef25af1cfcb8927ab6e9b7762c5e7235a5518c49479c1d9483b89e44ba63c09"
+        },
+        {
+            "path": "package.json",
+            "sha256": "abd172fcd9a5b5b30ee47684f4d7cf8687c439a0206c432aa6e2727ee15a3477"
+        },
+        {
+            "path": "routes.json",
+            "sha256": "964f6205c8cd814f2a16c557b133bd989f2f0ab43bb71cbb934f9dee1fea1aea"
+        },
+        {
+            "path": "scripts/check-documentation.js",
+            "sha256": "71caca6a30dd37a017277534150c926860da6c332b9e1436e3cd8168d8e3d8ba"
+        },
+        {
+            "path": "scripts/module-structure.js",
+            "sha256": "63040fe6a01ba1c384b26a141ee0bb48bb0becc120bd8610ade8b916d49c13be"
+        },
+        {
+            "path": "scripts/reuse/documentation/content.js",
+            "sha256": "6c3b908aa8b13d825a4b5a6a139f9c6ceb5715b452beef16801a7e6ffe9ba82b"
+        },
+        {
+            "path": "scripts/reuse/documentation/markdown-layout.js",
+            "sha256": "dbd7cded89c168e4384a71708452429adba86b6aa509195df972e468f588807f"
+        },
+        {
+            "path": "scripts/reuse/documentation/structure.json",
+            "sha256": "ccd788ffd19e1f2215cae27848780d97feea1542191e98c339cf405e5a7be054"
+        },
+        {
+            "path": "scripts/reuse/documentation/validate.js",
+            "sha256": "d3693a0b5ecbf96e46997f6636dc795f86275009b64da9796220ccd6e7a72e78"
+        },
+        {
+            "path": "scripts/update-manifest-hashes.js",
+            "sha256": "97b2cd93f2b872c7ba5d9608960083c9227b4108987e15e1ea7b9a1a1bf08a30"
+        },
+        {
+            "path": "scripts/validate-manifest.js",
+            "sha256": "dc3edf1dd5922b231fb8934ee51626b025a17c8662c51baf905448a8fc88d33c"
+        },
+        {
+            "path": "tooling/reuse/ambiguous-name-words.json",
+            "sha256": "1c181f2061b3a4c452a8f79045a9291a400b0e3247fc337cda5949f98d2d2d2e"
+        },
+        {
+            "path": "tooling/reuse/ambiguous-names.js",
+            "sha256": "a1b37d839e684e5dd73076e80a8338c5b820cb6a3bac2ffa9a3bdc8a13368e89"
+        },
+        {
+            "path": "tooling/reuse/source-files.js",
+            "sha256": "2f2a2f0f28cac4757e1fd7e18577f845741aa419011022e77468fad8a4469705"
+        },
+        {
+            "path": "tooling/scripts/lint-placeholder.mjs",
+            "sha256": "c869f4af45abd4f82500f836d5e50af93b9988a56283477ae45bd0aa45f47fd1"
+        },
+        {
+            "path": "tooling/scripts/lint-readable.mjs",
+            "sha256": "80f7244d65958e44a5690ac68dff61c884326132d8fd8ec8abae2c4e31f11af0"
+        },
+        {
+            "path": "ui/app.js",
+            "sha256": "2535993c390877b405efc0f42dec9f8c17272ce7d2496f135ed96af85b9f1a72"
+        },
+        {
+            "path": "ui/index.html",
+            "sha256": "881f083645dbccac35c89610a7d4a6107efa17ac7daec3527626470212dc62c5"
+        },
+        {
+            "path": "ui/languages/de/strings.xml",
+            "sha256": "f42799ac6e4e055de6842c4ffb81f2fc4625f691911ed9d6d0c9a41a0c07bcfe"
+        },
+        {
+            "path": "ui/languages/en/strings.xml",
+            "sha256": "e76404ebd4ba0aa7b4fc9b9ab177d5ad76d2110cd5a084d432fb714665c59dfc"
+        },
+        {
+            "path": "ui/languages/id/strings.xml",
+            "sha256": "3057ed4e456813e02a1945c76b821c5d613f7b7b8d60bb182991709a36eab2ca"
+        },
+        {
+            "path": "ui/languages/ja/strings.xml",
+            "sha256": "b9a9da09093618bd341eb8538183ff3f2f365827e88053bcc5cb956471065155"
+        },
+        {
+            "path": "ui/navbar.js",
+            "sha256": "0bc29b9ee215e54b604acad21fe3c9f01eb0d1300183c94e21e847c5b8c1e2c4"
+        },
+        {
+            "path": "ui/reuse/resources.js",
+            "sha256": "59376ea078fd45cfe811c633223e10a572919fcfbd15c638dfba088233b9eaab"
+        },
+        {
+            "path": "ui/styles/showcase.css",
+            "sha256": "b7333d1161480735b0a4408dd5b755a22a9df53c53cce926a5edbba2e4fe3015"
+        },
+        {
+            "path": "ui/templates/showcase.html",
+            "sha256": "99f0504691e29495b03c4fffe7e4f096494caebbc109086c3498856525c7d014"
+        },
+        {
+            "path": "ui/tests/ambiguous-names.test.js",
+            "sha256": "82aefaaefafa5916288c7ad02d60be1de85c0b371f7cf3fcf19a8c8271f92924"
+        },
+        {
+            "path": "ui/tests/fixtures/naming-cases.json",
+            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
+        },
+        {
+            "path": "ui/tests/localization-quality.test.js",
+            "sha256": "4183cebdd4aacbbb61c2b6e6d3acb230198fc253e1911f6d6cfb53cef9c8a820"
+        },
+        {
+            "path": "ui/tests/mount-lifecycle.test.js",
+            "sha256": "a875dae4805a1de89ef6b3b21e6ab368aae898f3240d3b2bebd0eb4d15ba924b"
+        },
+        {
+            "path": "ui/tests/regression.test.js",
+            "sha256": "112313c3ed5aa4549bbd261ae45e930a7578466f36328c0cce5da00a478c243e"
+        }
+    ],
+    "documentation": {
+        "readme": "docs/README.en.md",
+        "usage": "docs/USAGE.en.md",
+        "technical": "docs/TECHNICAL.en.md"
+    }
+}

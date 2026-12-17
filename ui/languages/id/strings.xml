@@ -1,0 +1,14 @@
+<resources>
+    <string name="module.module.template.nav">Contoh</string>
+    <string name="module.module.template.title">Contoh modul</string>
+    <string name="module.module.template.intro">Modul Cognis menyeluruh yang kecil.</string>
+    <string name="module.module.template.label">Judul item</string>
+    <string name="module.module.template.name">Templat Modul</string>
+    <string name="module.module.template.summary">Modul referensi menyeluruh untuk kontributor Cognis.</string>
+    <string name="module.module.template.description">Mendemonstrasikan kontrak UI, API, basis data, CLI, kapabilitas, alur, pelokalan, pengujian, dan pemaketan Cognis.</string>
+    <string name="module.module.template.category.developer.tools">Alat Pengembang</string>
+    <string name="module.module.template.tag.template">Templat</string>
+    <string name="module.module.template.tag.development">Pengembangan</string>
+    <string name="module.module.template.tag.example">Contoh</string>
+    <string name="module.module.template.item.created">Item dibuat</string>
+</resources>

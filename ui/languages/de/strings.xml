@@ -1,0 +1,14 @@
+<resources>
+    <string name="module.module.template.nav">Beispiel</string>
+    <string name="module.module.template.title">Modulbeispiel</string>
+    <string name="module.module.template.intro">Ein kleines vollständiges Cognis-Modul.</string>
+    <string name="module.module.template.label">Elementtitel</string>
+    <string name="module.module.template.name">Modulvorlage</string>
+    <string name="module.module.template.summary">Ein durchgängiges Referenzmodul für Cognis-Mitwirkende.</string>
+    <string name="module.module.template.description">Veranschaulicht Cognis-Verträge für UI, API, Datenbank, CLI, Capabilities, Abläufe, Lokalisierung, Tests und Paketierung.</string>
+    <string name="module.module.template.category.developer.tools">Entwicklungswerkzeuge</string>
+    <string name="module.module.template.tag.template">Vorlage</string>
+    <string name="module.module.template.tag.development">Entwicklung</string>
+    <string name="module.module.template.tag.example">Beispiel</string>
+    <string name="module.module.template.item.created">Eintrag erstellt</string>
+</resources>
