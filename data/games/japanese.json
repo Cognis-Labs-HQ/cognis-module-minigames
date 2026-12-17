@@ -1,0 +1,17 @@
+{
+    "games": [
+        {
+            "id": "kana",
+            "title": { "en": "Hiragana", "ja": "ひらがな" },
+            "tags": ["Japanese", "日本語"],
+            "modes": ["match", "recall", "choice"],
+            "pairs": [
+                ["あ", "a"],
+                ["い", "i"],
+                ["う", "u"],
+                ["え", "e"],
+                ["お", "o"]
+            ]
+        }
+    ]
+}

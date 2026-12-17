@@ -1,0 +1,77 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "title": "Cognis game pack v1",
+    "type": "object",
+    "required": ["games"],
+    "properties": {
+        "games": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 100,
+            "items": { "$ref": "#/$defs/game" }
+        }
+    },
+    "$defs": {
+        "label": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 200,
+            "pattern": "\\S"
+        },
+        "game": {
+            "type": "object",
+            "required": ["id", "title", "pairs"],
+            "properties": {
+                "id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+                },
+                "title": {
+                    "oneOf": [
+                        { "$ref": "#/$defs/label" },
+                        {
+                            "type": "object",
+                            "required": ["en"],
+                            "maxProperties": 32,
+                            "propertyNames": {
+                                "pattern": "^[a-z]{2,3}(-[a-zA-Z0-9]{1,8})*$",
+                                "maxLength": 40
+                            },
+                            "additionalProperties": { "$ref": "#/$defs/label" }
+                        }
+                    ]
+                },
+                "rounds": {
+                    "type": "integer",
+                    "minimum": 2,
+                    "maximum": 1000,
+                    "description": "At most the number of pairs. Defaults to ten or all pairs if fewer."
+                },
+                "tags": {
+                    "type": "array",
+                    "maxItems": 16,
+                    "items": { "$ref": "#/$defs/label" }
+                },
+                "modes": {
+                    "type": "array",
+                    "minItems": 1,
+                    "uniqueItems": true,
+                    "default": ["choice"],
+                    "items": { "enum": ["choice", "match", "recall"] }
+                },
+                "pairs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 1000,
+                    "description": "Unique prompts and unique answers.",
+                    "items": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": { "$ref": "#/$defs/label" }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,21 +1,7 @@
-# Module Template
+# Games
 
-An installable example for creating a Cognis extension with its own data and interface.
+Practise a skill in short rounds with immediate feedback. Choose Roman numerals, perfect squares or fractions. Each card shows the way you will answer. Other enabled modules can supply more games.
 
-## What You Can Do
+Sign in after an administrator enables Games. Open Games in the main menu or search for a game by title. Select a card to start.
 
-- Create a titled example item and read your own saved list.
-- Compare browser and installed-command results for the same account.
-- Developers can create a new product from this repository and extend a working example of account-scoped storage, localization and lifecycle integration.
-
-## Before You Start
-
-An administrator must install and enable the module. Sign in before opening the showcase.
-
-## Get Started
-
-Open /showcase, enter an item label and submit the form. Reopen the list to inspect the saved item.
-
-## Learn More
-
-[Usage](docs/USAGE.en.md) provides procedures. [Technical](docs/TECHNICAL.en.md) provides contracts and configuration.
+[How to play](docs/USAGE.en.md) · [Game packs](docs/TECHNICAL.en.md)

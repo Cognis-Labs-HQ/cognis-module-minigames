@@ -1,0 +1,96 @@
+.minigames-panel {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+}
+.minigames-list,
+.minigames-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+}
+.minigames-card {
+    border: 1px solid currentColor;
+    border-radius: 1rem;
+    padding: 1.2rem;
+    color: inherit;
+    text-decoration: none;
+}
+.minigames-card:hover,
+.minigames-card:focus-visible {
+    outline: 2px solid currentColor;
+}
+.minigames-title,
+.minigames-detail {
+    display: block;
+}
+.minigames-detail {
+    margin-top: 0.6rem;
+    font-size: 0.92em;
+}
+.minigames-controls,
+.minigames-form {
+    display: grid;
+    gap: 1.25rem;
+}
+.minigames-filter,
+.minigames-input {
+    padding: 0.75rem;
+    border-radius: 0.6rem;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    min-width: 0;
+}
+.minigames-progress {
+    width: 100%;
+    accent-color: #12977e;
+}
+.minigames-status {
+    text-align: center;
+}
+.minigames-prompt {
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    margin: 0.6em 0;
+}
+.minigames-panel [aria-pressed="true"].minigames-select {
+    outline: 3px double currentColor;
+    outline-offset: 3px;
+}
+.minigames-panel .minigames-select,
+.minigames-panel .minigames-answer {
+    white-space: normal;
+    min-height: 3rem;
+    height: auto;
+}
+
+.minigames-panel .minigames-card {
+    --game-accent: #12977e;
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
+    border-top: 0.25rem solid var(--game-accent);
+    background: linear-gradient(
+        150deg,
+        color-mix(in srgb, var(--game-accent) 13%, transparent),
+        transparent
+    );
+}
+
+[data-mode="match"].minigames-card {
+    --game-accent: #9374db;
+}
+
+[data-mode="recall"].minigames-card {
+    --game-accent: #dc8539;
+}
+
+.minigames-badge {
+    display: inline-block;
+    margin-bottom: 1.4rem;
+    padding: 0.25em 0.7em;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85em;
+    background: color-mix(in srgb, var(--game-accent) 16%, transparent);
+    border-radius: 1em;
+}

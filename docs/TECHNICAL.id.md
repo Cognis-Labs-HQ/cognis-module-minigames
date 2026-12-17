@@ -1,44 +1,72 @@
-# Referensi Teknis
+# Referensi Paket Permainan
 
-Module Template mengimplementasikan daftar per akun dengan halaman Composer, API terautentikasi, perintah terpasang, dan alur penyimpanan bertahap. Kodenya menjadi titik awal yang dapat dijalankan untuk modul eksternal baru.
+Permainan menemukan paket CTX publik berversi saat membaca katalog. Urutan pemuatan modul bebas.
 
 ## Antarmuka
 
-`/showcase` memasang formulir dan daftar terlokalisasi untuk pengguna masuk. `GET /api/v1/modules/module-template/items` mengembalikan `{data: [{id, title, createdAt}]}` milik akun terautentikasi, terbaru dahulu. `POST` ke rute yang sama menerima `{title}` dan menghasilkan `201` dengan `{data: {id, title, ownerId}}`.
+Katalog tersedia di `/games`. Tautan permainan mengikuti `/games/{module}/{game}/{mode}`. API dengan autentikasi mengembalikan metadata tanpa jawaban. Tambahkan `?game=minigames/roman` untuk mengambil satu permainan lengkap.
 
-Kemampuan ctx `module-template:listItems(ownerId)` memakai layanan yang sama; pemanggil memberikan identitas akun terverifikasi. `module-template:listItems` dan `module-template:createItems` menjalankan tahap `validate`, `execute`, dan `present`. Judul dipangkas dan harus sepanjang 1–120 karakter. JSON, bentuk badan, ukuran, atau judul tidak valid menghasilkan `400`; identitas hilang `403`; kegagalan tak terduga `500` yang aman. JSON dibatasi 16 KiB.
-
-### Sintaks perintah terpasang
-
-```text
-cognisctl modules:module-template:list
-cognisctl modules:module-template:create <title>
-```
+- `GET /api/v1/modules/minigames/games`
+- `minigames:read` → `validate`, `resolve`, `present`
+- `minigames:client` → `minigames:load`, `minigames:play`
+- `ui:reuse` → `registerSearchIndex`, `ui:navbarLinks`, `ui:tutorials`
 
 ## Konfigurasi
 
-Contoh ini tidak memiliki formulir preferensi administrator. `auth:requireAuth` dan `db:executor` wajib; manifes juga menyatakan kemampuan peramban untuk Composer, navigasi, log, dan toast. `module_template_items` menyimpan `id`, `title`, `owner_id`, dan `created_at` melalui executor basis data host. UUID dibuat secara kriptografis.
+Tambahkan kapabilitas dengan ID modul sebenarnya ke daftar `capabilities` di manifes penyedia. Terbitkan berkas JSON saat modul dimulai. Modul tidak perlu bergantung pada UUID Permainan.
+
+```json
+{
+    "games": [
+        {
+            "id": "kana",
+            "title": "Hiragana",
+            "pairs": [
+                ["あ", "a"],
+                ["い", "i"],
+                ["う", "u"]
+            ]
+        }
+    ]
+}
+```
+
+```js
+import pack from "./games.json" with { type: "json" };
+
+export function bootstrapModule(ctx) {
+    const id = ctx.moduleId + ":gamePack";
+    ctx.getCapability("system:contracts").define(id, {
+        version: 1,
+        kind: "object",
+        members: { games: "object" },
+        description: "Hiragana practice",
+    });
+    ctx.contributePublicCapability(id, pack);
+}
+```
+
+Gunakan huruf kecil, angka, dan tanda hubung untuk ID tetap. Paket berisi 1–100 permainan dengan ID unik dan masing-masing 2–1000 pasangan pertanyaan dan jawaban unik. Judul dapat berupa teks atau peta bahasa dengan bahasa Inggris. Tag membantu pencarian. Pilih dua ronde hingga sebanyak jumlah pasangan. Nilai bawaan adalah sepuluh atau semua pasangan jika lebih sedikit.
+
+`"modes": ["choice", "recall", "match"], "rounds": 3, "tags": ["日本語"]`
 
 ## Perilaku
 
-`bootstrap.js` mendaftarkan UI, API, dan kemampuan daftar dalam cakupan modul. Skema diinisialisasi sebelum setiap aksi penyimpanan. Kartu Composer tunggal memakai `max: "full"`; penumpukan responsif, ukuran teks, dan tema dikelola Composer. Setiap pemasangan membatalkan yang sebelumnya, meneruskan sinyal halaman host, dan menghentikan permintaan/listener saat keluar. Pembuatan berhasil memuat ulang daftar dan menampilkan toast terlokalisasi.
+Mode bawaan membuat pilihan dari jawaban lain. Mode ketik membandingkan teks NFC secara persis setelah membuang spasi luar. Mode pasangan menampilkan hingga empat pasangan. Tiap mode memiliki kartu yang dapat dicari. Cognis menghapus pendaftaran saat modul dinonaktifkan. Ronde berjalan memakai salinannya sendiri.
 
-Menonaktifkan melepas registrasi tetapi mempertahankan item. `uninstallModule(ctx, {deleteContent})` menghapus item modul hanya bila diminta. Produk turunan harus mengganti UUID templat sekali serta memperbarui ID, namespace, gambar, dan metadata; UUID produk dipertahankan saat pembaruan. Repositori templat tidak membuat changelog; produk turunan memakai satu set cabang terlokalisasi.
+Gunakan pasangan untuk kosakata, cara baca, atau konversi. Untuk pengurutan atau latihan menyimak, tambahkan strategi, kontrol, skema, panduan terjemahan, dan pengujian bersama. Data yang tidak kompatibel memerlukan versi kontrak baru.
 
 ## Keamanan
 
-Rute HTTP memperoleh `ownerId` dari klaim terverifikasi, bukan data permintaan, dan daftar selalu difilter menurut pemilik. Pemanggil kemampuan adalah integrasi server tepercaya yang harus memberikan pemilik terverifikasi. Kueri memakai executor tersuntik dan tabel modul tanpa mengimpor driver konkret. Judul yang ditampilkan di-escape. Log dan galat pengguna memakai kemampuan host.
+Terbitkan hanya materi yang boleh dilihat semua pengguna yang masuk. Jawaban dikirim ke peramban dan skor tetap lokal. API memeriksa autentikasi, mengisolasi paket bermasalah, dan antarmuka menampilkan markah sebagai teks.
 
 ## Referensi
 
-- [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/manifest.json)
-- [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/bootstrap.js)
-- [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
-
-- [api/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/api/index.js)
-- [api/routes/items/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/api/routes/items/index.js)
-- [api/store.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/api/store.js)
-- [ui/app.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/ui/app.js)
-- [cli/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/cli/index.js)
-
-- [Standar modul dan dokumentasi host](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.id.md)
+- [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/manifest.json)
+- [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/bootstrap.js)
+- [api/catalog/validate.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/api/catalog/validate.js)
+- [ui/games/engine.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/games/engine.js)
+- [ui/navbar.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/navbar.js)
+- [data/games/schema.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/schema.json)
+- [data/games/english.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/english.json)
+- [data/games/japanese.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/japanese.json)

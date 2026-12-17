@@ -1,21 +1,19 @@
-# Modulvorlage
+# Spiele
 
-Ein installierbares Beispiel zum Erstellen einer Cognis-Erweiterung mit eigenen Daten und eigener Oberfläche.
+Übe in kurzen Runden und erhalte sofort Rückmeldung.
 
 ## Möglichkeiten
 
-- Einen benannten Beispieleintrag erstellen und die eigene gespeicherte Liste lesen.
-- Browser und installierte Befehle für dasselbe Konto vergleichen.
-- Entwickler können daraus ein neues Produkt erstellen und ein funktionierendes Beispiel für kontogebundene Speicherung, Übersetzung und Lebenszyklus erweitern.
+Wähle römische Zahlen, Quadratzahlen oder Brüche. Jede Karte zeigt die Spielart. Weitere aktive Module können Spiele bereitstellen.
 
 ## Vor dem Start
 
-Ein Administrator muss das Modul installieren und aktivieren. Melden Sie sich vor dem Öffnen der Beispielseite an.
+Melde dich an, nachdem ein Administrator Spiele aktiviert hat.
 
 ## Erste Schritte
 
-Öffnen Sie /showcase, geben Sie eine Bezeichnung ein und senden Sie das Formular ab. Öffnen Sie die Liste erneut, um den gespeicherten Eintrag zu prüfen.
+Öffne Spiele im Hauptmenü oder suche nach dem Titel. Wähle zum Start eine Karte.
 
 ## Weitere Informationen
 
-[Anwendung](USAGE.de.md) beschreibt Abläufe. [Technik](TECHNICAL.de.md) erklärt Verträge und Konfiguration.
+[Spielanleitung](USAGE.de.md) · [Spielpakete](TECHNICAL.de.md)

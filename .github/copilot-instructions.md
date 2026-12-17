@@ -154,3 +154,5 @@ Treat ctx as the backbone of every supported server and browser action. Extend d
 Preserve published stage IDs when updating an existing flow; apply the casing convention to new identifiers without adding aliases.
 
 Avoid release version numbers in documentation except changelogs; describe public contracts and link manifests for current metadata.
+
+Module origin: cognis-module-template at 94545d5144b9086b5771bc9fccfed468b9aedbbe.

@@ -1,32 +1,21 @@
-# Usage
+# Playing Games
 
-An installable example for creating a Cognis extension with its own data and interface.
+Use the search field on /games to filter by topic or mode.
 
 ## Prerequisites
 
-An administrator must install and enable the module. Sign in before opening the showcase.
+Sign in after an administrator enables Games.
 
 ## Examples
 
-1. Enable Module Template and sign in with a normal account.
-2. Open `/showcase`, enter `Reading practice` as an item title and submit. Titles must contain 1–120 characters after trimming.
-3. Refresh the list or reopen the page. The saved item appears in the same account's list, newest first. Another account sees its own items.
+Open Games in the main menu or search for a game by title. Select a card to start.
 
-The CLI uses the same account-scoped API:
-
-```sh
-cognisctl modules:module-template:create Reading practice
-cognisctl modules:module-template:list
-```
-
-Creation returns a generated item ID and the title. Listing reads stored items; it does not insert sample data.
-
-To start a new product, create a repository from this GitHub template. Assign that product a new UUID, replace module IDs, translations, metadata and artwork, and preserve the documented host contracts. Run `npm install`, `npm test`, `npm run lint` and `npm run check:docs` inside that checkout. After the final packaged edit, run `npm run manifest:hashes` and `npm run check:manifest`. Never change an established product UUID during an update.
+For Roman Numerals, choose Multiple choice and select the number equal to IV when it appears. In Match pairs, select a numeral first, then its value. For Perfect Squares, choose Typed recall, enter 49 for 7² and check your answer.
 
 ## Expected Results
 
-The item appears in the module’s list; the authenticated command and browser view read the same stored items.
+Review each pair and continue. Each correct answer earns one point. After the final round, view your score and play again with shuffled questions. Leaving clears the session.
 
 ## Troubleshooting
 
-If the showcase is unavailable, ask an administrator to check module enablement and the required database and authentication services.
+Clear the filter if no cards appear. If a link has expired, return to All games and check whether the provider is still enabled.

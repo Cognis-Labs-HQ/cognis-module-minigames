@@ -1,6 +1,6 @@
 [
     {
-        "path": "/showcase",
+        "path": "/games",
         "access": { "minRole": "user" }
     }
 ]

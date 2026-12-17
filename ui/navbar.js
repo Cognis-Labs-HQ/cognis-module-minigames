@@ -1,15 +1,45 @@
-import { importReuseModule } from "./reuse/resources.js";
+import {
+    translations,
+    describe,
+    importReuseModule,
+} from "./reuse/resources.js";
 
 export async function mountProvider(ctx) {
-    const { createI18n } = await importReuseModule("i18n.js");
-    const i18n = await createI18n({
-        componentStringBaseUrls: ["/static/modules/module-template/languages"],
-    });
-    const navbar = ctx.capabilities.get("ui:navbarLinks");
-    if (!navbar)
-        throw new Error("Required UI capability unavailable: ui:navbarLinks");
-    return navbar.contribute("module-template:showcase", {
-        label: i18n.t("module.module.template.nav"),
-        href: "/showcase",
-    });
+    const [i18n, { registerSearchIndex }] = await Promise.all([
+        translations(),
+        importReuseModule("search-util/popup.js"),
+    ]);
+    ctx.signal.throwIfAborted();
+    const label = i18n.t("module.minigames.name");
+    const release = ctx.capabilities
+        .get("ui:navbarLinks")
+        .contribute("minigames:games", { label, href: "/games" });
+    try {
+        const remove = registerSearchIndex(
+            "minigames",
+            async ({ signal } = {}) => {
+                const client = ctx.capabilities.get("minigames:client");
+                if (!client) return [];
+                const games = await client.load({
+                    locale: i18n.locale,
+                    signal: signal
+                        ? AbortSignal.any([signal, ctx.signal])
+                        : ctx.signal,
+                });
+                return [
+                    {
+                        category: label,
+                        items: games.map((game) => describe(game, i18n)),
+                    },
+                ];
+            },
+        );
+        return () => {
+            remove();
+            release();
+        };
+    } catch (error) {
+        release();
+        throw error;
+    }
 }

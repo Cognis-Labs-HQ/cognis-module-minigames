@@ -1,32 +1,21 @@
-# Penggunaan
+# Cara Bermain
 
-Contoh yang dapat dipasang untuk membuat ekstensi Cognis dengan data dan antarmuka sendiri.
+Gunakan kolom pencarian di /games untuk menyaring topik atau mode.
 
 ## Prasyarat
 
-Administrator harus memasang dan mengaktifkan modul. Masuk sebelum membuka halaman contoh.
+Masuk setelah administrator mengaktifkan Permainan.
 
 ## Contoh
 
-1. Aktifkan Module Template dan masuk dengan akun biasa.
-2. Buka `/showcase`, masukkan `Latihan membaca` sebagai judul lalu kirim. Panjang judul setelah spasi tepi dihapus harus 1–120 karakter.
-3. Segarkan daftar atau buka kembali halaman. Item tersimpan muncul untuk akun yang sama, terbaru lebih dahulu. Akun lain melihat itemnya sendiri.
+Buka Permainan dari menu utama atau cari judul permainan. Pilih kartu untuk mulai.
 
-CLI memakai API dengan cakupan akun yang sama:
-
-```sh
-cognisctl modules:module-template:create Latihan membaca
-cognisctl modules:module-template:list
-```
-
-Pembuatan mengembalikan ID baru dan judul. Perintah daftar hanya membaca item tersimpan, bukan memasukkan data contoh.
-
-Untuk membuat produk baru, buat repositori dari templat GitHub ini. Tetapkan UUID produk baru, ganti ID modul, terjemahan, metadata, dan gambar, serta pertahankan kontrak host yang didokumentasikan. Jalankan `npm install`, `npm test`, `npm run lint`, dan `npm run check:docs` di checkout tersebut. Setelah perubahan paket terakhir, jalankan `npm run manifest:hashes` dan `npm run check:manifest`. Jangan mengubah UUID produk yang sudah ada saat memperbarui.
+Pada Angka Romawi, pilih jawaban 4 untuk IV. Dalam mode pasangan, pilih angka Romawi lalu nilainya. Pada Bilangan Kuadrat, ketik 49 untuk 7² dan periksa jawaban.
 
 ## Hasil yang Diharapkan
 
-Item tampil dalam daftar modul; perintah terautentikasi dan tampilan peramban membaca item tersimpan yang sama.
+Periksa setiap pasangan lalu lanjutkan. Tiap jawaban benar bernilai satu poin. Lihat hasil akhir dan main lagi dengan urutan baru. Keluar akan mengakhiri sesi.
 
 ## Pemecahan Masalah
 
-Jika halaman contoh tidak tersedia, minta administrator memeriksa aktivasi modul serta layanan basis data dan autentikasi yang dibutuhkan.
+Kosongkan pencarian jika kartu tidak terlihat. Jika tautan sudah tidak berlaku, kembali ke daftar dan periksa apakah modul penyedia masih aktif.
