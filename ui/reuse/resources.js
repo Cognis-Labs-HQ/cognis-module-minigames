@@ -1,3 +1,5 @@
+import { modes } from "../games/modes.js";
+
 export const uiCtx = globalThis[Symbol.for("cognis.uiCtx")];
 const resources = uiCtx?.capabilities.get("ui:reuse");
 if (!resources) throw new Error("Required UI capability unavailable: ui:reuse");
@@ -12,7 +14,10 @@ export async function translations() {
 
 export function describe(game, i18n) {
     const mode = i18n.t("module.minigames." + game.mode);
-    const description = [mode, ...game.tags].join(" · ");
+    const availability = i18n.t(
+        "module.minigames." + (modes[game.mode].soloOnly ? "one" : "group"),
+    );
+    const description = [mode, availability, ...game.tags].join(" · ");
     return {
         id: "minigames:" + game.url,
         label: game.title,

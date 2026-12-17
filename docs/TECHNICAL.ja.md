@@ -9,7 +9,12 @@
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
-- `ui:reuse` → `registerSearchIndex`, `ui:navbarLinks`, `ui:tutorials`
+- `ui:reuse` → `registerSearchIndex`
+- `ui:navbarLinks`, `ui:tutorials`
+- `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
+- `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
+- `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
+- `{"action":"join","code":"1A2B3C4D"}`
 
 ## 設定
 
@@ -52,16 +57,51 @@ export function bootstrapModule(ctx) {
 
 ## 動作
 
-標準形式は他の答えから選択肢を生成します。入力問題は前後の空白を除いて NFC で正規化し、完全一致で判定します。ペア探しは最大4組を表示します。形式ごとに検索可能なカードが作られます。無効化すると登録は解除されます。進行中のプレイは手元のコピーを使います。
+変更しないゲーム配列を公開します。検証はパック単位です。同じペアで複数の形式を使えます。解答は UTF-16 で orbit が最大16単位、tiles が2～32単位です。文字タイルでは書記素を分割しません。標準の謎解きには形式一覧に定義された港の対象を使います。
+
+ルームは最大4096バイトの JSON を受け付けます。参加者は900ミリ秒ごとに状態を取得します。サーバーが進行を管理し、部外者の操作を拒否します。各席の最初の解答を確定し、正解と一緒に得点を公開します。開始後は席を保持します。主催者ごとに1室まで、単一プロセスで2～8人のルームを最大200室扱えます。10分間の無操作または作成から2時間で失効します。再起動やモジュールの再読み込みで消去されます。
+
+独自の謎解きではモジュールの ui フォルダーに画像を置き、ゲームにシーンを追加します。対象名は答えと一致させます。長方形は中心の x、中心の y、幅、高さを百分率で指定します。画像内に2～64個の対象を置けます。外部 URL は使えません。
+
+```json
+{
+    "id": "desk",
+    "title": "Desk",
+    "modes": ["mystery"],
+    "pairs": [
+        ["Read", "book"],
+        ["Write", "pen"]
+    ],
+    "scene": {
+        "image": "art/desk.webp",
+        "targets": { "book": [50, 50, 20, 10], "pen": [20, 10, 10, 10] }
+    }
+}
+```
 
 語彙、読み方、単位換算にはペアを再利用します。並べ替えや聞き取りには処理方式、操作画面、スキーマ、翻訳済みガイド、テストを一緒に追加します。互換性のないデータには新しい契約バージョンを使います。
 
+### 遊べる六つの設計例
+
+提供元で任意のワークショップファイルを公開すると、内蔵ゲームと同じルームや採点の仕組みで遊べます。 [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
+
+- **かなパトロール** (`orbit`, `memory`, `choice`) 瞬間記憶で字形を覚えてから、対応するひらがなを撃ちます。むずかしい設定では選択肢が増え、時間が短くなります。
+- **元素ラボ** (`verdict`, `recall`, `orbit`) 元素の名前と記号の組み合わせを判定し、大文字と小文字を区別して入力します。知らない記号では仲間に時間を追加できます。
+- **搭乗口** (`tiles`, `recall`, `match`) 空港コードを3文字で組み立てます。つづりの対戦の前にペア探しで目的地を確認できます。
+- **タイムカプセル** (`choice`, `verdict`, `recall`) 出来事と年の組み合わせを他の年と比べて判断します。次に選択肢なしで年を入力します。
+- **方位チーム** (`match`, `choice`, `orbit`) 角度と方位を組み合わせてから、時間内に協力して進路を選びます。近い方位に注意が必要です。
+- **夜の港で探そう** (`mystery`) 内蔵の港の絵で日本語のヒントを使います。かんたん設定では対象に枠が付き、協力では先に解答した人が仲間の時間を延ばせます。
+
 ## セキュリティ
 
-ログインした全員に公開できる教材だけを登録してください。答えはブラウザーに届き、得点は端末内に留まります。API は認証を確認し、不正なパックを除外します。マークアップは文字列として表示します。
+ログインした全員が利用できる練習教材だけを公開してください。ゲームのリンクから解答を取得できるため、練習用です。成績、XP、長期記録は保存しません。ルームのログにアカウント ID や解答を残しません。
 
 ## リファレンス
 
+- [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)
+- [ui/games/modes.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/games/modes.js)
+- [api/rooms/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/api/rooms/index.js)
+- [ui/reuse/room.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/room.js)
 - [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/manifest.json)
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/bootstrap.js)
 - [api/catalog/validate.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/api/catalog/validate.js)

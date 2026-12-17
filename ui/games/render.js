@@ -1,17 +1,45 @@
-function element(tag, className, text) {
-    const node = document.createElement(tag);
-    node.className = "minigames-" + className;
-    if (text !== undefined) node.textContent = text;
-    return node;
+import { button, element, optionsRow, timer } from "../reuse/controls.js";
+import { answerControls, promptText, feedbackText } from "./boards.js";
+import { modes } from "./modes.js";
+import { difficulties } from "../reuse/rounds.js";
+
+function joinForm(translate) {
+    const form = element("form", "join");
+    const input = element("input", "code");
+    input.required = true;
+    input.maxLength = 8;
+    input.pattern = "[A-Fa-f0-9]{8}";
+    input.placeholder = translate("code");
+    input.setAttribute("aria-label", input.placeholder);
+    input.autocomplete = "off";
+    const submit = element("button", "joinbutton", translate("join"));
+    submit.classList.add("btn-confirm");
+    form.append(input, submit);
+    return form;
 }
 
-function button(action, label, value = label) {
-    const control = element("button", action, label);
-    control.type = "button";
-    control.classList.add("btn-confirm");
-    control.dataset.action = action;
-    control.value = value;
-    return control;
+export function renderSetup(panel, mode, difficulty, translate) {
+    const back = element("a", "back", translate("back"));
+    back.href = "/games";
+    const formats = modes[mode].soloOnly ? ["solo"] : ["solo", "race", "team"];
+    const levels = optionsRow(
+        Object.keys(difficulties),
+        difficulty,
+        translate,
+        "level",
+    );
+    levels.classList.add("minigames-levels");
+    const start = optionsRow(formats, null, translate, "launch");
+    start.classList.add("minigames-formats");
+    panel.replaceChildren(
+        back,
+        element("strong", "leveltitle", translate("difficulty")),
+        levels,
+        element("p", "rule", translate(difficulty + ".help")),
+        start,
+    );
+    if (formats.length > 1)
+        panel.append(element("p", "rule", translate("rooms.help")));
 }
 
 export function renderCatalog(panel, games, filter, translate) {
@@ -40,6 +68,7 @@ export function renderCatalog(panel, games, filter, translate) {
         list.append(link);
     }
     panel.replaceChildren(
+        joinForm(translate),
         input,
         list,
         element("p", "empty", translate("empty")),
@@ -57,43 +86,6 @@ export function filterCatalog(panel, filter) {
         if (!card.hidden) visible++;
     }
     panel.querySelector(".minigames-empty").hidden = visible > 0;
-}
-
-function answerControls(board, translate) {
-    if (!board.options) {
-        const form = element("form", "form");
-        const input = element("input", "input");
-        input.name = "answer";
-        input.required = true;
-        input.maxLength = 200;
-        input.autocomplete = "off";
-        input.setAttribute("aria-label", translate("answer"));
-        const submit = element("button", "submit", translate("check"));
-        submit.classList.add("btn-confirm");
-        form.append(input, submit);
-        return form;
-    }
-    const controls = element("div", "controls");
-    if (board.prompts) {
-        const prompts = element("div", "choices");
-        for (const prompt of board.prompts) {
-            const control = button("select", prompt);
-            control.setAttribute(
-                "aria-pressed",
-                String(board.prompt === prompt),
-            );
-            prompts.append(control);
-        }
-        controls.append(prompts);
-    }
-    const options = element("div", "choices");
-    for (const answer of board.options) {
-        const option = button("answer", answer);
-        option.disabled = !board.prompt;
-        options.append(option);
-    }
-    controls.append(options);
-    return controls;
 }
 
 export function renderGame(panel, state, translate) {
@@ -119,24 +111,25 @@ export function renderGame(panel, state, translate) {
         ),
     );
     panel.append(progress, status);
+    if (state.deadline || state.previewUntil)
+        status.append(timer(state.previewUntil || state.deadline, translate));
     if (feedback) {
         status.append(
             element(
                 "p",
                 "feedback",
-                translate(feedback.correct ? "correct" : "wrong") +
-                    " · " +
-                    feedback.prompt +
-                    " → " +
-                    feedback.answer,
+                feedbackText(feedback, state.mode, translate),
             ),
         );
         panel.append(
             button("next", translate(completed === total ? "finish" : "next")),
         );
     } else if (board) {
-        if (board.prompt) status.append(element("h2", "prompt", board.prompt));
-        panel.append(answerControls(board, translate));
+        if (board.prompt)
+            status.append(
+                element("h2", "prompt", promptText(board.prompt, translate)),
+            );
+        panel.append(answerControls(state, translate));
     } else {
         status.append(element("h2", "finished", translate("finished")));
         panel.append(button("restart", translate("restart")));

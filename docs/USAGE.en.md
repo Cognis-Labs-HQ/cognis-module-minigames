@@ -8,13 +8,28 @@ Sign in after an administrator enables Games.
 
 ## Examples
 
-Open Games in the main menu or search for a game by title. Select a card to start.
+Choose a card and a difficulty, then play solo or host a room. Each participant needs a separate signed-in account on the same server.
 
 For Roman Numerals, choose Multiple choice and select the number equal to IV when it appears. In Match pairs, select a numeral first, then its value. For Perfect Squares, choose Typed recall, enter 49 for 7² and check your answer.
 
+Easy, Standard and Expert allow up to 3, 4 and 6 choices. Rooms and falling targets use 30, 18 and 10 seconds respectively. Expert times all games. Memory previews last 6, 4 or 2 seconds. Matching and memory are solo only.
+
+To play together, share the eight-character room code privately. Up to seven others enter it on the Games page and select Join room. Wait for the player list, then start. New seats close once the first question appears. Enter the same code to reconnect. Closing as host ends the room for everyone.
+
+| Modes            | How to play                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Multiple choice  | Choose the correct answer to the question.                                                                       |
+| Match pairs      | Pick an item in the first group, then its partner in the second. The groups refresh after each turn.             |
+| Typed recall     | Type the exact answer and check it. Capitalization matters.                                                      |
+| Flash Memory     | Memorize the answer before it disappears, then pick it from the choices.                                         |
+| Fact Check       | Decide whether the two items belong together.                                                                    |
+| Letter Workshop  | Arrange the tiles to spell the answer. Undo removes the last tile.                                               |
+| Orbital Rescue   | Fire at the correct answer before it lands. Tap, press a number, or aim with the arrow keys and fire with Space. |
+| Harbor detective | Follow the clue and select the hidden object in the picture.                                                     |
+
 ## Expected Results
 
-Review each pair and continue. Each correct answer earns one point. After the final round, view your score and play again with shuffled questions. Leaving clears the session.
+Solo play gives one point per correct answer. In a competition, each correct answer earns 100 points plus up to 50 for speed. Equal leaders share the win. In co-op, get at least 70% of all player answers right. After submitting, one player per round can give teammates five extra seconds. The answer appears after everyone locks in or time runs out.
 
 ## Troubleshooting
 

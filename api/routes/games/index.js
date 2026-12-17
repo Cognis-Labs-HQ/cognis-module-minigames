@@ -1,3 +1,5 @@
+import { respond } from "../../reuse/http.js";
+
 export function registerGameRoutes(router, { requireAuth, read, log }) {
     router.get(
         "/api/v1/modules/minigames/games",
@@ -19,23 +21,19 @@ export function registerGameRoutes(router, { requireAuth, read, log }) {
                 result = { status: 500 };
             }
             const { status, gameData } = result;
-            response.writeHead(status, {
-                "content-type": "application/json",
-                "cache-control": "private, no-store",
-            });
-            response.end(
-                JSON.stringify(
-                    status === 200
-                        ? { data: gameData }
-                        : {
-                              error: {
-                                  code:
-                                      status === 404
-                                          ? "game_missing"
-                                          : "game_read_failed",
-                              },
+            respond(
+                response,
+                status,
+                status === 200
+                    ? { data: gameData }
+                    : {
+                          error: {
+                              code:
+                                  status === 404
+                                      ? "game_missing"
+                                      : "game_read_failed",
                           },
-                ),
+                      },
             );
         },
         { access: { minRole: "user" } },

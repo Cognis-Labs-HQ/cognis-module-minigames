@@ -64,13 +64,33 @@ export async function mountProvider(ctx) {
             ctx.signal.throwIfAborted();
             data.session = input.session
                 ? input.session.act(input.action, input.value)
-                : startGame(input.game, input.mode);
+                : startGame(input.game, input.mode, input.difficulty);
         },
         present({ data }) {
             data.result = { session: data.session, state: data.session.view() };
         },
     });
+    const room = register(ctx, "minigames:room", {
+        async send({ input, data }) {
+            const response = await apiFetch("/api/v1/modules/minigames/rooms", {
+                method: "POST",
+                signal: AbortSignal.any([ctx.signal, input.signal]),
+                headers: { "content-type": "application/json" },
+                body: JSON.stringify(input.command),
+            });
+            const payload = await response.json();
+            if (!response.ok)
+                throw Object.assign(new Error("room_failed"), {
+                    roomCode: payload.error?.code,
+                });
+            data.snapshot = payload.data;
+        },
+        present({ data }) {
+            data.result = data.snapshot;
+        },
+    });
     ctx.capabilities.contribute("minigames:client", {
+        room,
         load,
         play,
         signal: ctx.signal,

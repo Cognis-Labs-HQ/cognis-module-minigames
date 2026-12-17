@@ -1,58 +1,37 @@
-function randomIndex(size) {
-    const range = 2 ** 32;
-    const limit = range - (range % size);
-    const sample = new Uint32Array(1);
-    do crypto.getRandomValues(sample);
-    while (sample[0] >= limit);
-    return sample[0] % size;
-}
+import { modes } from "./modes.js";
+import {
+    accepts,
+    difficulties,
+    duration,
+    makeRound,
+    shuffle,
+} from "../reuse/rounds.js";
 
-function shuffle(values) {
-    const result = [...values];
-    for (let i = result.length - 1; i > 0; i--) {
-        const other = randomIndex(i + 1);
-        [result[i], result[other]] = [result[other], result[i]];
-    }
-    return result;
-}
-
-function question(cards) {
-    return { prompt: cards[0][0] };
-}
-
-function choice(cards, pool) {
-    const answer = cards[0][1];
-    const others = pool
-        .filter((pair) => pair[1] !== answer)
-        .map((pair) => pair[1]);
-    return {
-        ...question(cards),
-        options: shuffle([answer, ...shuffle(others).slice(0, 3)]),
-    };
-}
-
-function match(cards) {
-    const group = cards.slice(0, 4);
-    return {
-        prompts: group.map((pair) => pair[0]),
-        options: shuffle(group.map((pair) => pair[1])),
-    };
-}
-
-export const modes = Object.freeze({
-    choice: { prepare: choice },
-    recall: { prepare: question },
-    match: { prepare: match, selectable: true },
-});
-
-export function startGame(game, mode) {
-    if (!Object.hasOwn(modes, mode) || !game.modes.includes(mode))
+export function startGame(game, mode, difficulty = "standard", now = Date.now) {
+    if (
+        !Object.hasOwn(modes, mode) ||
+        !game.modes.includes(mode) ||
+        !Object.hasOwn(difficulties, difficulty)
+    )
         throw new Error("unknown_game_mode");
     const format = modes[mode];
     const remaining = shuffle(game.pairs).slice(0, game.rounds);
+    const durationMs = duration(format, difficulty);
     let score = 0;
-    let board = format.prepare(remaining, game.pairs);
-    let feedback = null;
+    let board;
+    let feedback;
+    let deadline;
+    let previewUntil;
+
+    function prepare() {
+        feedback = null;
+        board = remaining.length
+            ? makeRound(game, format, remaining, difficulty).board
+            : null;
+        previewUntil = board?.preview ? now() + board.preview * 1000 : 0;
+        deadline =
+            durationMs && board ? (previewUntil || now()) + durationMs : 0;
+    }
 
     function view() {
         return {
@@ -61,42 +40,60 @@ export function startGame(game, mode) {
             score,
             total: game.rounds,
             completed: game.rounds - remaining.length,
+            deadline,
+            previewUntil,
+            durationMs,
+            difficulty,
+            mode,
         };
     }
 
     function act(action, value) {
-        if (action === "restart") return startGame(game, mode);
-        if (feedback && action === "next") {
-            feedback = null;
-            board = remaining.length
-                ? format.prepare(remaining, game.pairs)
-                : null;
-        } else if (board && !feedback) {
+        if (action === "restart") return startGame(game, mode, difficulty, now);
+        if (feedback && action === "next") prepare();
+        else if (board && !feedback) {
+            const expired = deadline > 0 && now() >= deadline;
             if (
                 action === "select" &&
                 format.selectable &&
                 board.prompts.includes(value)
-            ) {
+            )
                 board = { ...board, prompt: value };
+            if (action === "hide" && previewUntil && now() >= previewUntil) {
+                delete board.previewAnswer;
+                previewUntil = 0;
             }
             if (
-                action === "answer" &&
-                board.prompt &&
-                typeof value === "string" &&
-                value.trim() &&
-                (!board.options || board.options.includes(value))
+                expired ||
+                (action === "answer" &&
+                    !previewUntil &&
+                    board.prompt &&
+                    typeof value === "string" &&
+                    value.trim() &&
+                    (!board.options || board.options.includes(value)))
             ) {
-                const index = remaining.findIndex(
-                    (pair) => pair[0] === board.prompt,
-                );
-                const [, answer] = remaining.splice(index, 1)[0];
-                const correct = value.trim().normalize() === answer;
+                const index = board.prompt
+                    ? remaining.findIndex((pair) => pair[0] === board.prompt)
+                    : 0;
+                const [prompt, answer] = remaining.splice(index, 1)[0];
+                const correct =
+                    !expired &&
+                    accepts(format.solution?.(board, answer) ?? answer, value);
                 if (correct) score++;
-                feedback = { correct, answer, prompt: board.prompt };
+                feedback = {
+                    correct,
+                    answer,
+                    prompt,
+                    expired,
+                    customScene: Boolean(game.scene),
+                };
+                deadline = 0;
+                previewUntil = 0;
             }
         }
         return { view, act };
     }
 
+    prepare();
     return { view, act };
 }

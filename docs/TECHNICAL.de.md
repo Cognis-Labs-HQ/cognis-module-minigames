@@ -9,7 +9,12 @@ Der Katalog liegt unter `/games`. Spiellinks folgen `/games/{module}/{game}/{mod
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
-- `ui:reuse` → `registerSearchIndex`, `ui:navbarLinks`, `ui:tutorials`
+- `ui:reuse` → `registerSearchIndex`
+- `ui:navbarLinks`, `ui:tutorials`
+- `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
+- `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
+- `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
+- `{"action":"join","code":"1A2B3C4D"}`
 
 ## Konfiguration
 
@@ -52,16 +57,51 @@ Verwende Kleinbuchstaben, Ziffern und Bindestriche für stabile IDs. Jedes Paket
 
 ## Verhalten
 
-Die Standardspielart erzeugt Auswahlmöglichkeiten aus anderen Antworten. Eingaben werden nach Entfernen äußerer Leerzeichen in NFC exakt verglichen. Die Zuordnung zeigt bis zu vier Paare. Jede Spielart hat eine durchsuchbare Karte. Beim Deaktivieren entfernt Cognis die Registrierung. Laufende Runden nutzen ihre Kopie.
+Veröffentliche eine unveränderliche Spielliste. Die Prüfung gilt für das ganze Paket. Eine Paarliste kann mehrere Spielarten nutzen. Für orbit sind höchstens 16 UTF-16-Einheiten zulässig, für tiles 2–32. Die Buchstabensteine trennen keine Unicode-Grapheme. Das Suchspiel nutzt standardmäßig die Hafenobjekte aus der Spielartenliste.
+
+Der Raumendpunkt akzeptiert JSON bis 4096 Byte. Aktive Spieler fragen alle 900 ms ab. Der Server steuert die Runden und lässt nur Mitglieder zu. Er wertet die erste Abgabe je Platz und Runde und veröffentlicht Punkte mit der Lösung. Plätze bleiben nach dem Start reserviert. Pro Gastgeber ist ein Raum möglich. Ein Serverprozess verwaltet maximal 200 Räume mit 2–8 Spielern. Nach zehn Minuten Inaktivität oder zwei Stunden Gesamtdauer verfallen sie. Ein Neustart oder erneutes Laden des Moduls leert die Räume.
+
+Lege für ein eigenes Suchbild eine Bilddatei im Ordner ui des Moduls ab und ergänze das Spiel um eine Szene. Die Zielnamen entsprechen den Antworten. Die Rechtecke geben Mittelpunkt x, Mittelpunkt y, Breite und Höhe in Prozent an. Verwende 2–64 Ziele innerhalb des Bildes. Externe URLs sind ausgeschlossen.
+
+```json
+{
+    "id": "desk",
+    "title": "Desk",
+    "modes": ["mystery"],
+    "pairs": [
+        ["Read", "book"],
+        ["Write", "pen"]
+    ],
+    "scene": {
+        "image": "art/desk.webp",
+        "targets": { "book": [50, 50, 20, 10], "pen": [20, 10, 10, 10] }
+    }
+}
+```
 
 Nutze Paare für Vokabeln, Lesungen oder Umrechnungen. Ergänze für Reihenfolgen oder Hörübungen Strategie, Bedienelemente, Schema, übersetzte Anleitung und Tests gemeinsam. Inkompatible Daten benötigen eine neue Vertragsversion.
 
+### Sechs spielbare Entwürfe
+
+Veröffentliche die optionale Workshop-Datei als Anbieter. Es gelten dieselben Raum- und Punkteregeln wie für die enthaltenen Spiele. [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
+
+- **Kana-Patrouille** (`orbit`, `memory`, `choice`) Lerne die Formen im Gedächtnisspiel und triff danach das passende Hiragana. Auf Schwer gibt es mehr Ablenkungen und weniger Flugzeit.
+- **Elementlabor** (`verdict`, `recall`, `orbit`) Prüfe, ob Symbol und Element zusammenpassen, und tippe das Symbol mit korrekter Großschreibung. Schenke deinem Team bei unbekannten Symbolen Zeit.
+- **Flugsteig** (`tiles`, `recall`, `match`) Setze Flughafencodes aus drei Buchstaben zusammen. Beginne vor dem Schreibwettkampf mit der Zuordnung der Reiseziele.
+- **Zeitkapsel** (`choice`, `verdict`, `recall`) Prüfe Ereignisse anhand plausibler Jahreszahlen aus dem Satz. Wechsle dann zur Eingabe ohne Auswahl.
+- **Kompassteam** (`match`, `choice`, `orbit`) Ordne Gradangaben und Himmelsrichtungen zu und navigiert danach gemeinsam unter Zeitdruck. Benachbarte Winkel erschweren die Auswahl.
+- **Japanische Nachtwache** (`mystery`) Suche mit japanischen Hinweisen im Hafenbild. Auf Leicht sind Ziele umrandet. Wer früh fertig ist, kann die Suchzeit des Teams verlängern.
+
 ## Sicherheit
 
-Veröffentliche nur Inhalte für alle angemeldeten Benutzer. Antworten gelangen in den Browser und Punkte bleiben lokal. Die API prüft die Anmeldung, isoliert fehlerhafte Pakete und die Anzeige behandelt Markup als Text.
+Veröffentliche nur allgemein zugängliches Übungsmaterial für angemeldete Benutzer. Über Spiellinks lassen sich Antworten abrufen. Es werden keine Noten, XP oder dauerhaften Ergebnisse gespeichert. Kontokennungen und Antworten erscheinen nicht in Raumprotokollen.
 
 ## Referenz
 
+- [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)
+- [ui/games/modes.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/games/modes.js)
+- [api/rooms/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/api/rooms/index.js)
+- [ui/reuse/room.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/room.js)
 - [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/manifest.json)
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/bootstrap.js)
 - [api/catalog/validate.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/api/catalog/validate.js)

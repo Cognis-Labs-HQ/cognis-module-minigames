@@ -8,13 +8,28 @@ Melde dich an, nachdem ein Administrator Spiele aktiviert hat.
 
 ## Beispiele
 
-Öffne Spiele im Hauptmenü oder suche nach dem Titel. Wähle zum Start eine Karte.
+Wähle eine Karte und den Schwierigkeitsgrad. Spiele allein oder erstelle einen Raum. Jede Person braucht ein eigenes angemeldetes Konto auf demselben Server.
 
 Wähle bei römischen Zahlen eine Antwort aus, etwa 4 für IV. Beim Zuordnen wählst du zuerst das Zahlzeichen und dann den Wert. Gib bei den Quadratzahlen für 7² die Zahl 49 ein und prüfe die Antwort.
 
+Leicht, Normal und Schwer bieten bis zu 3, 4 und 6 Optionen. Räume und fallende Ziele haben 30, 18 oder 10 Sekunden. Auf Schwer läuft immer die Uhr. Beim Merken bleibt die Vorschau 6, 4 oder 2 Sekunden. Zuordnung und Gedächtnisspiel sind Einzelspiele.
+
+Teile den achtstelligen Raumcode privat. Bis zu sieben weitere Personen geben ihn unter Spiele ein und treten bei. Prüfe die Liste und starte. Ab der ersten Frage gibt es keine neuen Plätze mehr. Mit demselben Code kannst du zurückkehren. Schließt der Gastgeber den Raum, endet er für alle.
+
+| Spielarten          | Spielanleitung                                                                                                                           |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Antwort auswählen   | Wähle die richtige Antwort auf die Frage.                                                                                                |
+| Paare finden        | Wähle einen Eintrag aus der ersten Gruppe und sein Gegenstück aus der zweiten. Die Gruppen ändern sich nach jedem Zug.                   |
+| Antwort eingeben    | Gib die genaue Antwort ein und prüfe sie. Beachte die Groß- und Kleinschreibung.                                                         |
+| Blitzgedächtnis     | Merke dir die Antwort, bevor sie verschwindet, und wähle sie anschließend aus.                                                           |
+| Faktencheck         | Entscheide, ob die beiden Angaben zusammenpassen.                                                                                        |
+| Buchstabenwerkstatt | Ordne die Buchstaben zur Antwort. Zurücknehmen entfernt den letzten Stein.                                                               |
+| Rettung im All      | Triff die richtige Antwort vor der Landung. Tippe darauf, nutze eine Ziffer oder ziele mit den Pfeiltasten und feuere mit der Leertaste. |
+| Hafendetektiv       | Folge dem Hinweis und wähle das versteckte Objekt im Bild.                                                                               |
+
 ## Erwartete Ergebnisse
 
-Prüfe jedes Paar und fahre fort. Jede richtige Antwort gibt einen Punkt. Sieh dir am Ende das Ergebnis an und spiele mit neu gemischten Fragen. Beim Verlassen endet die Partie.
+Allein gibt jede richtige Antwort einen Punkt. Im Wettkampf gibt es 100 Punkte und bis zu 50 Bonuspunkte für schnelle richtige Antworten. Bei Gleichstand gewinnen alle Führenden. Im Team müssen mindestens 70 % aller Antworten stimmen. Nach der Abgabe kann pro Runde eine Person dem Team fünf Sekunden schenken. Nach allen Antworten oder Zeitablauf erscheint die Lösung.
 
 ## Fehlerbehebung
 

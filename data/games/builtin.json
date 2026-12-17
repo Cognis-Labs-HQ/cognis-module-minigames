@@ -8,7 +8,7 @@
                 "ja": "ローマ数字",
                 "id": "Angka Romawi"
             },
-            "modes": ["choice", "match"],
+            "modes": ["choice", "match", "orbit", "memory"],
             "pairs": [
                 ["IV", "4"],
                 ["IX", "9"],
@@ -30,7 +30,7 @@
                 "ja": "平方数",
                 "id": "Bilangan Kuadrat"
             },
-            "modes": ["recall", "choice"],
+            "modes": ["recall", "choice", "verdict"],
             "pairs": [
                 ["3²", "9"],
                 ["4²", "16"],
@@ -52,7 +52,7 @@
                 "ja": "分数と百分率",
                 "id": "Pasangan Pecahan"
             },
-            "modes": ["match"],
+            "modes": ["match", "choice"],
             "pairs": [
                 ["½", "50%"],
                 ["¼", "25%"],
@@ -62,6 +62,49 @@
                 ["⅗", "60%"],
                 ["⅘", "80%"],
                 ["⅛", "12.5%"]
+            ]
+        },
+        {
+            "id": "harbor",
+            "title": {
+                "en": "Midnight Harbor",
+                "de": "Hafen um Mitternacht",
+                "id": "Pelabuhan Tengah Malam",
+                "ja": "真夜中の港"
+            },
+            "modes": ["mystery"],
+            "pairs": [
+                ["clue.moon", "moon"],
+                ["clue.balloon", "balloon"],
+                ["clue.beacon", "beacon"],
+                ["clue.gull", "gull"],
+                ["clue.boat", "boat"],
+                ["clue.fish", "fish"],
+                ["clue.buoy", "buoy"],
+                ["clue.anchor", "anchor"],
+                ["clue.crab", "crab"]
+            ]
+        },
+        {
+            "id": "opposites",
+            "title": {
+                "en": "English Opposites",
+                "de": "Englische Gegensätze",
+                "id": "Antonim Bahasa Inggris",
+                "ja": "英語の反対語"
+            },
+            "modes": ["orbit", "tiles", "recall", "verdict"],
+            "pairs": [
+                ["day", "night"],
+                ["cold", "hot"],
+                ["open", "closed"],
+                ["slow", "fast"],
+                ["heavy", "light"],
+                ["early", "late"],
+                ["north", "south"],
+                ["above", "below"],
+                ["near", "far"],
+                ["left", "right"]
             ]
         }
     ]

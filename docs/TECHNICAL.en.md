@@ -9,7 +9,12 @@ The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. T
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
-- `ui:reuse` → `registerSearchIndex`, `ui:navbarLinks`, `ui:tutorials`
+- `ui:reuse` → `registerSearchIndex`
+- `ui:navbarLinks`, `ui:tutorials`
+- `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
+- `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
+- `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
+- `{"action":"join","code":"1A2B3C4D"}`
 
 ## Configuration
 
@@ -52,16 +57,51 @@ Use lowercase letters, digits and hyphens in stable IDs. Each pack contains 1–
 
 ## Behavior
 
-The default mode generates choices from other answers. Recall compares trimmed NFC text exactly. Matching offers up to four pairs at once. Each mode gets a searchable card. The host removes registrations on disable. A running round uses its own copy.
+Publish an immutable games array. Each registration is validated as a unit. Add any supported modes to the same pair list. Orbit accepts answers up to 16 UTF-16 units and tiles accepts 2–32. The tiles keep Unicode graphemes together. The default mystery uses the harbor targets listed in the mode registry.
+
+The room endpoint takes JSON up to 4096 bytes. Players poll every 900 ms while active. The server owns turns and rejects nonmembers. It locks the first submission per seat and round and publishes scores at reveal. Seats remain reserved after start. A host may own one room. This single-process service holds at most 200 rooms of 2–8 players. Rooms expire after ten idle minutes or two hours total. Restarting or refreshing the module clears them.
+
+For a custom mystery, put an image under your module’s ui folder and add a scene to the game. Each target name must equal its answer. Rectangles specify center x, center y, width and height as percentages. Use 2–64 targets inside the image. No external URLs are accepted.
+
+```json
+{
+    "id": "desk",
+    "title": "Desk",
+    "modes": ["mystery"],
+    "pairs": [
+        ["Read", "book"],
+        ["Write", "pen"]
+    ],
+    "scene": {
+        "image": "art/desk.webp",
+        "targets": { "book": [50, 50, 20, 10], "pen": [20, 10, 10, 10] }
+    }
+}
+```
 
 Plan new content by reusing pairs for vocabulary, readings or conversions. For ordering or listening, add a strategy, controls, schema, localized guide and tests together. Give incompatible data a new contract version.
 
+### Six playable pack designs
+
+Publish the optional workshop file as a provider to run these activities. They use the same room and scoring rules as the built-ins. [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
+
+- **Kana Patrol** (`orbit`, `memory`, `choice`) Start with memory to learn the shapes, then fire at the matching hiragana. Expert adds more distractors and reduces the flight time.
+- **Element Lab** (`verdict`, `recall`, `orbit`) Decide whether a chemical symbol matches its name, then type it with the correct capitalization. In teams, use the time bonus for unfamiliar symbols.
+- **Boarding Gate** (`tiles`, `recall`, `match`) Rebuild three-letter airport codes. Try matching before the competitive spelling round so learners have seen each destination.
+- **Time Capsule** (`choice`, `verdict`, `recall`) Check event dates against plausible alternatives from the deck. Switch to typed years to remove guessing.
+- **Compass Crew** (`match`, `choice`, `orbit`) Match bearings and compass points, then play a fast navigation round together. Adjacent bearings act as distractors.
+- **Japanese Night Watch** (`mystery`) Use Japanese clues with the built-in harbor illustration. Easy outlines the targets. In co-op, early finishers can extend the search for others.
+
 ## Security
 
-Only publish material visible to every signed-in user. Answers reach the browser and scores are local. Auth guards reads, invalid packs are isolated, and markup is displayed as text.
+Publish only public practice material for signed-in users. A game link can fetch its deck, so this is casual practice. No grades, XP or long-term results are stored. Account IDs and answers stay out of room logs.
 
 ## Reference
 
+- [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)
+- [ui/games/modes.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/games/modes.js)
+- [api/rooms/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/api/rooms/index.js)
+- [ui/reuse/room.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/room.js)
 - [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/manifest.json)
 - [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/bootstrap.js)
 - [api/catalog/validate.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/api/catalog/validate.js)

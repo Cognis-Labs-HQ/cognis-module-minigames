@@ -30,7 +30,7 @@ export function createCatalog(contracts, log) {
                     const game = games.find((entry) => entry.id === gameId);
                     return game ? structuredClone(game) : null;
                 }
-                for (const { pairs, ...metadata } of games) {
+                for (const { pairs, scene, ...metadata } of games) {
                     result.push({
                         ...structuredClone(metadata),
                         key: provider + "/" + metadata.id,

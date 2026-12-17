@@ -57,7 +57,18 @@
                     "minItems": 1,
                     "uniqueItems": true,
                     "default": ["choice"],
-                    "items": { "enum": ["choice", "match", "recall"] }
+                    "items": {
+                        "enum": [
+                            "choice",
+                            "match",
+                            "recall",
+                            "memory",
+                            "verdict",
+                            "tiles",
+                            "orbit",
+                            "mystery"
+                        ]
+                    }
                 },
                 "pairs": {
                     "type": "array",
@@ -69,6 +80,33 @@
                         "minItems": 2,
                         "maxItems": 2,
                         "items": { "$ref": "#/$defs/label" }
+                    }
+                },
+                "scene": {
+                    "type": "object",
+                    "required": ["image", "targets"],
+                    "properties": {
+                        "image": {
+                            "type": "string",
+                            "maxLength": 160,
+                            "pattern": "^(?:[a-zA-Z0-9_-]+/)*[a-zA-Z0-9_-]+\\.(?:svg|png|webp|jpe?g)$"
+                        },
+                        "targets": {
+                            "type": "object",
+                            "minProperties": 2,
+                            "maxProperties": 64,
+                            "description": "Map answer text to [center X, center Y, width, height] as percentages of the picture.",
+                            "additionalProperties": {
+                                "type": "array",
+                                "minItems": 4,
+                                "maxItems": 4,
+                                "items": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 100
+                                }
+                            }
+                        }
                     }
                 }
             }

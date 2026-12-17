@@ -1,0 +1,165 @@
+import { button, element, timer } from "./controls.js";
+import { answerControls, feedbackText, promptText } from "../games/boards.js";
+
+export function renderRoom(panel, room, translate, locale) {
+    const { phase, mode, code, style, ranking, title, seat, round, total } =
+        room;
+    const heading = element("div", "room");
+    const name = title[locale] || title[locale.split("-")[0]] || title.en;
+    heading.append(
+        element(
+            "strong",
+            "roomname",
+            name +
+                " · " +
+                translate(mode) +
+                " · " +
+                translate("style." + style),
+        ),
+        element(
+            "span",
+            "identity",
+            translate("player") +
+                " " +
+                seat +
+                " · " +
+                translate(room.difficulty),
+        ),
+        element("strong", "pin", translate("code") + " " + code),
+    );
+    panel.replaceChildren(heading);
+    if (phase === "lobby") {
+        panel.append(element("p", "invite", translate("invite")));
+        if (room.host) {
+            const start = button("start", translate("start"));
+            start.disabled = ranking.length < 2;
+            panel.append(start);
+        } else panel.append(element("p", "waiting", translate("waiting")));
+    } else if (phase === "finished") {
+        const outcome =
+            style === "team"
+                ? translate(room.teamHits >= room.goal ? "won" : "retry")
+                : translate("winner") +
+                  " " +
+                  ranking
+                      .filter((entry) => entry.points === ranking[0].points)
+                      .map((entry) => entry.seat)
+                      .join(", ");
+        panel.append(element("h2", "finished", outcome));
+    } else {
+        const status = element("div", "status", round + " / " + total);
+        status.append(timer(room.deadline, translate));
+        panel.append(status);
+        if (room.feedback)
+            status.append(
+                element(
+                    "p",
+                    "feedback",
+                    feedbackText(room.feedback, mode, translate),
+                ),
+            );
+        else if (room.submitted) {
+            panel.append(element("p", "waiting", translate("submitted")));
+            if (style === "team" && !room.boosted)
+                panel.append(button("boost", translate("boost")));
+        } else {
+            panel.append(
+                element("p", "roomhelp", translate(mode + ".help")),
+                element(
+                    "h2",
+                    "prompt",
+                    promptText(room.board.prompt, translate),
+                ),
+                answerControls(room, translate),
+            );
+        }
+    }
+    if (room.boosted && phase === "playing")
+        panel.append(element("p", "boosted", translate("boosted")));
+    if (style === "team" && phase !== "lobby")
+        panel.append(
+            element(
+                "strong",
+                "goal",
+                translate("goal") + " " + room.teamHits + " / " + room.goal,
+            ),
+        );
+    const list = element("ol", "ranking");
+    for (const entry of ranking) {
+        const score = style === "team" ? entry.hits : entry.points;
+        const row = element(
+            "li",
+            "player",
+            translate("player") + " " + entry.seat + " · " + score,
+        );
+        if (seat === entry.seat) row.setAttribute("aria-current", "true");
+        list.append(row);
+    }
+    panel.append(list, button("leave", translate(room.host ? "end" : "leave")));
+}
+
+// Polls are superseded by player actions. Preserve active inputs across unchanged snapshots.
+export function roomConnection({ client, signal, render, report, onBoost }) {
+    let room;
+    let revision = 0;
+    let handle;
+    let failures = 0;
+    signal.addEventListener("abort", () => clearTimeout(handle), {
+        once: true,
+    });
+
+    function schedule() {
+        clearTimeout(handle);
+        if (signal.aborted || !room || room.phase === "finished") return;
+        handle = setTimeout(() => void poll(), 900);
+    }
+
+    async function poll() {
+        try {
+            await send({ action: "poll" });
+        } catch (error) {
+            if (signal.aborted) return;
+            if (error.roomCode || ++failures >= 3) {
+                room = null;
+                clearTimeout(handle);
+                render();
+                report(error);
+            }
+        }
+    }
+
+    async function send(command) {
+        const request = ++revision;
+        clearTimeout(handle);
+        try {
+            const snapshot = await client.room({
+                command: { code: room?.code, round: room?.round, ...command },
+                signal,
+            });
+            if (signal.aborted || revision !== request) return;
+            failures = 0;
+            const changed =
+                command.action !== "poll" ||
+                room.phase !== snapshot.phase ||
+                room.round !== snapshot.round ||
+                room.submitted !== snapshot.submitted ||
+                JSON.stringify(room.ranking) !==
+                    JSON.stringify(snapshot.ranking);
+            if (!changed && snapshot.boosted && !room.boosted) {
+                onBoost(snapshot.remainingMs);
+            }
+            const showBoost =
+                room?.submitted && room?.boosted !== snapshot?.boosted;
+            room = snapshot && {
+                ...snapshot,
+                deadline: Date.now() + snapshot.remainingMs,
+            };
+            if (changed || showBoost) render();
+        } catch (error) {
+            if (request === revision) throw error;
+        } finally {
+            if (request === revision) schedule();
+        }
+    }
+    return { send, current: () => room };
+}

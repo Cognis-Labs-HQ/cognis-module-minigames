@@ -4,7 +4,15 @@ Practise a skill in short rounds with immediate feedback.
 
 ## What You Can Do
 
-Choose Roman numerals, perfect squares or fractions. Each card shows the way you will answer. Other enabled modules can supply more games.
+Play solo, race classmates or work toward a shared goal. Try English opposites in orbit, find nine objects in Midnight Harbor, or practise fractions, squares and Roman numerals. Search by topic or mode.
+
+| Built-in games    | Modes                                                      |
+| ----------------- | ---------------------------------------------------------- |
+| Roman Numerals    | Multiple choice, Match pairs, Orbital Rescue, Flash Memory |
+| Perfect Squares   | Typed recall, Multiple choice, Fact Check                  |
+| Fraction Pairs    | Match pairs, Multiple choice                               |
+| Midnight Harbor   | Harbor detective                                           |
+| English Opposites | Orbital Rescue, Letter Workshop, Typed recall, Fact Check  |
 
 ## Before You Start
 
@@ -12,7 +20,7 @@ Sign in after an administrator enables Games.
 
 ## Get Started
 
-Open Games in the main menu or search for a game by title. Select a card to start.
+Choose a card and a difficulty, then play solo or host a room. Each participant needs a separate signed-in account on the same server.
 
 ## Learn More
 

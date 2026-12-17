@@ -1,7 +1,7 @@
 # Spiele
 
-Übe in kurzen Runden und erhalte sofort Rückmeldung. Wähle römische Zahlen, Quadratzahlen oder Brüche. Jede Karte zeigt die Spielart. Weitere aktive Module können Spiele bereitstellen.
+Übe in kurzen Runden und erhalte sofort Rückmeldung. Spiele allein, tritt gegen andere an oder verfolgt ein gemeinsames Ziel. Triff englische Gegensätze im All, finde neun Dinge im Hafen oder übe Brüche, Quadratzahlen und römische Zahlen. Suche nach Thema oder Spielart.
 
-Melde dich an, nachdem ein Administrator Spiele aktiviert hat. Öffne Spiele im Hauptmenü oder suche nach dem Titel. Wähle zum Start eine Karte.
+Melde dich an, nachdem ein Administrator Spiele aktiviert hat. Wähle eine Karte und den Schwierigkeitsgrad. Spiele allein oder erstelle einen Raum. Jede Person braucht ein eigenes angemeldetes Konto auf demselben Server.
 
 [Spielanleitung](docs/USAGE.de.md) · [Spielpakete](docs/TECHNICAL.de.md)

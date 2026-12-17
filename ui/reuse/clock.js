@@ -1,0 +1,22 @@
+export function createClock(signal, act) {
+    let handle;
+    signal.addEventListener("abort", () => clearTimeout(handle), {
+        once: true,
+    });
+
+    return function watch(panel, session) {
+        clearTimeout(handle);
+        const counter = panel.querySelector(".minigames-timer");
+        if (!counter || signal.aborted) return;
+        const deadline = Number(counter.dataset.deadline);
+        function tick() {
+            if (signal.aborted) return;
+            const left = deadline - Date.now();
+            counter.textContent = Math.max(0, Math.ceil(left / 1000)) + " s";
+            if (left > 0) handle = setTimeout(tick, Math.min(left, 250));
+            else if (session)
+                void act(session.previewUntil ? "hide" : "timeout");
+        }
+        handle = setTimeout(tick, 50);
+    };
+}

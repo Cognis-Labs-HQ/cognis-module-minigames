@@ -4,7 +4,15 @@
 
 ## Möglichkeiten
 
-Wähle römische Zahlen, Quadratzahlen oder Brüche. Jede Karte zeigt die Spielart. Weitere aktive Module können Spiele bereitstellen.
+Spiele allein, tritt gegen andere an oder verfolgt ein gemeinsames Ziel. Triff englische Gegensätze im All, finde neun Dinge im Hafen oder übe Brüche, Quadratzahlen und römische Zahlen. Suche nach Thema oder Spielart.
+
+| Enthaltene Spiele    | Spielarten                                                         |
+| -------------------- | ------------------------------------------------------------------ |
+| Römische Zahlen      | Antwort auswählen, Paare finden, Rettung im All, Blitzgedächtnis   |
+| Quadratzahlen        | Antwort eingeben, Antwort auswählen, Faktencheck                   |
+| Bruchpaare           | Paare finden, Antwort auswählen                                    |
+| Hafen um Mitternacht | Hafendetektiv                                                      |
+| Englische Gegensätze | Rettung im All, Buchstabenwerkstatt, Antwort eingeben, Faktencheck |
 
 ## Vor dem Start
 
@@ -12,7 +20,7 @@ Melde dich an, nachdem ein Administrator Spiele aktiviert hat.
 
 ## Erste Schritte
 
-Öffne Spiele im Hauptmenü oder suche nach dem Titel. Wähle zum Start eine Karte.
+Wähle eine Karte und den Schwierigkeitsgrad. Spiele allein oder erstelle einen Raum. Jede Person braucht ein eigenes angemeldetes Konto auf demselben Server.
 
 ## Weitere Informationen
 

@@ -1,3 +1,6 @@
+import { register } from "./reuse/flow.js";
+import { createRooms, RoomError } from "./rooms/index.js";
+import { registerRoomRoutes } from "./routes/rooms/index.js";
 import { registerGameRoutes } from "./routes/games/index.js";
 
 export function registerApi(ctx, catalog) {
@@ -19,14 +22,34 @@ export function registerApi(ctx, catalog) {
             data.status ??= data.gameData ? 200 : 404;
         },
     };
-    ctx.registerFlow({ id, stages: Object.keys(stages) });
-    for (const [stage, handler] of Object.entries(stages)) {
-        if (!ctx.flow.extend(id, stage, { id: id + "." + stage }, handler))
-            throw new Error("game_flow_conflict");
-    }
-    registerGameRoutes(ctx.router, {
-        requireAuth,
-        read: async (key) => (await ctx.flow.run(id, key)).data,
-        log: ctx.log,
+    const read = register(ctx, id, stages);
+    registerGameRoutes(ctx.router, { requireAuth, read, log: ctx.log });
+    const rooms = createRooms(catalog);
+    ctx.registerDisposer(rooms.dispose);
+    const run = register(ctx, "minigames:room", {
+        validate({ input }) {
+            if (
+                ![
+                    "create",
+                    "join",
+                    "leave",
+                    "start",
+                    "poll",
+                    "answer",
+                    "boost",
+                ].includes(input.command?.action)
+            )
+                throw new RoomError("invalid");
+        },
+        execute({ input, data }) {
+            data.result = rooms.run(input.actor, input.command);
+        },
+        audit({ input }) {
+            if (input.command.action !== "poll")
+                ctx.log("info", "minigames.room.action", {
+                    operation: input.command.action,
+                });
+        },
     });
+    registerRoomRoutes(ctx.router, { requireAuth, run, log: ctx.log });
 }

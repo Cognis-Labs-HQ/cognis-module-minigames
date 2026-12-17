@@ -1,6 +1,11 @@
+import workshop from "../../data/games/workshop.json" with { type: "json" };
+import builtins from "../../data/games/builtin.json" with { type: "json" };
+import { validatePack } from "../../api/catalog/validate.js";
+
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startGame, modes } from "../games/engine.js";
+import { startGame } from "../games/engine.js";
+import { modes } from "../games/modes.js";
 import japanese from "../../data/games/japanese.json" with { type: "json" };
 import schema from "../../data/games/schema.json" with { type: "json" };
 
@@ -46,4 +51,73 @@ test("wrong typed answers reveal the correct pair without credit", () => {
     assert.equal(score, 0);
     assert.equal(feedback.correct, false);
     assert.equal(feedback.answer, new Map(game.pairs).get(feedback.prompt));
+});
+
+const catalog = validatePack({ id: "minigames", ...builtins });
+const examples = validatePack({ id: "workshop", ...workshop });
+for (const deck of [...catalog.games, ...examples.games]) {
+    for (const mode of deck.modes) {
+        test(
+            deck.id + " / " + mode + " has a complete expert playthrough",
+            () => {
+                let now = 10;
+                const session = startGame(deck, mode, "expert", () => now);
+                const answers = new Map(deck.pairs);
+                for (let i = 0; i < deck.rounds; i++) {
+                    const { board, previewUntil } = session.view();
+                    if (board.previewAnswer) {
+                        session.act("answer", board.previewAnswer);
+                        assert.equal(session.view().completed, i);
+                        now = previewUntil;
+                        session.act("hide");
+                        assert.equal(board.previewAnswer, undefined);
+                    }
+                    if (board.prompts) session.act("select", board.prompts[0]);
+                    const prompt = session.view().board.prompt;
+                    const answer = answers.get(prompt);
+                    assert.ok(answer);
+                    if (board.pieces)
+                        assert.deepEqual(
+                            board.pieces.toSorted(),
+                            [...answer].toSorted(),
+                        );
+                    const value = board.candidate
+                        ? board.candidate === answer
+                            ? "yes"
+                            : "no"
+                        : answer;
+                    session.act("answer", value);
+                    assert.equal(session.view().feedback.correct, true);
+                    answers.delete(prompt);
+                    session.act("next");
+                }
+                assert.equal(session.view().score, deck.rounds);
+                assert.equal(session.view().board, null);
+            },
+        );
+    }
+}
+
+test("difficulty changes distractors, deadlines and scene clues", () => {
+    let now = 0;
+    const deck = catalog.games.find((entry) => entry.id === "roman");
+    const scene = catalog.games.find((entry) => entry.id === "harbor");
+    for (const [difficulty, count, seconds] of [
+        ["easy", 3, 30],
+        ["standard", 4, 18],
+        ["expert", 6, 10],
+    ]) {
+        const run = startGame(deck, "orbit", difficulty, () => now);
+        const { board, deadline } = run.view();
+        assert.equal(board.options.length, count);
+        assert.equal(deadline, now + seconds * 1000);
+        assert.equal(
+            startGame(scene, "mystery", difficulty).view().board.hints,
+            difficulty === "easy",
+        );
+        now = deadline;
+        run.act("answer", new Map(deck.pairs).get(board.prompt));
+        assert.equal(run.view().score, 0);
+        assert.equal(run.view().feedback.expired, true);
+    }
 });

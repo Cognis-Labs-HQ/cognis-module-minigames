@@ -144,7 +144,7 @@ test("search and direct browse launch the same CTX games, even after remount", a
         [...root.querySelectorAll("a")].map((link) => link.href),
         items.map((item) => item.url),
     );
-    const filter = root.querySelector("input");
+    const filter = root.querySelector(".minigames-filter");
     filter.value = "typed";
     filter.dispatchEvent(new window.Event("input", { bubbles: true }));
     assert.equal(root.querySelectorAll("a:not([hidden])").length, 1);
@@ -155,6 +155,11 @@ test("search and direct browse launch the same CTX games, even after remount", a
     await page.mount(root);
     assert.equal(destroyed, 1);
     assert.equal(guide.id, "play");
+    root.querySelector('[data-action="level"]').click();
+    await tick();
+    root.querySelector('[data-action="launch"]').click();
+    await tick();
+    assert.equal(root.querySelectorAll(".minigames-answer").length, 3);
     root.querySelector(".minigames-answer").click();
     await tick();
     assert.ok(root.querySelector(".minigames-feedback"));
@@ -171,6 +176,8 @@ test("search and direct browse launch the same CTX games, even after remount", a
             item.url.endsWith("/" + mode),
         ).url;
         await page.mount(root);
+        root.querySelector('[data-action="launch"]').click();
+        await tick();
         if (mode === "match") {
             assert.ok(root.querySelector(".minigames-answer").disabled);
             root.querySelector(".minigames-select").click();
