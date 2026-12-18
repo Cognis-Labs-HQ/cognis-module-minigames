@@ -1,3 +1,4 @@
+import workshop from "./data/games/workshop.json" with { type: "json" };
 import builtins from "./data/games/builtin.json" with { type: "json" };
 import { createCatalog } from "./api/catalog/index.js";
 import { registerApi } from "./api/index.js";
@@ -12,7 +13,9 @@ export function bootstrapModule(ctx) {
         members: { games: "object" },
         description: "Practice games for the Cognis catalog",
     });
-    ctx.contributePublicCapability(id, builtins);
+    ctx.contributePublicCapability(id, {
+        games: [...builtins.games, ...workshop.games],
+    });
     registerApi(ctx, createCatalog(contracts, ctx.log));
     registerUi(ctx);
 }

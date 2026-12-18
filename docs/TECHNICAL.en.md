@@ -81,9 +81,9 @@ For a custom mystery, put an image under your module’s ui folder and add a sce
 
 Plan new content by reusing pairs for vocabulary, readings or conversions. For ordering or listening, add a strategy, controls, schema, localized guide and tests together. Give incompatible data a new contract version.
 
-### Six playable pack designs
+### Six built-in activities
 
-Publish the optional workshop file as a provider to run these activities. They use the same room and scoring rules as the built-ins. [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
+Games loads these six decks automatically from [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
 
 - **Kana Patrol** (`orbit`, `memory`, `choice`) Start with memory to learn the shapes, then fire at the matching hiragana. Expert adds more distractors and reduces the flight time.
 - **Element Lab** (`verdict`, `recall`, `orbit`) Decide whether a chemical symbol matches its name, then type it with the correct capitalization. In teams, use the time bonus for unfamiliar symbols.

@@ -27,6 +27,8 @@ To play together, share the eight-character room code privately. Up to seven oth
 | Orbital Rescue   | Fire at the correct answer before it lands. Tap, press a number, or aim with the arrow keys and fire with Space. |
 | Harbor detective | Follow the clue and select the hidden object in the picture.                                                     |
 
+In Boarding Gate, choose Letter Workshop and arrange ADL for Adelaide. In Japanese Night Watch, follow the Japanese clues and tap objects in the harbor. Choose Easy for outlines.
+
 ## Expected Results
 
 Solo play gives one point per correct answer. In a competition, each correct answer earns 100 points plus up to 50 for speed. Equal leaders share the win. In co-op, get at least 70% of all player answers right. After submitting, one player per round can give teammates five extra seconds. The answer appears after everyone locks in or time runs out.

@@ -81,9 +81,9 @@ Untuk misteri khusus, simpan gambar di folder ui modul dan tambahkan adegan ke p
 
 Gunakan pasangan untuk kosakata, cara baca, atau konversi. Untuk pengurutan atau latihan menyimak, tambahkan strategi, kontrol, skema, panduan terjemahan, dan pengujian bersama. Data yang tidak kompatibel memerlukan versi kontrak baru.
 
-### Enam rancangan siap main
+### Enam permainan bawaan
 
-Terbitkan berkas lokakarya opsional melalui penyedia. Aturan ruang dan skor sama dengan permainan bawaan. [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
+Permainan memuat enam dek ini secara otomatis dari [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
 
 - **Patroli Kana** (`orbit`, `memory`, `choice`) Hafalkan bentuk huruf lalu tembak hiragana yang sesuai. Tingkat Mahir menambah pengecoh dan mempersingkat waktu terbang.
 - **Laboratorium Unsur** (`verdict`, `recall`, `orbit`) Periksa kecocokan lambang dan nama unsur, lalu ketik dengan kapitalisasi yang tepat. Tambahkan waktu untuk rekan saat menemukan lambang asing.

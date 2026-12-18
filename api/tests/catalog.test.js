@@ -113,7 +113,7 @@ test("user routes authorize before executing the staged read", async () => {
     assert.deepEqual(host.executions, []);
     const response = await host.request();
     assert.equal(response.status, 200);
-    assert.equal(response.body.data.length, 5);
+    assert.equal(response.body.data.length, 11);
     assert.ok(
         response.body.data.every((game) => !Object.hasOwn(game, "pairs")),
     );
@@ -134,7 +134,7 @@ test("providers load in either order and disappear or reactivate without stale g
     host.contribute("future", english, 2);
     host.contribute("broken", { games: [{}] });
     const games = (await host.request()).body.data;
-    assert.equal(games.length, 7);
+    assert.equal(games.length, 13);
     assert.ok(games.some((entry) => entry.key === "japanese-learning/kana"));
     assert.deepEqual(host.errors, [["error", "minigames.pack.invalid"]]);
     const query = "?game=english-learning%2Fpast-tense";
@@ -281,20 +281,18 @@ test("provider pictures stay inside owned static paths and target rectangles fit
     );
 });
 
-test("the authoring workshop publishes six optional decks with stable independent keys", async () => {
+test("all workshop modes are available on enable without external providers", async () => {
     const host = fixture();
     host.enable();
-    const dispose = host.contribute("workshop", workshop);
     const catalog = (await host.request()).body.data;
-    const games = catalog.filter((entry) => entry.key.startsWith("workshop/"));
-    assert.equal(games.length, 6);
-    for (const game of games) {
-        const result = await host.request(
-            "?game=" + encodeURIComponent(game.key),
-        );
+    assert.equal(catalog.flatMap((game) => game.modes).length, 30);
+    for (const deck of workshop.games) {
+        const key = "minigames/" + deck.id;
+        const entries = catalog.filter((game) => game.key === key);
+        assert.equal(entries.length, 1);
+        assert.deepEqual(entries[0].modes, deck.modes);
+        const result = await host.request("?game=" + encodeURIComponent(key));
         assert.equal(result.status, 200);
-        assert.ok(result.body.data.pairs.length >= game.rounds);
+        assert.deepEqual(result.body.data.pairs, deck.pairs);
     }
-    dispose();
-    assert.equal((await host.request("?game=workshop/compass")).status, 404);
 });

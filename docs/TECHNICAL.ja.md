@@ -81,9 +81,9 @@ export function bootstrapModule(ctx) {
 
 語彙、読み方、単位換算にはペアを再利用します。並べ替えや聞き取りには処理方式、操作画面、スキーマ、翻訳済みガイド、テストを一緒に追加します。互換性のないデータには新しい契約バージョンを使います。
 
-### 遊べる六つの設計例
+### 内蔵の六つのゲーム
 
-提供元で任意のワークショップファイルを公開すると、内蔵ゲームと同じルームや採点の仕組みで遊べます。 [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
+次の 6 つのデッキはゲームの有効化時に自動で読み込まれます。 [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
 
 - **かなパトロール** (`orbit`, `memory`, `choice`) 瞬間記憶で字形を覚えてから、対応するひらがなを撃ちます。むずかしい設定では選択肢が増え、時間が短くなります。
 - **元素ラボ** (`verdict`, `recall`, `orbit`) 元素の名前と記号の組み合わせを判定し、大文字と小文字を区別して入力します。知らない記号では仲間に時間を追加できます。

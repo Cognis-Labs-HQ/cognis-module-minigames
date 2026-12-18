@@ -27,6 +27,8 @@ Bagikan kode delapan karakter secara pribadi. Hingga tujuh orang memasukkan kode
 | Penyelamatan Orbit | Tembak jawaban yang benar sebelum mendarat. Ketuk, tekan angka, atau bidik dengan tombol panah dan tembak dengan spasi. |
 | Detektif pelabuhan | Ikuti petunjuk dan pilih benda tersembunyi pada gambar.                                                                 |
 
+Di Gerbang Keberangkatan, pilih Bengkel Huruf dan susun ADL untuk Adelaide. Di Jaga Malam Bahasa Jepang, ikuti petunjuk bahasa Jepang dan ketuk objek di pelabuhan. Pilih tingkat mudah untuk melihat garis bantu.
+
 ## Hasil yang Diharapkan
 
 Saat sendiri, tiap jawaban benar bernilai satu poin. Dalam kompetisi, jawaban benar menghasilkan 100 poin dan bonus kecepatan hingga 50 poin. Skor tertinggi yang sama berbagi kemenangan. Dalam tim, jawab benar minimal 70% dari seluruh jawaban pemain. Setelah menjawab, satu pemain dapat memberi tambahan lima detik per ronde. Jawaban muncul setelah semua menjawab atau waktu habis.

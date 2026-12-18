@@ -81,9 +81,9 @@ Lege für ein eigenes Suchbild eine Bilddatei im Ordner ui des Moduls ab und erg
 
 Nutze Paare für Vokabeln, Lesungen oder Umrechnungen. Ergänze für Reihenfolgen oder Hörübungen Strategie, Bedienelemente, Schema, übersetzte Anleitung und Tests gemeinsam. Inkompatible Daten benötigen eine neue Vertragsversion.
 
-### Sechs spielbare Entwürfe
+### Sechs integrierte Spiele
 
-Veröffentliche die optionale Workshop-Datei als Anbieter. Es gelten dieselben Raum- und Punkteregeln wie für die enthaltenen Spiele. [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
+Spiele lädt diese sechs Kartensätze automatisch aus [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
 
 - **Kana-Patrouille** (`orbit`, `memory`, `choice`) Lerne die Formen im Gedächtnisspiel und triff danach das passende Hiragana. Auf Schwer gibt es mehr Ablenkungen und weniger Flugzeit.
 - **Elementlabor** (`verdict`, `recall`, `orbit`) Prüfe, ob Symbol und Element zusammenpassen, und tippe das Symbol mit korrekter Großschreibung. Schenke deinem Team bei unbekannten Symbolen Zeit.

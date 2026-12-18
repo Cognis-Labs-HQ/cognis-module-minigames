@@ -27,6 +27,8 @@ Teile den achtstelligen Raumcode privat. Bis zu sieben weitere Personen geben ih
 | Rettung im All      | Triff die richtige Antwort vor der Landung. Tippe darauf, nutze eine Ziffer oder ziele mit den Pfeiltasten und feuere mit der Leertaste. |
 | Hafendetektiv       | Folge dem Hinweis und wähle das versteckte Objekt im Bild.                                                                               |
 
+Wähle am Flugsteig die Buchstabenwerkstatt und lege ADL für Adelaide. Suche bei der Japanischen Nachtwache mit japanischen Hinweisen nach Objekten im Hafen. Auf der leichtesten Stufe helfen Umrisse.
+
 ## Erwartete Ergebnisse
 
 Allein gibt jede richtige Antwort einen Punkt. Im Wettkampf gibt es 100 Punkte und bis zu 50 Bonuspunkte für schnelle richtige Antworten. Bei Gleichstand gewinnen alle Führenden. Im Team müssen mindestens 70 % aller Antworten stimmen. Nach der Abgabe kann pro Runde eine Person dem Team fünf Sekunden schenken. Nach allen Antworten oder Zeitablauf erscheint die Lösung.

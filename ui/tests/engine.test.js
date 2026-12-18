@@ -53,9 +53,11 @@ test("wrong typed answers reveal the correct pair without credit", () => {
     assert.equal(feedback.answer, new Map(game.pairs).get(feedback.prompt));
 });
 
-const catalog = validatePack({ id: "minigames", ...builtins });
-const examples = validatePack({ id: "workshop", ...workshop });
-for (const deck of [...catalog.games, ...examples.games]) {
+const catalog = validatePack({
+    id: "minigames",
+    games: [...builtins.games, ...workshop.games],
+});
+for (const deck of catalog.games) {
     for (const mode of deck.modes) {
         test(
             deck.id + " / " + mode + " has a complete expert playthrough",
