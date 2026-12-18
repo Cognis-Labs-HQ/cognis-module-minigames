@@ -1,8 +1,9 @@
 <resources>
     <string name="module.minigames.name">Spiele</string>
-    <string name="module.minigames.summary">Wähle ein Spiel und übe in deinem Tempo.</string>
-    <string name="module.minigames.description">Übe mit kurzen Quizrunden, Texteingaben und Zuordnungsspielen aus aktiven Modulen.</string>
+    <string name="module.minigames.summary">Spiele allein, tritt gegen Freunde an oder löse gemeinsam mit ihnen Aufgaben in einem privaten Raum.</string>
+    <string name="module.minigames.description">Entdecke acht Spielarten vom schnellen Quiz über Arcade-Spiele bis zur Suche nach versteckten Objekten. Aktivierte Module können weitere Spiele beisteuern.</string>
     <string name="module.minigames.category">Lernen</string>
+    <string name="module.minigames.multiplayer">Mehrspieler</string>
     <string name="module.minigames.practice">Übung</string>
     <string name="module.minigames.filter">Spiel oder Spielart suchen</string>
     <string name="module.minigames.empty">Keine Spiele gefunden.</string>

@@ -1,8 +1,9 @@
 <resources>
     <string name="module.minigames.name">Games</string>
-    <string name="module.minigames.summary">Choose a game and practise at your own pace.</string>
-    <string name="module.minigames.description">Practise with quick quizzes, typed answers and matching games from enabled modules.</string>
+    <string name="module.minigames.summary">Play solo, compete with friends or work together in a private room.</string>
+    <string name="module.minigames.description">Try eight ways to practise, from quick quizzes to arcade challenges and hidden-object hunts. Enabled modules can add more games.</string>
     <string name="module.minigames.category">Learning</string>
+    <string name="module.minigames.multiplayer">Multiplayer</string>
     <string name="module.minigames.practice">Practice</string>
     <string name="module.minigames.filter">Find a game or mode</string>
     <string name="module.minigames.empty">No games found.</string>

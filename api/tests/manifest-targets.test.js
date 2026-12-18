@@ -98,3 +98,28 @@ test("developer documentation describes contracts without release numbers", asyn
         }
     }
 });
+
+test("marketplace artwork uses a square PNG icon and a 3:1 PNG banner", async () => {
+    const root = new URL("../../", import.meta.url);
+    const manifest = JSON.parse(
+        await readFile(new URL("manifest.json", root), "utf8"),
+    );
+    for (const [kind, ratio] of [
+        ["icon", 1],
+        ["banner", 3],
+    ]) {
+        const path = manifest.assets[kind];
+        assert.match(path, /\.png$/);
+        const image = await readFile(new URL(path, root));
+        assert.equal(
+            image.subarray(0, 8).toString("hex"),
+            "89504e470d0a1a0a",
+            path,
+        );
+        assert.equal(image.toString("ascii", 12, 16), "IHDR", path);
+        const width = image.readUInt32BE(16);
+        const height = image.readUInt32BE(20);
+        assert.ok(height > 0);
+        assert.equal(width, height * ratio, path);
+    }
+});
