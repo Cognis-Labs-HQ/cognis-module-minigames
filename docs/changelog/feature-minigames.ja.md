@@ -18,8 +18,13 @@
 
 かなパトロール、元素ラボ、搭乗口、タイムカプセル、方位チーム、夜の港で探そうを追加しました。全 16 種類のチャレンジを全体検索からも開けます。
 
+## 解答から再プレイまでを案内
+
+「一人で遊ぶ」を選んでゲーム内で解答します。ガイドが正解の確認から残りの問題まで案内し、最終スコアの見方ともう一度遊ぶ方法を説明します。
+
 ## コミット
 
 - [03eb302](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/03eb302e29193e045101872c8726b59eb5b39b76)
 - [ea3ff9d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ea3ff9d4c38562b735c837b068b586699690b80b)
 - [81fdd85](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/81fdd852ec22e92ea8e367d57e511183687c8339)
+- [fa05ce2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/fa05ce2fd6ad7707d7010faef6a1f765c157ac13)

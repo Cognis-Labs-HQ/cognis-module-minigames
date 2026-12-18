@@ -18,8 +18,13 @@ Two to eight players can race for points or work together towards 70% accuracy. 
 
 Open Games for Kana Patrol, Element Lab, Boarding Gate, Time Capsule, Compass Crew and Japanese Night Watch. Their 16 challenges are also in global search.
 
+## Follow a game through to replay
+
+Choose solo play and answer in the game. The walkthrough shows feedback, follows the remaining rounds and explains your final score and how to play again.
+
 ## Commits
 
 - [03eb302](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/03eb302e29193e045101872c8726b59eb5b39b76)
 - [ea3ff9d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ea3ff9d4c38562b735c837b068b586699690b80b)
 - [81fdd85](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/81fdd852ec22e92ea8e367d57e511183687c8339)
+- [fa05ce2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/fa05ce2fd6ad7707d7010faef6a1f765c157ac13)
