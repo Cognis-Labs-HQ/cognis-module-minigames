@@ -14,7 +14,12 @@
 
 2～8 人で得点を競ったり、チームで正答率 70% を目指したりできます。協力プレイでは回答後に各ラウンドで一度だけ、仲間の制限時間を 5 秒延ばせます。
 
+## 新たに 6 つのゲームを内蔵
+
+かなパトロール、元素ラボ、搭乗口、タイムカプセル、方位チーム、夜の港で探そうを追加しました。全 16 種類のチャレンジを全体検索からも開けます。
+
 ## コミット
 
 - [03eb302](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/03eb302e29193e045101872c8726b59eb5b39b76)
 - [ea3ff9d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ea3ff9d4c38562b735c837b068b586699690b80b)
+- [81fdd85](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/81fdd852ec22e92ea8e367d57e511183687c8339)

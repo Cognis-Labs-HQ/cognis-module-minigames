@@ -14,7 +14,12 @@ Wähle eine von drei Schwierigkeitsstufen. Triff das richtige Ziel im All, folge
 
 Zwei bis acht Personen können um Punkte spielen oder gemeinsam 70 % richtige Antworten erreichen. Im Team könnt ihr nach einer Antwort einmal pro Runde fünf Sekunden für die anderen hinzufügen.
 
+## Sechs weitere integrierte Spiele
+
+Öffne Spiele für Kana-Patrouille, Elementlabor, Flugsteig, Zeitkapsel, Kompassteam und Japanische Nachtwache. Die 16 Herausforderungen findest du auch über die globale Suche.
+
 ## Commits
 
 - [03eb302](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/03eb302e29193e045101872c8726b59eb5b39b76)
 - [ea3ff9d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ea3ff9d4c38562b735c837b068b586699690b80b)
+- [81fdd85](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/81fdd852ec22e92ea8e367d57e511183687c8339)

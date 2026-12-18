@@ -14,7 +14,12 @@ Pilih satu dari tiga tingkat kesulitan. Tembak sasaran yang benar di luar angkas
 
 Dua hingga delapan pemain bisa berlomba mengumpulkan poin atau bekerja sama untuk menjawab 70% soal dengan benar. Setelah menjawab dalam mode kerja sama, beri rekan satu tim tambahan lima detik sekali per ronde.
 
+## Mainkan enam permainan bawaan baru
+
+Buka Permainan untuk mencoba Patroli Kana, Laboratorium Unsur, Gerbang Keberangkatan, Kapsul Waktu, Tim Kompas, dan Jaga Malam Bahasa Jepang. Temukan 16 tantangan ini di pencarian global.
+
 ## Komit
 
 - [03eb302](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/03eb302e29193e045101872c8726b59eb5b39b76)
 - [ea3ff9d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ea3ff9d4c38562b735c837b068b586699690b80b)
+- [81fdd85](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/81fdd852ec22e92ea8e367d57e511183687c8339)
