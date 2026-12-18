@@ -22,9 +22,14 @@
 
 「一人で遊ぶ」を選んでゲーム内で解答します。ガイドが正解の確認から残りの問題まで案内し、最終スコアの見方ともう一度遊ぶ方法を説明します。
 
+## ルームの終了と退出を区別
+
+主催者の「全員のルームを終了」は警告色で表示されます。参加者は通常色の「退出」を選んで、ほかの人のゲームを終了せずに退出できます。
+
 ## コミット
 
 - [03eb302](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/03eb302e29193e045101872c8726b59eb5b39b76)
 - [ea3ff9d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ea3ff9d4c38562b735c837b068b586699690b80b)
 - [81fdd85](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/81fdd852ec22e92ea8e367d57e511183687c8339)
 - [fa05ce2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/fa05ce2fd6ad7707d7010faef6a1f765c157ac13)
+- [be82019](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/be82019ee1485c28157b8e965335e7d116849ba3)
