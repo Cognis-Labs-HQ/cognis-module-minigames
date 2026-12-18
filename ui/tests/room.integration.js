@@ -9,6 +9,48 @@ globalThis.document = document;
 const root = document.querySelector("main");
 const translate = (key) => key;
 
+test("only closing the room for everyone uses destructive styling", () => {
+    const room = {
+        title: { en: "Test" },
+        mode: "choice",
+        difficulty: "standard",
+        code: "AABBCCDD",
+        style: "race",
+        round: 1,
+        total: 2,
+        deadline: Date.now() + 10000,
+        ranking: [
+            { seat: 1, points: 100 },
+            { seat: 2, points: 0 },
+        ],
+        board: { prompt: "one", options: ["1", "2"] },
+    };
+    for (const phase of ["lobby", "playing", "reveal", "finished"]) {
+        for (const host of [true, false]) {
+            const feedback =
+                phase === "reveal"
+                    ? { prompt: "one", answer: "1", correct: true }
+                    : null;
+            renderRoom(
+                root,
+                { ...room, phase, host, seat: host ? 1 : 2, feedback },
+                translate,
+                "en",
+            );
+            const leave = root.querySelector(".minigames-leave");
+            assert.equal(leave.dataset.action, "leave");
+            assert.equal(leave.textContent, host ? "end" : "leave");
+            assert.equal(leave.classList.contains("btn-cancel"), host);
+            assert.equal(leave.classList.contains("btn-neutral"), !host);
+            assert.equal(leave.classList.contains("btn-confirm"), false);
+            assert.equal(
+                root.querySelectorAll(".btn-cancel").length,
+                host ? 1 : 0,
+            );
+        }
+    }
+});
+
 test("undoing to an empty word keeps repeated tiles independently playable", () => {
     const pieces = ["a", "b", "a"];
     root.replaceChildren(answerControls({ board: { pieces } }, translate));

@@ -108,7 +108,7 @@
     <string name="module.minigames.guide.launch">Wähle „Allein spielen“, um hier zu üben. Falls Raumoptionen erscheinen, kannst du auch eine Gruppe einladen.</string>
     <string name="module.minigames.guide.room">Teile den Code privat. Merke dir deine Nummer für den Punktestand.</string>
     <string name="module.minigames.guide.ranking">Im Wettkampf zählen schnelle richtige Antworten. Teams teilen ein Ziel und können nach der Antwort einmal pro Runde Zeit schenken.</string>
-    <string name="module.minigames.guide.leave">Beim Verlassen enden Aktualisierungen. Schließt der Gastgeber den Raum, endet er für alle.</string>
+    <string name="module.minigames.guide.leave">Mit „Raum verlassen“ können die anderen weiterspielen. Nur der Gastgeber sieht „Raum für alle schließen“. Das beendet das Spiel sofort und löscht alle Punktestände.</string>
     <string name="module.minigames.guide.start">Starte, wenn alle da sind. Nach dem Start gibt es keine neuen Plätze.</string>
     <string name="module.minigames.guide.boost">Gib nach deiner Antwort dem Team fünf Sekunden mehr Zeit. Das geht nur einmal pro Runde.</string>
     <string name="module.minigames.one">Nur allein</string>

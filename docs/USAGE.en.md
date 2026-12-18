@@ -14,7 +14,7 @@ For Roman Numerals, choose Multiple choice and select the number equal to IV whe
 
 Easy, Standard and Expert allow up to 3, 4 and 6 choices. Rooms and falling targets use 30, 18 and 10 seconds respectively. Expert times all games. Memory previews last 6, 4 or 2 seconds. Matching and memory are solo only.
 
-To play together, share the eight-character room code privately. Up to seven others enter it on the Games page and select Join room. Wait for the player list, then start. New seats close once the first question appears. Enter the same code to reconnect. Closing as host ends the room for everyone.
+To play together, share the eight-character room code privately. Up to seven others enter it on the Games page and select Join room. Wait for the player list, then start. New seats close once the first question appears. Enter the same code to reconnect. Leave room lets other players continue. Only the host sees Close room for everyone, which immediately ends the game and clears all scores.
 
 | Modes            | How to play                                                                                                      |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------- |

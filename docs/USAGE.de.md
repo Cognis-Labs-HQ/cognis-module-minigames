@@ -14,7 +14,7 @@ Wähle bei römischen Zahlen eine Antwort aus, etwa 4 für IV. Beim Zuordnen wä
 
 Leicht, Normal und Schwer bieten bis zu 3, 4 und 6 Optionen. Räume und fallende Ziele haben 30, 18 oder 10 Sekunden. Auf Schwer läuft immer die Uhr. Beim Merken bleibt die Vorschau 6, 4 oder 2 Sekunden. Zuordnung und Gedächtnisspiel sind Einzelspiele.
 
-Teile den achtstelligen Raumcode privat. Bis zu sieben weitere Personen geben ihn unter Spiele ein und treten bei. Prüfe die Liste und starte. Ab der ersten Frage gibt es keine neuen Plätze mehr. Mit demselben Code kannst du zurückkehren. Schließt der Gastgeber den Raum, endet er für alle.
+Teile den achtstelligen Raumcode privat. Bis zu sieben weitere Personen geben ihn unter Spiele ein und treten bei. Prüfe die Liste und starte. Ab der ersten Frage gibt es keine neuen Plätze mehr. Mit demselben Code kannst du zurückkehren. Mit „Raum verlassen“ können die anderen weiterspielen. Nur der Gastgeber sieht „Raum für alle schließen“. Das beendet das Spiel sofort und löscht alle Punktestände.
 
 | Spielarten          | Spielanleitung                                                                                                                           |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |

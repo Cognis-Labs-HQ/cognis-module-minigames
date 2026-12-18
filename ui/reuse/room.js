@@ -95,7 +95,12 @@ export function renderRoom(panel, room, translate, locale) {
         if (seat === entry.seat) row.setAttribute("aria-current", "true");
         list.append(row);
     }
-    panel.append(list, button("leave", translate(room.host ? "end" : "leave")));
+    const leave = button("leave", translate(room.host ? "end" : "leave"));
+    leave.classList.replace(
+        "btn-confirm",
+        room.host ? "btn-cancel" : "btn-neutral",
+    );
+    panel.append(list, leave);
 }
 
 // Polls are superseded by player actions. Preserve active inputs across unchanged snapshots.

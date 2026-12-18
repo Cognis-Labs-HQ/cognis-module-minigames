@@ -14,7 +14,7 @@ Pada Angka Romawi, pilih jawaban 4 untuk IV. Dalam mode pasangan, pilih angka Ro
 
 Mudah, Sedang, dan Mahir menyediakan hingga 3, 4, dan 6 pilihan. Ruang dan sasaran jatuh memakai waktu 30, 18, atau 10 detik. Tingkat Mahir selalu berbatas waktu. Pratinjau ingatan berlangsung 6, 4, atau 2 detik. Mode pasangan dan ingatan hanya untuk satu pemain.
 
-Bagikan kode delapan karakter secara pribadi. Hingga tujuh orang memasukkan kode di Permainan lalu memilih Gabung ruang. Periksa daftar pemain sebelum memulai. Setelah soal pertama muncul, pemain baru tidak bisa masuk. Gunakan kode yang sama untuk kembali. Jika tuan rumah menutup ruang, semua keluar.
+Bagikan kode delapan karakter secara pribadi. Hingga tujuh orang memasukkan kode di Permainan lalu memilih Gabung ruang. Periksa daftar pemain sebelum memulai. Setelah soal pertama muncul, pemain baru tidak bisa masuk. Gunakan kode yang sama untuk kembali. Jika kamu memilih Keluar ruang, pemain lain bisa terus bermain. Hanya tuan rumah yang melihat Tutup ruang untuk semua. Tindakan ini langsung mengakhiri permainan dan menghapus semua skor.
 
 | Mode               | Cara bermain                                                                                                            |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |

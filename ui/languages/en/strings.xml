@@ -108,7 +108,7 @@
     <string name="module.minigames.guide.launch">Choose Play solo to practise here. If room options appear, you can host a group instead.</string>
     <string name="module.minigames.guide.room">Share the code privately. Remember your player number to track your score.</string>
     <string name="module.minigames.guide.ranking">Competitions reward fast correct answers. Teams share a hit target and can extend the clock once per round after submitting.</string>
-    <string name="module.minigames.guide.leave">Leaving stops updates. If the host closes the room, everyone leaves.</string>
+    <string name="module.minigames.guide.leave">Leave room lets other players continue. Only the host sees Close room for everyone, which immediately ends the game and clears all scores.</string>
     <string name="module.minigames.guide.start">Start when all players are listed. New seats close on the first round.</string>
     <string name="module.minigames.guide.boost">After answering, add five seconds for teammates who need more time. Only one player can do this each round.</string>
     <string name="module.minigames.one">Solo only</string>

@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.2.1",
+    "version": "1.2.2",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -275,27 +275,27 @@
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "864f289d2dc4ac11d5fa37d8aaec0df6ce50d08ab537fb597834f8ee4a2b3eeb"
+            "sha256": "79e85ba18ec0865cb3c9d9edb05e1842aeb010d7856ec1436f5f0b7f0565ce6e"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "9745fb7f75e92ee885c4d8a62616fd60ed28916e08ba9d08e8323d24a79dd2c2"
+            "sha256": "9f2e8111dd358e04bce8401fb058ac2e481f68e8dd1224a2027c86f8be7de095"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "51ad96d5bd9e3d3f5e7bb1201d45ae26f9bf8d326946e85a57c7428e7fbbc228"
+            "sha256": "8fad8d6ae90d6378371b3ab7df17af3bcb2b00ab88a2e44027b7c278bf1cf3cd"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "ce897fcbea622e2d5bdfb027ba9cf7b989a7a815107992cd094f6d9e7a6ae365"
+            "sha256": "16865eb5c260b9e68dfb5a96eff98288a361565e43737b109e0c82cbc30ec1bf"
         },
         {
             "path": "package-lock.json",
-            "sha256": "f122f01ed160f58f57b4e3eb224a9d8ef33bf39adc14d6b8b836ec40de228827"
+            "sha256": "7f002814513bf6a777af663d0bb66b61ef37310e7c8d6005fee03c597aa3257e"
         },
         {
             "path": "package.json",
-            "sha256": "0a398a07914393091551f75d21180bd3d33a944475f97b3d38ebd66bd9a66db4"
+            "sha256": "fac28c07f2e0f53675f03c6c6a93fbc621ea3794eed10e41633ce868a0556b17"
         },
         {
             "path": "routes.json",
@@ -395,19 +395,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "4e8af72cd7bef0e3c12be423cfe76781b6ceb182b111254824daae8d8b6e7c05"
+            "sha256": "f398d7200ecf96a0935c51ebb4d17c12e3c2514d5996067e5499c16d11caa95e"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "e1dd5ef23136ebe9b929c96ed73163819a50fa81c37f5001c7d0131f95c064cd"
+            "sha256": "ad0b1a235623acb1b03c5d972120a35551751aafd1cadb2f75a6cd56521aa555"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "85ec81838397d59d6bedf50bcc414e92bca2baa29b5e18fd81ef366a37feb246"
+            "sha256": "89f067ef78d7a374c6c5b29473dcfded2aa37c515f161fec4d774d934412e6e0"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "9b6b89b3b05171be3eac3b26fdf085dcaada76e0b83fde5c672ed937968cb7fc"
+            "sha256": "d8b4bb7bd4aa5dd1f51db50f44e53bd96ac58ff80fd5e18dbcb06482439431e6"
         },
         {
             "path": "ui/navbar.js",
@@ -431,7 +431,7 @@
         },
         {
             "path": "ui/reuse/room.js",
-            "sha256": "55e32079e0e0a5f6ac561657a3b2160bbbe95d1add4d875c5eed5b4e0d13e023"
+            "sha256": "4c75aaaa42799861155093cd41f8b2370ead3451950370ea6026bc36bf480216"
         },
         {
             "path": "ui/reuse/rounds.js",
@@ -471,7 +471,7 @@
         },
         {
             "path": "ui/tests/room.integration.js",
-            "sha256": "e7662b828c6496aceaa547b54c3b756d404a09b14b609f53ef4e357bedad2c3b"
+            "sha256": "ec1bce4073006171b41d8bc1f359436494622a6226afac7809072844b3dfe907"
         }
     ],
     "documentation": {

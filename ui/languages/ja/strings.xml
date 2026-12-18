@@ -108,7 +108,7 @@
     <string name="module.minigames.guide.launch">「一人で遊ぶ」を選んで練習しましょう。ルームの選択肢があれば、仲間を招待することもできます。</string>
     <string name="module.minigames.guide.room">コードを仲間だけに伝え、自分の番号で得点を確認します。</string>
     <string name="module.minigames.guide.ranking">対戦では早く正解すると加点されます。協力では目標を共有し、解答後に各ラウンド一度だけ時間を延ばせます。</string>
-    <string name="module.minigames.guide.leave">退出すると更新が止まります。主催者が閉じると全員退出します。</string>
+    <string name="module.minigames.guide.leave">「退出」を選んでも、ほかの参加者はプレイを続けられます。主催者だけに表示される「全員のルームを終了」を選ぶと、ゲームがすぐに終了し、全員のスコアが消えます。</string>
     <string name="module.minigames.guide.start">全員が表示されたら開始します。開始後は新規参加できません。</string>
     <string name="module.minigames.guide.boost">解答後、仲間に5秒追加できます。各ラウンドで一人だけ使えます。</string>
     <string name="module.minigames.one">一人用</string>

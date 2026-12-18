@@ -108,7 +108,7 @@
     <string name="module.minigames.guide.launch">Pilih Main sendiri untuk berlatih di sini. Jika tersedia, kamu juga bisa membuka ruang untuk bermain bersama.</string>
     <string name="module.minigames.guide.room">Bagikan kode secara pribadi. Ingat nomor pemainmu untuk melihat skor.</string>
     <string name="module.minigames.guide.ranking">Kompetisi memberi bonus untuk jawaban benar yang cepat. Tim berbagi target dan bisa menambah waktu sekali tiap ronde setelah menjawab.</string>
-    <string name="module.minigames.guide.leave">Keluar menghentikan pembaruan. Jika tuan rumah menutup ruang, semua keluar.</string>
+    <string name="module.minigames.guide.leave">Jika kamu memilih Keluar ruang, pemain lain bisa terus bermain. Hanya tuan rumah yang melihat Tutup ruang untuk semua. Tindakan ini langsung mengakhiri permainan dan menghapus semua skor.</string>
     <string name="module.minigames.guide.start">Mulai saat semua pemain terdaftar. Kursi baru ditutup saat ronde pertama.</string>
     <string name="module.minigames.guide.boost">Setelah menjawab, beri rekan lima detik tambahan. Hanya sekali per ronde.</string>
     <string name="module.minigames.one">Hanya sendiri</string>
