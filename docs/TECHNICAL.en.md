@@ -57,6 +57,8 @@ Use lowercase letters, digits and hyphens in stable IDs. Each pack contains 1–
 
 ## Behavior
 
+The play tutorial waits for rendered launch, feedback, round and result states. Each wait belongs to the current tutorial step. Skipping the feedback action excludes the dependent remaining-round guide.
+
 Publish an immutable games array. Each registration is validated as a unit. Add any supported modes to the same pair list. Orbit accepts answers up to 16 UTF-16 units and tiles accepts 2–32. The tiles keep Unicode graphemes together. The default mystery uses the harbor targets listed in the mode registry.
 
 The room endpoint takes JSON up to 4096 bytes. Players poll every 900 ms while active. The server owns turns and rejects nonmembers. It locks the first submission per seat and round and publishes scores at reveal. Seats remain reserved after start. A host may own one room. This single-process service holds at most 200 rooms of 2–8 players. Rooms expire after ten idle minutes or two hours total. Restarting or refreshing the module clears them.

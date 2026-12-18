@@ -57,6 +57,8 @@ Gunakan huruf kecil, angka, dan tanda hubung untuk ID tetap. Paket berisi 1–10
 
 ## Perilaku
 
+Panduan menunggu tampilan awal permainan, umpan balik, ronde, dan hasil. Setiap penantian terikat pada langkah aktif. Melewati tindakan setelah umpan balik juga melewati panduan ronde yang tersisa.
+
 Terbitkan larik permainan yang tetap. Validasi dilakukan untuk seluruh paket. Gunakan beberapa mode pada pasangan yang sama. Orbit menerima jawaban hingga 16 unit UTF-16 dan tiles menerima 2–32. Kepingan tidak memisahkan grafem Unicode. Misteri bawaan memakai sasaran pelabuhan dalam daftar mode.
 
 Titik akhir ruang menerima JSON hingga 4096 bita. Pemain aktif meminta pembaruan tiap 900 milidetik. Server mengatur ronde dan menolak pihak luar. Jawaban pertama tiap kursi per ronde dikunci dan skor diumumkan bersama solusi. Kursi tetap dipesan setelah mulai. Tiap tuan rumah dapat memiliki satu ruang. Satu proses server menampung hingga 200 ruang dengan 2–8 pemain. Ruang kedaluwarsa setelah sepuluh menit tanpa aktivitas atau dua jam sejak dibuat. Memulai ulang atau memuat ulang modul menghapus semua ruang.

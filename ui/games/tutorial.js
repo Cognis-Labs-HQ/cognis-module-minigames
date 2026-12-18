@@ -1,7 +1,39 @@
+const roundSteps = ["controls", "progress", "feedback", "next", "complete"];
 const roomSteps = ["room", "start", "boost", "ranking", "leave"];
-const boards = ["controls", "form", "scene", "sky", "tiles", "preview"]
-    .map((name) => ".minigames-" + name)
-    .join(", ");
+
+// Announce accepted transitions on the outgoing control while it still belongs
+// to the page. The host evaluates the next target after the synchronous render.
+export function announceTransition(panel, room, state) {
+    function change(selector, phase) {
+        panel.querySelector(selector)?.dispatchEvent(
+            new window.CustomEvent("change", {
+                bubbles: true,
+                detail: { minigames: phase },
+            }),
+        );
+    }
+
+    if (room || state) change(".minigames-formats", "launched");
+    if (!state || room) return;
+    if (state.feedback) change(".minigames-turn", "answered");
+    else change(".minigames-next", state.board ? "round" : "results");
+}
+
+// A raw click or input change can be a partial match, tile edit or invalid
+// answer. Listen for game changes instead, including timed round endings.
+function transition(...phases) {
+    return {
+        event: "change",
+        accept: (event) => phases.includes(event.detail?.minigames),
+    };
+}
+
+const gates = {
+    formats: transition("launched"),
+    controls: transition("answered"),
+    next: transition("round", "results"),
+    complete: transition("results"),
+};
 
 export function tutorial(page, mode) {
     const id = page === "/games" ? "browse" : mode ? "play" : "missing";
@@ -12,12 +44,16 @@ export function tutorial(page, mode) {
             "back",
             "levels",
             "formats",
-            "progress",
-            "controls",
-            "next",
+            ...roundSteps,
+            "result",
             "restart",
             ...roomSteps,
         ],
+    };
+    const targets = {
+        controls: ".minigames-turn",
+        feedback: ".minigames-session .minigames-feedback",
+        complete: ".minigames-session",
     };
     return {
         id,
@@ -25,9 +61,19 @@ export function tutorial(page, mode) {
         titleKey: "module.minigames.name",
         steps: steps[id].map((name) => ({
             id: name,
-            highlightNext: true,
-            when: ({ targetAvailable }) => targetAvailable,
-            selector: name === "controls" ? boards : ".minigames-" + name,
+            highlightNext: !gates[name],
+            ...(gates[name] && {
+                interaction: "target",
+                advance: gates[name],
+            }),
+            ...(roundSteps.includes(name) && {
+                group: "rounds",
+            }),
+            ...(name === "complete" && { dependsOn: ["next"] }),
+            when: ({ targetAvailable, skipped = [] }) =>
+                targetAvailable &&
+                (name !== "progress" || !skipped.includes("controls")),
+            selector: targets[name] ?? ".minigames-" + name,
             titleKey: "module.minigames.name",
             bodyKey:
                 "module.minigames." +

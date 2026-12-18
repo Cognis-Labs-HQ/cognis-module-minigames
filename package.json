@@ -1,6 +1,6 @@
 {
     "name": "@cognis/module-minigames",
-    "version": "1.2.0",
+    "version": "1.2.1",
     "private": false,
     "type": "module",
     "scripts": {
@@ -12,8 +12,8 @@
         "check:docs": "node scripts/check-documentation.js"
     },
     "devDependencies": {
-        "linkedom": "^0.18.15",
-        "prettier": "^3.9.6"
+        "linkedom": "0.18.15",
+        "prettier": "3.9.6"
     },
     "documentation": {
         "readme": "docs/README.en.md",

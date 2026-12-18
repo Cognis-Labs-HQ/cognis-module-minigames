@@ -30,7 +30,10 @@
     <string name="module.minigames.guide.empty">Clear the filter to see all available games.</string>
     <string name="module.minigames.guide.back">Return to the list to choose another game. Leaving ends this session.</string>
     <string name="module.minigames.guide.progress">The bar tracks completed rounds. Each correct answer earns one point.</string>
-    <string name="module.minigames.guide.next">Check the correct pair before continuing to the next round or results.</string>
+    <string name="module.minigames.guide.feedback">Compare your answer with the correct pair shown here. A missed round also reveals the answer.</string>
+    <string name="module.minigames.guide.next">Review the correct answer, then choose Next round or See results in the game.</string>
+    <string name="module.minigames.guide.complete">Play the remaining rounds. After each answer, continue in the game until you can choose See results.</string>
+    <string name="module.minigames.guide.result">Your final score shows how many rounds you answered correctly out of the total.</string>
     <string name="module.minigames.guide.restart">Start over with shuffled cards and a new score.</string>
     <string name="module.minigames.guide.missing">Go back to the list to choose an available game.</string>
     <string name="module.minigames.rounds">rounds</string>
@@ -61,6 +64,7 @@
     <string name="module.minigames.capacity">The room is full or busy. Try again later.</string>
     <string name="module.minigames.unavailable">Room unavailable. Check the code or ask the host.</string>
     <string name="module.minigames.invalid">Check your room code or answer.</string>
+    <string name="module.minigames.seconds">s</string>
     <string name="module.minigames.time">Time remaining</string>
     <string name="module.minigames.expired">Time is up</string>
     <string name="module.minigames.yes">True</string>
@@ -101,7 +105,7 @@
     <string name="module.minigames.boosted">Team bonus applied</string>
     <string name="module.minigames.guide.join">Enter the host’s eight-character code to join a room or return to your seat.</string>
     <string name="module.minigames.guide.levels">Choose a pace. Expert puts every round on the clock.</string>
-    <string name="module.minigames.guide.launch">Choose solo or start a room when available. The host controls the pace for everyone.</string>
+    <string name="module.minigames.guide.launch">Choose Play solo to practise here. If room options appear, you can host a group instead.</string>
     <string name="module.minigames.guide.room">Share the code privately. Remember your player number to track your score.</string>
     <string name="module.minigames.guide.ranking">Competitions reward fast correct answers. Teams share a hit target and can extend the clock once per round after submitting.</string>
     <string name="module.minigames.guide.leave">Leaving stops updates. If the host closes the room, everyone leaves.</string>

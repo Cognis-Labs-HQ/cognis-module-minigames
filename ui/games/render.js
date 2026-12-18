@@ -91,6 +91,13 @@ export function filterCatalog(panel, filter) {
 export function renderGame(panel, state, translate) {
     const back = element("a", "back", translate("back"));
     back.href = "/games";
+    const session =
+        panel.querySelector(".minigames-session") ?? element("div", "session");
+    const turn =
+        state?.board && !state.feedback
+            ? (session.querySelector(".minigames-turn") ??
+              element("div", "turn"))
+            : null;
     panel.replaceChildren(back);
     if (!state) {
         panel.append(element("p", "missing", translate("missing")));
@@ -110,7 +117,13 @@ export function renderGame(panel, state, translate) {
             translate("score") + " " + score + " / " + total,
         ),
     );
-    panel.append(progress, status);
+    if (feedback || board) {
+        session.replaceChildren(progress);
+        panel.append(session);
+    } else {
+        status.classList.add("minigames-result");
+        panel.append(progress, status);
+    }
     if (state.deadline || state.previewUntil)
         status.append(timer(state.previewUntil || state.deadline, translate));
     if (feedback) {
@@ -121,7 +134,8 @@ export function renderGame(panel, state, translate) {
                 feedbackText(feedback, state.mode, translate),
             ),
         );
-        panel.append(
+        session.append(
+            status,
             button("next", translate(completed === total ? "finish" : "next")),
         );
     } else if (board) {
@@ -129,7 +143,8 @@ export function renderGame(panel, state, translate) {
             status.append(
                 element("h2", "prompt", promptText(board.prompt, translate)),
             );
-        panel.append(answerControls(state, translate));
+        turn.replaceChildren(status, answerControls(state, translate));
+        session.append(turn);
     } else {
         status.append(element("h2", "finished", translate("finished")));
         panel.append(button("restart", translate("restart")));

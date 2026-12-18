@@ -25,12 +25,17 @@ export function optionsRow(options, selected, translate, action) {
     return row;
 }
 
+export function updateTimer(counter, left) {
+    counter.textContent =
+        Math.max(0, Math.ceil(left / 1000)) + " " + counter.dataset.unit;
+}
+
 export function timer(deadline, translate) {
     const counter = element("span", "timer");
     counter.setAttribute("role", "timer");
     counter.setAttribute("aria-label", translate("time"));
     counter.dataset.deadline = deadline;
-    counter.textContent =
-        Math.max(0, Math.ceil((deadline - Date.now()) / 1000)) + " s";
+    counter.dataset.unit = translate("seconds");
+    updateTimer(counter, deadline - Date.now());
     return counter;
 }

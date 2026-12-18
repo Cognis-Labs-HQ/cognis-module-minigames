@@ -14,7 +14,7 @@ import {
     renderGame,
     renderSetup,
 } from "./games/render.js";
-import { tutorial } from "./games/tutorial.js";
+import { announceTransition, tutorial } from "./games/tutorial.js";
 
 const [{ createPageComposer }, { mountWhenDirect }, { escapeHtml }] =
     await Promise.all([
@@ -102,6 +102,7 @@ export async function mount(root, { signal: parent } = {}) {
         const panel = root.querySelector(".minigames-panel");
         if (!panel) return;
         const room = connection.current();
+        announceTransition(panel, room, current?.state);
         if (room) renderRoom(panel, room, translate, i18n.locale);
         else if (games) renderCatalog(panel, games, filter, translate);
         else if (game && !current)

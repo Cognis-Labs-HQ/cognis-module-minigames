@@ -29,6 +29,8 @@ Teile den achtstelligen Raumcode privat. Bis zu sieben weitere Personen geben ih
 
 Wähle am Flugsteig die Buchstabenwerkstatt und lege ADL für Adelaide. Suche bei der Japanischen Nachtwache mit japanischen Hinweisen nach Objekten im Hafen. Auf der leichtesten Stufe helfen Umrisse.
 
+Wähle in der Anleitung „Allein spielen“, antworte im Spiel und wähle nach der Rückmeldung „Nächste Runde“. Spiele bis „Ergebnis ansehen“. Die Anleitung erklärt die Punktzahl und „Erneut spielen“. Mit „Weiter“ in der Anleitung überspringst du die Aktion.
+
 ## Erwartete Ergebnisse
 
 Allein gibt jede richtige Antwort einen Punkt. Im Wettkampf gibt es 100 Punkte und bis zu 50 Bonuspunkte für schnelle richtige Antworten. Bei Gleichstand gewinnen alle Führenden. Im Team müssen mindestens 70 % aller Antworten stimmen. Nach der Abgabe kann pro Runde eine Person dem Team fünf Sekunden schenken. Nach allen Antworten oder Zeitablauf erscheint die Lösung.

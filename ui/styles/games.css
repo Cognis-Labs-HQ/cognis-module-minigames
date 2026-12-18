@@ -4,6 +4,12 @@
     padding: 1rem;
     overflow-wrap: anywhere;
 }
+.minigames-session,
+.minigames-turn {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
 .minigames-list,
 .minigames-choices {
     display: grid;

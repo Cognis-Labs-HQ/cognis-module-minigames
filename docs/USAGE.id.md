@@ -29,6 +29,8 @@ Bagikan kode delapan karakter secara pribadi. Hingga tujuh orang memasukkan kode
 
 Di Gerbang Keberangkatan, pilih Bengkel Huruf dan susun ADL untuk Adelaide. Di Jaga Malam Bahasa Jepang, ikuti petunjuk bahasa Jepang dan ketuk objek di pelabuhan. Pilih tingkat mudah untuk melihat garis bantu.
 
+Dalam panduan, pilih Main sendiri, jawab di permainan dan pilih Ronde berikutnya setelah membaca umpan balik. Lanjutkan hingga memilih Lihat hasil. Panduan menjelaskan skor dan Main lagi. Tombol Berikutnya di panduan melewati tindakan tersebut.
+
 ## Hasil yang Diharapkan
 
 Saat sendiri, tiap jawaban benar bernilai satu poin. Dalam kompetisi, jawaban benar menghasilkan 100 poin dan bonus kecepatan hingga 50 poin. Skor tertinggi yang sama berbagi kemenangan. Dalam tim, jawab benar minimal 70% dari seluruh jawaban pemain. Setelah menjawab, satu pemain dapat memberi tambahan lima detik per ronde. Jawaban muncul setelah semua menjawab atau waktu habis.

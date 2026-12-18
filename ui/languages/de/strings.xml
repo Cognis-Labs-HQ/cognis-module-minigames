@@ -30,7 +30,10 @@
     <string name="module.minigames.guide.empty">Leere das Suchfeld, um alle verfügbaren Spiele zu sehen.</string>
     <string name="module.minigames.guide.back">Kehre zur Liste zurück, um ein anderes Spiel zu wählen. Dabei endet diese Partie.</string>
     <string name="module.minigames.guide.progress">Der Balken zeigt abgeschlossene Runden. Jede richtige Antwort bringt einen Punkt.</string>
-    <string name="module.minigames.guide.next">Prüfe das richtige Paar und gehe zur nächsten Runde oder zum Ergebnis.</string>
+    <string name="module.minigames.guide.feedback">Vergleiche deine Antwort mit dem richtigen Paar. Auch nach Ablauf der Zeit siehst du die Lösung.</string>
+    <string name="module.minigames.guide.next">Prüfe die richtige Antwort und wähle im Spiel „Nächste Runde“ oder „Ergebnis ansehen“.</string>
+    <string name="module.minigames.guide.complete">Spiele die restlichen Runden. Gehe nach jeder Antwort im Spiel weiter, bis du „Ergebnis ansehen“ wählen kannst.</string>
+    <string name="module.minigames.guide.result">Dein Endergebnis zeigt, wie viele der Runden du richtig beantwortet hast.</string>
     <string name="module.minigames.guide.restart">Starte mit neu gemischten Karten und null Punkten.</string>
     <string name="module.minigames.guide.missing">Wähle in der Liste ein verfügbares Spiel.</string>
     <string name="module.minigames.rounds">Runden</string>
@@ -61,6 +64,7 @@
     <string name="module.minigames.capacity">Der Raum ist voll oder belegt. Versuche es später erneut.</string>
     <string name="module.minigames.unavailable">Raum nicht verfügbar. Prüfe den Code oder frage den Gastgeber.</string>
     <string name="module.minigames.invalid">Prüfe Raumcode oder Antwort.</string>
+    <string name="module.minigames.seconds">Sek.</string>
     <string name="module.minigames.time">Verbleibende Zeit</string>
     <string name="module.minigames.expired">Zeit abgelaufen</string>
     <string name="module.minigames.yes">Richtig</string>
@@ -101,7 +105,7 @@
     <string name="module.minigames.boosted">Teambonus aktiv</string>
     <string name="module.minigames.guide.join">Gib den achtstelligen Code ein, um beizutreten oder zurückzukehren.</string>
     <string name="module.minigames.guide.levels">Wähle ein Tempo. Auf Schwer läuft immer die Uhr.</string>
-    <string name="module.minigames.guide.launch">Spiele allein oder erstelle einen Raum, sofern verfügbar. Der Gastgeber legt das Tempo fest.</string>
+    <string name="module.minigames.guide.launch">Wähle „Allein spielen“, um hier zu üben. Falls Raumoptionen erscheinen, kannst du auch eine Gruppe einladen.</string>
     <string name="module.minigames.guide.room">Teile den Code privat. Merke dir deine Nummer für den Punktestand.</string>
     <string name="module.minigames.guide.ranking">Im Wettkampf zählen schnelle richtige Antworten. Teams teilen ein Ziel und können nach der Antwort einmal pro Runde Zeit schenken.</string>
     <string name="module.minigames.guide.leave">Beim Verlassen enden Aktualisierungen. Schließt der Gastgeber den Raum, endet er für alle.</string>

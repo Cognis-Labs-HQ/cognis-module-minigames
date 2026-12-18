@@ -30,7 +30,10 @@
     <string name="module.minigames.guide.empty">検索欄を空にすると全ゲームが表示されます。</string>
     <string name="module.minigames.guide.back">一覧に戻って別のゲームを選べます。今のプレイは終了します。</string>
     <string name="module.minigames.guide.progress">バーは終了した問題数を示します。正解ごとに1点入ります。</string>
-    <string name="module.minigames.guide.next">正しいペアを確認して次の問題や結果に進みます。</string>
+    <string name="module.minigames.guide.feedback">ここに表示される正しい組み合わせと自分の答えを比べましょう。時間切れでも正解が表示されます。</string>
+    <string name="module.minigames.guide.next">正解を確認して、ゲーム内の「次の問題」または「結果を見る」を選びます。</string>
+    <string name="module.minigames.guide.complete">残りの問題に答えましょう。回答するたびにゲーム内で次へ進み、最後に「結果を見る」を選びます。</string>
+    <string name="module.minigames.guide.result">最終スコアには、全問題数のうち何問正解したかが表示されます。</string>
     <string name="module.minigames.guide.restart">カードをシャッフルして0点からやり直します。</string>
     <string name="module.minigames.guide.missing">一覧に戻り、利用できるゲームを選んでください。</string>
     <string name="module.minigames.rounds">問</string>
@@ -61,6 +64,7 @@
     <string name="module.minigames.capacity">ルームが満員か混雑しています。後でお試しください。</string>
     <string name="module.minigames.unavailable">ルームを利用できません。コードを確認するか主催者にお問い合わせください。</string>
     <string name="module.minigames.invalid">コードまたは解答を確認してください。</string>
+    <string name="module.minigames.seconds">秒</string>
     <string name="module.minigames.time">残り時間</string>
     <string name="module.minigames.expired">時間切れ</string>
     <string name="module.minigames.yes">正しい</string>
@@ -101,7 +105,7 @@
     <string name="module.minigames.boosted">チームボーナス適用中</string>
     <string name="module.minigames.guide.join">8文字のコードで参加または再入室します。</string>
     <string name="module.minigames.guide.levels">ペースを選びます。むずかしい設定では常に時間制限があります。</string>
-    <string name="module.minigames.guide.launch">一人で遊ぶか、対応する場合はルームを作成します。主催者がペースを決めます。</string>
+    <string name="module.minigames.guide.launch">「一人で遊ぶ」を選んで練習しましょう。ルームの選択肢があれば、仲間を招待することもできます。</string>
     <string name="module.minigames.guide.room">コードを仲間だけに伝え、自分の番号で得点を確認します。</string>
     <string name="module.minigames.guide.ranking">対戦では早く正解すると加点されます。協力では目標を共有し、解答後に各ラウンド一度だけ時間を延ばせます。</string>
     <string name="module.minigames.guide.leave">退出すると更新が止まります。主催者が閉じると全員退出します。</string>

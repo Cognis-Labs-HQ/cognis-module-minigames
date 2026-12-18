@@ -57,6 +57,8 @@ Verwende Kleinbuchstaben, Ziffern und Bindestriche für stabile IDs. Jedes Paket
 
 ## Verhalten
 
+Die Spielanleitung wartet auf die Anzeige von Spielstart, Rückmeldung, Runde und Ergebnis. Jeder Wartevorgang gehört zum aktuellen Schritt. Wer die Aktion nach der Rückmeldung überspringt, überspringt auch die Anleitung zu den übrigen Runden.
+
 Veröffentliche eine unveränderliche Spielliste. Die Prüfung gilt für das ganze Paket. Eine Paarliste kann mehrere Spielarten nutzen. Für orbit sind höchstens 16 UTF-16-Einheiten zulässig, für tiles 2–32. Die Buchstabensteine trennen keine Unicode-Grapheme. Das Suchspiel nutzt standardmäßig die Hafenobjekte aus der Spielartenliste.
 
 Der Raumendpunkt akzeptiert JSON bis 4096 Byte. Aktive Spieler fragen alle 900 ms ab. Der Server steuert die Runden und lässt nur Mitglieder zu. Er wertet die erste Abgabe je Platz und Runde und veröffentlicht Punkte mit der Lösung. Plätze bleiben nach dem Start reserviert. Pro Gastgeber ist ein Raum möglich. Ein Serverprozess verwaltet maximal 200 Räume mit 2–8 Spielern. Nach zehn Minuten Inaktivität oder zwei Stunden Gesamtdauer verfallen sie. Ein Neustart oder erneutes Laden des Moduls leert die Räume.

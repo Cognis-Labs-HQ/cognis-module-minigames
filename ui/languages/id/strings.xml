@@ -30,7 +30,10 @@
     <string name="module.minigames.guide.empty">Kosongkan pencarian untuk melihat semua permainan.</string>
     <string name="module.minigames.guide.back">Kembali ke daftar untuk memilih permainan lain. Sesi ini akan berakhir.</string>
     <string name="module.minigames.guide.progress">Bilah menunjukkan ronde yang selesai. Setiap jawaban benar bernilai satu poin.</string>
-    <string name="module.minigames.guide.next">Periksa pasangan yang benar sebelum melanjutkan ke ronde berikutnya atau hasil.</string>
+    <string name="module.minigames.guide.feedback">Bandingkan jawabanmu dengan pasangan yang benar di sini. Jawaban tetap ditampilkan jika waktu habis.</string>
+    <string name="module.minigames.guide.next">Periksa jawaban yang benar, lalu pilih Ronde berikutnya atau Lihat hasil di permainan.</string>
+    <string name="module.minigames.guide.complete">Selesaikan ronde yang tersisa. Setelah setiap jawaban, lanjutkan di permainan hingga kamu bisa memilih Lihat hasil.</string>
+    <string name="module.minigames.guide.result">Skor akhir menunjukkan jumlah jawaban benar dari seluruh ronde.</string>
     <string name="module.minigames.guide.restart">Mulai lagi dengan kartu yang dikocok dan skor nol.</string>
     <string name="module.minigames.guide.missing">Kembali ke daftar dan pilih permainan yang tersedia.</string>
     <string name="module.minigames.rounds">ronde</string>
@@ -61,6 +64,7 @@
     <string name="module.minigames.capacity">Ruang penuh atau sibuk. Coba lagi nanti.</string>
     <string name="module.minigames.unavailable">Ruang tidak tersedia. Periksa kode atau tanyakan kepada tuan rumah.</string>
     <string name="module.minigames.invalid">Periksa kode ruang atau jawaban.</string>
+    <string name="module.minigames.seconds">dtk</string>
     <string name="module.minigames.time">Sisa waktu</string>
     <string name="module.minigames.expired">Waktu habis</string>
     <string name="module.minigames.yes">Benar</string>
@@ -101,7 +105,7 @@
     <string name="module.minigames.boosted">Bonus tim aktif</string>
     <string name="module.minigames.guide.join">Masukkan kode delapan karakter untuk bergabung atau kembali ke kursimu.</string>
     <string name="module.minigames.guide.levels">Pilih tempo. Tingkat mahir selalu dibatasi waktu.</string>
-    <string name="module.minigames.guide.launch">Main sendiri atau buat ruang jika tersedia. Tuan rumah menentukan tempo.</string>
+    <string name="module.minigames.guide.launch">Pilih Main sendiri untuk berlatih di sini. Jika tersedia, kamu juga bisa membuka ruang untuk bermain bersama.</string>
     <string name="module.minigames.guide.room">Bagikan kode secara pribadi. Ingat nomor pemainmu untuk melihat skor.</string>
     <string name="module.minigames.guide.ranking">Kompetisi memberi bonus untuk jawaban benar yang cepat. Tim berbagi target dan bisa menambah waktu sekali tiap ronde setelah menjawab.</string>
     <string name="module.minigames.guide.leave">Keluar menghentikan pembaruan. Jika tuan rumah menutup ruang, semua keluar.</string>

@@ -134,7 +134,105 @@ test("browser contract resolves preferred, English and missing titles", async ()
     game.title = original;
 });
 
+function trackStep(id) {
+    const step = guide.steps.find((candidate) => candidate.id === id);
+    const target = root.querySelector(step.selector);
+    assert.ok(target, id);
+    assert.equal(step.highlightNext, false);
+    assert.equal(step.interaction, "target");
+    let advanced = false;
+    target.addEventListener(step.advance.event, (event) => {
+        if (step.advance.accept(event)) advanced = true;
+    });
+    return () => advanced;
+}
+
+function visibleSteps(completed = [], skipped = []) {
+    return guide.steps
+        .filter(
+            (step) =>
+                (step.dependsOn ?? []).every((id) => completed.includes(id)) &&
+                step.when({
+                    targetAvailable: Boolean(root.querySelector(step.selector)),
+                    completed,
+                    skipped,
+                }),
+        )
+        .map((step) => step.id);
+}
+
+test("tutorial follows accepted answers through feedback, all remaining rounds, results and replay", async () => {
+    window.location.pathname = "/games/japanese-learning/kana/choice";
+    await page.mount(root);
+    assert.deepEqual(visibleSteps(), ["back", "levels", "formats"]);
+    const launched = trackStep("formats");
+    root.querySelector(".minigames-launch").click();
+    await tick();
+    assert.ok(launched());
+    assert.deepEqual(visibleSteps([], ["controls"]), ["back", "controls"]);
+    const answered = trackStep("controls");
+    root.querySelector(".minigames-answer").click();
+    await tick();
+    assert.ok(answered());
+    assert.deepEqual(visibleSteps([], ["next"]), [
+        "back",
+        "progress",
+        "feedback",
+        "next",
+    ]);
+    const continued = trackStep("next");
+    root.querySelector(".minigames-next").click();
+    await tick();
+    assert.ok(continued());
+    assert.ok(visibleSteps(["next"]).includes("complete"));
+    const finished = trackStep("complete");
+    root.querySelector(".minigames-answer").click();
+    await tick();
+    assert.equal(finished(), false);
+    root.querySelector(".minigames-next").click();
+    await tick();
+    assert.ok(finished());
+    assert.deepEqual(visibleSteps(), ["back", "progress", "result", "restart"]);
+    root.querySelector(".minigames-restart").click();
+    await tick();
+    assert.deepEqual(visibleSteps(), ["back", "controls", "progress"]);
+    page.unmount(root);
+    assert.equal(guide, null);
+});
+
+test("a timed round advances on expiry but not on an empty submission", async (context) => {
+    context.mock.timers.enable({ apis: ["Date", "setTimeout"], now: 1000 });
+    window.location.pathname = "/games/japanese-learning/kana/recall";
+    await page.mount(root);
+    [...root.querySelectorAll(".minigames-level")]
+        .find((button) => button.value === "expert")
+        .click();
+    await tick();
+    root.querySelector(".minigames-launch").click();
+    await tick();
+    const answered = trackStep("controls");
+    const form = root.querySelector(".minigames-form");
+    form.dispatchEvent(
+        new window.Event("submit", { bubbles: true, cancelable: true }),
+    );
+    await tick();
+    assert.equal(answered(), false);
+    assert.ok(
+        root
+            .querySelector(".minigames-timer")
+            .textContent.endsWith(strings.get("module.minigames.seconds")),
+    );
+    context.mock.timers.tick(10000);
+    await tick();
+    assert.ok(answered());
+    assert.ok(visibleSteps().includes("feedback"));
+    page.unmount(root);
+});
+
 test("search and direct browse launch the same CTX games, even after remount", async () => {
+    window.location.pathname = "/games";
+    const initialDestructions = destroyed;
+    const initialExecutions = runtime.executions.length;
     const dispose = await navbar.mountProvider(ctx);
     assert.deepEqual(navigationLink, { label: "Games", href: "/games" });
     const [{ items }] = await search();
@@ -153,7 +251,7 @@ test("search and direct browse launch the same CTX games, even after remount", a
     ).url;
     game.title = { en: "<em>Practice</em>" };
     await page.mount(root);
-    assert.equal(destroyed, 1);
+    assert.equal(destroyed, initialDestructions + 1);
     assert.equal(guide.id, "play");
     root.querySelector('[data-action="level"]').click();
     await tick();
@@ -164,8 +262,9 @@ test("search and direct browse launch the same CTX games, even after remount", a
     await tick();
     assert.ok(root.querySelector(".minigames-feedback"));
     assert.equal(
-        runtime.executions.filter((stage) => stage === "minigames:play:apply")
-            .length,
+        runtime.executions
+            .slice(initialExecutions)
+            .filter((stage) => stage === "minigames:play:apply").length,
         2,
     );
     root.querySelector(".minigames-next").click();
@@ -178,20 +277,26 @@ test("search and direct browse launch the same CTX games, even after remount", a
         await page.mount(root);
         root.querySelector('[data-action="launch"]').click();
         await tick();
+        const answered = trackStep("controls");
         if (mode === "match") {
             assert.ok(root.querySelector(".minigames-answer").disabled);
             root.querySelector(".minigames-select").click();
             await tick();
+            assert.equal(answered(), false);
             const answer = root.querySelector(".minigames-answer");
             assert.equal(answer.disabled, false);
             answer.click();
         } else {
-            root.querySelector(".minigames-input").value = "wrong";
+            const input = root.querySelector(".minigames-input");
+            input.dispatchEvent(new window.Event("change", { bubbles: true }));
+            assert.equal(answered(), false);
+            input.value = "wrong";
             root.querySelector(".minigames-form").dispatchEvent(
                 new window.Event("submit", { bubbles: true, cancelable: true }),
             );
         }
         await tick();
+        assert.ok(answered());
         assert.ok(root.querySelector(".minigames-feedback"));
     }
     page.unmount(root);

@@ -1,3 +1,5 @@
+import { updateTimer } from "./controls.js";
+
 export function createClock(signal, act) {
     let handle;
     signal.addEventListener("abort", () => clearTimeout(handle), {
@@ -12,7 +14,7 @@ export function createClock(signal, act) {
         function tick() {
             if (signal.aborted) return;
             const left = deadline - Date.now();
-            counter.textContent = Math.max(0, Math.ceil(left / 1000)) + " s";
+            updateTimer(counter, left);
             if (left > 0) handle = setTimeout(tick, Math.min(left, 250));
             else if (session)
                 void act(session.previewUntil ? "hide" : "timeout");
