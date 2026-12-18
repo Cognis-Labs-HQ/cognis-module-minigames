@@ -1,32 +1,40 @@
-# Usage
+# Playing Games
 
-An installable example for creating a Cognis extension with its own data and interface.
+Use the search field on /games to filter by topic or mode.
 
 ## Prerequisites
 
-An administrator must install and enable the module. Sign in before opening the showcase.
+Sign in after an administrator enables Games.
 
 ## Examples
 
-1. Enable Module Template and sign in with a normal account.
-2. Open `/showcase`, enter `Reading practice` as an item title and submit. Titles must contain 1–120 characters after trimming.
-3. Refresh the list or reopen the page. The saved item appears in the same account's list, newest first. Another account sees its own items.
+Choose a card and a difficulty, then play solo or host a room. Each participant needs a separate signed-in account on the same server.
 
-The CLI uses the same account-scoped API:
+For Roman Numerals, choose Multiple choice and select the number equal to IV when it appears. In Match pairs, select a numeral first, then its value. For Perfect Squares, choose Typed recall, enter 49 for 7² and check your answer.
 
-```sh
-cognisctl modules:module-template:create Reading practice
-cognisctl modules:module-template:list
-```
+Easy, Standard and Expert allow up to 3, 4 and 6 choices. Rooms and falling targets use 30, 18 and 10 seconds respectively. Expert times all games. Memory previews last 6, 4 or 2 seconds. Matching and memory are solo only.
 
-Creation returns a generated item ID and the title. Listing reads stored items; it does not insert sample data.
+To play together, share the eight-character room code privately. Up to seven others enter it on the Games page and select Join room. Wait for the player list, then start. New seats close once the first question appears. Enter the same code to reconnect. Leave room lets other players continue. Only the host sees Close room for everyone, which immediately ends the game and clears all scores.
 
-To start a new product, create a repository from this GitHub template. Assign that product a new UUID, replace module IDs, translations, metadata and artwork, and preserve the documented host contracts. Run `npm install`, `npm test`, `npm run lint` and `npm run check:docs` inside that checkout. After the final packaged edit, run `npm run manifest:hashes` and `npm run check:manifest`. Never change an established product UUID during an update.
+| Modes            | How to play                                                                                                      |
+| ---------------- | ---------------------------------------------------------------------------------------------------------------- |
+| Multiple choice  | Choose the correct answer to the question.                                                                       |
+| Match pairs      | Pick an item in the first group, then its partner in the second. The groups refresh after each turn.             |
+| Typed recall     | Type the exact answer and check it. Capitalization matters.                                                      |
+| Flash Memory     | Memorize the answer before it disappears, then pick it from the choices.                                         |
+| Fact Check       | Decide whether the two items belong together.                                                                    |
+| Letter Workshop  | Arrange the tiles to spell the answer. Undo removes the last tile.                                               |
+| Orbital Rescue   | Fire at the correct answer before it lands. Tap, press a number, or aim with the arrow keys and fire with Space. |
+| Harbor detective | Follow the clue and select the hidden object in the picture.                                                     |
+
+In Boarding Gate, choose Letter Workshop and arrange ADL for Adelaide. In Japanese Night Watch, follow the Japanese clues and tap objects in the harbor. Choose Easy for outlines.
+
+In the walkthrough, choose Play solo, answer in the game and select Next round after reviewing the feedback. Continue until you choose See results. The guide explains your score and Play again. Using the guide’s own Next button skips the interaction.
 
 ## Expected Results
 
-The item appears in the module’s list; the authenticated command and browser view read the same stored items.
+Solo play gives one point per correct answer. In a competition, each correct answer earns 100 points plus up to 50 for speed. Equal leaders share the win. In co-op, get at least 70% of all player answers right. After submitting, one player per round can give teammates five extra seconds. The answer appears after everyone locks in or time runs out.
 
 ## Troubleshooting
 
-If the showcase is unavailable, ask an administrator to check module enablement and the required database and authentication services.
+Clear the filter if no cards appear. If a link has expired, return to All games and check whether the provider is still enabled.

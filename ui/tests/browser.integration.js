@@ -1,0 +1,317 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { readFileSync } from "node:fs";
+import { parseHTML } from "linkedom";
+import { setImmediate as tick } from "node:timers/promises";
+import { createFlowRuntime } from "../../api/tests/flow-runtime-fake.js";
+import { mountProvider } from "../provider.js";
+import japanese from "../../data/games/japanese.json" with { type: "json" };
+
+const runtime = createFlowRuntime();
+const controller = new AbortController();
+const { document, window } = parseHTML(
+    "<html><body><main></main></body></html>",
+);
+const root = document.querySelector("main");
+const strings = new Map(
+    [
+        ...readFileSync(
+            new URL("../languages/en/strings.xml", import.meta.url),
+            "utf8",
+        ).matchAll(/<string name="([^"]+)">([^<]*)</g),
+    ].map((match) => [match[1], match[2]]),
+);
+const game = { ...japanese.games[0], rounds: 2, key: "japanese-learning/kana" };
+let available = true;
+let navigationLink, search, direct, guide;
+let destroyed = 0;
+const resources = {
+    "escape-html.js": {
+        escapeHtml(value) {
+            const text = document.createElement("div");
+            text.textContent = value;
+            return text.innerHTML;
+        },
+    },
+    "api-client.js": {
+        async apiFetch(url, { signal }) {
+            signal.throwIfAborted();
+            if (url.endsWith("?game=japanese-learning%2Fkana"))
+                return available
+                    ? Response.json({ data: game })
+                    : new Response(null, { status: 404 });
+            assert.equal(url, "/api/v1/modules/minigames/games");
+            return Response.json({ data: available ? [game] : [] });
+        },
+    },
+    "page-composer/index.js": {
+        createPageComposer(target, options) {
+            assert.ok(!options.pageContext.title.includes("<"));
+            return {
+                init() {
+                    target.innerHTML = options.elements[0].render();
+                    options.onRender();
+                },
+                destroy() {
+                    destroyed++;
+                    target.replaceChildren();
+                },
+            };
+        },
+    },
+    "page-entry.js": {
+        mountWhenDirect(handler) {
+            direct = handler;
+        },
+    },
+    "i18n.js": {
+        createI18n: () => ({
+            locale: "en",
+            t(key) {
+                assert.ok(strings.has(key), key);
+                return strings.get(key);
+            },
+        }),
+    },
+    "search-util/popup.js": {
+        registerSearchIndex(id, provider) {
+            assert.equal(id, "minigames");
+            search = provider;
+            return () => {
+                search = null;
+            };
+        },
+    },
+};
+const registry = new Map(
+    Object.entries({
+        "ui:reuse": { importModule: (path) => resources[path] },
+        "ui:navbarLinks": {
+            contribute(id, link) {
+                navigationLink = link;
+                return () => {
+                    navigationLink = null;
+                };
+            },
+        },
+        "ui:tutorials": {
+            mountPage({ definitions, i18n }) {
+                guide = definitions[0];
+                for (const step of guide.steps) i18n.t(step.bodyKey);
+                return () => {
+                    guide = null;
+                };
+            },
+        },
+    }),
+);
+const ctx = {
+    signal: controller.signal,
+    capabilities: {
+        get: (key) => registry.get(key),
+        contribute: (id, value) => registry.set(id, value),
+    },
+    registerFlow: (id, stages) => runtime.registerFlow({ id, stages }),
+    extendFlow: runtime.flow.extend,
+    runFlow: runtime.flow.run,
+};
+globalThis[Symbol.for("cognis.uiCtx")] = ctx;
+globalThis.document = document;
+globalThis.window = window;
+window.location = { pathname: "/games" };
+await mountProvider(ctx);
+const navbar = await import("../navbar.js");
+const page = await import("../app.js");
+const client = registry.get("minigames:client");
+
+test("browser contract resolves preferred, English and missing titles", async () => {
+    const load = (locale) => client.load({ locale, signal: controller.signal });
+    assert.equal((await load("ja-JP"))[0].title, "ひらがな");
+    assert.equal((await load("de"))[0].title, "Hiragana");
+    const original = game.title;
+    game.title = { ja: "ひらがな" };
+    await assert.rejects(load("de"), /missing_game_title/);
+    game.title = original;
+});
+
+function trackStep(id) {
+    const step = guide.steps.find((candidate) => candidate.id === id);
+    const target = root.querySelector(step.selector);
+    assert.ok(target, id);
+    assert.equal(step.highlightNext, false);
+    assert.equal(step.interaction, "target");
+    let advanced = false;
+    target.addEventListener(step.advance.event, (event) => {
+        if (step.advance.accept(event)) advanced = true;
+    });
+    return () => advanced;
+}
+
+function visibleSteps(completed = [], skipped = []) {
+    return guide.steps
+        .filter(
+            (step) =>
+                (step.dependsOn ?? []).every((id) => completed.includes(id)) &&
+                step.when({
+                    targetAvailable: Boolean(root.querySelector(step.selector)),
+                    completed,
+                    skipped,
+                }),
+        )
+        .map((step) => step.id);
+}
+
+test("tutorial follows accepted answers through feedback, all remaining rounds, results and replay", async () => {
+    window.location.pathname = "/games/japanese-learning/kana/choice";
+    await page.mount(root);
+    assert.deepEqual(visibleSteps(), ["back", "levels", "formats"]);
+    const launched = trackStep("formats");
+    root.querySelector(".minigames-launch").click();
+    await tick();
+    assert.ok(launched());
+    assert.deepEqual(visibleSteps([], ["controls"]), ["back", "controls"]);
+    const answered = trackStep("controls");
+    root.querySelector(".minigames-answer").click();
+    await tick();
+    assert.ok(answered());
+    assert.deepEqual(visibleSteps([], ["next"]), [
+        "back",
+        "progress",
+        "feedback",
+        "next",
+    ]);
+    const continued = trackStep("next");
+    root.querySelector(".minigames-next").click();
+    await tick();
+    assert.ok(continued());
+    assert.ok(visibleSteps(["next"]).includes("complete"));
+    const finished = trackStep("complete");
+    root.querySelector(".minigames-answer").click();
+    await tick();
+    assert.equal(finished(), false);
+    root.querySelector(".minigames-next").click();
+    await tick();
+    assert.ok(finished());
+    assert.deepEqual(visibleSteps(), ["back", "progress", "result", "restart"]);
+    root.querySelector(".minigames-restart").click();
+    await tick();
+    assert.deepEqual(visibleSteps(), ["back", "controls", "progress"]);
+    page.unmount(root);
+    assert.equal(guide, null);
+});
+
+test("a timed round advances on expiry but not on an empty submission", async (context) => {
+    context.mock.timers.enable({ apis: ["Date", "setTimeout"], now: 1000 });
+    window.location.pathname = "/games/japanese-learning/kana/recall";
+    await page.mount(root);
+    [...root.querySelectorAll(".minigames-level")]
+        .find((button) => button.value === "expert")
+        .click();
+    await tick();
+    root.querySelector(".minigames-launch").click();
+    await tick();
+    const answered = trackStep("controls");
+    const form = root.querySelector(".minigames-form");
+    form.dispatchEvent(
+        new window.Event("submit", { bubbles: true, cancelable: true }),
+    );
+    await tick();
+    assert.equal(answered(), false);
+    assert.ok(
+        root
+            .querySelector(".minigames-timer")
+            .textContent.endsWith(strings.get("module.minigames.seconds")),
+    );
+    context.mock.timers.tick(10000);
+    await tick();
+    assert.ok(answered());
+    assert.ok(visibleSteps().includes("feedback"));
+    page.unmount(root);
+});
+
+test("search and direct browse launch the same CTX games, even after remount", async () => {
+    window.location.pathname = "/games";
+    const initialDestructions = destroyed;
+    const initialExecutions = runtime.executions.length;
+    const dispose = await navbar.mountProvider(ctx);
+    assert.deepEqual(navigationLink, { label: "Games", href: "/games" });
+    const [{ items }] = await search();
+    await direct(root);
+    assert.equal(guide.id, "browse");
+    assert.deepEqual(
+        [...root.querySelectorAll("a")].map((link) => link.href),
+        items.map((item) => item.url),
+    );
+    const filter = root.querySelector(".minigames-filter");
+    filter.value = "typed";
+    filter.dispatchEvent(new window.Event("input", { bubbles: true }));
+    assert.equal(root.querySelectorAll("a:not([hidden])").length, 1);
+    window.location.pathname = items.find((item) =>
+        item.url.endsWith("/choice"),
+    ).url;
+    game.title = { en: "<em>Practice</em>" };
+    await page.mount(root);
+    assert.equal(destroyed, initialDestructions + 1);
+    assert.equal(guide.id, "play");
+    root.querySelector('[data-action="level"]').click();
+    await tick();
+    root.querySelector('[data-action="launch"]').click();
+    await tick();
+    assert.equal(root.querySelectorAll(".minigames-answer").length, 3);
+    root.querySelector(".minigames-answer").click();
+    await tick();
+    assert.ok(root.querySelector(".minigames-feedback"));
+    assert.equal(
+        runtime.executions
+            .slice(initialExecutions)
+            .filter((stage) => stage === "minigames:play:apply").length,
+        2,
+    );
+    root.querySelector(".minigames-next").click();
+    await tick();
+    assert.ok(root.querySelector(".minigames-answer"));
+    for (const mode of ["match", "recall"]) {
+        window.location.pathname = items.find((item) =>
+            item.url.endsWith("/" + mode),
+        ).url;
+        await page.mount(root);
+        root.querySelector('[data-action="launch"]').click();
+        await tick();
+        const answered = trackStep("controls");
+        if (mode === "match") {
+            assert.ok(root.querySelector(".minigames-answer").disabled);
+            root.querySelector(".minigames-select").click();
+            await tick();
+            assert.equal(answered(), false);
+            const answer = root.querySelector(".minigames-answer");
+            assert.equal(answer.disabled, false);
+            answer.click();
+        } else {
+            const input = root.querySelector(".minigames-input");
+            input.dispatchEvent(new window.Event("change", { bubbles: true }));
+            assert.equal(answered(), false);
+            input.value = "wrong";
+            root.querySelector(".minigames-form").dispatchEvent(
+                new window.Event("submit", { bubbles: true, cancelable: true }),
+            );
+        }
+        await tick();
+        assert.ok(answered());
+        assert.ok(root.querySelector(".minigames-feedback"));
+    }
+    page.unmount(root);
+    assert.equal(guide, null);
+    available = false;
+    assert.deepEqual((await search())[0].items, []);
+    await page.mount(root);
+    assert.ok(root.querySelector(".minigames-missing"));
+    controller.abort();
+    assert.equal(root.innerHTML, "");
+    dispose();
+    assert.equal(navigationLink, null);
+    assert.equal(search, null);
+    await assert.rejects(
+        client.load({ signal: controller.signal, locale: "en" }),
+        { name: "AbortError" },
+    );
+});

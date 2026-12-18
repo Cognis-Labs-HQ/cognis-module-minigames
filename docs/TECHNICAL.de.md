@@ -1,44 +1,114 @@
-# Technische Referenz
+# Spielpakete
 
-Module Template implementiert eine kontogebundene Liste mit Composer-Seite, authentifizierter API, installierten Befehlen und gestuften Speicherabläufen. Der Code ist der ausführbare Ausgangspunkt für ein neues externes Modul.
+Spiele erkennt versionierte öffentliche CTX-Pakete bei jedem Abruf. Die Startreihenfolge der Module ist beliebig.
 
 ## Schnittstellen
 
-`/showcase` lädt Formular und Liste in der gewählten Sprache für angemeldete Nutzer. `GET /api/v1/modules/module-template/items` liefert `{data: [{id, title, createdAt}]}` für das authentifizierte Konto, neueste zuerst. `POST` auf dieselbe Route nimmt `{title}` an und liefert `201` mit `{data: {id, title, ownerId}}`.
+Der Katalog liegt unter `/games`. Spiellinks folgen `/games/{module}/{game}/{mode}`. Die geschützte API liefert Metadaten ohne Antworten. Mit `?game=minigames/roman` erhältst du das vollständige Spiel.
 
-Die ctx-Fähigkeit `module-template:listItems(ownerId)` nutzt denselben Dienst; der Aufrufer übergibt eine verifizierte Kontoidentität. `module-template:listItems` und `module-template:createItems` führen `validate`, `execute` und `present` aus. Titel werden beschnitten und müssen 1–120 Zeichen enthalten. Ungültiges JSON, Körperform, Größe oder Titel liefert `400`, fehlende Identität `403`, unerwartete Fehler ein sicheres `500`. JSON ist auf 16 KiB begrenzt.
-
-### Syntax installierter Befehle
-
-```text
-cognisctl modules:module-template:list
-cognisctl modules:module-template:create <title>
-```
+- `GET /api/v1/modules/minigames/games`
+- `minigames:read` → `validate`, `resolve`, `present`
+- `minigames:client` → `minigames:load`, `minigames:play`
+- `ui:reuse` → `registerSearchIndex`
+- `ui:navbarLinks`, `ui:tutorials`
+- `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
+- `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
+- `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
+- `{"action":"join","code":"1A2B3C4D"}`
 
 ## Konfiguration
 
-Das Beispiel hat kein Administrator-Präferenzformular. `auth:requireAuth` und `db:executor` sind erforderlich; das Manifest deklariert außerdem Browserfähigkeiten für Composer, Navigation, Protokollierung und Toasts. `module_template_items` speichert `id`, `title`, `owner_id` und `created_at` über den Host-Datenbankexecutor. UUIDs werden kryptografisch erzeugt.
+Trage die Fähigkeit mit der echten Modul-ID in die Liste `capabilities` des Anbieters ein. Veröffentliche beim Start eine JSON-Datei. Eine Abhängigkeit von der Spiele-UUID ist unnötig.
+
+```json
+{
+    "games": [
+        {
+            "id": "kana",
+            "title": "Hiragana",
+            "pairs": [
+                ["あ", "a"],
+                ["い", "i"],
+                ["う", "u"]
+            ]
+        }
+    ]
+}
+```
+
+```js
+import pack from "./games.json" with { type: "json" };
+
+export function bootstrapModule(ctx) {
+    const id = ctx.moduleId + ":gamePack";
+    ctx.getCapability("system:contracts").define(id, {
+        version: 1,
+        kind: "object",
+        members: { games: "object" },
+        description: "Hiragana practice",
+    });
+    ctx.contributePublicCapability(id, pack);
+}
+```
+
+Verwende Kleinbuchstaben, Ziffern und Bindestriche für stabile IDs. Jedes Paket enthält 1–100 Spiele mit eindeutigen IDs und je 2–1000 Paaren mit eindeutigen Fragen und Antworten. Titel sind Text oder Sprachzuordnungen mit Englisch. Schlagwörter erleichtern die Suche. Wähle mindestens zwei Runden bis zur Anzahl der Paare. Standard sind zehn oder bei kleineren Sätzen alle Paare.
+
+`"modes": ["choice", "recall", "match"], "rounds": 3, "tags": ["日本語"]`
 
 ## Verhalten
 
-`bootstrap.js` registriert UI, API und Listenfähigkeit im Modulbereich. Vor jeder Speicheraktion wird das Schema initialisiert. Die einzelne angeheftete Composer-Karte nutzt `max: "full"`; responsive Anordnung, Schriftgröße und Thema gehören dem Composer. Jede Einbindung bricht die vorherige ab, übernimmt das Host-Seitensignal und beendet Anfragen/Listener beim Verlassen. Erfolgreiche Erstellung lädt die Liste neu und zeigt einen übersetzten Toast.
+Die Spielanleitung wartet auf die Anzeige von Spielstart, Rückmeldung, Runde und Ergebnis. Jeder Wartevorgang gehört zum aktuellen Schritt. Wer die Aktion nach der Rückmeldung überspringt, überspringt auch die Anleitung zu den übrigen Runden.
 
-Deaktivieren entfernt Registrierungen, erhält aber Einträge. `uninstallModule(ctx, {deleteContent})` löscht Moduleinträge nur auf ausdrücklichen Wunsch. Ein abgeleitetes Produkt ersetzt die Vorlagen-UUID einmal und aktualisiert IDs, Namensräume, Grafiken und Metadaten; bei Updates bleibt seine UUID erhalten. Die Vorlage selbst erstellt keine Changelogs; Produkte führen einen lokalisierten Branch-Satz.
+Veröffentliche eine unveränderliche Spielliste. Die Prüfung gilt für das ganze Paket. Eine Paarliste kann mehrere Spielarten nutzen. Für orbit sind höchstens 16 UTF-16-Einheiten zulässig, für tiles 2–32. Die Buchstabensteine trennen keine Unicode-Grapheme. Das Suchspiel nutzt standardmäßig die Hafenobjekte aus der Spielartenliste.
+
+Der Raumendpunkt akzeptiert JSON bis 4096 Byte. Aktive Spieler fragen alle 900 ms ab. Der Server steuert die Runden und lässt nur Mitglieder zu. Er wertet die erste Abgabe je Platz und Runde und veröffentlicht Punkte mit der Lösung. Plätze bleiben nach dem Start reserviert. Pro Gastgeber ist ein Raum möglich. Ein Serverprozess verwaltet maximal 200 Räume mit 2–8 Spielern. Nach zehn Minuten Inaktivität oder zwei Stunden Gesamtdauer verfallen sie. Ein Neustart oder erneutes Laden des Moduls leert die Räume.
+
+Lege für ein eigenes Suchbild eine Bilddatei im Ordner ui des Moduls ab und ergänze das Spiel um eine Szene. Die Zielnamen entsprechen den Antworten. Die Rechtecke geben Mittelpunkt x, Mittelpunkt y, Breite und Höhe in Prozent an. Verwende 2–64 Ziele innerhalb des Bildes. Externe URLs sind ausgeschlossen.
+
+```json
+{
+    "id": "desk",
+    "title": "Desk",
+    "modes": ["mystery"],
+    "pairs": [
+        ["Read", "book"],
+        ["Write", "pen"]
+    ],
+    "scene": {
+        "image": "art/desk.webp",
+        "targets": { "book": [50, 50, 20, 10], "pen": [20, 10, 10, 10] }
+    }
+}
+```
+
+Nutze Paare für Vokabeln, Lesungen oder Umrechnungen. Ergänze für Reihenfolgen oder Hörübungen Strategie, Bedienelemente, Schema, übersetzte Anleitung und Tests gemeinsam. Inkompatible Daten benötigen eine neue Vertragsversion.
+
+### Sechs integrierte Spiele
+
+Spiele lädt diese sechs Kartensätze automatisch aus [workshop.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/workshop.json)
+
+- **Kana-Patrouille** (`orbit`, `memory`, `choice`) Lerne die Formen im Gedächtnisspiel und triff danach das passende Hiragana. Auf Schwer gibt es mehr Ablenkungen und weniger Flugzeit.
+- **Elementlabor** (`verdict`, `recall`, `orbit`) Prüfe, ob Symbol und Element zusammenpassen, und tippe das Symbol mit korrekter Großschreibung. Schenke deinem Team bei unbekannten Symbolen Zeit.
+- **Flugsteig** (`tiles`, `recall`, `match`) Setze Flughafencodes aus drei Buchstaben zusammen. Beginne vor dem Schreibwettkampf mit der Zuordnung der Reiseziele.
+- **Zeitkapsel** (`choice`, `verdict`, `recall`) Prüfe Ereignisse anhand plausibler Jahreszahlen aus dem Satz. Wechsle dann zur Eingabe ohne Auswahl.
+- **Kompassteam** (`match`, `choice`, `orbit`) Ordne Gradangaben und Himmelsrichtungen zu und navigiert danach gemeinsam unter Zeitdruck. Benachbarte Winkel erschweren die Auswahl.
+- **Japanische Nachtwache** (`mystery`) Suche mit japanischen Hinweisen im Hafenbild. Auf Leicht sind Ziele umrandet. Wer früh fertig ist, kann die Suchzeit des Teams verlängern.
 
 ## Sicherheit
 
-HTTP-Routen leiten `ownerId` aus verifizierten Claims statt aus Anfragedaten ab; der Speicher filtert Listen nach diesem Besitzer. Fähigkeitsaufrufer sind vertrauenswürdige Serverintegrationen und müssen verifizierte Besitzer übergeben. Abfragen nutzen den injizierten Executor und die eigene Tabelle ohne konkreten Treiber. Angezeigte Titel sind maskiert. Protokolle und sichtbare Fehler verwenden Host-Fähigkeiten.
+Veröffentliche nur allgemein zugängliches Übungsmaterial für angemeldete Benutzer. Über Spiellinks lassen sich Antworten abrufen. Es werden keine Noten, XP oder dauerhaften Ergebnisse gespeichert. Kontokennungen und Antworten erscheinen nicht in Raumprotokollen.
 
 ## Referenz
 
-- [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/manifest.json)
-- [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/bootstrap.js)
-- [Cognis](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/modules/external/TECHNICAL.en.md)
-
-- [api/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/api/index.js)
-- [api/routes/items/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/api/routes/items/index.js)
-- [api/store.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/api/store.js)
-- [ui/app.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/ui/app.js)
-- [cli/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-template/blob/HEAD/cli/index.js)
-
-- [Host-Standards für Module und Dokumentation](https://github.com/Cognis-Labs-HQ/Cognis/blob/HEAD/src/docs/standard/TECHNICAL.de.md)
+- [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)
+- [ui/games/modes.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/games/modes.js)
+- [api/rooms/index.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/api/rooms/index.js)
+- [ui/reuse/room.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/room.js)
+- [manifest.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/manifest.json)
+- [bootstrap.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/bootstrap.js)
+- [api/catalog/validate.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/api/catalog/validate.js)
+- [ui/games/engine.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/games/engine.js)
+- [ui/navbar.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/navbar.js)
+- [data/games/schema.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/schema.json)
+- [data/games/english.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/english.json)
+- [data/games/japanese.json](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/data/games/japanese.json)

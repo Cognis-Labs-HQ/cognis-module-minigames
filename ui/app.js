@@ -1,19 +1,27 @@
-import { uiCtx, importReuseModule } from "./reuse/resources.js";
+import {
+    uiCtx,
+    importReuseModule,
+    translations,
+    describe,
+} from "./reuse/resources.js";
+import { renderRoom, roomConnection } from "./reuse/room.js";
+import { createClock } from "./reuse/clock.js";
+import { fire, aimWithKeys } from "./games/orbit.js";
+import { editTiles } from "./games/boards.js";
+import {
+    filterCatalog,
+    renderCatalog,
+    renderGame,
+    renderSetup,
+} from "./games/render.js";
+import { announceTransition, tutorial } from "./games/tutorial.js";
 
-const [
-    { apiFetch },
-    { createI18n },
-    { createPageComposer },
-    { escapeHtml },
-    { mountWhenDirect },
-] = await Promise.all([
-    importReuseModule("api-client.js"),
-    importReuseModule("i18n.js"),
-    importReuseModule("page-composer/index.js"),
-    importReuseModule("escape-html.js"),
-    importReuseModule("page-entry.js"),
-]);
-const API_PATH = "/api/v1/modules/module-template/items";
+const [{ createPageComposer }, { mountWhenDirect }, { escapeHtml }] =
+    await Promise.all([
+        importReuseModule("page-composer/index.js"),
+        importReuseModule("page-entry.js"),
+        importReuseModule("escape-html.js"),
+    ]);
 const controllers = new WeakMap();
 
 export function unmount(root) {
@@ -21,104 +29,244 @@ export function unmount(root) {
     controllers.delete(root);
 }
 
-export async function mount(root, { signal: mountSignal } = {}) {
-    if (mountSignal?.aborted) return;
+export async function mount(root, { signal: parent } = {}) {
+    if (parent?.aborted) return;
     unmount(root);
     const controller = new AbortController();
     controllers.set(root, controller);
-    const { signal } = controller;
-    mountSignal?.addEventListener("abort", () => controller.abort(), {
-        once: true,
+    const client = uiCtx.capabilities.get("minigames:client");
+    if (!client) throw new Error("missing_game_client");
+    const signal = AbortSignal.any([
+        controller.signal,
+        client.signal,
+        ...(parent ? [parent] : []),
+    ]);
+    const pathname = window.location.pathname;
+    const [, , pack, gameId, mode] = pathname.split("/");
+    const key = pack ? pack + "/" + gameId : null;
+    const i18n = await translations();
+    const translate = (name) => i18n.t("module.minigames." + name);
+    if (signal.aborted) return;
+    let payload;
+    try {
+        payload = await client.load({ key, signal, locale: i18n.locale });
+    } catch (error) {
+        if (signal.aborted) return;
+        throw error;
+    }
+    if (signal.aborted) return;
+    const games = key ? null : payload.map((game) => describe(game, i18n));
+    const game = key && payload?.modes.includes(mode) ? payload : null;
+    let current = null;
+    let difficulty = "standard";
+    let filter = "";
+    let pending = false;
+    const connection = roomConnection({
+        client,
         signal,
+        render,
+        report,
+        onBoost(remaining) {
+            const panel = root.querySelector(".minigames-panel");
+            const counter = panel?.querySelector(".minigames-timer");
+            if (!counter) return;
+            counter.dataset.deadline = Date.now() + remaining;
+            counter.setAttribute("title", translate("boosted"));
+            const wave = panel.querySelector(".minigames-wave");
+            if (wave)
+                wave.style.animationDuration =
+                    parseFloat(wave.style.animationDuration) + 5000 + "ms";
+            watch(panel);
+        },
     });
-    const i18n = await createI18n({
-        componentStringBaseUrls: ["/static/modules/module-template/languages"],
-    });
-    if (signal.aborted) return;
-    const response = await apiFetch(
-        "/static/modules/module-template/templates/showcase.html",
-        { signal },
-    );
-    if (!response.ok) throw new Error("Module template markup is unavailable.");
-    const template = (await response.text()).replace(/{{([^}]+)}}/g, (_, key) =>
-        escapeHtml(i18n.t(key)),
-    );
-    if (signal.aborted) return;
-    const reportError = (error) => {
-        uiCtx.capabilities.get("ui:log")(
-            "error",
-            "Showcase operation failed.",
-            {
-                component: "module:module-template",
-                operation: "showcase",
-                error: error instanceof Error ? error.message : String(error),
-            },
-        );
-        uiCtx.capabilities.get("ui:showToast")(i18n.t("ui.reuse.error"), {
+    const watch = createClock(signal, act);
+
+    function report(error) {
+        if (signal.aborted) return;
+        if (error.code === "missing_translation") throw error;
+        uiCtx.capabilities.get("ui:log")("error", "minigames.play.failed", {
+            operation: "play",
+        });
+        const key = ["capacity", "waiting", "unavailable", "invalid"].includes(
+            error.roomCode,
+        )
+            ? error.roomCode
+            : "error";
+        uiCtx.capabilities.get("ui:showToast")(translate(key), {
             variant: "error",
         });
-    };
-    const loadItems = async () => {
-        const result = await apiFetch(API_PATH, { signal });
-        if (!result.ok) throw new Error("Item loading failed.");
-        const payload = await result.json();
-        const list = root.querySelector("[data-module-template-items]");
-        if (list && !signal.aborted)
-            list.innerHTML = payload.data
-                .map((item) => `<li>${escapeHtml(item.title)}</li>`)
-                .join("");
-    };
-    if (signal.aborted) return;
-    root.addEventListener(
-        "submit",
-        async (event) => {
-            if (!event.target.matches(".module-template-form")) return;
-            event.preventDefault();
-            try {
-                const title = new FormData(event.target).get("title");
-                const created = await apiFetch(API_PATH, {
-                    method: "POST",
-                    signal,
-                    headers: { "content-type": "application/json" },
-                    body: JSON.stringify({ title }),
-                });
-                if (!created.ok) throw new Error("Item creation failed.");
-                await loadItems();
-                uiCtx.capabilities.get("ui:showToast")(
-                    i18n.t("module.module.template.item.created"),
-                    { variant: "success" },
+    }
+
+    function render() {
+        if (signal.aborted) return;
+        const panel = root.querySelector(".minigames-panel");
+        if (!panel) return;
+        const room = connection.current();
+        announceTransition(panel, room, current?.state);
+        if (room) renderRoom(panel, room, translate, i18n.locale);
+        else if (games) renderCatalog(panel, games, filter, translate);
+        else if (game && !current)
+            renderSetup(panel, mode, difficulty, translate);
+        else renderGame(panel, current?.state, translate);
+        watch(panel, current?.state);
+        if (room?.board)
+            panel
+                .querySelector(
+                    ".minigames-input,.minigames-target,.minigames-answer:not(:disabled),.minigames-piece,.minigames-spot",
+                )
+                ?.focus();
+    }
+
+    async function act(action, value, target) {
+        if (pending || signal.aborted) return;
+        pending = true;
+        try {
+            const room = connection.current();
+            if (action === "piece" || action === "undo") {
+                editTiles(
+                    root,
+                    action,
+                    value,
+                    (room ?? current.state).board.pieces,
                 );
-            } catch (error) {
-                if (!signal.aborted) reportError(error);
+                return;
             }
+            const shot = target?.classList.contains("minigames-target")
+                ? fire(target, signal)
+                : null;
+            if (action === "level") {
+                difficulty = value;
+                render();
+                root.querySelector(
+                    ".minigames-level[aria-pressed=true]",
+                )?.focus();
+                return;
+            }
+            if (action === "join")
+                return await connection.send({
+                    action,
+                    code: value.trim().toUpperCase(),
+                });
+            if (action === "launch" && value !== "solo")
+                return await connection.send({
+                    action: "create",
+                    style: value,
+                    difficulty,
+                    key,
+                    mode,
+                });
+            if (room) return await connection.send({ action, value });
+            current = await client.play({
+                game,
+                mode,
+                difficulty,
+                session: current?.session,
+                action,
+                value,
+            });
+            if (signal.aborted) return;
+            if (shot) await shot;
+            render();
+            if (signal.aborted) return;
+            root.querySelector(
+                action === "select"
+                    ? ".minigames-answer"
+                    : ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
+            )?.focus();
+        } catch (error) {
+            report(error);
+        } finally {
+            pending = false;
+        }
+    }
+
+    root.addEventListener("keydown", (event) => aimWithKeys(root, event), {
+        signal,
+    });
+    root.addEventListener(
+        "click",
+        (event) => {
+            const control = event.target.closest(
+                ".minigames-panel button[data-action]",
+            );
+            if (control)
+                void act(control.dataset.action, control.value, control);
         },
         { signal },
     );
+    root.addEventListener(
+        "submit",
+        (event) => {
+            if (event.target.matches(".minigames-join")) {
+                event.preventDefault();
+                void act(
+                    "join",
+                    event.target.querySelector(".minigames-code").value,
+                );
+                return;
+            }
+            if (!event.target.matches(".minigames-form")) return;
+            event.preventDefault();
+            void act(
+                "answer",
+                event.target.querySelector(".minigames-input").value,
+            );
+        },
+        { signal },
+    );
+    root.addEventListener(
+        "input",
+        (event) => {
+            if (!event.target.matches(".minigames-filter")) return;
+            filter = event.target.value;
+            filterCatalog(root, filter);
+        },
+        { signal },
+    );
+    const title = escapeHtml(game?.title ?? translate("name"));
     const composer = createPageComposer(root, {
         i18n,
         allowCustomization: false,
         pageContext: {
-            title: i18n.t("module.module.template.title"),
-            subtitle: i18n.t("module.module.template.intro"),
+            title,
+            subtitle: escapeHtml(translate(game ? mode + ".help" : "summary")),
         },
         elements: [
             {
-                id: "module-template-showcase",
-                label: i18n.t("module.module.template.title"),
+                id: "minigames",
+                label: title,
                 pinned: true,
-                gridSize: { default: [12, 4], min: [4, 3], max: "full" },
-                render: () => template,
+                gridSize: { default: [12, 6], min: [4, 3], max: "full" },
+                render: () => '<section class="minigames-panel"></section>',
             },
         ],
-        onRender() {
-            if (signal.aborted) return;
-            void loadItems().catch((error) => {
-                if (!signal.aborted) reportError(error);
-            });
-        },
+        onRender: render,
     });
-    signal.addEventListener("abort", () => composer.destroy(), { once: true });
-    await composer.init();
+    signal.addEventListener(
+        "abort",
+        () => {
+            composer.destroy();
+            root.querySelector(".minigames-panel")?.replaceChildren();
+        },
+        { once: true },
+    );
+    try {
+        await composer.init();
+        if (signal.aborted) return;
+        const dispose = await uiCtx.capabilities.get("ui:tutorials").mountPage({
+            owner: "minigames",
+            root,
+            signal,
+            i18n,
+            minRole: "user",
+            definitions: [tutorial(pathname, game ? mode : null)],
+        });
+        if (signal.aborted) dispose();
+        else signal.addEventListener("abort", dispose, { once: true });
+    } catch (error) {
+        controller.abort();
+        throw error;
+    }
 }
 
 await mountWhenDirect(mount);

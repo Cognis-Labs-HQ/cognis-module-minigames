@@ -1,21 +1,33 @@
-# Templat Modul
+# Permainan
 
-Contoh yang dapat dipasang untuk membuat ekstensi Cognis dengan data dan antarmuka sendiri.
+Berlatih dalam ronde singkat dan langsung lihat hasil jawabanmu.
 
 ## Yang Dapat Anda Lakukan
 
-- Buat item contoh berjudul dan baca daftar tersimpan milik Anda.
-- Bandingkan hasil peramban dan perintah terpasang untuk akun yang sama.
-- Pengembang dapat membuat produk baru dari repositori ini serta memperluas contoh penyimpanan per akun, lokalisasi, dan integrasi siklus hidup yang berfungsi.
+Main sendiri, bersaing dengan teman atau raih target bersama. Tembak antonim bahasa Inggris, temukan sembilan benda di pelabuhan, atau latih pecahan, bilangan kuadrat, dan angka Romawi. Cari berdasarkan topik atau mode.
+
+| Permainan bawaan         | Mode                                                               |
+| ------------------------ | ------------------------------------------------------------------ |
+| Angka Romawi             | Pilihan ganda, Cari pasangan, Penyelamatan Orbit, Daya Ingat Kilat |
+| Bilangan Kuadrat         | Ketik jawaban, Pilihan ganda, Cek Fakta                            |
+| Pasangan Pecahan         | Cari pasangan, Pilihan ganda                                       |
+| Pelabuhan Tengah Malam   | Detektif pelabuhan                                                 |
+| Antonim Bahasa Inggris   | Penyelamatan Orbit, Bengkel Huruf, Ketik jawaban, Cek Fakta        |
+| Patroli Kana             | Penyelamatan Orbit, Daya Ingat Kilat, Pilihan ganda                |
+| Laboratorium Unsur       | Cek Fakta, Ketik jawaban, Penyelamatan Orbit                       |
+| Gerbang Keberangkatan    | Bengkel Huruf, Ketik jawaban, Cari pasangan                        |
+| Kapsul Waktu             | Pilihan ganda, Cek Fakta, Ketik jawaban                            |
+| Tim Kompas               | Cari pasangan, Pilihan ganda, Penyelamatan Orbit                   |
+| Jaga Malam Bahasa Jepang | Detektif pelabuhan                                                 |
 
 ## Sebelum Memulai
 
-Administrator harus memasang dan mengaktifkan modul. Masuk sebelum membuka halaman contoh.
+Masuk setelah administrator mengaktifkan Permainan.
 
 ## Langkah Awal
 
-Buka /showcase, masukkan label item, lalu kirim formulir. Buka kembali daftar untuk melihat item tersimpan.
+Pilih kartu dan tingkat kesulitan, lalu main sendiri atau buat ruang. Tiap peserta memerlukan akun terpisah di server yang sama dan harus masuk.
 
 ## Pelajari Lebih Lanjut
 
-[Penggunaan](USAGE.id.md) menyediakan prosedur. [Teknis](TECHNICAL.id.md) menjelaskan kontrak dan konfigurasi.
+[Panduan bermain](USAGE.id.md) · [Paket permainan](TECHNICAL.id.md)

@@ -5,7 +5,7 @@ import { createHash } from "node:crypto";
 import { join, relative, resolve } from "node:path";
 
 const ROOT = resolve(import.meta.dirname, "../..");
-const SCAN_ROOTS = ["api", "ui", "cli", "tooling"]
+const SCAN_ROOTS = ["api", "ui", "tooling"]
     .map((path) => resolve(ROOT, path))
     .filter((path) => statSync(path).isDirectory());
 const SOURCE_EXTENSIONS = new Set([".js", ".mjs", ".css", ".html"]);

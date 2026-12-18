@@ -1,50 +1,41 @@
 {
-    "id": "module-template",
-    "uuid": "cc810afb-4fe6-5ef7-8f0b-e23676e01db3",
-    "name": "module.module.template.name",
-    "version": "1.0.22",
+    "id": "minigames",
+    "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
+    "name": "module.minigames.name",
+    "version": "1.2.2",
     "class": "extension",
-    "template": true,
     "coreApiVersion": "v1",
-    "capabilities": ["module-template:listItems"],
+    "capabilities": ["minigames:gamePack"],
     "entrypoints": {
         "bootstrap": "./bootstrap.js",
         "api": "./api/index.js",
-        "ui": "./ui/index.html",
-        "cli": "./cli/index.js"
+        "ui": "./ui/index.html"
     },
-    "ui": { "stringsBaseUrl": "/static/modules/module-template/languages" },
+    "ui": { "stringsBaseUrl": "/static/modules/minigames/languages" },
     "publisher": "Cognis Labs HQ",
     "requires": [],
     "requiresCapabilities": [
         "auth:requireAuth",
-        "db:executor",
+        "system:contracts",
         "ui:reuse",
         "ui:navbarLinks",
+        "ui:tutorials",
         "ui:log",
         "ui:showToast"
     ],
-    "summary": "module.module.template.summary",
-    "description": "module.module.template.description",
-    "categories": ["module.module.template.category.developer.tools"],
+    "summary": "module.minigames.summary",
+    "description": "module.minigames.description",
+    "categories": ["module.minigames.category"],
     "license": "AGPL-3.0-or-later",
-    "repository": "https://github.com/Cognis-Labs-HQ/cognis-module-template",
-    "homepage": "https://github.com/Cognis-Labs-HQ/cognis-module-template#readme",
-    "support": "https://github.com/Cognis-Labs-HQ/cognis-module-template/issues",
-    "assets": {
-        "screenshots": ["assets/screenshots/cognis-logo.png"],
-        "icon": "assets/icon.svg",
-        "banner": "assets/banner.svg"
-    },
-    "tags": [
-        "module.module.template.tag.template",
-        "module.module.template.tag.development",
-        "module.module.template.tag.example"
-    ],
+    "repository": "https://github.com/Cognis-Labs-HQ/cognis-module-minigames",
+    "homepage": "https://github.com/Cognis-Labs-HQ/cognis-module-minigames#readme",
+    "support": "https://github.com/Cognis-Labs-HQ/cognis-module-minigames/issues",
+    "assets": { "icon": "assets/icon.svg", "banner": "assets/banner.svg" },
+    "tags": ["module.minigames.name", "module.minigames.practice"],
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "1ce32b675ad9d726226f0b18eb9af87e0ab6e496d54846ececaa6116e4c4f951"
+            "sha256": "1bfd604c9c80cb3c9541980f74ab31ec4d29749cc6ff940370330bd6bb8f46fd"
         },
         {
             "path": ".github/documentation/README.de.md",
@@ -116,43 +107,55 @@
         },
         {
             "path": "README.de.md",
-            "sha256": "435a3e901d8972c2d25fe7d66f670c52ecec71a2d05407e591f106d2183ff78c"
+            "sha256": "23732530ad3a61229f4b4bfcfc9f53cfaeff2fe3060759688d5d09fb67721c28"
         },
         {
             "path": "README.en.md",
-            "sha256": "42f7c83a709a753461db7bf1108a91de73c91ea82b597b567ed2f2848107b1d9"
+            "sha256": "a2c9960c3a1a58574ad9e2b19a81172b5c0323194f636f57f594ad741bdf80d5"
         },
         {
             "path": "README.id.md",
-            "sha256": "f939e75f7c0736b04dc775cd7f15a2a1f78b115e183aa7db0d33b9fb11fecb5a"
+            "sha256": "f11ece72b8e4cd8cd01295de45b894ed45bcd2b04c010dc0096eb5f8242d97d3"
         },
         {
             "path": "README.ja.md",
-            "sha256": "7fc3c0697e3cca401078f4442af83ec6c63fd915de9adf84ed916829c7ac2082"
+            "sha256": "3ffbfadb90737829068906532a379223c0bee407af514f4e0aa50729ea484479"
+        },
+        {
+            "path": "api/catalog/index.js",
+            "sha256": "a070574bf934a9467a1532adc096952bf1938936bcd03a195a305fb1b290f85c"
+        },
+        {
+            "path": "api/catalog/validate.js",
+            "sha256": "fd8610ab1af1d5b5335ca00ad8f2a99f8cf367376f4de34173bd9b95869dbcef"
         },
         {
             "path": "api/index.js",
-            "sha256": "123d3f405f29d8388bf74147f5559a2dc6c7221db8fd7f052f511f44332d51c3"
+            "sha256": "eedd79d9b142cb203967ce7b2585054ad45640d64ed8f191f2b19c60ebaedda2"
+        },
+        {
+            "path": "api/reuse/flow.js",
+            "sha256": "6d77f24d60b9eb3f2a187b9be22a329c72d06e5a3a462ada60054e97c8530845"
         },
         {
             "path": "api/reuse/http.js",
-            "sha256": "6af309497cf411e4d55ae345f75b80d3d4ef2ae76b5353cbc1d8a33d196d6838"
+            "sha256": "8e2f9e5f6713cfbf95af697fc3342d2c5311d8eca4663007abe4b2dd6c765005"
         },
         {
-            "path": "api/routes/items/index.js",
-            "sha256": "18e6d51c3ca85183e4ef309e93dc9f7e99eab256da0ce559acefa16b04a4f33f"
+            "path": "api/rooms/index.js",
+            "sha256": "df0ba7f276cd0a0b8bce5bf29fb68cc54185df7adf6173943598e47a107050ff"
         },
         {
-            "path": "api/store.js",
-            "sha256": "0f698375223c2f5e3103f3aed834e403dc787a871d05bcbed6081374f44d19f7"
+            "path": "api/routes/games/index.js",
+            "sha256": "b93b8fc13e1e799eb9b78df510a91560f4362d659bf9cfa12dd08b1094148694"
         },
         {
-            "path": "api/tests/actions.test.js",
-            "sha256": "5c268aba5b969bd468d98dc864117cb4ecd90b2d7b88d5648d4ac9f100b86b41"
+            "path": "api/routes/rooms/index.js",
+            "sha256": "a84be981b03f1fec2560dac062086cde60766c289e3a5800618ae62f4013be33"
         },
         {
-            "path": "api/tests/bootstrap.test.js",
-            "sha256": "d1fa1c443d97ec4815903afce8ba56e223a4ee28ff2a50bf7d52b9445e0944b5"
+            "path": "api/tests/catalog.test.js",
+            "sha256": "d6abdd0b2977bb6efe39929c79251f18a7bb5135a13b6402abcf486dd6076a43"
         },
         {
             "path": "api/tests/documentation-content.test.js",
@@ -183,10 +186,6 @@
             "sha256": "57a085c1236f0c48bf32df467557e4e479a6cdf5273f212168204d6f7bc725dd"
         },
         {
-            "path": "api/tests/http.test.js",
-            "sha256": "1008886fc8722bd499024b815150c7b800e889a5e7d1cd8516339bd609c15054"
-        },
-        {
             "path": "api/tests/logging-boundary.test.js",
             "sha256": "4932d2e7198cff80da061f3bbe79511f7839cce31277101256bd0712028962ae"
         },
@@ -199,100 +198,108 @@
             "sha256": "41296f85eb85d87e338955bd7ba22b0117a09f6f6b0681266a8e4de67849b8e2"
         },
         {
-            "path": "api/tests/store.test.js",
-            "sha256": "f293219bdb09b14bb17d822cc8cd31efdabd015b7db10733bc4ac349d9c036dc"
+            "path": "api/tests/rooms.test.js",
+            "sha256": "15c524790a73858c4b988a2bc93ac285341d1ec4fc85f8dbe6da48ad695ab160"
         },
         {
             "path": "api/tests/structural-compliance.test.js",
-            "sha256": "93a25a065da76b086c685d6d5cd507ef9cf1c66eee3e3810a58d7b0d9cf4f1ba"
+            "sha256": "4890fba8f8387fdb04bb73adfe8ba53650704d6fcd659d0363aef1058019722a"
         },
         {
             "path": "api/ui.js",
-            "sha256": "6442d0802a557aa78bee3374bbbc3caedb8f453b51c2583c1dbf4edbbe5fac9d"
+            "sha256": "2740a9c07c1f3ca6e936c1857701cf72549710f24f399d24356c9a17f6ba3123"
         },
         {
             "path": "assets/banner.svg",
-            "sha256": "157f5636c6c892ac71eb81037ad20bd1005c2778aee3445514762a63ef789dfc"
+            "sha256": "eff4cc6f2ddb9cba6a6e2ca261c6017b4e6e3e38ed6d86e48ffb7e20268a60e1"
         },
         {
             "path": "assets/icon.svg",
-            "sha256": "a71eb90ae9528834d16f9fc401d3e98a395da601c149f0c740cb20128ec6c364"
-        },
-        {
-            "path": "assets/screenshots/cognis-logo.png",
-            "sha256": "4ef4d3f734ba671cb380be4c3eac9297ffdb70775a93109257bcd80d0c4dc3e1"
+            "sha256": "4d0d9b6de661f3d73f6eb9ac9bb816bb878c0cd5b4ef69c32aaf86db44ea79cd"
         },
         {
             "path": "bootstrap.js",
-            "sha256": "ce0fa2fe4586cc13b3c1d2d51e04aa02c1cb0a39ff6e66759c39e9f8129a6c8e"
+            "sha256": "8b3ebe7a66335b19ffff72c24bf2ecf6aa70d171c3469787b6c9e5a02140bd78"
         },
         {
-            "path": "cli/index.js",
-            "sha256": "1664c237ebcec91d6e938ed0f4d46737f0d8105f70a4f5f748f346d9f6fd6f92"
+            "path": "data/games/builtin.json",
+            "sha256": "4fe9d1e70479f285dcbd766dcfde6d0b080c4fd31bc6c2cf4bc0218c558e9f21"
         },
         {
-            "path": "cli/tests/index.test.js",
-            "sha256": "87bb7269e3fcbcf8c0107b55beb07b3ab023ff436466147205d91a051998ef26"
+            "path": "data/games/english.json",
+            "sha256": "291f347e3eded9e304f8d422ad66b6c05ba71f891757129e3828234ac448a22a"
+        },
+        {
+            "path": "data/games/japanese.json",
+            "sha256": "517fae2e1b7aaec931bf78cc04ec6d80c3891775b5c6099b1aa2f48d1b53bb05"
+        },
+        {
+            "path": "data/games/schema.json",
+            "sha256": "8705a0ee2afdf5ee634f5df8677aee44a4ef4ca1417762e399d86ce743b1217f"
+        },
+        {
+            "path": "data/games/workshop.json",
+            "sha256": "0cc31dc9909030e951c56405f2a937165ddbbfedca83d45955094ae7ee93daec"
         },
         {
             "path": "docs/README.de.md",
-            "sha256": "055c6f39f2bac3aa484fe6db9b657801661e701b21803c8a0b0ad6dd4f120419"
+            "sha256": "8c6dae6cf90c463792f970602c8fb31a277196ac48386e0eabe81ae4f588796d"
         },
         {
             "path": "docs/README.en.md",
-            "sha256": "cbdb14723cc3c20291c8f2420d600673c02df5c713c3a15070c144fd2124bdad"
+            "sha256": "f61ffe87f04f7140a15434f729f26e41ad41fd984b84b0a8d480e4bf8b99dcff"
         },
         {
             "path": "docs/README.id.md",
-            "sha256": "6342677ba6c340a610922a5fc1634ffb6a2844981a9d69825ceca90030a58f31"
+            "sha256": "e60ea4d71d8b9e476092370b6ccbaa75062f309ebd4b0357635cdd877191111d"
         },
         {
             "path": "docs/README.ja.md",
-            "sha256": "1b908aadf6360881ce7037097b534f6dd30c63a19b719ca089950ad68d3be180"
+            "sha256": "c38c5acfbb4017bce6fb7ffbd56a1a8f93a14c46471c8e839683c312c6fd12c2"
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "772e94949c3487f59eac07795df70deb32d8b885a1ea05627b143c0a8445e0d9"
+            "sha256": "ff0eef8089cc15e46421731e380d01ff86e13f10d1a151ded4a88a0717de42f8"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "ddf4ac79e75da60c4d1852aff38783029a268b508d37ee0e4e2987c6c3c06a33"
+            "sha256": "54970446cb97892b24a288914948ea1ca52c7c6a7fe7891ac36b35176729abe7"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "b2405fe06904d9a7be30f852b253eee583801ef6781a71818d9b6b3cdafc1d34"
+            "sha256": "0e471a8c9c11638df0cd1b49c017aec39ed66969fec337a20bd34149bab556c0"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "94afecf99fc129c6b7d7d3fcd910fada9a7342d3b4ce264ff6c59672ff2d5518"
+            "sha256": "aeb8089dfffae37de1b48722f9453a67198cd105d178d46e4c8b16e176ef90f2"
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "db9e14e7ace46fd3a0c8135557656142edb9a0d5c0b40ba985f7e4489a2f6fdf"
+            "sha256": "79e85ba18ec0865cb3c9d9edb05e1842aeb010d7856ec1436f5f0b7f0565ce6e"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "4704e2971185651d9d9e4c4e93f3b0acc0ec8cb47c9d9b6f969d39cb1d88f7af"
+            "sha256": "9f2e8111dd358e04bce8401fb058ac2e481f68e8dd1224a2027c86f8be7de095"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "2961f2e073cca4c4667320fbdcb08a06045202e2ad2e6036158e05094ca85b62"
+            "sha256": "8fad8d6ae90d6378371b3ab7df17af3bcb2b00ab88a2e44027b7c278bf1cf3cd"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "812b6e70f969eba630f24ad72ec7b019426a5be98a095350a94faf3b66333ce3"
+            "sha256": "16865eb5c260b9e68dfb5a96eff98288a361565e43737b109e0c82cbc30ec1bf"
         },
         {
             "path": "package-lock.json",
-            "sha256": "7ef25af1cfcb8927ab6e9b7762c5e7235a5518c49479c1d9483b89e44ba63c09"
+            "sha256": "7f002814513bf6a777af663d0bb66b61ef37310e7c8d6005fee03c597aa3257e"
         },
         {
             "path": "package.json",
-            "sha256": "abd172fcd9a5b5b30ee47684f4d7cf8687c439a0206c432aa6e2727ee15a3477"
+            "sha256": "fac28c07f2e0f53675f03c6c6a93fbc621ea3794eed10e41633ce868a0556b17"
         },
         {
             "path": "routes.json",
-            "sha256": "964f6205c8cd814f2a16c557b133bd989f2f0ab43bb71cbb934f9dee1fea1aea"
+            "sha256": "d3a5a7785636a1e51b02a571ca64f9499430301638e8ffa991c6eb98ec00bd4f"
         },
         {
             "path": "scripts/check-documentation.js",
@@ -348,47 +355,103 @@
         },
         {
             "path": "ui/app.js",
-            "sha256": "2535993c390877b405efc0f42dec9f8c17272ce7d2496f135ed96af85b9f1a72"
+            "sha256": "6848633debf5a9a37645867a595969af262bf29af28b78d70b8b795669902d83"
+        },
+        {
+            "path": "ui/art/harbor.svg",
+            "sha256": "f4119caf7b8b769942e25a4d50de25783aa6937b27e4e3b089c5aa23f07a37cf"
+        },
+        {
+            "path": "ui/art/ship.svg",
+            "sha256": "b89e2eefc394bba55f4c65653105e6f0166ede4121270b669d35eadc5fc4dfa4"
+        },
+        {
+            "path": "ui/games/boards.js",
+            "sha256": "c886e1be0bbe44070e300f75d68e726e6f0ebf0579b3ea935766e73730f1e5ed"
+        },
+        {
+            "path": "ui/games/engine.js",
+            "sha256": "639e7219f3002cdb3bbb2fa0a08e3e9b50399d5e07a6d7fea73e506a7ee5f173"
+        },
+        {
+            "path": "ui/games/modes.js",
+            "sha256": "f8678ba4924013c28782f87ccd2858a85486c87135a437ecb8d21a9da86b1162"
+        },
+        {
+            "path": "ui/games/orbit.js",
+            "sha256": "4a80bb6ac5ee278f2573285ac09ae3ae16ad410a089722f0bd2ed2cb92a91b8d"
+        },
+        {
+            "path": "ui/games/render.js",
+            "sha256": "7e33da1b2982969833e86996a13fafccbb78f829e8c56a6b4e63fbe2a38faafc"
+        },
+        {
+            "path": "ui/games/tutorial.js",
+            "sha256": "8275f76bfd2000ca43e1b574b80832a0b178accaa80f9283c5aecd2febd76571"
         },
         {
             "path": "ui/index.html",
-            "sha256": "881f083645dbccac35c89610a7d4a6107efa17ac7daec3527626470212dc62c5"
+            "sha256": "f9534e8e62d37bc573f10f960441993125282a37b97845ebed8eef7362c097e7"
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "f42799ac6e4e055de6842c4ffb81f2fc4625f691911ed9d6d0c9a41a0c07bcfe"
+            "sha256": "f398d7200ecf96a0935c51ebb4d17c12e3c2514d5996067e5499c16d11caa95e"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "e76404ebd4ba0aa7b4fc9b9ab177d5ad76d2110cd5a084d432fb714665c59dfc"
+            "sha256": "ad0b1a235623acb1b03c5d972120a35551751aafd1cadb2f75a6cd56521aa555"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "3057ed4e456813e02a1945c76b821c5d613f7b7b8d60bb182991709a36eab2ca"
+            "sha256": "89f067ef78d7a374c6c5b29473dcfded2aa37c515f161fec4d774d934412e6e0"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "b9a9da09093618bd341eb8538183ff3f2f365827e88053bcc5cb956471065155"
+            "sha256": "d8b4bb7bd4aa5dd1f51db50f44e53bd96ac58ff80fd5e18dbcb06482439431e6"
         },
         {
             "path": "ui/navbar.js",
-            "sha256": "0bc29b9ee215e54b604acad21fe3c9f01eb0d1300183c94e21e847c5b8c1e2c4"
+            "sha256": "71ca12803e6e7b97c2d707563718ad6864e988fed4dd82456b7612604b3ef5b2"
+        },
+        {
+            "path": "ui/provider.js",
+            "sha256": "e447f4bc5329d5f46600198b6d092d382238ac43d4f4b78e1bd02b482c902005"
+        },
+        {
+            "path": "ui/reuse/clock.js",
+            "sha256": "3055c9ce3468fa61bcd87e4d6166bcb05ff98ea8fb7621b1449b49c23aebb99b"
+        },
+        {
+            "path": "ui/reuse/controls.js",
+            "sha256": "9a2ee409de5da9d55f8b14481c2c83a403f7f9b949a2989a7527c7c04ab6536d"
         },
         {
             "path": "ui/reuse/resources.js",
-            "sha256": "59376ea078fd45cfe811c633223e10a572919fcfbd15c638dfba088233b9eaab"
+            "sha256": "91f7b431350e7379234e0639b2755e12e88f5d26da63cfbc08502dd84b111ce0"
         },
         {
-            "path": "ui/styles/showcase.css",
-            "sha256": "b7333d1161480735b0a4408dd5b755a22a9df53c53cce926a5edbba2e4fe3015"
+            "path": "ui/reuse/room.js",
+            "sha256": "4c75aaaa42799861155093cd41f8b2370ead3451950370ea6026bc36bf480216"
         },
         {
-            "path": "ui/templates/showcase.html",
-            "sha256": "99f0504691e29495b03c4fffe7e4f096494caebbc109086c3498856525c7d014"
+            "path": "ui/reuse/rounds.js",
+            "sha256": "242df44c5b79001b6888973909132f7cd08b979042da8aed47be69285fb423dc"
+        },
+        {
+            "path": "ui/styles/games.css",
+            "sha256": "b4cd4a4ae5c6f1406e1fefa1528f1b795565bfc5fc8831a6b2ecae77f8d98112"
         },
         {
             "path": "ui/tests/ambiguous-names.test.js",
             "sha256": "82aefaaefafa5916288c7ad02d60be1de85c0b371f7cf3fcf19a8c8271f92924"
+        },
+        {
+            "path": "ui/tests/browser.integration.js",
+            "sha256": "73bdcd8da3a8410d40372a24c198af8de5873d6b0bca30a860cbc23c4c1c433a"
+        },
+        {
+            "path": "ui/tests/engine.test.js",
+            "sha256": "0a198befaf3a66e255f298c9ad4130ff9a80cb203629d451f7bcf1ee486959da"
         },
         {
             "path": "ui/tests/fixtures/naming-cases.json",
@@ -396,15 +459,19 @@
         },
         {
             "path": "ui/tests/localization-quality.test.js",
-            "sha256": "4183cebdd4aacbbb61c2b6e6d3acb230198fc253e1911f6d6cfb53cef9c8a820"
+            "sha256": "0fc8c4e79ad307a3c0ff040457845c815db6cd7677d0ef4379e19403f23043bb"
         },
         {
-            "path": "ui/tests/mount-lifecycle.test.js",
-            "sha256": "a875dae4805a1de89ef6b3b21e6ab368aae898f3240d3b2bebd0eb4d15ba924b"
+            "path": "ui/tests/provider.test.js",
+            "sha256": "cdb9c6c7fc3fa62a6aa446de7ef96b4d680c09705d443beefc26b6ca57988fa1"
         },
         {
             "path": "ui/tests/regression.test.js",
             "sha256": "112313c3ed5aa4549bbd261ae45e930a7578466f36328c0cce5da00a478c243e"
+        },
+        {
+            "path": "ui/tests/room.integration.js",
+            "sha256": "ec1bce4073006171b41d8bc1f359436494622a6226afac7809072844b3dfe907"
         }
     ],
     "documentation": {

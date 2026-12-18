@@ -1,0 +1,331 @@
+.minigames-panel {
+    display: grid;
+    gap: 1rem;
+    padding: 1rem;
+    overflow-wrap: anywhere;
+}
+.minigames-session,
+.minigames-turn {
+    display: grid;
+    gap: 1rem;
+    min-width: 0;
+}
+.minigames-list,
+.minigames-choices {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 0.75rem;
+}
+.minigames-card {
+    border: 1px solid currentColor;
+    border-radius: 1rem;
+    padding: 1.2rem;
+    color: inherit;
+    text-decoration: none;
+}
+.minigames-card:hover,
+.minigames-card:focus-visible {
+    outline: 2px solid currentColor;
+}
+.minigames-title,
+.minigames-detail {
+    display: block;
+}
+.minigames-detail {
+    margin-top: 0.6rem;
+    font-size: 0.92em;
+}
+.minigames-controls,
+.minigames-form {
+    display: grid;
+    gap: 1.25rem;
+}
+.minigames-filter,
+.minigames-input {
+    padding: 0.75rem;
+    border-radius: 0.6rem;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    min-width: 0;
+}
+.minigames-progress {
+    width: 100%;
+    accent-color: #12977e;
+}
+.minigames-status {
+    text-align: center;
+}
+.minigames-prompt {
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    margin: 0.6em 0;
+}
+.minigames-panel [aria-pressed="true"].minigames-select {
+    outline: 3px double currentColor;
+    outline-offset: 3px;
+}
+.minigames-panel .minigames-select,
+.minigames-panel .minigames-answer {
+    white-space: normal;
+    min-height: 3rem;
+    height: auto;
+}
+
+.minigames-panel .minigames-card {
+    --game-accent: #12977e;
+    border-color: color-mix(in srgb, currentColor 18%, transparent);
+    border-top: 0.25rem solid var(--game-accent);
+    background: linear-gradient(
+        150deg,
+        color-mix(in srgb, var(--game-accent) 13%, transparent),
+        transparent
+    );
+}
+
+[data-mode="match"].minigames-card {
+    --game-accent: #9374db;
+}
+
+[data-mode="recall"].minigames-card {
+    --game-accent: #dc8539;
+}
+
+.minigames-badge {
+    display: inline-block;
+    margin-bottom: 1.4rem;
+    padding: 0.25em 0.7em;
+    font-variant-numeric: tabular-nums;
+    font-size: 0.85em;
+    background: color-mix(in srgb, var(--game-accent) 16%, transparent);
+    border-radius: 1em;
+}
+
+.minigames-panel .minigames-level[aria-pressed="true"] {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+.minigames-join,
+.minigames-room,
+.minigames-ranking,
+.minigames-pieces {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    flex-wrap: wrap;
+}
+.minigames-code {
+    min-width: 0;
+    flex: 1 1 10rem;
+    padding: 0.75rem;
+    border-radius: 0.6rem;
+    border: 1px solid currentColor;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+}
+.minigames-room {
+    justify-content: space-between;
+}
+.minigames-pin,
+.minigames-timer,
+.minigames-player {
+    font-variant-numeric: tabular-nums;
+    padding: 0.3em 0.8em;
+    border-radius: 1em;
+    background: color-mix(in srgb, currentColor 9%, transparent);
+}
+.minigames-ranking {
+    padding: 0;
+    list-style: none;
+}
+[aria-current="true"].minigames-player {
+    outline: 2px solid currentColor;
+}
+.minigames-timer {
+    margin-inline-start: 1rem;
+    display: inline-block;
+}
+.minigames-scene {
+    position: relative;
+    aspect-ratio: 5/3;
+    width: min(100%, 52rem);
+    margin-inline: auto;
+    background: #142649 url("../art/harbor.svg") center/cover;
+    border-radius: 1rem;
+    overflow: hidden;
+}
+.minigames-scene .minigames-spot {
+    transform: translate(-50%, -50%);
+    border: 0;
+    background: transparent;
+    border-radius: 50%;
+    padding: 0;
+    position: absolute;
+    cursor: crosshair;
+}
+[data-hints="true"].minigames-scene .minigames-spot,
+.minigames-scene .minigames-spot:focus-visible {
+    outline: 2px dashed #fff7d3;
+    background: #ffea9a1c;
+}
+.minigames-sky {
+    position: relative;
+    overflow: hidden;
+    border-radius: 1rem;
+    min-height: clamp(22rem, 54vh, 35rem);
+    background:
+        radial-gradient(circle at 68% 60%, #442d68, transparent 60%),
+        radial-gradient(1px 1px at 12px 18px, #fff, transparent) 0 0/43px 46px,
+        radial-gradient(2px 2px at 25px 25px, #8abbef, transparent) 0 0/81px
+            83px,
+        #10243f;
+}
+.minigames-wave {
+    position: absolute;
+    inset: 1rem 3% auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.7rem;
+    animation: minigames-descend linear forwards;
+}
+@keyframes minigames-descend {
+    from {
+        top: 3%;
+    }
+    to {
+        top: calc(100% - 5rem);
+        transform: translateY(-100%);
+    }
+}
+.minigames-sky .minigames-target {
+    flex: 0 0 calc(33.33% - 0.6rem);
+    max-width: 11rem;
+    background: linear-gradient(#245171, #122a43);
+    border: 2px solid #6ae7df;
+    border-radius: 45% 45% 0.6rem 0.6rem;
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: crosshair;
+    box-shadow: 0 0 1rem #26ebcf33;
+    padding: 0.45rem 0.2rem;
+    min-width: 0;
+    overflow-wrap: anywhere;
+    white-space: normal;
+    height: auto;
+    line-height: 1.15;
+}
+.minigames-target:focus-visible,
+.minigames-target:hover {
+    outline: 3px solid #ffdf8c;
+}
+.minigames-key {
+    display: block;
+    font-size: 0.75em;
+    color: #96e6ef;
+    margin-bottom: 0.25em;
+}
+.minigames-ship {
+    position: absolute;
+    bottom: 0.4rem;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4rem;
+    height: 3.6rem;
+    transition: left 0.15s ease-out;
+    background: url("../art/ship.svg") center/contain no-repeat;
+    pointer-events: none;
+}
+@keyframes minigames-fire {
+    from {
+        scale: 1 0;
+    }
+    65% {
+        scale: 1 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+.minigames-beam {
+    animation: minigames-fire 160ms forwards;
+    position: absolute;
+    left: 50%;
+    bottom: 2rem;
+    width: 4px;
+    transform-origin: bottom;
+    background: #fff2ac;
+    box-shadow: 0 0 1rem #fa9233;
+    pointer-events: none;
+}
+.minigames-tiles,
+.minigames-preview,
+.minigames-candidate,
+.minigames-prompt {
+    text-align: center;
+}
+.minigames-preview,
+.minigames-word {
+    display: block;
+    margin: 0.5rem auto;
+    font-size: 1.8em;
+    min-height: 1.5em;
+    white-space: pre-wrap;
+}
+.minigames-pieces {
+    justify-content: center;
+    margin-block: 1rem;
+}
+.minigames-panel .minigames-piece {
+    min-width: 2.5rem;
+    padding: 0.65rem;
+}
+.minigames-undo {
+    margin-inline-end: 0.75rem;
+}
+[data-mode="orbit"].minigames-card,
+[data-mode="memory"].minigames-card {
+    --game-accent: #5780e7;
+}
+[data-mode="mystery"].minigames-card,
+[data-mode="tiles"].minigames-card {
+    --game-accent: #b8508a;
+}
+@media (prefers-reduced-motion: reduce) {
+    .minigames-ship {
+        transition: none;
+    }
+    .minigames-wave {
+        animation: none;
+        top: 24%;
+    }
+    .minigames-beam {
+        display: none;
+    }
+}
+
+.minigames-scene.minigames-custom {
+    aspect-ratio: auto;
+    background: none;
+}
+.minigames-illustration {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+.minigames-scene.minigames-fallback {
+    display: grid;
+    gap: 0.5rem;
+}
+.minigames-fallback .minigames-spot {
+    position: static;
+    transform: none;
+    width: auto !important;
+    height: auto !important;
+    color: inherit;
+    border: 1px solid currentColor;
+    padding: 0.5rem;
+    border-radius: 0.4rem;
+}

@@ -1,32 +1,40 @@
-# Anwendung
+# Spielen
 
-Ein installierbares Beispiel zum Erstellen einer Cognis-Erweiterung mit eigenen Daten und eigener Oberfläche.
+Filtere auf /games nach Thema oder Spielart.
 
 ## Voraussetzungen
 
-Ein Administrator muss das Modul installieren und aktivieren. Melden Sie sich vor dem Öffnen der Beispielseite an.
+Melde dich an, nachdem ein Administrator Spiele aktiviert hat.
 
 ## Beispiele
 
-1. Module Template aktivieren und mit einem normalen Konto anmelden.
-2. `/showcase` öffnen, `Leseübung` als Titel eingeben und absenden. Nach dem Entfernen äußerer Leerzeichen sind 1–120 Zeichen zulässig.
-3. Die Liste aktualisieren oder die Seite erneut öffnen. Der Eintrag erscheint im selben Konto, neueste zuerst. Andere Konten sehen ihre eigenen Einträge.
+Wähle eine Karte und den Schwierigkeitsgrad. Spiele allein oder erstelle einen Raum. Jede Person braucht ein eigenes angemeldetes Konto auf demselben Server.
 
-Die CLI verwendet dieselbe kontogebundene API:
+Wähle bei römischen Zahlen eine Antwort aus, etwa 4 für IV. Beim Zuordnen wählst du zuerst das Zahlzeichen und dann den Wert. Gib bei den Quadratzahlen für 7² die Zahl 49 ein und prüfe die Antwort.
 
-```sh
-cognisctl modules:module-template:create Leseübung
-cognisctl modules:module-template:list
-```
+Leicht, Normal und Schwer bieten bis zu 3, 4 und 6 Optionen. Räume und fallende Ziele haben 30, 18 oder 10 Sekunden. Auf Schwer läuft immer die Uhr. Beim Merken bleibt die Vorschau 6, 4 oder 2 Sekunden. Zuordnung und Gedächtnisspiel sind Einzelspiele.
 
-Die Erstellung liefert eine erzeugte ID und den Titel. Das Auflisten liest gespeicherte Einträge und erzeugt keine Beispieldaten.
+Teile den achtstelligen Raumcode privat. Bis zu sieben weitere Personen geben ihn unter Spiele ein und treten bei. Prüfe die Liste und starte. Ab der ersten Frage gibt es keine neuen Plätze mehr. Mit demselben Code kannst du zurückkehren. Mit „Raum verlassen“ können die anderen weiterspielen. Nur der Gastgeber sieht „Raum für alle schließen“. Das beendet das Spiel sofort und löscht alle Punktestände.
 
-Für ein neues Produkt ein Repository aus dieser GitHub-Vorlage erstellen. Eine neue Produkt-UUID vergeben, Modul-IDs, Übersetzungen, Metadaten und Grafiken ersetzen und die dokumentierten Host-Verträge erhalten. Im Checkout `npm install`, `npm test`, `npm run lint` und `npm run check:docs` ausführen. Nach der letzten Paketänderung `npm run manifest:hashes` und `npm run check:manifest` ausführen. Eine bestehende Produkt-UUID bei Updates niemals ändern.
+| Spielarten          | Spielanleitung                                                                                                                           |
+| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| Antwort auswählen   | Wähle die richtige Antwort auf die Frage.                                                                                                |
+| Paare finden        | Wähle einen Eintrag aus der ersten Gruppe und sein Gegenstück aus der zweiten. Die Gruppen ändern sich nach jedem Zug.                   |
+| Antwort eingeben    | Gib die genaue Antwort ein und prüfe sie. Beachte die Groß- und Kleinschreibung.                                                         |
+| Blitzgedächtnis     | Merke dir die Antwort, bevor sie verschwindet, und wähle sie anschließend aus.                                                           |
+| Faktencheck         | Entscheide, ob die beiden Angaben zusammenpassen.                                                                                        |
+| Buchstabenwerkstatt | Ordne die Buchstaben zur Antwort. Zurücknehmen entfernt den letzten Stein.                                                               |
+| Rettung im All      | Triff die richtige Antwort vor der Landung. Tippe darauf, nutze eine Ziffer oder ziele mit den Pfeiltasten und feuere mit der Leertaste. |
+| Hafendetektiv       | Folge dem Hinweis und wähle das versteckte Objekt im Bild.                                                                               |
+
+Wähle am Flugsteig die Buchstabenwerkstatt und lege ADL für Adelaide. Suche bei der Japanischen Nachtwache mit japanischen Hinweisen nach Objekten im Hafen. Auf der leichtesten Stufe helfen Umrisse.
+
+Wähle in der Anleitung „Allein spielen“, antworte im Spiel und wähle nach der Rückmeldung „Nächste Runde“. Spiele bis „Ergebnis ansehen“. Die Anleitung erklärt die Punktzahl und „Erneut spielen“. Mit „Weiter“ in der Anleitung überspringst du die Aktion.
 
 ## Erwartete Ergebnisse
 
-Der Eintrag erscheint in der Modulliste; authentifizierter Befehl und Browseransicht lesen dieselben gespeicherten Einträge.
+Allein gibt jede richtige Antwort einen Punkt. Im Wettkampf gibt es 100 Punkte und bis zu 50 Bonuspunkte für schnelle richtige Antworten. Bei Gleichstand gewinnen alle Führenden. Im Team müssen mindestens 70 % aller Antworten stimmen. Nach der Abgabe kann pro Runde eine Person dem Team fünf Sekunden schenken. Nach allen Antworten oder Zeitablauf erscheint die Lösung.
 
 ## Fehlerbehebung
 
-Ist die Beispielseite nicht verfügbar, lassen Sie Aktivierung sowie benötigte Datenbank- und Authentifizierungsdienste prüfen.
+Leere das Suchfeld, wenn Karten fehlen. Kehre bei einem ungültigen Link zur Liste zurück und prüfe, ob das Modul aktiv ist.

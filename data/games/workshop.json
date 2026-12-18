@@ -1,0 +1,129 @@
+{
+    "games": [
+        {
+            "id": "kana-patrol",
+            "title": {
+                "en": "Kana Patrol",
+                "de": "Kana-Patrouille",
+                "id": "Patroli Kana",
+                "ja": "かなパトロール"
+            },
+            "tags": ["日本語", "kana"],
+            "modes": ["orbit", "memory", "choice"],
+            "pairs": [
+                ["ka", "か"],
+                ["ki", "き"],
+                ["ku", "く"],
+                ["ke", "け"],
+                ["ko", "こ"],
+                ["sa", "さ"],
+                ["shi", "し"],
+                ["su", "す"],
+                ["se", "せ"],
+                ["so", "そ"]
+            ]
+        },
+        {
+            "id": "element-lab",
+            "title": {
+                "en": "Element Lab",
+                "de": "Elementlabor",
+                "id": "Laboratorium Unsur",
+                "ja": "元素ラボ"
+            },
+            "tags": ["chemistry"],
+            "modes": ["verdict", "recall", "orbit"],
+            "pairs": [
+                ["Hydrogen", "H"],
+                ["Helium", "He"],
+                ["Lithium", "Li"],
+                ["Carbon", "C"],
+                ["Nitrogen", "N"],
+                ["Oxygen", "O"],
+                ["Silver", "Ag"],
+                ["Gold", "Au"]
+            ]
+        },
+        {
+            "id": "boarding-gate",
+            "title": {
+                "en": "Boarding Gate",
+                "de": "Flugsteig",
+                "id": "Gerbang Keberangkatan",
+                "ja": "搭乗口"
+            },
+            "tags": ["airport"],
+            "modes": ["tiles", "recall", "match"],
+            "pairs": [
+                ["Melbourne", "MEL"],
+                ["Tokyo Haneda", "HND"],
+                ["Adelaide", "ADL"],
+                ["Singapore Changi", "SIN"],
+                ["Amsterdam Schiphol", "AMS"],
+                ["Paris Charles de Gaulle", "CDG"],
+                ["Seoul Incheon", "ICN"],
+                ["London Heathrow", "LHR"]
+            ]
+        },
+        {
+            "id": "timeline",
+            "title": {
+                "en": "Time Capsule",
+                "de": "Zeitkapsel",
+                "id": "Kapsul Waktu",
+                "ja": "タイムカプセル"
+            },
+            "modes": ["choice", "verdict", "recall"],
+            "pairs": [
+                ["First modern Olympic Games", "1896"],
+                ["First powered flight by the Wright brothers", "1903"],
+                ["First human in orbit", "1961"],
+                ["First crewed Moon landing", "1969"],
+                ["Fall of the Berlin Wall", "1989"],
+                ["Sydney Summer Olympics", "2000"]
+            ]
+        },
+        {
+            "id": "compass",
+            "title": {
+                "en": "Compass Crew",
+                "de": "Kompassteam",
+                "id": "Tim Kompas",
+                "ja": "方位チーム"
+            },
+            "modes": ["match", "choice", "orbit"],
+            "pairs": [
+                ["0°", "N"],
+                ["45°", "NE"],
+                ["90°", "E"],
+                ["135°", "SE"],
+                ["180°", "S"],
+                ["225°", "SW"],
+                ["270°", "W"],
+                ["315°", "NW"]
+            ]
+        },
+        {
+            "id": "harbor-japanese",
+            "title": {
+                "en": "Japanese Night Watch",
+                "de": "Japanische Nachtwache",
+                "id": "Jaga Malam Bahasa Jepang",
+                "ja": "夜の港で探そう"
+            },
+            "tags": ["日本語"],
+            "modes": ["mystery"],
+            "pairs": [
+                ["月を見つけてください。", "moon"],
+                ["気球はどこですか。", "balloon"],
+                ["船を照らす灯台を探そう。", "beacon"],
+                ["空を飛ぶカモメはどこ？", "gull"],
+                ["ヨットを見つけてください。", "boat"],
+                ["水の中の魚を探そう。", "fish"],
+                ["赤いブイはどこですか。", "buoy"],
+                ["いかりを探そう。", "anchor"],
+                ["カニはどこですか。", "crab"]
+            ]
+        }
+    ]
+}

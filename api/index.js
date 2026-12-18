@@ -1,60 +1,55 @@
-import { ShowcaseStore } from "./store.js";
-import { registerItemRoutes } from "./routes/items/index.js";
+import { register } from "./reuse/flow.js";
+import { createRooms, RoomError } from "./rooms/index.js";
+import { registerRoomRoutes } from "./routes/rooms/index.js";
+import { registerGameRoutes } from "./routes/games/index.js";
 
-export function registerApi(router, ctx) {
-    const database = ctx.getCapability("db:executor");
+export function registerApi(ctx, catalog) {
     const requireAuth = ctx.getCapability("auth:requireAuth");
-    if (!database || typeof requireAuth !== "function")
-        throw new Error(
-            "Module template requires db:executor and auth:requireAuth.",
-        );
-    const store = new ShowcaseStore(database);
-    const operations = {
-        list: (input) => store.list(input.ownerId),
-        create: (input) => store.create(input.ownerId, input.title),
+    if (typeof requireAuth !== "function") throw new Error("missing_auth");
+    const id = "minigames:read";
+    const stages = {
+        validate({ input, data }) {
+            if (
+                input !== null &&
+                !/^[a-z0-9-]{1,64}\/[a-z0-9-]{1,64}$/.test(input)
+            )
+                data.status = 400;
+        },
+        resolve({ input, data }) {
+            if (!data.status) data.gameData = catalog.read(input);
+        },
+        present({ data }) {
+            data.status ??= data.gameData ? 200 : 404;
+        },
     };
-    for (const [action, execute] of Object.entries(operations)) {
-        const flowId = `module-template:${action}Items`;
-        ctx.registerFlow({
-            id: flowId,
-            stages: ["validate", "execute", "present"],
-        });
-        ctx.flow.extend(
-            flowId,
-            "validate",
-            { id: `${flowId}.validate` },
-            ({ input }) => {
-                if (!input.ownerId) throw new Error("invalid_owner");
-                if (
-                    action === "create" &&
-                    (!input.title || input.title.length > 120)
-                )
-                    throw new Error("invalid_title");
-            },
-        );
-        ctx.flow.extend(
-            flowId,
-            "execute",
-            { id: `${flowId}.execute` },
-            async (stage) => {
-                await store.ensureSchema();
-                stage.data.result = await execute(stage.input);
-            },
-        );
-        ctx.flow.extend(
-            flowId,
-            "present",
-            { id: `${flowId}.present` },
-            (stage) => stage.data.result,
-        );
-    }
-    const run = async (action, input) =>
-        (await ctx.flow.run(`module-template:${action}Items`, input)).data
-            .result;
-    const service = {
-        listItems: (ownerId) => run("list", { ownerId }),
-        createItem: (ownerId, title) => run("create", { ownerId, title }),
-    };
-    registerItemRoutes(router, { requireAuth, service, log: ctx.log });
-    return service;
+    const read = register(ctx, id, stages);
+    registerGameRoutes(ctx.router, { requireAuth, read, log: ctx.log });
+    const rooms = createRooms(catalog);
+    ctx.registerDisposer(rooms.dispose);
+    const run = register(ctx, "minigames:room", {
+        validate({ input }) {
+            if (
+                ![
+                    "create",
+                    "join",
+                    "leave",
+                    "start",
+                    "poll",
+                    "answer",
+                    "boost",
+                ].includes(input.command?.action)
+            )
+                throw new RoomError("invalid");
+        },
+        execute({ input, data }) {
+            data.result = rooms.run(input.actor, input.command);
+        },
+        audit({ input }) {
+            if (input.command.action !== "poll")
+                ctx.log("info", "minigames.room.action", {
+                    operation: input.command.action,
+                });
+        },
+    });
+    registerRoomRoutes(ctx.router, { requireAuth, run, log: ctx.log });
 }

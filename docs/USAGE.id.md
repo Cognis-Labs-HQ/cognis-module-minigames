@@ -1,32 +1,40 @@
-# Penggunaan
+# Cara Bermain
 
-Contoh yang dapat dipasang untuk membuat ekstensi Cognis dengan data dan antarmuka sendiri.
+Gunakan kolom pencarian di /games untuk menyaring topik atau mode.
 
 ## Prasyarat
 
-Administrator harus memasang dan mengaktifkan modul. Masuk sebelum membuka halaman contoh.
+Masuk setelah administrator mengaktifkan Permainan.
 
 ## Contoh
 
-1. Aktifkan Module Template dan masuk dengan akun biasa.
-2. Buka `/showcase`, masukkan `Latihan membaca` sebagai judul lalu kirim. Panjang judul setelah spasi tepi dihapus harus 1–120 karakter.
-3. Segarkan daftar atau buka kembali halaman. Item tersimpan muncul untuk akun yang sama, terbaru lebih dahulu. Akun lain melihat itemnya sendiri.
+Pilih kartu dan tingkat kesulitan, lalu main sendiri atau buat ruang. Tiap peserta memerlukan akun terpisah di server yang sama dan harus masuk.
 
-CLI memakai API dengan cakupan akun yang sama:
+Pada Angka Romawi, pilih jawaban 4 untuk IV. Dalam mode pasangan, pilih angka Romawi lalu nilainya. Pada Bilangan Kuadrat, ketik 49 untuk 7² dan periksa jawaban.
 
-```sh
-cognisctl modules:module-template:create Latihan membaca
-cognisctl modules:module-template:list
-```
+Mudah, Sedang, dan Mahir menyediakan hingga 3, 4, dan 6 pilihan. Ruang dan sasaran jatuh memakai waktu 30, 18, atau 10 detik. Tingkat Mahir selalu berbatas waktu. Pratinjau ingatan berlangsung 6, 4, atau 2 detik. Mode pasangan dan ingatan hanya untuk satu pemain.
 
-Pembuatan mengembalikan ID baru dan judul. Perintah daftar hanya membaca item tersimpan, bukan memasukkan data contoh.
+Bagikan kode delapan karakter secara pribadi. Hingga tujuh orang memasukkan kode di Permainan lalu memilih Gabung ruang. Periksa daftar pemain sebelum memulai. Setelah soal pertama muncul, pemain baru tidak bisa masuk. Gunakan kode yang sama untuk kembali. Jika kamu memilih Keluar ruang, pemain lain bisa terus bermain. Hanya tuan rumah yang melihat Tutup ruang untuk semua. Tindakan ini langsung mengakhiri permainan dan menghapus semua skor.
 
-Untuk membuat produk baru, buat repositori dari templat GitHub ini. Tetapkan UUID produk baru, ganti ID modul, terjemahan, metadata, dan gambar, serta pertahankan kontrak host yang didokumentasikan. Jalankan `npm install`, `npm test`, `npm run lint`, dan `npm run check:docs` di checkout tersebut. Setelah perubahan paket terakhir, jalankan `npm run manifest:hashes` dan `npm run check:manifest`. Jangan mengubah UUID produk yang sudah ada saat memperbarui.
+| Mode               | Cara bermain                                                                                                            |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------- |
+| Pilihan ganda      | Pilih jawaban yang benar.                                                                                               |
+| Cari pasangan      | Pilih satu butir di kelompok pertama lalu pasangannya di kelompok kedua. Kelompok berubah setiap giliran.               |
+| Ketik jawaban      | Ketik jawaban yang tepat lalu periksa. Perhatikan huruf besar dan kecil.                                                |
+| Daya Ingat Kilat   | Ingat jawaban sebelum menghilang, lalu pilih dari daftar.                                                               |
+| Cek Fakta          | Tentukan apakah kedua butir itu cocok.                                                                                  |
+| Bengkel Huruf      | Susun kepingan menjadi jawaban. Urungkan menghapus kepingan terakhir.                                                   |
+| Penyelamatan Orbit | Tembak jawaban yang benar sebelum mendarat. Ketuk, tekan angka, atau bidik dengan tombol panah dan tembak dengan spasi. |
+| Detektif pelabuhan | Ikuti petunjuk dan pilih benda tersembunyi pada gambar.                                                                 |
+
+Di Gerbang Keberangkatan, pilih Bengkel Huruf dan susun ADL untuk Adelaide. Di Jaga Malam Bahasa Jepang, ikuti petunjuk bahasa Jepang dan ketuk objek di pelabuhan. Pilih tingkat mudah untuk melihat garis bantu.
+
+Dalam panduan, pilih Main sendiri, jawab di permainan dan pilih Ronde berikutnya setelah membaca umpan balik. Lanjutkan hingga memilih Lihat hasil. Panduan menjelaskan skor dan Main lagi. Tombol Berikutnya di panduan melewati tindakan tersebut.
 
 ## Hasil yang Diharapkan
 
-Item tampil dalam daftar modul; perintah terautentikasi dan tampilan peramban membaca item tersimpan yang sama.
+Saat sendiri, tiap jawaban benar bernilai satu poin. Dalam kompetisi, jawaban benar menghasilkan 100 poin dan bonus kecepatan hingga 50 poin. Skor tertinggi yang sama berbagi kemenangan. Dalam tim, jawab benar minimal 70% dari seluruh jawaban pemain. Setelah menjawab, satu pemain dapat memberi tambahan lima detik per ronde. Jawaban muncul setelah semua menjawab atau waktu habis.
 
 ## Pemecahan Masalah
 
-Jika halaman contoh tidak tersedia, minta administrator memeriksa aktivasi modul serta layanan basis data dan autentikasi yang dibutuhkan.
+Kosongkan pencarian jika kartu tidak terlihat. Jika tautan sudah tidak berlaku, kembali ke daftar dan periksa apakah modul penyedia masih aktif.

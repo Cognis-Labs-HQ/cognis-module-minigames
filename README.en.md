@@ -1,21 +1,9 @@
-# Module Template
+# Games
 
-An installable example for creating a Cognis extension with its own data and interface.
+Practise a skill in short rounds with immediate feedback. Play solo, race classmates or work toward a shared goal. Try English opposites in orbit, find nine objects in Midnight Harbor, or practise fractions, squares and Roman numerals. Search by topic or mode.
 
-## What You Can Do
+The 11 built-in decks include airport codes, chemical symbols, historical dates, compass bearings and two Japanese challenges.
 
-- Create a titled example item and read your own saved list.
-- Compare browser and installed-command results for the same account.
-- Developers can create a new product from this repository and extend a working example of account-scoped storage, localization and lifecycle integration.
+Sign in after an administrator enables Games. Choose a card and a difficulty, then play solo or host a room. Each participant needs a separate signed-in account on the same server.
 
-## Before You Start
-
-An administrator must install and enable the module. Sign in before opening the showcase.
-
-## Get Started
-
-Open /showcase, enter an item label and submit the form. Reopen the list to inspect the saved item.
-
-## Learn More
-
-[Usage](docs/USAGE.en.md) provides procedures. [Technical](docs/TECHNICAL.en.md) provides contracts and configuration.
+[How to play](docs/USAGE.en.md) · [Game packs](docs/TECHNICAL.en.md)

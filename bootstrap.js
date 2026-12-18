@@ -1,31 +1,21 @@
+import workshop from "./data/games/workshop.json" with { type: "json" };
+import builtins from "./data/games/builtin.json" with { type: "json" };
+import { createCatalog } from "./api/catalog/index.js";
 import { registerApi } from "./api/index.js";
-import { ShowcaseStore } from "./api/store.js";
 import { registerUi } from "./api/ui.js";
 
-export async function uninstallModule(ctx, { deleteContent }) {
-    if (!deleteContent) return;
-
-    const store = new ShowcaseStore(ctx.getCapability("db:executor"));
-    await store.ensureSchema();
-    await store.deleteAllData();
-    ctx.log?.("info", "Module template saved data deleted.", {
-        component: "module-template",
-        operation: "uninstall_cleanup",
-        deleteContent,
-    });
-}
-
 export function bootstrapModule(ctx) {
-    registerUi(ctx);
-    const service = registerApi(ctx.router, ctx);
-
-    ctx.contributePublicCapability(
-        "module-template:listItems",
-        service.listItems,
-    );
-
-    ctx.log?.("info", "Module template enabled.", {
-        component: "module-template",
-        operation: "bootstrap",
+    const contracts = ctx.getCapability("system:contracts");
+    const id = ctx.moduleId + ":gamePack";
+    contracts.define(id, {
+        version: 1,
+        kind: "object",
+        members: { games: "object" },
+        description: "Practice games for the Cognis catalog",
     });
+    ctx.contributePublicCapability(id, {
+        games: [...builtins.games, ...workshop.games],
+    });
+    registerApi(ctx, createCatalog(contracts, ctx.log));
+    registerUi(ctx);
 }

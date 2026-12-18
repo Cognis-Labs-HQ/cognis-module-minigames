@@ -1,0 +1,16 @@
+{
+    "games": [
+        {
+            "id": "past-tense",
+            "title": "Irregular Past Tense",
+            "tags": ["English", "verbs"],
+            "pairs": [
+                ["go", "went"],
+                ["run", "ran"],
+                ["see", "saw"],
+                ["take", "took"],
+                ["write", "wrote"]
+            ]
+        }
+    ]
+}

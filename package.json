@@ -1,10 +1,10 @@
 {
-    "name": "@cognis/module-template",
-    "version": "1.0.22",
+    "name": "@cognis/module-minigames",
+    "version": "1.2.2",
     "private": false,
     "type": "module",
     "scripts": {
-        "test": "node --test api/tests/*.test.js cli/tests/*.test.js ui/tests/*.test.js",
+        "test": "node --test api/tests/*.test.js ui/tests/*.test.js ui/tests/*.integration.js",
         "check:manifest": "node scripts/validate-manifest.js",
         "manifest:hashes": "node scripts/update-manifest-hashes.js",
         "check": "npm test && npm run lint && npm run check:docs && npm run check:manifest",
@@ -12,7 +12,8 @@
         "check:docs": "node scripts/check-documentation.js"
     },
     "devDependencies": {
-        "prettier": "^3.9.6"
+        "linkedom": "0.18.15",
+        "prettier": "3.9.6"
     },
     "documentation": {
         "readme": "docs/README.en.md",
