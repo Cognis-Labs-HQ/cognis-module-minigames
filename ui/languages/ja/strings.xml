@@ -1,8 +1,9 @@
 <resources>
     <string name="module.minigames.name">ゲーム</string>
-    <string name="module.minigames.summary">ゲームを選んで自分のペースで練習しましょう。</string>
-    <string name="module.minigames.description">有効なモジュールのクイズ、入力問題、ペア探しで練習できます。</string>
+    <string name="module.minigames.summary">一人で練習したり、専用ルームで友達と対戦したり、協力して遊んだりできます。</string>
+    <string name="module.minigames.description">クイズ、シューティング、隠し物探しなど、8 種類の遊び方で練習できます。ほかのモジュールを有効にするとゲームを追加できます。</string>
     <string name="module.minigames.category">学習</string>
+    <string name="module.minigames.multiplayer">マルチプレイ</string>
     <string name="module.minigames.practice">練習</string>
     <string name="module.minigames.filter">ゲーム名や形式で検索</string>
     <string name="module.minigames.empty">ゲームが見つかりません。</string>

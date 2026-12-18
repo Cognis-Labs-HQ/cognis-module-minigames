@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.2.2",
+    "version": "1.2.3",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -30,8 +30,12 @@
     "repository": "https://github.com/Cognis-Labs-HQ/cognis-module-minigames",
     "homepage": "https://github.com/Cognis-Labs-HQ/cognis-module-minigames#readme",
     "support": "https://github.com/Cognis-Labs-HQ/cognis-module-minigames/issues",
-    "assets": { "icon": "assets/icon.svg", "banner": "assets/banner.svg" },
-    "tags": ["module.minigames.name", "module.minigames.practice"],
+    "assets": { "icon": "assets/icon.png", "banner": "assets/banner.png" },
+    "tags": [
+        "module.minigames.name",
+        "module.minigames.practice",
+        "module.minigames.multiplayer"
+    ],
     "files": [
         {
             "path": ".github/copilot-instructions.md",
@@ -191,7 +195,7 @@
         },
         {
             "path": "api/tests/manifest-targets.test.js",
-            "sha256": "ead5d55842241939d629b43556cb20f87590b6a6c4b8cd5ae3c3dd4a8f188dd6"
+            "sha256": "cb07da7085ed9fa5d2c248caf9433bf9c9eb19722fef851c45df87c68db8807e"
         },
         {
             "path": "api/tests/module-structure.test.js",
@@ -210,12 +214,12 @@
             "sha256": "2740a9c07c1f3ca6e936c1857701cf72549710f24f399d24356c9a17f6ba3123"
         },
         {
-            "path": "assets/banner.svg",
-            "sha256": "eff4cc6f2ddb9cba6a6e2ca261c6017b4e6e3e38ed6d86e48ffb7e20268a60e1"
+            "path": "assets/banner.png",
+            "sha256": "1031aa016ed3f5f364ae1abcdcbe5d41cb59872f36a73250519dfaa30ff3f222"
         },
         {
-            "path": "assets/icon.svg",
-            "sha256": "4d0d9b6de661f3d73f6eb9ac9bb816bb878c0cd5b4ef69c32aaf86db44ea79cd"
+            "path": "assets/icon.png",
+            "sha256": "0ce279a3d471dd941914fb9ec7b1b55f54630513fa032754b71e1945a3d3d93b"
         },
         {
             "path": "bootstrap.js",
@@ -291,11 +295,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "7f002814513bf6a777af663d0bb66b61ef37310e7c8d6005fee03c597aa3257e"
+            "sha256": "2bb46b30b9d0e2cc5d24f6537f9f237509ef850f75999fe03cb349a369091b90"
         },
         {
             "path": "package.json",
-            "sha256": "fac28c07f2e0f53675f03c6c6a93fbc621ea3794eed10e41633ce868a0556b17"
+            "sha256": "dee00ca317ba0b006973e2d0ef3e87642153c1380e54f125f08951070f603b85"
         },
         {
             "path": "routes.json",
@@ -395,19 +399,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "f398d7200ecf96a0935c51ebb4d17c12e3c2514d5996067e5499c16d11caa95e"
+            "sha256": "4aa94d1354deb1ab25b55ae039a65ffa6ad15eb869e3a7d99803c8ce5ceb5de4"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "ad0b1a235623acb1b03c5d972120a35551751aafd1cadb2f75a6cd56521aa555"
+            "sha256": "056c2ed70ae2063190298f85dc75578c91c13e282755ba6c3b03c3cc9340a594"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "89f067ef78d7a374c6c5b29473dcfded2aa37c515f161fec4d774d934412e6e0"
+            "sha256": "e49ddfec1b463f821a1b0638c1113b175e6d2232d670b2849d06911d13b0db47"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "d8b4bb7bd4aa5dd1f51db50f44e53bd96ac58ff80fd5e18dbcb06482439431e6"
+            "sha256": "3e3cd1d357c34cd2a035842d47df97076a645b8683614be553536f5e54e764d4"
         },
         {
             "path": "ui/navbar.js",

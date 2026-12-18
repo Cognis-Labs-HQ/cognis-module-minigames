@@ -1,8 +1,9 @@
 <resources>
     <string name="module.minigames.name">Permainan</string>
-    <string name="module.minigames.summary">Pilih permainan dan berlatih sesuai kecepatanmu.</string>
-    <string name="module.minigames.description">Berlatih dengan kuis singkat, jawaban tertulis, dan permainan mencocokkan dari modul aktif.</string>
+    <string name="module.minigames.summary">Main sendiri, bersaing dengan teman, atau bekerja sama di ruang privat.</string>
+    <string name="module.minigames.description">Coba delapan cara berlatih, dari kuis singkat hingga tantangan arkade dan pencarian benda tersembunyi. Modul aktif dapat menambahkan permainan lain.</string>
     <string name="module.minigames.category">Pembelajaran</string>
+    <string name="module.minigames.multiplayer">Multipemain</string>
     <string name="module.minigames.practice">Latihan</string>
     <string name="module.minigames.filter">Cari permainan atau mode</string>
     <string name="module.minigames.empty">Permainan tidak ditemukan.</string>
