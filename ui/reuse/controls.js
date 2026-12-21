@@ -8,7 +8,17 @@ export function element(tag, className, text) {
 export function button(action, label, value = label) {
     const control = element("button", action, label);
     control.type = "button";
-    control.classList.add("btn-confirm");
+    const style =
+        action === "level"
+            ? {
+                  easy: "btn-confirm",
+                  standard: "btn-neutral",
+                  expert: "btn-cancel",
+              }[value]
+            : ["pause", "undo", "next", "restart"].includes(action)
+              ? "btn-neutral"
+              : "btn-confirm";
+    control.classList.add(style);
     control.dataset.action = action;
     control.value = value;
     return control;

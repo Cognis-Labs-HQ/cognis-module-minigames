@@ -45,18 +45,14 @@ export async function mountProvider(ctx) {
                 };
                 return;
             }
-            data.result = data.payload.flatMap((game) =>
-                game.modes.map((mode) => {
-                    const title = localize(game);
-                    return {
-                        title,
-                        mode,
-                        tags: game.tags,
-                        rounds: game.rounds,
-                        url: "/games/" + game.key + "/" + mode,
-                    };
-                }),
-            );
+            data.result = data.payload.map((game) => ({
+                title: localize(game),
+                mode: game.modes[0],
+                modes: game.modes,
+                tags: game.tags ?? [],
+                rounds: game.rounds,
+                url: "/games/" + game.key + "/" + game.modes[0],
+            }));
         },
     });
     const play = register(ctx, "minigames:play", {

@@ -1,8 +1,8 @@
 // Pure round rules are shared by local sessions and authoritative room play.
 export const difficulties = Object.freeze({
-    easy: { choices: 3, seconds: 30, preview: 6 },
-    standard: { choices: 4, seconds: 18, preview: 4 },
-    expert: { choices: 6, seconds: 10, preview: 2 },
+    easy: { feedbackMs: 4000, choices: 3, seconds: 30, preview: 6 },
+    standard: { feedbackMs: 2500, choices: 4, seconds: 18, preview: 4 },
+    expert: { feedbackMs: 1500, choices: 6, seconds: 10, preview: 2 },
 });
 
 function randomIndex(size) {

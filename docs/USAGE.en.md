@@ -1,6 +1,6 @@
 # Playing Games
 
-Use the search field on /games to filter by topic or mode.
+Use the search field on /games to filter by topic or mode. Combine filters to find a game for your group. Open a game to choose a mechanic. Select the number of rounds before starting. Pause solo play with Escape or by switching tabs. Resume to continue or restart to clear the score. Feedback advances automatically after 4, 2.5 or 1.5 seconds on Easy, Normal or Hard. Choose Next to continue sooner.
 
 ## Prerequisites
 
@@ -12,7 +12,7 @@ Choose a card and a difficulty, then play solo or host a room. Each participant 
 
 For Roman Numerals, choose Multiple choice and select the number equal to IV when it appears. In Match pairs, select a numeral first, then its value. For Perfect Squares, choose Typed recall, enter 49 for 7² and check your answer.
 
-Easy, Standard and Expert allow up to 3, 4 and 6 choices. Rooms and falling targets use 30, 18 and 10 seconds respectively. Expert times all games. Memory previews last 6, 4 or 2 seconds. Matching and memory are solo only.
+Easy, Normal and Hard allow up to 3, 4 and 6 choices. Rooms and falling targets use 30, 18 and 10 seconds respectively. Hard times all games. Memory previews last 6, 4 or 2 seconds. Matching and memory are solo only.
 
 To play together, share the eight-character room code privately. Up to seven others enter it on the Games page and select Join room. Wait for the player list, then start. New seats close once the first question appears. Enter the same code to reconnect. Leave room lets other players continue. Only the host sees Close room for everyone, which immediately ends the game and clears all scores.
 

@@ -13,15 +13,21 @@ export async function translations() {
 }
 
 export function describe(game, i18n) {
-    const mode = i18n.t("module.minigames." + game.mode);
+    const mode = game.modes
+        .map((name) => i18n.t("module.minigames." + name))
+        .join(" · ");
+    const multiplayer = game.modes.some((name) => !modes[name].soloOnly);
     const availability = i18n.t(
-        "module.minigames." + (modes[game.mode].soloOnly ? "one" : "group"),
+        "module.minigames." + (multiplayer ? "group" : "one"),
     );
     const description = [mode, availability, ...game.tags].join(" · ");
     return {
         id: "minigames:" + game.url,
         label: game.title,
         mode: game.mode,
+        modes: game.modes,
+        tags: game.tags,
+        players: multiplayer ? 8 : 1,
         rounds: game.rounds,
         description,
         url: game.url,

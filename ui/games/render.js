@@ -18,7 +18,25 @@ function joinForm(translate) {
     return form;
 }
 
-export function renderSetup(panel, mode, difficulty, translate) {
+export function renderSetup(panel, mode, difficulty, translate, game, rounds) {
+    const mechanics = element("nav", "mechanics");
+    mechanics.setAttribute("aria-label", translate("mechanic"));
+    for (const name of game.modes) {
+        const link = element("a", "mechanic", translate(name));
+        link.href = "/games/" + game.key + "/" + name;
+        link.classList.add("btn-neutral");
+        if (name === mode) link.setAttribute("aria-current", "page");
+        mechanics.append(link);
+    }
+    const count = element("label", "count", translate("rounds"));
+    const selector = element("select", "roundcount");
+    for (let i = 2; i <= game.rounds; i++) {
+        const option = element("option", "option", String(i));
+        option.value = String(i);
+        option.selected = i === rounds;
+        selector.append(option);
+    }
+    count.append(selector);
     const back = element("a", "back", translate("back"));
     back.href = "/games";
     const formats = modes[mode].soloOnly ? ["solo"] : ["solo", "race", "team"];
@@ -33,6 +51,8 @@ export function renderSetup(panel, mode, difficulty, translate) {
     start.classList.add("minigames-formats");
     panel.replaceChildren(
         back,
+        mechanics,
+        count,
         element("strong", "leveltitle", translate("difficulty")),
         levels,
         element("p", "rule", translate(difficulty + ".help")),
@@ -48,10 +68,74 @@ export function renderCatalog(panel, games, filter, translate) {
     input.placeholder = translate("filter");
     input.setAttribute("aria-label", input.placeholder);
     input.value = filter;
+    const facets = element("div", "facets");
+    const labels = new Map();
+    const entries = games.map((game) => {
+        const languages = new Set();
+        const categories = [];
+        for (const tag of game.tags) {
+            const language = { english: "en", japanese: "ja", 日本語: "ja" }[
+                tag.toLowerCase()
+            ];
+            if (typeof language === "string")
+                languages.add(translate("language." + language));
+            else categories.push(tag);
+        }
+        const properties = {
+            topic: categories.length
+                ? categories
+                : [translate(languages.size ? "language" : "category")],
+            language: [...languages],
+            mechanic: game.modes.map(translate),
+            players: Array.from({ length: game.players }, (_, index) =>
+                String(index + 1),
+            ),
+        };
+        for (const [name, values] of Object.entries(properties)) {
+            if (!labels.has(name)) labels.set(name, new Set());
+            for (const value of values) labels.get(name).add(value);
+        }
+        return { game, properties };
+    });
+    for (const [name, values] of labels) {
+        const select = element("select", "facet");
+        select.dataset.name = name;
+        select.setAttribute("aria-label", translate(name));
+        for (const value of ["", ...values]) {
+            const option = element(
+                "option",
+                "option",
+                value || translate(name),
+            );
+            option.value = value;
+            select.append(option);
+        }
+        facets.append(select);
+    }
     const list = element("div", "list");
-    for (const game of games) {
+    for (const { game, properties } of entries) {
         const link = element("a", "card");
         link.href = game.url;
+        link.dataset.properties = JSON.stringify(properties);
+        const art = element("span", "art", Array.from(game.label)[0]);
+        art.setAttribute("aria-hidden", "true");
+        const hue = Array.from(game.url).reduce(
+            (sum, letter) => (sum * 31 + letter.codePointAt(0)) % 360,
+            0,
+        );
+        art.style.setProperty("--hue", String(hue));
+        link.append(
+            art,
+            element(
+                "span",
+                "detail",
+                properties.topic.join(" · ") +
+                    " · " +
+                    translate("players") +
+                    " " +
+                    (game.players === 1 ? "1" : "1–8"),
+            ),
+        );
         link.dataset.mode = game.mode;
         const badge = element(
             "span",
@@ -70,6 +154,7 @@ export function renderCatalog(panel, games, filter, translate) {
     panel.replaceChildren(
         joinForm(translate),
         input,
+        facets,
         list,
         element("p", "empty", translate("empty")),
     );
@@ -78,11 +163,17 @@ export function renderCatalog(panel, games, filter, translate) {
 
 export function filterCatalog(panel, filter) {
     const cards = panel.querySelectorAll(".minigames-card");
+    const selected = [...panel.querySelectorAll(".minigames-facet")].filter(
+        (select) => select.value,
+    );
     let visible = 0;
     for (const card of cards) {
-        card.hidden = !card.dataset.search.includes(
-            filter.trim().toLowerCase(),
-        );
+        const properties = JSON.parse(card.dataset.properties);
+        card.hidden =
+            selected.some(
+                (select) =>
+                    !properties[select.dataset.name].includes(select.value),
+            ) || !card.dataset.search.includes(filter.trim().toLowerCase());
         if (!card.hidden) visible++;
     }
     panel.querySelector(".minigames-empty").hidden = visible > 0;
@@ -119,13 +210,18 @@ export function renderGame(panel, state, translate) {
     );
     if (feedback || board) {
         session.replaceChildren(progress);
-        panel.append(session);
+        panel.append(button("pause", translate("pause")), session);
     } else {
         status.classList.add("minigames-result");
         panel.append(progress, status);
     }
-    if (state.deadline || state.previewUntil)
-        status.append(timer(state.previewUntil || state.deadline, translate));
+    if (state.feedbackUntil || state.deadline || state.previewUntil)
+        status.append(
+            timer(
+                state.feedbackUntil || state.previewUntil || state.deadline,
+                translate,
+            ),
+        );
     if (feedback) {
         status.append(
             element(
@@ -146,7 +242,18 @@ export function renderGame(panel, state, translate) {
         turn.replaceChildren(status, answerControls(state, translate));
         session.append(turn);
     } else {
-        status.append(element("h2", "finished", translate("finished")));
+        status.append(
+            element("h2", "finished", translate("finished")),
+            element(
+                "p",
+                "accuracy",
+                translate("accuracy") +
+                    " " +
+                    Math.round((100 * score) / total) +
+                    "%",
+            ),
+            element("p", "streak", translate("streak") + " " + state.longest),
+        );
         panel.append(button("restart", translate("restart")));
     }
 }

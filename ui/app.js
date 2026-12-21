@@ -5,6 +5,7 @@ import {
     describe,
 } from "./reuse/resources.js";
 import { renderRoom, roomConnection } from "./reuse/room.js";
+import { pauseDialog } from "./reuse/pause.js";
 import { createClock } from "./reuse/clock.js";
 import { fire, aimWithKeys } from "./games/orbit.js";
 import { editTiles } from "./games/boards.js";
@@ -58,9 +59,11 @@ export async function mount(root, { signal: parent } = {}) {
     const games = key ? null : payload.map((game) => describe(game, i18n));
     const game = key && payload?.modes.includes(mode) ? payload : null;
     let current = null;
+    let rounds = game?.rounds;
     let difficulty = "standard";
     let filter = "";
     let pending = false;
+    let closePause;
     const connection = roomConnection({
         client,
         signal,
@@ -106,7 +109,14 @@ export async function mount(root, { signal: parent } = {}) {
         if (room) renderRoom(panel, room, translate, i18n.locale);
         else if (games) renderCatalog(panel, games, filter, translate);
         else if (game && !current)
-            renderSetup(panel, mode, difficulty, translate);
+            renderSetup(
+                panel,
+                mode,
+                difficulty,
+                translate,
+                { ...game, key },
+                rounds,
+            );
         else renderGame(panel, current?.state, translate);
         watch(panel, current?.state);
         if (room?.board)
@@ -118,7 +128,12 @@ export async function mount(root, { signal: parent } = {}) {
     }
 
     async function act(action, value, target) {
-        if (pending || signal.aborted) return;
+        if (
+            pending ||
+            signal.aborted ||
+            (closePause && !["restart", "resume"].includes(action))
+        )
+            return;
         pending = true;
         try {
             const room = connection.current();
@@ -153,11 +168,12 @@ export async function mount(root, { signal: parent } = {}) {
                     style: value,
                     difficulty,
                     key,
+                    rounds,
                     mode,
                 });
             if (room) return await connection.send({ action, value });
             current = await client.play({
-                game,
+                game: { ...game, rounds },
                 mode,
                 difficulty,
                 session: current?.session,
@@ -166,6 +182,32 @@ export async function mount(root, { signal: parent } = {}) {
             });
             if (signal.aborted) return;
             if (shot) await shot;
+            if (signal.aborted) return;
+            const panel = root.querySelector(".minigames-panel");
+            if (action === "pause") {
+                watch(panel, current.state);
+                closePause = pauseDialog(
+                    panel,
+                    translate,
+                    () => void act("resume"),
+                );
+                return;
+            }
+            if (closePause) {
+                closePause();
+                closePause = null;
+                if (action === "resume") {
+                    const counter = panel.querySelector(".minigames-timer");
+                    const state = current.state;
+                    if (counter)
+                        counter.dataset.deadline =
+                            state.previewUntil ||
+                            state.feedbackUntil ||
+                            state.deadline;
+                    watch(panel, state);
+                    return;
+                }
+            }
             render();
             if (signal.aborted) return;
             root.querySelector(
@@ -177,12 +219,44 @@ export async function mount(root, { signal: parent } = {}) {
             report(error);
         } finally {
             pending = false;
+            if (
+                document.hidden &&
+                !signal.aborted &&
+                action !== "pause" &&
+                !closePause &&
+                (current?.state.board || current?.state.feedback)
+            )
+                void act("pause");
         }
     }
 
-    root.addEventListener("keydown", (event) => aimWithKeys(root, event), {
-        signal,
-    });
+    document.addEventListener(
+        "visibilitychange",
+        () => {
+            if (
+                document.hidden &&
+                !closePause &&
+                (current?.state.board || current?.state.feedback)
+            )
+                void act("pause");
+        },
+        { signal },
+    );
+    root.addEventListener(
+        "keydown",
+        (event) => {
+            if (closePause) return;
+            if (
+                event.key === "Escape" &&
+                (current?.state.board || current?.state.feedback)
+            )
+                void act("pause");
+            else aimWithKeys(root, event);
+        },
+        {
+            signal,
+        },
+    );
     root.addEventListener(
         "click",
         (event) => {
@@ -223,6 +297,16 @@ export async function mount(root, { signal: parent } = {}) {
         },
         { signal },
     );
+    root.addEventListener(
+        "change",
+        (event) => {
+            if (event.target.matches(".minigames-roundcount"))
+                rounds = Number(event.target.value);
+            if (event.target.matches(".minigames-facet"))
+                filterCatalog(root, filter);
+        },
+        { signal },
+    );
     const title = escapeHtml(game?.title ?? translate("name"));
     const composer = createPageComposer(root, {
         i18n,
@@ -245,6 +329,7 @@ export async function mount(root, { signal: parent } = {}) {
     signal.addEventListener(
         "abort",
         () => {
+            closePause?.();
             composer.destroy();
             root.querySelector(".minigames-panel")?.replaceChildren();
         },
