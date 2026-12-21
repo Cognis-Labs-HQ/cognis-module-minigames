@@ -23,6 +23,7 @@ export function describe(game, i18n) {
     const description = [mode, availability, ...game.tags].join(" · ");
     return {
         id: "minigames:" + game.url,
+        key: game.key,
         label: game.title,
         mode: game.mode,
         modes: game.modes,

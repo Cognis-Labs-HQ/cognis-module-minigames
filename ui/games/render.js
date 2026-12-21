@@ -3,6 +3,20 @@ import { answerControls, promptText, feedbackText } from "./boards.js";
 import { modes } from "./modes.js";
 import { difficulties } from "../reuse/rounds.js";
 
+const artwork = new Map([
+    ["minigames/roman", ["ⅩⅣ", "numbers"]],
+    ["minigames/squares", ["▦²", "numbers"]],
+    ["minigames/fractions", ["◑ ½", "numbers"]],
+    ["minigames/element-lab", ["⚗", "science"]],
+    ["minigames/boarding-gate", ["✈", "world"]],
+    ["minigames/timeline", ["⌛", "world"]],
+    ["minigames/compass", ["✥", "world"]],
+    ["minigames/kana-patrol", ["あ ア", "language"]],
+    ["minigames/harbor-japanese", ["⚓ 港", "language"]],
+    ["minigames/harbor", ["⚓", "language"]],
+    ["minigames/opposites", ["⇄", "language"]],
+]);
+
 function joinForm(translate) {
     const form = element("form", "join");
     const input = element("input", "code");
@@ -83,10 +97,13 @@ export function renderCatalog(panel, games, filter, translate) {
                 languages.add(translate("language." + language));
             else categories.push(tag);
         }
+        const design = artwork.get(game.key);
         const properties = {
-            topic: categories.length
-                ? categories
-                : [translate(languages.size ? "language" : "category")],
+            topic: design
+                ? [translate(design[1])]
+                : categories.length
+                  ? categories
+                  : [translate(languages.size ? "language" : "category")],
             language: [...languages],
             mechanic: game.modes.map(translate),
             players: Array.from({ length: game.players }, (_, index) =>
@@ -119,7 +136,14 @@ export function renderCatalog(panel, games, filter, translate) {
         const link = element("a", "card");
         link.href = game.url;
         link.dataset.properties = JSON.stringify(properties);
-        const art = element("span", "art", Array.from(game.label)[0]);
+        link.dataset.solo = JSON.stringify(
+            game.modes.filter((mode) => modes[mode].soloOnly).map(translate),
+        );
+        const art = element(
+            "span",
+            "art",
+            artwork.get(game.key)?.[0] ?? Array.from(game.label)[0],
+        );
         art.setAttribute("aria-hidden", "true");
         const hue = Array.from(game.url).reduce(
             (sum, letter) => (sum * 31 + letter.codePointAt(0)) % 360,
@@ -151,6 +175,14 @@ export function renderCatalog(panel, games, filter, translate) {
             element("strong", "title", game.label),
             element("span", "detail", game.description),
         );
+        if (game.best !== undefined)
+            link.append(
+                element(
+                    "span",
+                    "detail",
+                    translate("best") + " " + game.best + "%",
+                ),
+            );
         list.append(link);
     }
     panel.replaceChildren(
@@ -168,14 +200,20 @@ export function filterCatalog(panel, filter) {
     const selected = [...panel.querySelectorAll(".minigames-facet")].filter(
         (select) => select.value,
     );
+    const filters = Object.fromEntries(
+        selected.map((select) => [select.dataset.name, select.value]),
+    );
     let visible = 0;
     for (const card of cards) {
         const properties = JSON.parse(card.dataset.properties);
         card.hidden =
+            (Number(filters.players) > 1 &&
+                JSON.parse(card.dataset.solo).includes(filters.mechanic)) ||
             selected.some(
                 (select) =>
                     !properties[select.dataset.name].includes(select.value),
-            ) || !card.dataset.search.includes(filter.trim().toLowerCase());
+            ) ||
+            !card.dataset.search.includes(filter.trim().toLowerCase());
         if (!card.hidden) visible++;
     }
     panel.querySelector(".minigames-empty").hidden = visible > 0;

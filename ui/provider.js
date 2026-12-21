@@ -47,6 +47,8 @@ export async function mountProvider(ctx) {
             }
             data.result = data.payload.map((game) => ({
                 title: localize(game),
+                key: game.key,
+                verified: game.verified,
                 mode: game.modes[0],
                 modes: game.modes,
                 tags: game.tags ?? [],
@@ -55,15 +57,59 @@ export async function mountProvider(ctx) {
             }));
         },
     });
+    const progression = register(ctx, "minigames:progression", {
+        async send({ input, data }) {
+            const response = await apiFetch(
+                "/api/v1/modules/minigames/progression",
+                {
+                    method: "POST",
+                    signal: AbortSignal.any([input.signal, ctx.signal]),
+                    headers: { "content-type": "application/json" },
+                    body: JSON.stringify(input.command),
+                },
+            );
+            const payload = await response.json();
+            if (!response.ok)
+                throw Object.assign(new Error("progression_failed"), {
+                    roomCode: payload.error?.code,
+                });
+            data.payload = payload.data;
+        },
+        present({ data }) {
+            data.result = data.payload;
+        },
+    });
     const play = register(ctx, "minigames:play", {
-        apply({ input, data }) {
+        async apply({ input, data }) {
+            if (input.game.verified) {
+                const { signal, game, ...turn } = input;
+                const result = await progression({
+                    signal,
+                    command: {
+                        action: "play",
+                        turn: { ...turn, rounds: game.rounds },
+                    },
+                });
+                const offset = Date.now() - result.now;
+                for (const field of [
+                    "deadline",
+                    "previewUntil",
+                    "feedbackUntil",
+                ])
+                    if (result.state[field]) result.state[field] += offset;
+                data.result = result;
+                return;
+            }
             ctx.signal.throwIfAborted();
             data.session = input.session
                 ? input.session.act(input.action, input.value)
                 : startGame(input.game, input.mode, input.difficulty);
         },
         present({ data }) {
-            data.result = { session: data.session, state: data.session.view() };
+            data.result ??= {
+                session: data.session,
+                state: data.session.view(),
+            };
         },
     });
     const room = register(ctx, "minigames:room", {
@@ -92,6 +138,7 @@ export async function mountProvider(ctx) {
     });
     ctx.capabilities.contribute("minigames:client", {
         room,
+        progression,
         load,
         play,
         signal: ctx.signal,

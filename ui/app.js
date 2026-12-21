@@ -4,6 +4,12 @@ import {
     translations,
     describe,
 } from "./reuse/resources.js";
+import {
+    dashboard,
+    boosterSelect,
+    queueControls,
+    renderRewards,
+} from "./reuse/progression.js";
 import { renderRoom, roomConnection } from "./reuse/room.js";
 import { pauseDialog } from "./reuse/pause.js";
 import { createClock } from "./reuse/clock.js";
@@ -62,6 +68,11 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     const games =
         key || shared ? null : payload.map((game) => describe(game, i18n));
     const game = key && payload?.modes.includes(mode) ? payload : null;
+    let stats;
+    let queue;
+    let timer;
+    let generation = 0;
+    signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
     let current = null;
     let rounds = game?.rounds;
     let difficulty = "standard";
@@ -105,6 +116,33 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         });
     }
 
+    async function refreshStats(command = { action: "dashboard" }) {
+        stats = await client.progression({ signal, command });
+        for (const entry of games ?? []) entry.best = stats.best[entry.key];
+    }
+
+    async function queueAction(action, format) {
+        const request = ++generation;
+        clearTimeout(timer);
+        const status = await client.progression({
+            signal,
+            command: { action, format },
+        });
+        if (request !== generation || signal.aborted) return;
+        queue = status;
+        if (status.code) {
+            queue = null;
+            await connection.send({ action: "join", code: status.code });
+            return;
+        }
+        queueControls(root, status, translate);
+        if (status.format)
+            timer = setTimeout(
+                () => void queueAction("queue").catch(report),
+                1500,
+            );
+    }
+
     let trigger;
     function render() {
         if (signal.aborted) return;
@@ -144,8 +182,13 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                         },
                     });
             }
-        } else if (games) renderCatalog(panel, games, filter, translate);
-        else if (game && !current)
+        } else if (games) {
+            renderCatalog(panel, games, filter, translate);
+            if (stats) {
+                dashboard(panel, stats, games, i18n.locale, translate);
+                queueControls(panel, queue, translate);
+            }
+        } else if (game && !current)
             renderSetup(
                 panel,
                 mode,
@@ -155,6 +198,13 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 rounds,
             );
         else renderGame(panel, current?.state, translate);
+        if (game && !current && !room) boosterSelect(panel, stats, translate);
+        renderRewards(
+            panel,
+            room?.rewards ?? current?.state.rewards,
+            i18n.locale,
+            translate,
+        );
         watch(panel, current?.state);
         if (room?.board)
             panel
@@ -174,6 +224,15 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         pending = true;
         try {
             const room = connection.current();
+            if (["enqueue", "ready", "cancel"].includes(action))
+                return await queueAction(action, value);
+            if (action === "visibility") {
+                await refreshStats({ action, visible: value === "true" });
+                render();
+                const details = root.querySelector(".minigames-history");
+                if (details) details.open = true;
+                return;
+            }
             if (action === "piece" || action === "undo") {
                 editTiles(
                     root,
@@ -194,6 +253,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 )?.focus();
                 return;
             }
+            if (action === "join" && queue?.format) await queueAction("cancel");
             if (action === "join")
                 return await connection.send({
                     action,
@@ -208,6 +268,17 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                     rounds,
                     mode,
                 });
+            if (
+                room &&
+                action === "leave" &&
+                stats &&
+                room.phase === "finished"
+            ) {
+                await connection.send({ action });
+                await refreshStats();
+                render();
+                return;
+            }
             if (room)
                 return await connection.send({
                     action,
@@ -215,6 +286,9 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                         action === "plan" && room.map ? Number(value) : value,
                 });
             current = await client.play({
+                signal,
+                key,
+                booster: root.querySelector(".minigames-booster")?.value,
                 game: { ...game, rounds },
                 mode,
                 difficulty,
@@ -226,7 +300,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             if (shot) await shot;
             if (signal.aborted) return;
             const panel = root.querySelector(".minigames-panel");
-            if (action === "pause") {
+            if (action === "pause" && current.state.paused) {
                 watch(panel, current.state);
                 closePause = pauseDialog(
                     panel,
@@ -387,7 +461,16 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         { once: true },
     );
     try {
+        if (game?.verified || payload?.[0]?.verified) {
+            try {
+                await refreshStats();
+            } catch (error) {
+                report(error);
+            }
+        }
+        if (signal.aborted) return;
         await composer.init();
+        if (games && stats?.ranked) await queueAction("queue").catch(report);
         if (signal.aborted) return;
         if (shared) {
             try {

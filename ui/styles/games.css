@@ -427,3 +427,48 @@
     outline: 3px double currentColor;
     outline-offset: 2px;
 }
+.minigames-dashboard,
+.minigames-award,
+.minigames-goals {
+    display: grid;
+    gap: 0.7rem;
+    padding: 1rem;
+    border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+    border-radius: 1rem;
+}
+.minigames-queues,
+.minigames-collection,
+.minigames-objectives {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    align-items: center;
+    margin-block: 1rem;
+}
+.minigames-objectives {
+    align-items: stretch;
+}
+.minigames-goals {
+    flex: 1 1 14rem;
+    align-content: start;
+}
+.minigames-award {
+    flex: 1 1 12rem;
+}
+.minigames-medal {
+    width: 3rem;
+}
+.minigames-achieved {
+    text-decoration: line-through;
+}
+.minigames-standing[aria-current="true"] {
+    font-weight: bold;
+}
+.minigames-summary {
+    cursor: pointer;
+}
+.minigames-booster {
+    font: inherit;
+    padding: 0.5rem;
+    max-width: 100%;
+}

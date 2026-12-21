@@ -1,0 +1,13 @@
+# Ergebnisse, Aufgaben und Abzeichen
+
+**Funktionszweig** `games-ranked-progression`
+
+## Schließe Spiele ab, um EP zu sammeln
+
+Prüfe Ergebnisse, Tages- und Wochenaufgaben, Abzeichen und Monatsranglisten. Hier kannst du deine Platzierungen ausblenden. Wähle vor dem Solospiel einen Bonus. Er erhöht nur die EP dieses Abschlusses.
+
+## Ranglistenduell / Gebiet mit Rangliste
+
+Wähle Duell für 1 gegen 1 oder Gebiet für 4 gegen 4. Bestätige in 30 Sekunden. Du entscheidest, ob deine Platzierung sichtbar ist. Wer abbricht, verliert Punkte.
+
+## Commits

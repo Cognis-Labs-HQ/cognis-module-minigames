@@ -15,7 +15,9 @@ export function renderRoom(panel, room, translate, locale) {
                 " · " +
                 translate(mode) +
                 " · " +
-                translate("style." + style),
+                translate(
+                    room.ranked ? "rank." + room.ranked : "style." + style,
+                ),
         ),
         element(
             "span",
@@ -32,22 +34,30 @@ export function renderRoom(panel, room, translate, locale) {
     renderStrategy(panel, room, translate);
     if (phase === "lobby") renderLobby(panel, room, translate);
     else if (phase === "finished") {
-        const outcome = room.map
-            ? translate("winner") +
-              " " +
-              translate("squad") +
-              " " +
-              room.map.winner
-            : room.fort
-              ? translate(room.fort.health > 0 ? "won" : "retry")
-              : style === "team"
-                ? translate(room.teamHits >= room.goal ? "won" : "retry")
-                : translate("winner") +
+        const outcome = room.ranked
+            ? room.winner
+                ? translate("winner") +
                   " " +
-                  ranking
-                      .filter((entry) => entry.points === ranking[0].points)
-                      .map((entry) => entry.seat)
-                      .join(", ");
+                  translate("squad") +
+                  " " +
+                  room.winner
+                : translate("draw")
+            : room.map
+              ? translate("winner") +
+                " " +
+                translate("squad") +
+                " " +
+                room.map.winner
+              : room.fort
+                ? translate(room.fort.health > 0 ? "won" : "retry")
+                : style === "team"
+                  ? translate(room.teamHits >= room.goal ? "won" : "retry")
+                  : translate("winner") +
+                    " " +
+                    ranking
+                        .filter((entry) => entry.points === ranking[0].points)
+                        .map((entry) => entry.seat)
+                        .join(", ");
         panel.append(element("h2", "finished", outcome));
     } else {
         const status = element("div", "status", round + " / " + total);
@@ -138,7 +148,7 @@ export function roomConnection({
     let room;
     let revision = 0;
     let handle;
-    let failures = 0;
+    let connectedAt = Date.now();
     signal.addEventListener("abort", () => clearTimeout(handle), {
         once: true,
     });
@@ -154,7 +164,7 @@ export function roomConnection({
             await send({ action: "poll" });
         } catch (error) {
             if (signal.aborted) return;
-            if (error.roomCode || ++failures >= 65) {
+            if (error.roomCode || Date.now() - connectedAt >= 60000) {
                 room = null;
                 clearTimeout(handle);
                 render();
@@ -173,7 +183,7 @@ export function roomConnection({
                 shared,
             });
             if (signal.aborted || revision !== request) return;
-            failures = 0;
+            connectedAt = Date.now();
             const changed =
                 command.action !== "poll" ||
                 room.difficulty !== snapshot.difficulty ||

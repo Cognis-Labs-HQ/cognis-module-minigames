@@ -19,3 +19,10 @@ export function bootstrapModule(ctx) {
     registerApi(ctx, createCatalog(contracts, ctx.log));
     registerUi(ctx);
 }
+
+export async function uninstallModule(ctx, { deleteContent }) {
+    if (deleteContent) {
+        const { ratingStore } = await import("./api/progression/ratings.js");
+        await ratingStore(ctx)?.clear();
+    }
+}

@@ -4,7 +4,9 @@ Permainan menemukan paket CTX publik berversi saat membaca katalog. Urutan pemua
 
 ## Antarmuka
 
-Katalog tersedia di `/games`. Tautan permainan mengikuti `/games/{module}/{game}/{mode}`. API dengan autentikasi mengembalikan metadata tanpa jawaban. Tambahkan `?game=minigames/roman` untuk mengambil satu permainan lengkap.
+Katalog tersedia di `/games`. Tautan permainan mengikuti `/games/{module}/{game}/{mode}`. API dengan autentikasi mengembalikan metadata tanpa jawaban.
+
+Jawaban sesi terverifikasi tetap di server. Ruang dan antrean berjalan dalam satu proses. Buku besar menyimpan hadiah dan basis data menyimpan nilai bulanan. Peringkat tersembunyi sampai diaktifkan. Target harian berganti tengah malam UTC dan target mingguan setiap Senin.
 
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
@@ -15,6 +17,7 @@ Katalog tersedia di `/games`. Tautan permainan mengikuti `/games/{module}/{game}
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
 - `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/progression` → `minigames:progression`, `engagement:recordActivity`, `engagement:ledger`, `engagement:achievements`, `engagement:leaderboards`, `db:executor`
 
 ## Konfigurasi
 
@@ -96,7 +99,7 @@ Permainan memuat enam dek ini secara otomatis dari [workshop.json](https://githu
 
 ## Keamanan
 
-Terbitkan hanya materi latihan umum untuk pengguna yang masuk. Tautan permainan dapat mengambil jawaban. Nilai, XP, dan hasil jangka panjang tidak disimpan. ID akun dan jawaban tidak masuk log ruang.
+Selesaikan permainan untuk mendapatkan XP. Setiap level membutuhkan 100 XP lebih banyak. Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu.
 
 ## Referensi
 

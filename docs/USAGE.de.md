@@ -10,6 +10,8 @@ Melde dich an, nachdem ein Administrator Spiele aktiviert hat.
 
 Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.
 
+Schließe Spiele ab, um EP zu sammeln. Jede Stufe kostet 100 EP mehr als die letzte. Wähle Duell für 1 gegen 1 oder Gebiet für 4 gegen 4. Bestätige in 30 Sekunden. Du entscheidest, ob deine Platzierung sichtbar ist. Wer abbricht, verliert Punkte. Prüfe Ergebnisse, Tages- und Wochenaufgaben, Abzeichen und Monatsranglisten. Hier kannst du deine Platzierungen ausblenden. Wähle vor dem Solospiel einen Bonus. Er erhöht nur die EP dieses Abschlusses.
+
 Wähle bei römischen Zahlen eine Antwort aus, etwa 4 für IV. Beim Zuordnen wählst du zuerst das Zahlzeichen und dann den Wert. Gib bei den Quadratzahlen für 7² die Zahl 49 ein und prüfe die Antwort.
 
 Leicht, Normal und Schwer bieten bis zu 3, 4 und 6 Optionen. Räume und fallende Ziele haben 30, 18 oder 10 Sekunden. Auf Schwer läuft immer die Uhr. Beim Merken bleibt die Vorschau 6, 4 oder 2 Sekunden. Zuordnung und Gedächtnisspiel sind Einzelspiele.

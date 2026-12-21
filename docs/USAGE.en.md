@@ -10,6 +10,8 @@ Sign in after an administrator enables Games.
 
 The host invites accounts or guests through Share and starts once enough players join.
 
+Complete games to earn XP. Each level requires 100 more XP than the last. Join Duel for 1v1 or Territory for 4v4. Confirm within 30 seconds. Choose whether to show your monthly rankings. Leaving a match costs rating. Review your recent scores, daily and weekly goals, badges and monthly standings. Hide your rankings here. Select one earned booster before a solo game. It increases XP for that completion only.
+
 For Roman Numerals, choose Multiple choice and select the number equal to IV when it appears. In Match pairs, select a numeral first, then its value. For Perfect Squares, choose Typed recall, enter 49 for 7² and check your answer.
 
 Easy, Normal and Hard allow up to 3, 4 and 6 choices. Rooms and falling targets use 30, 18 and 10 seconds respectively. Hard times all games. Memory previews last 6, 4 or 2 seconds. Matching and memory are solo only.
