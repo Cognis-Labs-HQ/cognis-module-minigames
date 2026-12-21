@@ -3,12 +3,12 @@ import test from "node:test";
 import { createRooms } from "../rooms/index.js";
 import english from "../../data/games/english.json" with { type: "json" };
 
-function setup(style = "race") {
+function setup(style = "race", rounds = 2) {
     let now = 100;
     const game = {
         ...english.games[0],
         modes: ["choice", "match", "memory"],
-        rounds: 2,
+        rounds,
     };
     const service = createRooms({ read: () => game }, () => now);
     const command = {
@@ -20,7 +20,18 @@ function setup(style = "race") {
     };
     const host = service.run("host-account", command);
     const send = (actor, action, options = {}) =>
-        service.run(actor, { action, code: host.code, ...options });
+        service.run(
+            actor,
+            { action, code: host.code, ...options },
+            action === "join"
+                ? {
+                      invitation: service.run("host-account", {
+                          action: "poll",
+                          code: host.code,
+                      }).invitation,
+                  }
+                : undefined,
+        );
     const answer = (board) => new Map(game.pairs).get(board.prompt);
     return {
         send,
@@ -49,6 +60,7 @@ test("room membership, invitation, owner, capacity and lifecycle boundaries", ()
     send("guest0", "leave");
     assert.equal(send("overflow", "join").ranking.length, 8);
     send("host-account", "leave");
+    elapse(60001);
     assert.throws(() => send("guest1", "poll"), /unavailable/);
     const fresh = service.run("host-account", command);
     elapse(601000);
@@ -122,3 +134,106 @@ test("co-op shares a target and grants a single time extension per round", () =>
     const result = send("host-account", "answer", { round: 2, value: "wrong" });
     assert.equal(result.goal, result.teamHits);
 });
+
+test("codes alone cannot admit, old invitations are sealed at capacity and removals survive rotation", () => {
+    const { host, service, send, elapse } = setup();
+    const join = {
+        action: "join",
+        code: host.code,
+        invitation: host.invitation,
+    };
+    const grant = { invitation: host.invitation };
+    assert.throws(() => service.run("intruder", join), /unavailable/);
+    for (let i = 0; i < 7; i++) service.run("participant" + i, join, grant);
+    assert.equal(send("host-account", "poll").invitation, null);
+    assert.throws(() => send("participant0", "kick", { value: 1 }), /invalid/);
+    const fresh = send("host-account", "kick", { value: 2 });
+    assert.throws(() => service.run("another", join, grant), /unavailable/);
+    assert.throws(
+        () =>
+            service.run("participant0", join, { invitation: fresh.invitation }),
+        /unavailable/,
+    );
+    elapse(59999);
+    assert.equal(send("participant1", "poll").seat, 3);
+    elapse(1);
+    assert.throws(() => send("participant1", "poll"), /unavailable/);
+});
+
+for (const style of ["territory", "bastion"]) {
+    test(
+        style +
+            " fills 24 seats, accepts only one simultaneous answer per player and settles on server time",
+        async () => {
+            const { host, service, send, answer, elapse } = setup(style, 5);
+            const players = [
+                "host-account",
+                ...Array.from({ length: 23 }, (_, index) => "player" + index),
+            ];
+            const admission = await Promise.allSettled(
+                [...players.slice(1), "overflow"].map(async (actor) =>
+                    service.run(
+                        actor,
+                        { action: "join", code: host.code },
+                        { invitation: host.invitation },
+                    ),
+                ),
+            );
+            assert.equal(
+                admission.filter((entry) => entry.status === "fulfilled")
+                    .length,
+                23,
+            );
+            assert.equal(admission.at(-1).reason.message, "capacity");
+            let state = send("host-account", "start");
+            if (style === "territory") {
+                assert.equal(
+                    state.ranking.filter((entry) => entry.team === 1).length,
+                    12,
+                );
+                assert.equal(state.map.cells.length, 19);
+            }
+            for (
+                let round = 1;
+                round <= (style === "territory" ? 11 : 5);
+                round++
+            ) {
+                assert.equal(state.round, round);
+                if (style === "bastion")
+                    assert.equal(state.fort.boss, round === 5);
+                const value = answer(state.board);
+                await Promise.all(
+                    players.map(async (actor) => {
+                        const current = send(actor, "poll");
+                        if (style === "territory" && round <= 10) {
+                            const target = current.map.cells.findIndex(
+                                (cell) => cell.owner === current.team,
+                            );
+                            send(actor, "plan", { round, value: target });
+                        }
+                        send(actor, "answer", {
+                            round,
+                            value:
+                                round === 11 && current.team === 2
+                                    ? "wrong"
+                                    : value,
+                        });
+                        send(actor, "answer", { round, value: "wrong" });
+                    }),
+                );
+                const reveal = send("host-account", "poll");
+                assert.equal(reveal.phase, "reveal");
+                assert.equal(reveal.remainingMs, 1500);
+                assert.equal(reveal.ranking[0].hits, round);
+                elapse(1500);
+                state = send("host-account", "poll");
+            }
+            assert.equal(state.phase, "finished");
+            if (style === "territory") assert.equal(state.map.winner, 1);
+            else
+                assert.ok(
+                    state.ranking.every((entry) => entry.contribution > 0),
+                );
+        },
+    );
+}

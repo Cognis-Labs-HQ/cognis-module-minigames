@@ -393,3 +393,37 @@
         transform: translateY(0.4rem);
     }
 }
+.minigames-hexrow {
+    display: flex;
+    justify-content: center;
+    gap: 0.15rem;
+}
+.minigames-hex {
+    width: min(18%, 5rem);
+    aspect-ratio: 1;
+    clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+    background: #465468;
+    color: white;
+    cursor: pointer;
+    font-weight: bold;
+}
+.minigames-hex[data-team="1"] {
+    background: #1853aa;
+}
+.minigames-hex[data-team="2"] {
+    background: #a53527;
+}
+.minigames-hex[data-objective="true"] {
+    text-decoration: underline double;
+}
+.minigames-hex:is(:focus-visible, [aria-pressed="true"]) {
+    background: #fff19b;
+    color: #151515;
+}
+.minigames-kick {
+    margin-inline-start: 0.75rem;
+}
+.minigames-choices .minigames-plan[aria-pressed="true"] {
+    outline: 3px double currentColor;
+    outline-offset: 2px;
+}

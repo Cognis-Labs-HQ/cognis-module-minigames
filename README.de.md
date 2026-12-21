@@ -4,6 +4,6 @@
 
 Die elf integrierten Kartensätze enthalten Flughafencodes, Elementsymbole, historische Daten, Himmelsrichtungen und zwei Japanischspiele.
 
-Melde dich an, nachdem ein Administrator Spiele aktiviert hat. Wähle eine Karte und den Schwierigkeitsgrad. Spiele allein oder erstelle einen Raum. Jede Person braucht ein eigenes angemeldetes Konto auf demselben Server.
+Melde dich an, nachdem ein Administrator Spiele aktiviert hat. Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.
 
 [Spielanleitung](docs/USAGE.de.md) · [Spielpakete](docs/TECHNICAL.de.md)

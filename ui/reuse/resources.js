@@ -27,7 +27,7 @@ export function describe(game, i18n) {
         mode: game.mode,
         modes: game.modes,
         tags: game.tags,
-        players: multiplayer ? 8 : 1,
+        players: multiplayer ? 24 : 1,
         rounds: game.rounds,
         description,
         url: game.url,

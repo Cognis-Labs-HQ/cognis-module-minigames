@@ -9,7 +9,7 @@ globalThis.document = document;
 const root = document.querySelector("main");
 const translate = (key) => key;
 
-test("only closing the room for everyone uses destructive styling", () => {
+test("room styling distinguishes leaving, removal and hard difficulty", () => {
     const room = {
         title: { en: "Test" },
         mode: "choice",
@@ -45,7 +45,11 @@ test("only closing the room for everyone uses destructive styling", () => {
             assert.equal(leave.classList.contains("btn-confirm"), false);
             assert.equal(
                 root.querySelectorAll(".btn-cancel").length,
-                host ? 1 : 0,
+                host
+                    ? 1 +
+                          Number(phase !== "finished") +
+                          Number(phase === "lobby")
+                    : 0,
             );
         }
     }

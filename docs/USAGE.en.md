@@ -8,13 +8,17 @@ Sign in after an administrator enables Games.
 
 ## Examples
 
-Choose a card and a difficulty, then play solo or host a room. Each participant needs a separate signed-in account on the same server.
+The host invites accounts or guests through Share and starts once enough players join.
 
 For Roman Numerals, choose Multiple choice and select the number equal to IV when it appears. In Match pairs, select a numeral first, then its value. For Perfect Squares, choose Typed recall, enter 49 for 7² and check your answer.
 
 Easy, Normal and Hard allow up to 3, 4 and 6 choices. Rooms and falling targets use 30, 18 and 10 seconds respectively. Hard times all games. Memory previews last 6, 4 or 2 seconds. Matching and memory are solo only.
 
-To play together, share the eight-character room code privately. Up to seven others enter it on the Games page and select Join room. Wait for the player list, then start. New seats close once the first question appears. Enter the same code to reconnect. Leave room lets other players continue. Only the host sees Close room for everyone, which immediately ends the game and clears all scores.
+Use your room code only to return to an existing seat within 60 seconds. If the host leaves, the room closes after 60 seconds without a reconnect. Remove a participant from this room and invalidate old invitations.
+
+Territory — 4–24 players. Choose a neighboring hex to capture or challenge, or your own to reinforce. Correct answers fund simultaneous actions. Connected hexes gain defense. Double underlines mark triple points. Lead after ten rounds or win the tiebreak.
+
+Bastion — 2–24 players. Pick a role in the lobby, then an action before answering. Correct answers power it. Your role triples the effect when ready. Defend the fort and coordinate every fifth wave against a boss.
 
 | Modes            | How to play                                                                                                      |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------- |

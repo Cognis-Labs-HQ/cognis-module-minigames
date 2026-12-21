@@ -1,3 +1,4 @@
+import { registerSharing, revokeShares } from "./rooms/sharing.js";
 import { register } from "./reuse/flow.js";
 import { createRooms, RoomError } from "./rooms/index.js";
 import { registerRoomRoutes } from "./routes/rooms/index.js";
@@ -24,8 +25,16 @@ export function registerApi(ctx, catalog) {
     };
     const read = register(ctx, id, stages);
     registerGameRoutes(ctx.router, { requireAuth, read, log: ctx.log });
-    const rooms = createRooms(catalog);
-    ctx.registerDisposer(rooms.dispose);
+    const rooms = createRooms(catalog, Date.now, (owner, id) =>
+        revokeShares(ctx, owner, id),
+    );
+    const interval = setInterval(rooms.sweep, 5000);
+    interval.unref();
+    ctx.registerDisposer(() => {
+        clearInterval(interval);
+        rooms.dispose();
+    });
+    const participant = registerSharing(ctx, rooms);
     const run = register(ctx, "minigames:room", {
         validate({ input }) {
             if (
@@ -37,12 +46,15 @@ export function registerApi(ctx, catalog) {
                     "poll",
                     "answer",
                     "boost",
+                    "kick",
+                    "settings",
+                    "plan",
                 ].includes(input.command?.action)
             )
                 throw new RoomError("invalid");
         },
         execute({ input, data }) {
-            data.result = rooms.run(input.actor, input.command);
+            data.result = rooms.run(input.actor, input.command, input.grant);
         },
         audit({ input }) {
             if (input.command.action !== "poll")
@@ -51,5 +63,10 @@ export function registerApi(ctx, catalog) {
                 });
         },
     });
-    registerRoomRoutes(ctx.router, { requireAuth, run, log: ctx.log });
+    registerRoomRoutes(ctx.router, {
+        requireAuth,
+        run,
+        participant,
+        log: ctx.log,
+    });
 }

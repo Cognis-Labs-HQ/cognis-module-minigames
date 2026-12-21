@@ -1,0 +1,19 @@
+# Gebiet / Bastion
+
+**Funktionszweig** `games-hosted-rooms`
+
+## Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.
+
+Mit dem Raumcode kannst du innerhalb von 60 Sekunden auf deinen Platz zurückkehren. Wenn der Gastgeber nicht innerhalb von 60 Sekunden zurückkehrt, schließt der Raum.
+
+## Gebiet
+
+4–24 Spieler. Wähle ein Nachbarfeld zum Erobern oder Angreifen oder ein eigenes zur Verstärkung. Richtige Antworten ermöglichen gleichzeitige Aktionen. Verbundene Felder erhalten Schutz. Doppelt unterstrichene Felder zählen dreifach. Nach zehn Runden entscheidet der Punktestand oder eine Zusatzfrage.
+
+## Bastion
+
+2–24 Spieler. Wähle in der Lobby eine Rolle und vor jeder Antwort eine Aktion. Richtige Antworten aktivieren sie. Eine bereite Rollenfähigkeit verdreifacht die Wirkung. Verteidigt die Festung und bekämpft jede fünfte Welle gemeinsam einen Boss.
+
+## Commits
+
+- [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

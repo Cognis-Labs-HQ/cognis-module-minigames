@@ -8,13 +8,17 @@ Melde dich an, nachdem ein Administrator Spiele aktiviert hat.
 
 ## Beispiele
 
-Wähle eine Karte und den Schwierigkeitsgrad. Spiele allein oder erstelle einen Raum. Jede Person braucht ein eigenes angemeldetes Konto auf demselben Server.
+Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.
 
 Wähle bei römischen Zahlen eine Antwort aus, etwa 4 für IV. Beim Zuordnen wählst du zuerst das Zahlzeichen und dann den Wert. Gib bei den Quadratzahlen für 7² die Zahl 49 ein und prüfe die Antwort.
 
 Leicht, Normal und Schwer bieten bis zu 3, 4 und 6 Optionen. Räume und fallende Ziele haben 30, 18 oder 10 Sekunden. Auf Schwer läuft immer die Uhr. Beim Merken bleibt die Vorschau 6, 4 oder 2 Sekunden. Zuordnung und Gedächtnisspiel sind Einzelspiele.
 
-Teile den achtstelligen Raumcode privat. Bis zu sieben weitere Personen geben ihn unter Spiele ein und treten bei. Prüfe die Liste und starte. Ab der ersten Frage gibt es keine neuen Plätze mehr. Mit demselben Code kannst du zurückkehren. Mit „Raum verlassen“ können die anderen weiterspielen. Nur der Gastgeber sieht „Raum für alle schließen“. Das beendet das Spiel sofort und löscht alle Punktestände.
+Mit dem Raumcode kannst du innerhalb von 60 Sekunden auf deinen Platz zurückkehren. Wenn der Gastgeber nicht innerhalb von 60 Sekunden zurückkehrt, schließt der Raum. Entferne einen Teilnehmer und widerrufe alte Einladungen.
+
+Gebiet — 4–24 Spieler. Wähle ein Nachbarfeld zum Erobern oder Angreifen oder ein eigenes zur Verstärkung. Richtige Antworten ermöglichen gleichzeitige Aktionen. Verbundene Felder erhalten Schutz. Doppelt unterstrichene Felder zählen dreifach. Nach zehn Runden entscheidet der Punktestand oder eine Zusatzfrage.
+
+Bastion — 2–24 Spieler. Wähle in der Lobby eine Rolle und vor jeder Antwort eine Aktion. Richtige Antworten aktivieren sie. Eine bereite Rollenfähigkeit verdreifacht die Wirkung. Verteidigt die Festung und bekämpft jede fünfte Welle gemeinsam einen Boss.
 
 | Spielarten          | Spielanleitung                                                                                                                           |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |
