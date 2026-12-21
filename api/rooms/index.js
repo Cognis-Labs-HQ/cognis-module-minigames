@@ -1,4 +1,11 @@
-import { randomBytes } from "node:crypto";
+import {
+    formats,
+    prepareFormat,
+    prepareWave,
+    chooseAction,
+    resolveFormat,
+} from "./formats.js";
+import { randomUUID, randomBytes } from "node:crypto";
 import { modes } from "../../ui/games/modes.js";
 import {
     difficulties,
@@ -15,13 +22,22 @@ function requireState(condition, code = "invalid") {
     if (!condition) throw new RoomError(code);
 }
 
-function member(seat) {
-    return { seat, points: 0, hits: 0, submitted: false, correct: false };
+function member(seat, seen, credential) {
+    return {
+        seat,
+        seen,
+        credential,
+        points: 0,
+        hits: 0,
+        submitted: false,
+        correct: false,
+    };
 }
 
 function beginRound(room, now) {
     room.phase = "playing";
     room.round++;
+    prepareWave(room);
     room.boosted = false;
     room.deadline = now + room.durationMs;
     room.challenge = makeRound(
@@ -47,11 +63,14 @@ function advance(room, now) {
             player.points += player.earned;
             if (player.correct) player.hits++;
         }
+        resolveFormat(room);
         room.phase = "reveal";
         room.deadline = now + difficulties[room.difficulty].feedbackMs;
     } else if (room.phase === "reveal" && now >= room.deadline) {
         room.cards.shift();
-        if (room.cards.length) beginRound(room, now);
+        if (room.map?.sudden && !room.map.winner)
+            room.cards = shuffle(room.game.pairs, 1);
+        if (room.cards.length && room.fort?.health !== 0) beginRound(room, now);
         else room.phase = "finished";
     }
 }
@@ -59,7 +78,15 @@ function advance(room, now) {
 function snapshot(room, actor, now) {
     const player = room.members.get(actor);
     const ranking = [...room.members.values()]
-        .map(({ seat, points, hits }) => ({ seat, points, hits }))
+        .map(({ seat, points, hits, seen, team, role, contribution }) => ({
+            seat,
+            points,
+            hits,
+            connected: now - seen < 5000,
+            team,
+            role,
+            contribution,
+        }))
         .sort(
             (left, right) =>
                 right.points - left.points || left.seat - right.seat,
@@ -88,6 +115,20 @@ function snapshot(room, actor, now) {
         remainingMs: Math.max(0, room.deadline - now),
         seat: player.seat,
         host: actor === room.host,
+        ...formats[style],
+        invitation:
+            actor === room.host &&
+            phase === "lobby" &&
+            room.members.size < formats[style].capacity
+                ? room.invitation
+                : null,
+        map: room.map,
+        fort: room.fort,
+        team: player.team,
+        role: player.role,
+        ready: player.ready,
+        target: player.target,
+        resources: player.resources,
         ranking,
         submitted: player.submitted,
         boosted: room.boosted,
@@ -107,18 +148,32 @@ function snapshot(room, actor, now) {
     return result;
 }
 
-export function createRooms(catalog, clock = Date.now) {
+export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
     const rooms = new Map();
     const attempts = new Map();
     let closed = false;
 
-    function sweep(now) {
+    function close(room) {
+        rooms.delete(room.code);
+        for (const resourceId of room.shares) revoke(room.host, resourceId);
+    }
+
+    function rotate(room) {
+        room.invitation = randomUUID();
+        room.shares.add(room.invitation);
+    }
+
+    function sweep(now = clock()) {
         for (const [code, room] of rooms) {
             if (
-                now - room.lastSeen > 10 * 60_000 ||
+                now - room.members.get(room.host).seen >= 60000 ||
                 now - room.created > 2 * 60 * 60_000
             )
-                rooms.delete(code);
+                close(room);
+            else
+                for (const [actor, player] of room.members) {
+                    if (now - player.seen >= 60000) room.members.delete(actor);
+                }
         }
         for (const [actor, limit] of attempts)
             if (now >= limit.reset) attempts.delete(actor);
@@ -131,7 +186,8 @@ export function createRooms(catalog, clock = Date.now) {
                 /^[a-z0-9-]{1,64}\/[a-z0-9-]{1,64}$/.test(key),
         );
         requireState(
-            ["team", "race"].includes(style) &&
+            typeof style === "string" &&
+                Object.hasOwn(formats, style) &&
                 typeof difficulty === "string" &&
                 Object.hasOwn(difficulties, difficulty),
         );
@@ -151,19 +207,25 @@ export function createRooms(catalog, clock = Date.now) {
             );
         }
         for (const room of rooms.values()) {
-            if (room.host === actor) rooms.delete(room.code);
+            if (room.host === actor) close(room);
         }
         let code;
         do code = randomBytes(4).toString("hex").toUpperCase();
         while (rooms.has(code));
         const room = {
             code,
-            game: { ...game, rounds: input.rounds ?? game.rounds },
+            game: {
+                ...game,
+                rounds:
+                    style === "territory" ? 10 : (input.rounds ?? game.rounds),
+            },
+            shares: new Set(),
+            removed: new Set(),
             mode,
             style,
             difficulty,
             host: actor,
-            members: new Map([[actor, member(1)]]),
+            members: new Map([[actor, member(1, now)]]),
             nextSeat: 2,
             created: now,
             lastSeen: now,
@@ -173,11 +235,12 @@ export function createRooms(catalog, clock = Date.now) {
             initialSize: 0,
             durationMs: duration(modes[mode], difficulty, true),
         };
+        rotate(room);
         rooms.set(code, room);
         return snapshot(room, actor, now);
     }
 
-    function run(actor, input) {
+    function run(actor, input, grant) {
         requireState(
             !closed &&
                 typeof actor === "string" &&
@@ -206,28 +269,72 @@ export function createRooms(catalog, clock = Date.now) {
         requireState(room, "unavailable");
         if (action === "join" && !room.members.has(actor)) {
             requireState(room.phase === "lobby", "unavailable");
-            requireState(room.members.size < 8, "capacity");
-            room.members.set(actor, member(room.nextSeat++));
+            const capacity = formats[room.style].capacity;
+            requireState(room.members.size < capacity, "capacity");
+            requireState(
+                !room.removed.has(actor) &&
+                    grant?.invitation === room.invitation,
+                "unavailable",
+            );
+            room.members.set(
+                actor,
+                member(room.nextSeat++, now, grant.credential),
+            );
+            if (room.members.size === capacity) rotate(room);
         }
         const player = room.members.get(actor);
         requireState(player, "unavailable");
         if (action === "leave") {
-            if (actor === room.host) rooms.delete(code);
-            else if (room.phase === "lobby") room.members.delete(actor);
-            // Seats are reserved once play begins so reconnects keep the same score.
+            if (actor === room.host) player.seen = now;
+            else room.members.delete(actor);
             return null;
         }
         room.lastSeen = now;
+        player.seen = now;
         advance(room, now);
-        if (action === "start") {
+        if (action === "kick") {
+            requireState(actor === room.host && room.phase !== "finished");
+            const target = [...room.members].find(
+                ([, member]) => member.seat === Number(input.value),
+            );
+            requireState(target && target[0] !== actor);
+            room.removed.add(target[0]);
+            room.members.delete(target[0]);
+            rotate(room);
+        } else if (action === "settings") {
             requireState(
                 actor === room.host &&
                     room.phase === "lobby" &&
-                    room.members.size >= 2,
+                    Object.hasOwn(difficulties, input.value) &&
+                    typeof input.value === "string",
+            );
+            room.difficulty = input.value;
+            room.durationMs = duration(modes[room.mode], room.difficulty, true);
+        } else if (action === "plan") {
+            requireState(
+                (room.phase === "playing" &&
+                    room.round === input.round &&
+                    !player.submitted) ||
+                    (room.style === "bastion" && room.phase === "lobby"),
+            );
+            requireState(chooseAction(room, player, input.value));
+        } else if (action === "start") {
+            requireState(
+                actor === room.host &&
+                    room.phase === "lobby" &&
+                    room.members.size >= formats[room.style].minimum,
                 "waiting",
             );
             room.initialSize = room.members.size;
-            room.cards = shuffle(room.game.pairs).slice(0, room.game.rounds);
+            room.cards = [];
+            while (room.cards.length < room.game.rounds)
+                room.cards.push(
+                    ...shuffle(room.game.pairs).slice(
+                        0,
+                        room.game.rounds - room.cards.length,
+                    ),
+                );
+            prepareFormat(room);
             beginRound(room, now);
         } else if (action === "boost") {
             requireState(
@@ -267,9 +374,32 @@ export function createRooms(catalog, clock = Date.now) {
 
     return {
         run,
+        sweep,
+        invitation(resourceId, owner) {
+            sweep();
+            const room = [...rooms.values()].find(
+                (room) =>
+                    room.invitation === resourceId &&
+                    room.host === owner &&
+                    room.phase === "lobby" &&
+                    room.members.size < formats[room.style].capacity,
+            );
+            return room && { code: room.code, title: room.game.title.en };
+        },
+        live(resourceId) {
+            sweep();
+            return [...rooms.values()].some((room) =>
+                room.shares.has(resourceId),
+            );
+        },
+        guest(code, request) {
+            sweep();
+            for (const [actor, player] of rooms.get(code)?.members ?? [])
+                if (player.credential?.matches(request)) return actor;
+        },
         dispose() {
             closed = true;
-            rooms.clear();
+            for (const room of rooms.values()) close(room);
             attempts.clear();
         },
     };

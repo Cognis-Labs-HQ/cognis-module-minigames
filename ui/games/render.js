@@ -39,7 +39,9 @@ export function renderSetup(panel, mode, difficulty, translate, game, rounds) {
     count.append(selector);
     const back = element("a", "back", translate("back"));
     back.href = "/games";
-    const formats = modes[mode].soloOnly ? ["solo"] : ["solo", "race", "team"];
+    const formats = modes[mode].soloOnly
+        ? ["solo"]
+        : ["solo", "race", "team", "territory", "bastion"];
     const levels = optionsRow(
         Object.keys(difficulties),
         difficulty,
@@ -133,7 +135,7 @@ export function renderCatalog(panel, games, filter, translate) {
                     " · " +
                     translate("players") +
                     " " +
-                    (game.players === 1 ? "1" : "1–8"),
+                    (game.players === 1 ? "1" : "1–24"),
             ),
         );
         link.dataset.mode = game.mode;

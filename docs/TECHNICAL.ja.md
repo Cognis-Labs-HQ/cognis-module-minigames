@@ -14,7 +14,7 @@
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `{"action":"join","code":"1A2B3C4D"}`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
 
 ## 設定
 
@@ -61,7 +61,7 @@ export function bootstrapModule(ctx) {
 
 変更しないゲーム配列を公開します。検証はパック単位です。同じペアで複数の形式を使えます。解答は UTF-16 で orbit が最大16単位、tiles が2～32単位です。文字タイルでは書記素を分割しません。標準の謎解きには形式一覧に定義された港の対象を使います。
 
-ルームは最大4096バイトの JSON を受け付けます。参加者は900ミリ秒ごとに状態を取得します。サーバーが進行を管理し、部外者の操作を拒否します。各席の最初の解答を確定し、正解と一緒に得点を公開します。開始後は席を保持します。主催者ごとに1室まで、単一プロセスで2～8人のルームを最大200室扱えます。10分間の無操作または作成から2時間で失効します。再起動やモジュールの再読み込みで消去されます。
+主催者は共有からユーザーやゲストを招待し、参加者がそろったら開始します。 ルームコードは60秒以内に自分の席へ戻る場合だけ使えます。 主催者が60秒以内に戻らなければルームは閉じます。 (2–8 / 4–24 / 2–24)
 
 独自の謎解きではモジュールの ui フォルダーに画像を置き、ゲームにシーンを追加します。対象名は答えと一致させます。長方形は中心の x、中心の y、幅、高さを百分率で指定します。画像内に2～64個の対象を置けます。外部 URL は使えません。
 

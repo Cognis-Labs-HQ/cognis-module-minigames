@@ -14,7 +14,7 @@ The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. T
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `{"action":"join","code":"1A2B3C4D"}`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
 
 ## Configuration
 
@@ -61,7 +61,7 @@ The play tutorial waits for rendered launch, feedback, round and result states. 
 
 Publish an immutable games array. Each registration is validated as a unit. Add any supported modes to the same pair list. Orbit accepts answers up to 16 UTF-16 units and tiles accepts 2–32. The tiles keep Unicode graphemes together. The default mystery uses the harbor targets listed in the mode registry.
 
-The room endpoint takes JSON up to 4096 bytes. Players poll every 900 ms while active. The server owns turns and rejects nonmembers. It locks the first submission per seat and round and publishes scores at reveal. Seats remain reserved after start. A host may own one room. This single-process service holds at most 200 rooms of 2–8 players. Rooms expire after ten idle minutes or two hours total. Restarting or refreshing the module clears them.
+The host invites accounts or guests through Share and starts once enough players join. Use your room code only to return to an existing seat within 60 seconds. If the host leaves, the room closes after 60 seconds without a reconnect. (2–8 / 4–24 / 2–24)
 
 For a custom mystery, put an image under your module’s ui folder and add a scene to the game. Each target name must equal its answer. Rectangles specify center x, center y, width and height as percentages. Use 2–64 targets inside the image. No external URLs are accepted.
 

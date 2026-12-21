@@ -26,7 +26,7 @@ Masuk setelah administrator mengaktifkan Permainan.
 
 ## Langkah Awal
 
-Pilih kartu dan tingkat kesulitan, lalu main sendiri atau buat ruang. Tiap peserta memerlukan akun terpisah di server yang sama dan harus masuk.
+Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup.
 
 ## Pelajari Lebih Lanjut
 

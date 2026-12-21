@@ -1,3 +1,4 @@
+import { renderLobby, renderStrategy } from "./formats.js";
 import { button, element, timer } from "./controls.js";
 import { answerControls, feedbackText, promptText } from "../games/boards.js";
 
@@ -28,16 +29,18 @@ export function renderRoom(panel, room, translate, locale) {
         element("strong", "pin", translate("code") + " " + code),
     );
     panel.replaceChildren(heading);
-    if (phase === "lobby") {
-        panel.append(element("p", "invite", translate("invite")));
-        if (room.host) {
-            const start = button("start", translate("start"));
-            start.disabled = ranking.length < 2;
-            panel.append(start);
-        } else panel.append(element("p", "waiting", translate("waiting")));
-    } else if (phase === "finished") {
-        const outcome =
-            style === "team"
+    renderStrategy(panel, room, translate);
+    if (phase === "lobby") renderLobby(panel, room, translate);
+    else if (phase === "finished") {
+        const outcome = room.map
+            ? translate("winner") +
+              " " +
+              translate("squad") +
+              " " +
+              room.map.winner
+            : room.fort
+              ? translate(room.fort.health > 0 ? "won" : "retry")
+              : style === "team"
                 ? translate(room.teamHits >= room.goal ? "won" : "retry")
                 : translate("winner") +
                   " " +
@@ -93,6 +96,26 @@ export function renderRoom(panel, room, translate, locale) {
             translate("player") + " " + entry.seat + " · " + score,
         );
         if (seat === entry.seat) row.setAttribute("aria-current", "true");
+        if (entry.team)
+            row.append(" · " + translate("squad") + " " + entry.team);
+        if (entry.role)
+            row.append(
+                " · " +
+                    translate(entry.role) +
+                    " · " +
+                    (entry.contribution ?? 0),
+            );
+        if (entry.connected === false)
+            row.append(" · " + translate("reconnecting"));
+        if (room.host && entry.seat !== seat && phase !== "finished") {
+            const kick = button(
+                "kick",
+                translate("kick") + " " + entry.seat,
+                String(entry.seat),
+            );
+            kick.classList.replace("btn-confirm", "btn-cancel");
+            row.append(kick);
+        }
         list.append(row);
     }
     const leave = button("leave", translate(room.host ? "end" : "leave"));
@@ -104,7 +127,14 @@ export function renderRoom(panel, room, translate, locale) {
 }
 
 // Polls are superseded by player actions. Preserve active inputs across unchanged snapshots.
-export function roomConnection({ client, signal, render, report, onBoost }) {
+export function roomConnection({
+    client,
+    signal,
+    render,
+    report,
+    onBoost,
+    shared,
+}) {
     let room;
     let revision = 0;
     let handle;
@@ -124,7 +154,7 @@ export function roomConnection({ client, signal, render, report, onBoost }) {
             await send({ action: "poll" });
         } catch (error) {
             if (signal.aborted) return;
-            if (error.roomCode || ++failures >= 3) {
+            if (error.roomCode || ++failures >= 65) {
                 room = null;
                 clearTimeout(handle);
                 render();
@@ -140,11 +170,14 @@ export function roomConnection({ client, signal, render, report, onBoost }) {
             const snapshot = await client.room({
                 command: { code: room?.code, round: room?.round, ...command },
                 signal,
+                shared,
             });
             if (signal.aborted || revision !== request) return;
             failures = 0;
             const changed =
                 command.action !== "poll" ||
+                room.difficulty !== snapshot.difficulty ||
+                room.invitation !== snapshot.invitation ||
                 room.phase !== snapshot.phase ||
                 room.round !== snapshot.round ||
                 room.submitted !== snapshot.submitted ||

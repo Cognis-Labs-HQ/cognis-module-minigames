@@ -1,0 +1,17 @@
+# Wilayah / Benteng
+
+**Cabang fitur** `games-hosted-rooms`
+
+## Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup.
+
+Gunakan kode ruang untuk kembali ke kursi yang sudah ditempati dalam 60 detik. Ruang ditutup jika tuan rumah tidak kembali dalam 60 detik.
+
+## Wilayah
+
+4–24 pemain. Pilih petak tetangga untuk merebut atau menyerang, atau petak sendiri untuk memperkuat. Jawaban benar mendanai aksi serentak. Petak terhubung mendapat pertahanan ekstra. Garis bawah ganda menandai poin tiga kali lipat. Raih poin terbanyak setelah sepuluh ronde atau menangi babak penentu.
+
+## Benteng
+
+2–24 pemain. Pilih peran di lobi lalu tindakan sebelum menjawab. Jawaban benar mengaktifkannya. Peran yang siap melipatgandakan efek tiga kali. Pertahankan benteng bersama dan lawan bos setiap gelombang kelima.
+
+## Komit

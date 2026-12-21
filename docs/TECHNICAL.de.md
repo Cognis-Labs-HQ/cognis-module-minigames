@@ -14,7 +14,7 @@ Der Katalog liegt unter `/games`. Spiellinks folgen `/games/{module}/{game}/{mod
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `{"action":"join","code":"1A2B3C4D"}`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
 
 ## Konfiguration
 
@@ -61,7 +61,7 @@ Die Spielanleitung wartet auf die Anzeige von Spielstart, Rückmeldung, Runde un
 
 Veröffentliche eine unveränderliche Spielliste. Die Prüfung gilt für das ganze Paket. Eine Paarliste kann mehrere Spielarten nutzen. Für orbit sind höchstens 16 UTF-16-Einheiten zulässig, für tiles 2–32. Die Buchstabensteine trennen keine Unicode-Grapheme. Das Suchspiel nutzt standardmäßig die Hafenobjekte aus der Spielartenliste.
 
-Der Raumendpunkt akzeptiert JSON bis 4096 Byte. Aktive Spieler fragen alle 900 ms ab. Der Server steuert die Runden und lässt nur Mitglieder zu. Er wertet die erste Abgabe je Platz und Runde und veröffentlicht Punkte mit der Lösung. Plätze bleiben nach dem Start reserviert. Pro Gastgeber ist ein Raum möglich. Ein Serverprozess verwaltet maximal 200 Räume mit 2–8 Spielern. Nach zehn Minuten Inaktivität oder zwei Stunden Gesamtdauer verfallen sie. Ein Neustart oder erneutes Laden des Moduls leert die Räume.
+Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern. Mit dem Raumcode kannst du innerhalb von 60 Sekunden auf deinen Platz zurückkehren. Wenn der Gastgeber nicht innerhalb von 60 Sekunden zurückkehrt, schließt der Raum. (2–8 / 4–24 / 2–24)
 
 Lege für ein eigenes Suchbild eine Bilddatei im Ordner ui des Moduls ab und ergänze das Spiel um eine Szene. Die Zielnamen entsprechen den Antworten. Die Rechtecke geben Mittelpunkt x, Mittelpunkt y, Breite und Höhe in Prozent an. Verwende 2–64 Ziele innerhalb des Bildes. Externe URLs sind ausgeschlossen.
 

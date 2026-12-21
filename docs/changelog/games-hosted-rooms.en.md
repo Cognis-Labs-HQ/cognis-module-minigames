@@ -1,0 +1,17 @@
+# Territory / Bastion
+
+**Feature branch** `games-hosted-rooms`
+
+## The host invites accounts or guests through Share and starts once enough players join.
+
+Use your room code only to return to an existing seat within 60 seconds. If the host leaves, the room closes after 60 seconds without a reconnect.
+
+## Territory
+
+4–24 players. Choose a neighboring hex to capture or challenge, or your own to reinforce. Correct answers fund simultaneous actions. Connected hexes gain defense. Double underlines mark triple points. Lead after ten rounds or win the tiebreak.
+
+## Bastion
+
+2–24 players. Pick a role in the lobby, then an action before answering. Correct answers power it. Your role triples the effect when ready. Defend the fort and coordinate every fifth wave against a boss.
+
+## Commits

@@ -1,5 +1,16 @@
 const roundSteps = ["controls", "progress", "feedback", "next", "complete"];
-const roomSteps = ["room", "start", "boost", "ranking", "leave"];
+const roomSteps = [
+    "room",
+    "strategy",
+    "share",
+    "plan",
+    "settings",
+    "kick",
+    "start",
+    "boost",
+    "ranking",
+    "leave",
+];
 
 // Announce accepted transitions on the outgoing control while it still belongs
 // to the page. The host evaluates the next target after the synchronous render.

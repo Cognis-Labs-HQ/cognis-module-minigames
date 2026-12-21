@@ -4,6 +4,6 @@ Berlatih dalam ronde singkat dan langsung lihat hasil jawabanmu. Main sendiri, b
 
 Sebelas dek bawaan mencakup kode bandara, simbol unsur, tahun bersejarah, arah kompas, dan dua permainan bahasa Jepang.
 
-Masuk setelah administrator mengaktifkan Permainan. Pilih kartu dan tingkat kesulitan, lalu main sendiri atau buat ruang. Tiap peserta memerlukan akun terpisah di server yang sama dan harus masuk.
+Masuk setelah administrator mengaktifkan Permainan. Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup.
 
 [Panduan bermain](docs/USAGE.id.md) · [Paket permainan](docs/TECHNICAL.id.md)
