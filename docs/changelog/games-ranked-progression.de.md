@@ -11,3 +11,5 @@ Prüfe Ergebnisse, Tages- und Wochenaufgaben, Abzeichen und Monatsranglisten. Hi
 Wähle Duell für 1 gegen 1 oder Gebiet für 4 gegen 4. Bestätige in 30 Sekunden. Du entscheidest, ob deine Platzierung sichtbar ist. Wer abbricht, verliert Punkte.
 
 ## Commits
+
+- [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

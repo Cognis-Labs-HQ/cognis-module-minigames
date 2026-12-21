@@ -11,3 +11,5 @@
 1対1の対決か4対4の陣取りを選び、30秒以内に確認します。月間順位の公開を選べます。途中退出するとレートが下がります。
 
 ## コミット
+
+- [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)
