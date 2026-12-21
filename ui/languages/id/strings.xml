@@ -27,13 +27,13 @@
     <string name="module.minigames.restart">Main lagi</string>
     <string name="module.minigames.error">Permainan tidak dapat dilanjutkan.</string>
     <string name="module.minigames.guide.filter">Masukkan judul, mode, atau topik untuk menyaring daftar.</string>
-    <string name="module.minigames.guide.list">Buka kartu untuk mulai bermain dalam mode yang ditampilkan.</string>
+    <string name="module.minigames.guide.list">Buka permainan untuk memilih mode.</string>
     <string name="module.minigames.guide.empty">Kosongkan pencarian untuk melihat semua permainan.</string>
     <string name="module.minigames.guide.back">Kembali ke daftar untuk memilih permainan lain. Sesi ini akan berakhir.</string>
     <string name="module.minigames.guide.progress">Bilah menunjukkan ronde yang selesai. Setiap jawaban benar bernilai satu poin.</string>
     <string name="module.minigames.guide.feedback">Bandingkan jawabanmu dengan pasangan yang benar di sini. Jawaban tetap ditampilkan jika waktu habis.</string>
-    <string name="module.minigames.guide.next">Periksa jawaban yang benar, lalu pilih Ronde berikutnya atau Lihat hasil di permainan.</string>
-    <string name="module.minigames.guide.complete">Selesaikan ronde yang tersisa. Setelah setiap jawaban, lanjutkan di permainan hingga kamu bisa memilih Lihat hasil.</string>
+    <string name="module.minigames.guide.next">Pada tingkat Mudah, Sedang atau Mahir, ronde berlanjut setelah 4, 2,5 atau 1,5 detik. Pilih Berikutnya untuk mempercepatnya.</string>
+    <string name="module.minigames.guide.complete">Terus bermain sampai hasil muncul.</string>
     <string name="module.minigames.guide.result">Skor akhir menunjukkan jumlah jawaban benar dari seluruh ronde.</string>
     <string name="module.minigames.guide.restart">Mulai lagi dengan kartu yang dikocok dan skor nol.</string>
     <string name="module.minigames.guide.missing">Kembali ke daftar dan pilih permainan yang tersedia.</string>
@@ -114,4 +114,18 @@
     <string name="module.minigames.guide.boost">Setelah menjawab, beri rekan lima detik tambahan. Hanya sekali per ronde.</string>
     <string name="module.minigames.one">Hanya sendiri</string>
     <string name="module.minigames.group">Sendiri atau multipemain</string>
+    <string name="module.minigames.mechanic">Mode</string>
+    <string name="module.minigames.players">Pemain</string>
+    <string name="module.minigames.topic">Kategori</string>
+    <string name="module.minigames.language">Bahasa</string>
+    <string name="module.minigames.language.en">Inggris</string>
+    <string name="module.minigames.language.ja">Jepang</string>
+    <string name="module.minigames.pause">Jeda</string>
+    <string name="module.minigames.resume">Lanjutkan</string>
+    <string name="module.minigames.accuracy">Akurasi</string>
+    <string name="module.minigames.streak">Rentetan terbaik</string>
+    <string name="module.minigames.guide.mechanics">Pilih cara bermain lewat tautan masing-masing mode.</string>
+    <string name="module.minigames.guide.count">Tentukan jumlah ronde sebelum mulai.</string>
+    <string name="module.minigames.guide.pause">Tekan Escape atau pindah tab untuk menjeda permainan solo. Lanjutkan atau mulai ulang dari nol.</string>
+    <string name="module.minigames.guide.facets">Gabungkan filter untuk menemukan permainan bagi kelompokmu.</string>
 </resources>

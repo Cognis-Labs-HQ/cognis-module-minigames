@@ -27,13 +27,13 @@
     <string name="module.minigames.restart">もう一度遊ぶ</string>
     <string name="module.minigames.error">ゲームを続行できませんでした。</string>
     <string name="module.minigames.guide.filter">タイトル、形式、テーマで一覧を絞り込みます。</string>
-    <string name="module.minigames.guide.list">カードを開くと表示された形式でゲームが始まります。</string>
+    <string name="module.minigames.guide.list">ゲームを開いて形式を選びます。</string>
     <string name="module.minigames.guide.empty">検索欄を空にすると全ゲームが表示されます。</string>
     <string name="module.minigames.guide.back">一覧に戻って別のゲームを選べます。今のプレイは終了します。</string>
     <string name="module.minigames.guide.progress">バーは終了した問題数を示します。正解ごとに1点入ります。</string>
     <string name="module.minigames.guide.feedback">ここに表示される正しい組み合わせと自分の答えを比べましょう。時間切れでも正解が表示されます。</string>
-    <string name="module.minigames.guide.next">正解を確認して、ゲーム内の「次の問題」または「結果を見る」を選びます。</string>
-    <string name="module.minigames.guide.complete">残りの問題に答えましょう。回答するたびにゲーム内で次へ進み、最後に「結果を見る」を選びます。</string>
+    <string name="module.minigames.guide.next">かんたん、ふつう、むずかしいの順に4秒、2.5秒、1.5秒で自動的に進みます。次へを選ぶとすぐ進めます。</string>
+    <string name="module.minigames.guide.complete">結果が出るまで続けましょう。</string>
     <string name="module.minigames.guide.result">最終スコアには、全問題数のうち何問正解したかが表示されます。</string>
     <string name="module.minigames.guide.restart">カードをシャッフルして0点からやり直します。</string>
     <string name="module.minigames.guide.missing">一覧に戻り、利用できるゲームを選んでください。</string>
@@ -114,4 +114,18 @@
     <string name="module.minigames.guide.boost">解答後、仲間に5秒追加できます。各ラウンドで一人だけ使えます。</string>
     <string name="module.minigames.one">一人用</string>
     <string name="module.minigames.group">一人または複数人</string>
+    <string name="module.minigames.mechanic">プレイ形式</string>
+    <string name="module.minigames.players">人数</string>
+    <string name="module.minigames.topic">カテゴリ</string>
+    <string name="module.minigames.language">言語</string>
+    <string name="module.minigames.language.en">英語</string>
+    <string name="module.minigames.language.ja">日本語</string>
+    <string name="module.minigames.pause">一時停止</string>
+    <string name="module.minigames.resume">再開</string>
+    <string name="module.minigames.accuracy">正答率</string>
+    <string name="module.minigames.streak">最高連続正解数</string>
+    <string name="module.minigames.guide.mechanics">形式ごとに専用のリンクがあります。遊び方を選びましょう。</string>
+    <string name="module.minigames.guide.count">開始前にラウンド数を選びます。</string>
+    <string name="module.minigames.guide.pause">一人プレイ中に Escape キーを押すかタブを切り替えると一時停止します。再開するか、得点をリセットしてやり直せます。</string>
+    <string name="module.minigames.guide.facets">条件を組み合わせて参加者に合うゲームを探します。</string>
 </resources>

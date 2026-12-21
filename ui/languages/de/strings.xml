@@ -27,13 +27,13 @@
     <string name="module.minigames.restart">Erneut spielen</string>
     <string name="module.minigames.error">Das Spiel konnte nicht fortgesetzt werden.</string>
     <string name="module.minigames.guide.filter">Grenze die Liste mit Titel, Spielart oder Thema ein.</string>
-    <string name="module.minigames.guide.list">Öffne eine Karte, um die angezeigte Spielart zu starten.</string>
+    <string name="module.minigames.guide.list">Öffne ein Spiel und wähle die Spielart.</string>
     <string name="module.minigames.guide.empty">Leere das Suchfeld, um alle verfügbaren Spiele zu sehen.</string>
     <string name="module.minigames.guide.back">Kehre zur Liste zurück, um ein anderes Spiel zu wählen. Dabei endet diese Partie.</string>
     <string name="module.minigames.guide.progress">Der Balken zeigt abgeschlossene Runden. Jede richtige Antwort bringt einen Punkt.</string>
     <string name="module.minigames.guide.feedback">Vergleiche deine Antwort mit dem richtigen Paar. Auch nach Ablauf der Zeit siehst du die Lösung.</string>
-    <string name="module.minigames.guide.next">Prüfe die richtige Antwort und wähle im Spiel „Nächste Runde“ oder „Ergebnis ansehen“.</string>
-    <string name="module.minigames.guide.complete">Spiele die restlichen Runden. Gehe nach jeder Antwort im Spiel weiter, bis du „Ergebnis ansehen“ wählen kannst.</string>
+    <string name="module.minigames.guide.next">Auf Leicht, Normal oder Schwer geht es nach 4, 2,5 oder 1,5 Sekunden automatisch weiter. Mit Weiter geht es schneller.</string>
+    <string name="module.minigames.guide.complete">Spiele weiter, bis das Ergebnis erscheint.</string>
     <string name="module.minigames.guide.result">Dein Endergebnis zeigt, wie viele der Runden du richtig beantwortet hast.</string>
     <string name="module.minigames.guide.restart">Starte mit neu gemischten Karten und null Punkten.</string>
     <string name="module.minigames.guide.missing">Wähle in der Liste ein verfügbares Spiel.</string>
@@ -114,4 +114,18 @@
     <string name="module.minigames.guide.boost">Gib nach deiner Antwort dem Team fünf Sekunden mehr Zeit. Das geht nur einmal pro Runde.</string>
     <string name="module.minigames.one">Nur allein</string>
     <string name="module.minigames.group">Allein oder gemeinsam</string>
+    <string name="module.minigames.mechanic">Spielart</string>
+    <string name="module.minigames.players">Spielerzahl</string>
+    <string name="module.minigames.topic">Kategorie</string>
+    <string name="module.minigames.language">Sprache</string>
+    <string name="module.minigames.language.en">Englisch</string>
+    <string name="module.minigames.language.ja">Japanisch</string>
+    <string name="module.minigames.pause">Pause</string>
+    <string name="module.minigames.resume">Fortsetzen</string>
+    <string name="module.minigames.accuracy">Trefferquote</string>
+    <string name="module.minigames.streak">Beste Serie</string>
+    <string name="module.minigames.guide.mechanics">Wähle eine Spielart über ihren eigenen Link.</string>
+    <string name="module.minigames.guide.count">Lege vor dem Start die Rundenzahl fest.</string>
+    <string name="module.minigames.guide.pause">Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort oder starte mit null Punkten neu.</string>
+    <string name="module.minigames.guide.facets">Kombiniere Filter für deine Gruppe.</string>
 </resources>

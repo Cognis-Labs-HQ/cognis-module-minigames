@@ -5,6 +5,7 @@ import { parseHTML } from "linkedom";
 import { setImmediate as tick } from "node:timers/promises";
 import { createFlowRuntime } from "../../api/tests/flow-runtime-fake.js";
 import { mountProvider } from "../provider.js";
+import builtins from "../../data/games/builtin.json" with { type: "json" };
 import japanese from "../../data/games/japanese.json" with { type: "json" };
 
 const runtime = createFlowRuntime();
@@ -23,6 +24,7 @@ const strings = new Map(
 );
 const game = { ...japanese.games[0], rounds: 2, key: "japanese-learning/kana" };
 let available = true;
+let catalog = [game];
 let navigationLink, search, direct, guide;
 let destroyed = 0;
 const resources = {
@@ -41,7 +43,7 @@ const resources = {
                     ? Response.json({ data: game })
                     : new Response(null, { status: 404 });
             assert.equal(url, "/api/v1/modules/minigames/games");
-            return Response.json({ data: available ? [game] : [] });
+            return Response.json({ data: available ? catalog : [] });
         },
     },
     "page-composer/index.js": {
@@ -164,18 +166,29 @@ function visibleSteps(completed = [], skipped = []) {
 test("tutorial follows accepted answers through feedback, all remaining rounds, results and replay", async () => {
     window.location.pathname = "/games/japanese-learning/kana/choice";
     await page.mount(root);
-    assert.deepEqual(visibleSteps(), ["back", "levels", "formats"]);
+    assert.deepEqual(visibleSteps(), [
+        "back",
+        "mechanics",
+        "count",
+        "levels",
+        "formats",
+    ]);
     const launched = trackStep("formats");
     root.querySelector(".minigames-launch").click();
     await tick();
     assert.ok(launched());
-    assert.deepEqual(visibleSteps([], ["controls"]), ["back", "controls"]);
+    assert.deepEqual(visibleSteps([], ["controls"]), [
+        "back",
+        "pause",
+        "controls",
+    ]);
     const answered = trackStep("controls");
     root.querySelector(".minigames-answer").click();
     await tick();
     assert.ok(answered());
     assert.deepEqual(visibleSteps([], ["next"]), [
         "back",
+        "pause",
         "progress",
         "feedback",
         "next",
@@ -195,7 +208,7 @@ test("tutorial follows accepted answers through feedback, all remaining rounds, 
     assert.deepEqual(visibleSteps(), ["back", "progress", "result", "restart"]);
     root.querySelector(".minigames-restart").click();
     await tick();
-    assert.deepEqual(visibleSteps(), ["back", "controls", "progress"]);
+    assert.deepEqual(visibleSteps(), ["back", "pause", "controls", "progress"]);
     page.unmount(root);
     assert.equal(guide, null);
 });
@@ -229,6 +242,118 @@ test("a timed round advances on expiry but not on an empty submission", async (c
     page.unmount(root);
 });
 
+for (const [difficulty, style, delay] of [
+    ["easy", "btn-confirm", 4000],
+    ["standard", "btn-neutral", 2500],
+    ["expert", "btn-cancel", 1500],
+]) {
+    test(
+        difficulty +
+            " preserves the remaining feedback time on tab hide and resumes once",
+        async (context) => {
+            context.mock.timers.enable({
+                apis: ["Date", "setTimeout"],
+                now: 1000,
+            });
+            available = true;
+            window.location.pathname = "/games/japanese-learning/kana/choice";
+            await page.mount(root);
+            const control = [...root.querySelectorAll(".minigames-level")].find(
+                (entry) => entry.value === difficulty,
+            );
+            assert.ok(control.classList.contains(style));
+            control.click();
+            await tick();
+            root.querySelector(".minigames-launch").click();
+            await tick();
+            root.querySelector(".minigames-answer").click();
+            await tick();
+            context.mock.timers.tick(500);
+            const panel = root.querySelector(".minigames-panel");
+            let running = true;
+            panel.getAnimations = () => [
+                {
+                    playState: "running",
+                    pause() {
+                        running = false;
+                    },
+                    play() {
+                        running = true;
+                    },
+                },
+            ];
+            const prototype = Object.getPrototypeOf(
+                document.createElement("dialog"),
+            );
+            prototype.showModal = function () {
+                this.open = true;
+            };
+            prototype.close = function () {
+                this.open = false;
+            };
+            document.hidden = true;
+            document.dispatchEvent(new window.Event("visibilitychange"));
+            await tick();
+            assert.equal(running, false);
+            context.mock.timers.tick(60000);
+            await tick();
+            assert.ok(root.querySelector(".minigames-feedback"));
+            document.hidden = false;
+            root.querySelector(".minigames-resume").click();
+            await tick();
+            assert.equal(running, true);
+            context.mock.timers.tick(delay - 501);
+            await tick();
+            assert.ok(root.querySelector(".minigames-feedback"));
+            context.mock.timers.tick(1);
+            await tick();
+            assert.ok(root.querySelector(".minigames-answer"));
+            page.unmount(root);
+            delete prototype.showModal;
+            delete prototype.close;
+        },
+    );
+}
+
+test("Roman Numerals and Perfect Squares appear once with every mechanic indexed", async () => {
+    catalog = builtins.games
+        .filter((entry) => ["roman", "squares"].includes(entry.id))
+        .map((entry) => ({
+            ...entry,
+            key: "minigames/" + entry.id,
+            tags: [],
+            rounds: entry.pairs.length,
+        }));
+    window.location.pathname = "/games";
+    const dispose = await navbar.mountProvider(ctx);
+    try {
+        await page.mount(root);
+        const [{ items }] = await search();
+        assert.equal(items.length, 2);
+        const cards = [...root.querySelectorAll(".minigames-card")];
+        assert.equal(cards.length, 2);
+        for (const entry of catalog) {
+            const item = items.find(
+                (result) => result.label === entry.title.en,
+            );
+            assert.equal(
+                cards.filter((card) => card.href === item.url).length,
+                1,
+            );
+            for (const mode of entry.modes)
+                assert.ok(
+                    item.searchText.includes(
+                        strings.get("module.minigames." + mode),
+                    ),
+                );
+        }
+    } finally {
+        page.unmount(root);
+        dispose();
+        catalog = [game];
+    }
+});
+
 test("search and direct browse launch the same CTX games, even after remount", async () => {
     window.location.pathname = "/games";
     const initialDestructions = destroyed;
@@ -246,9 +371,9 @@ test("search and direct browse launch the same CTX games, even after remount", a
     filter.value = "typed";
     filter.dispatchEvent(new window.Event("input", { bubbles: true }));
     assert.equal(root.querySelectorAll("a:not([hidden])").length, 1);
-    window.location.pathname = items.find((item) =>
-        item.url.endsWith("/choice"),
-    ).url;
+    assert.equal(items.length, 1);
+    assert.ok(items[0].searchText.includes("Typed recall"));
+    window.location.pathname = "/games/japanese-learning/kana/choice";
     game.title = { en: "<em>Practice</em>" };
     await page.mount(root);
     assert.equal(destroyed, initialDestructions + 1);
@@ -271,9 +396,7 @@ test("search and direct browse launch the same CTX games, even after remount", a
     await tick();
     assert.ok(root.querySelector(".minigames-answer"));
     for (const mode of ["match", "recall"]) {
-        window.location.pathname = items.find((item) =>
-            item.url.endsWith("/" + mode),
-        ).url;
+        window.location.pathname = "/games/japanese-learning/kana/" + mode;
         await page.mount(root);
         root.querySelector('[data-action="launch"]').click();
         await tick();

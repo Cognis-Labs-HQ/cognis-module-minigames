@@ -1,6 +1,6 @@
 # Cara Bermain
 
-Gunakan kolom pencarian di /games untuk menyaring topik atau mode.
+Gunakan kolom pencarian di /games untuk menyaring topik atau mode. Gabungkan filter untuk menemukan permainan bagi kelompokmu. Buka permainan untuk memilih mode. Tentukan jumlah ronde sebelum mulai. Tekan Escape atau pindah tab untuk menjeda permainan solo. Lanjutkan atau mulai ulang dari nol. Pada tingkat Mudah, Sedang atau Mahir, ronde berlanjut setelah 4, 2,5 atau 1,5 detik. Pilih Berikutnya untuk mempercepatnya.
 
 ## Prasyarat
 

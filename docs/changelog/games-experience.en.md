@@ -1,0 +1,11 @@
+# Mechanic · Pause
+
+**Feature branch** `games-experience`
+
+## Open a game to choose a mechanic.
+
+Pause solo play with Escape or by switching tabs. Resume to continue or restart to clear the score. Feedback advances automatically after 4, 2.5 or 1.5 seconds on Easy, Normal or Hard. Choose Next to continue sooner.
+
+## Commits
+
+- [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)

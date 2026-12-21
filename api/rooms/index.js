@@ -48,7 +48,7 @@ function advance(room, now) {
             if (player.correct) player.hits++;
         }
         room.phase = "reveal";
-        room.deadline = now + 3500;
+        room.deadline = now + difficulties[room.difficulty].feedbackMs;
     } else if (room.phase === "reveal" && now >= room.deadline) {
         room.cards.shift();
         if (room.cards.length) beginRound(room, now);
@@ -143,6 +143,13 @@ export function createRooms(catalog, clock = Date.now) {
         requireState(rooms.size < 200, "capacity");
         const game = catalog.read(key);
         requireState(game?.modes.includes(mode), "unavailable");
+        if (input.rounds !== undefined) {
+            requireState(
+                Number.isInteger(input.rounds) &&
+                    input.rounds >= 2 &&
+                    input.rounds <= game.rounds,
+            );
+        }
         for (const room of rooms.values()) {
             if (room.host === actor) rooms.delete(room.code);
         }
@@ -151,7 +158,7 @@ export function createRooms(catalog, clock = Date.now) {
         while (rooms.has(code));
         const room = {
             code,
-            game,
+            game: { ...game, rounds: input.rounds ?? game.rounds },
             mode,
             style,
             difficulty,

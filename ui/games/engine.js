@@ -18,6 +18,10 @@ export function startGame(game, mode, difficulty = "standard", now = Date.now) {
     const remaining = shuffle(game.pairs).slice(0, game.rounds);
     const durationMs = duration(format, difficulty);
     let score = 0;
+    let streak = 0;
+    let longest = 0;
+    let pausedAt = null;
+    let feedbackUntil = 0;
     let board;
     let feedback;
     let deadline;
@@ -25,6 +29,7 @@ export function startGame(game, mode, difficulty = "standard", now = Date.now) {
 
     function prepare() {
         feedback = null;
+        feedbackUntil = 0;
         board = remaining.length
             ? makeRound(game, format, remaining, difficulty).board
             : null;
@@ -38,6 +43,9 @@ export function startGame(game, mode, difficulty = "standard", now = Date.now) {
             board,
             feedback,
             score,
+            longest,
+            feedbackUntil,
+            paused: pausedAt !== null,
             total: game.rounds,
             completed: game.rounds - remaining.length,
             deadline,
@@ -50,7 +58,16 @@ export function startGame(game, mode, difficulty = "standard", now = Date.now) {
 
     function act(action, value) {
         if (action === "restart") return startGame(game, mode, difficulty, now);
-        if (feedback && action === "next") prepare();
+        if (pausedAt !== null) {
+            if (action === "resume") {
+                const elapsed = now() - pausedAt;
+                if (deadline) deadline += elapsed;
+                if (previewUntil) previewUntil += elapsed;
+                if (feedbackUntil) feedbackUntil += elapsed;
+                pausedAt = null;
+            }
+        } else if (action === "pause" && (feedback || board)) pausedAt = now();
+        else if (feedback && action === "next") prepare();
         else if (board && !feedback) {
             const expired = deadline > 0 && now() >= deadline;
             if (
@@ -80,6 +97,9 @@ export function startGame(game, mode, difficulty = "standard", now = Date.now) {
                     !expired &&
                     accepts(format.solution?.(board, answer) ?? answer, value);
                 if (correct) score++;
+                streak = correct ? streak + 1 : 0;
+                longest = Math.max(streak, longest);
+                feedbackUntil = now() + difficulties[difficulty].feedbackMs;
                 feedback = {
                     correct,
                     answer,

@@ -1,6 +1,6 @@
 # Spielen
 
-Filtere auf /games nach Thema oder Spielart.
+Filtere auf /games nach Thema oder Spielart. Kombiniere Filter für deine Gruppe. Öffne ein Spiel und wähle die Spielart. Lege vor dem Start die Rundenzahl fest. Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort oder starte mit null Punkten neu. Auf Leicht, Normal oder Schwer geht es nach 4, 2,5 oder 1,5 Sekunden automatisch weiter. Mit Weiter geht es schneller.
 
 ## Voraussetzungen
 

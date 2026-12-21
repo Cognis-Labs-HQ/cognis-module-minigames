@@ -38,11 +38,14 @@ const gates = {
 export function tutorial(page, mode) {
     const id = page === "/games" ? "browse" : mode ? "play" : "missing";
     const steps = {
-        browse: ["join", "filter", "list", "empty", ...roomSteps],
+        browse: ["join", "filter", "facets", "list", "empty", ...roomSteps],
         missing: ["back", "missing"],
         play: [
             "back",
+            "mechanics",
+            "count",
             "levels",
+            "pause",
             "formats",
             ...roundSteps,
             "result",
