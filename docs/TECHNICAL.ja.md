@@ -4,7 +4,9 @@
 
 ## インターフェース
 
-一覧は `/games`、プレイ画面は `/games/{module}/{game}/{mode}` です。認証が必要な API は答えを除くメタデータを返します。`?game=minigames/roman` を付けると個別の全データを取得できます。
+一覧は `/games`、プレイ画面は `/games/{module}/{game}/{mode}` です。認証が必要な API は答えを除くメタデータを返します。
+
+検証付きのゲームでは正解をサーバーに保持します。ルームと待機列は単一プロセスで動作します。報酬は台帳に、月間レートはデータベースに保存します。順位は初期設定では非公開です。日替わりの課題は UTC の午前0時に、週間課題は月曜日に更新されます。
 
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
@@ -15,6 +17,7 @@
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
 - `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/progression` → `minigames:progression`, `engagement:recordActivity`, `engagement:ledger`, `engagement:achievements`, `engagement:leaderboards`, `db:executor`
 
 ## 設定
 
@@ -96,7 +99,7 @@ export function bootstrapModule(ctx) {
 
 ## セキュリティ
 
-ログインした全員が利用できる練習教材だけを公開してください。ゲームのリンクから解答を取得できるため、練習用です。成績、XP、長期記録は保存しません。ルームのログにアカウント ID や解答を残しません。
+ゲームを完了して経験値を獲得します。必要な経験値はレベルごとに100ずつ増えます。 一人プレイ前に獲得済みのブーストを選ぶと、そのゲームの経験値だけが増えます。
 
 ## リファレンス
 

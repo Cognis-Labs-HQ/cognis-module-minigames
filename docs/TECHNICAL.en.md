@@ -4,7 +4,9 @@ Games discovers versioned public CTX packs at read time. Providers can start bef
 
 ## Interfaces
 
-The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. The authenticated API returns metadata without answers. Append `?game=minigames/roman` to fetch one full game.
+The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. The authenticated API returns metadata without answers.
+
+Verified sessions keep answers on the server. Rooms and queues run in one process. The ledger stores rewards and the database stores monthly ratings. Rankings are hidden until enabled. Daily goals reset at midnight UTC and weekly goals reset on Monday.
 
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
@@ -15,6 +17,7 @@ The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. T
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
 - `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/progression` → `minigames:progression`, `engagement:recordActivity`, `engagement:ledger`, `engagement:achievements`, `engagement:leaderboards`, `db:executor`
 
 ## Configuration
 
@@ -96,7 +99,7 @@ Games loads these six decks automatically from [workshop.json](https://github.co
 
 ## Security
 
-Publish only public practice material for signed-in users. A game link can fetch its deck, so this is casual practice. No grades, XP or long-term results are stored. Account IDs and answers stay out of room logs.
+Complete games to earn XP. Each level requires 100 more XP than the last. Select one earned booster before a solo game. It increases XP for that completion only.
 
 ## Reference
 

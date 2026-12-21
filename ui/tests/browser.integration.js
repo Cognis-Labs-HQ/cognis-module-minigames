@@ -354,6 +354,62 @@ test("Roman Numerals and Perfect Squares appear once with every mechanic indexed
     }
 });
 
+test("verified catalogue shows earned progress and handles matchmaking readiness and cancellation", async () => {
+    const calls = [];
+    const originalProgression = client.progression;
+    client.progression = async ({ command }) => {
+        calls.push(command.action);
+        if (command.action === "dashboard")
+            return {
+                level: 2,
+                earned: 15,
+                required: 200,
+                xp: 115,
+                best: { [game.key]: 100 },
+                games: [],
+                challenges: [],
+                achievements: [],
+                boosters: [],
+                ranked: {
+                    visible: false,
+                    boards: [
+                        {
+                            month: "2026-12",
+                            format: "duel",
+                            rows: [{ rank: 1, self: false, rating: 1016 }],
+                        },
+                    ],
+                },
+            };
+        if (command.action === "enqueue")
+            return {
+                format: command.format,
+                rating: 1000,
+                confirm: true,
+                remaining: 30,
+            };
+        return {};
+    };
+    game.verified = true;
+    window.location.pathname = "/games";
+    try {
+        await page.mount(root);
+        assert.match(
+            root.querySelector(".minigames-dashboard").textContent,
+            /1016 Elo/,
+        );
+        root.querySelector(".minigames-enqueue").click();
+        await tick();
+        assert.ok(root.querySelector(".minigames-ready"));
+        root.querySelector(".minigames-cancel").click();
+        await tick();
+        assert.deepEqual(calls, ["dashboard", "queue", "enqueue", "cancel"]);
+    } finally {
+        page.unmount(root);
+        delete game.verified;
+        client.progression = originalProgression;
+    }
+});
 test("search and direct browse launch the same CTX games, even after remount", async () => {
     window.location.pathname = "/games";
     const initialDestructions = destroyed;

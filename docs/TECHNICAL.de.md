@@ -4,7 +4,9 @@ Spiele erkennt versionierte öffentliche CTX-Pakete bei jedem Abruf. Die Startre
 
 ## Schnittstellen
 
-Der Katalog liegt unter `/games`. Spiellinks folgen `/games/{module}/{game}/{mode}`. Die geschützte API liefert Metadaten ohne Antworten. Mit `?game=minigames/roman` erhältst du das vollständige Spiel.
+Der Katalog liegt unter `/games`. Spiellinks folgen `/games/{module}/{game}/{mode}`. Die geschützte API liefert Metadaten ohne Antworten.
+
+Bei gewerteten Spielen bleiben Antworten auf dem Server. Räume und Warteschlangen laufen in einem Prozess. Das Journal speichert Belohnungen, die Datenbank monatliche Wertungen. Platzierungen sind zunächst verborgen. Tagesziele wechseln um Mitternacht UTC, Wochenziele am Montag.
 
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
@@ -15,6 +17,7 @@ Der Katalog liegt unter `/games`. Spiellinks folgen `/games/{module}/{game}/{mod
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
 - `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/progression` → `minigames:progression`, `engagement:recordActivity`, `engagement:ledger`, `engagement:achievements`, `engagement:leaderboards`, `db:executor`
 
 ## Konfiguration
 
@@ -96,7 +99,7 @@ Spiele lädt diese sechs Kartensätze automatisch aus [workshop.json](https://gi
 
 ## Sicherheit
 
-Veröffentliche nur allgemein zugängliches Übungsmaterial für angemeldete Benutzer. Über Spiellinks lassen sich Antworten abrufen. Es werden keine Noten, XP oder dauerhaften Ergebnisse gespeichert. Kontokennungen und Antworten erscheinen nicht in Raumprotokollen.
+Schließe Spiele ab, um EP zu sammeln. Jede Stufe kostet 100 EP mehr als die letzte. Wähle vor dem Solospiel einen Bonus. Er erhöht nur die EP dieses Abschlusses.
 
 ## Referenz
 

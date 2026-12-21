@@ -10,6 +10,8 @@ Masuk setelah administrator mengaktifkan Permainan.
 
 Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup.
 
+Selesaikan permainan untuk mendapatkan XP. Setiap level membutuhkan 100 XP lebih banyak. Pilih Duel 1 lawan 1 atau Wilayah 4 lawan 4. Konfirmasi dalam 30 detik. Kamu bisa memilih untuk menampilkan peringkat bulanan. Keluar dari pertandingan mengurangi nilai. Periksa hasil terbaru, target harian dan mingguan, lencana serta peringkat bulanan. Kamu bisa menyembunyikan peringkat di sini. Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu.
+
 Pada Angka Romawi, pilih jawaban 4 untuk IV. Dalam mode pasangan, pilih angka Romawi lalu nilainya. Pada Bilangan Kuadrat, ketik 49 untuk 7² dan periksa jawaban.
 
 Mudah, Sedang, dan Mahir menyediakan hingga 3, 4, dan 6 pilihan. Ruang dan sasaran jatuh memakai waktu 30, 18, atau 10 detik. Tingkat Mahir selalu berbatas waktu. Pratinjau ingatan berlangsung 6, 4, atau 2 detik. Mode pasangan dan ingatan hanya untuk satu pemain.

@@ -1,0 +1,342 @@
+import assert from "node:assert/strict";
+import test from "node:test";
+import { createSessions } from "../progression/sessions.js";
+import { createRewards, progress } from "../progression/rewards.js";
+import { createQueues, balance } from "../progression/queues.js";
+import { ratingStore, season, elo } from "../progression/ratings.js";
+import { settleMatch } from "../progression/matches.js";
+import { createRooms } from "../rooms/index.js";
+import { validatePack } from "../catalog/validate.js";
+import builtins from "../../data/games/builtin.json" with { type: "json" };
+
+const pack = validatePack({ id: "minigames", games: builtins.games });
+const catalog = {
+    read: (key) => pack.games.find((game) => "minigames/" + game.id === key),
+};
+const start = {
+    action: "launch",
+    key: "minigames/roman",
+    mode: "choice",
+    difficulty: "expert",
+    rounds: 2,
+};
+const answers = new Map(catalog.read(start.key).pairs);
+
+test("solo sessions reject a foreign seat and ignore replayed answers and client scores", async () => {
+    let submissions = 0;
+    const receipts = new Map();
+    const definitions = [];
+    const rewards = createRewards({
+        getCapability: (key) =>
+            ({
+                "engagement:achievements": {
+                    register: (definition) => definitions.push(definition),
+                },
+                "engagement:ledger": {
+                    history: async () => [...receipts.values()],
+                    redeemBooster: () => assert.fail("unearned booster"),
+                },
+                "engagement:recordActivity": async (activity) => {
+                    submissions++;
+                    assert.equal(activity.events.length, 2);
+                    assert.ok(activity.events.every((entry) => entry.correct));
+                    assert.equal(activity.difficulty, 1.5);
+                    assert.equal(activity.scopes.reward, "");
+                    if (!receipts.has(activity.activityId))
+                        receipts.set(activity.activityId, {
+                            activity,
+                            score: { xp: 125, appliedModifiers: [] },
+                            awards: definitions.filter((entry) =>
+                                entry.evaluate(activity),
+                            ),
+                        });
+                    return receipts.get(activity.activityId);
+                },
+            })[key],
+    });
+    const sessions = createSessions(catalog, rewards);
+    const play = (command) => sessions.play("alice", command);
+    let turn = await play({ ...start, booster: "forged" });
+    await assert.rejects(
+        sessions.play("bob", { action: "next", session: turn.session }),
+        /unavailable/,
+    );
+    for (let i = 0; i < 2; i++) {
+        const command = {
+            session: turn.session,
+            action: "answer",
+            value: answers.get(turn.state.board.prompt),
+            score: 9000,
+        };
+        turn = await play(command);
+        assert.equal((await play(command)).state.score, i + 1);
+        const next = { action: "next", session: turn.session };
+        [turn] = await Promise.all([play(next), play(next)]);
+    }
+    assert.equal(receipts.size, 1);
+    assert.equal(submissions, 1);
+    assert.equal(turn.state.rewards.level, 2);
+    assert.deepEqual(
+        turn.state.rewards.awards.map((entry) => entry.id),
+        ["first", "perfect", "hard"],
+    );
+    sessions.dispose();
+    await assert.rejects(
+        play({ session: turn.session, action: "next" }),
+        /unavailable/,
+    );
+});
+
+test("UTC daily and Monday objectives reset, consumed milestone rewards stay spent", () => {
+    const before = Date.parse("2026-12-20T23:59:59Z");
+    const history = Array.from({ length: 5 }, () => ({
+        activity: {
+            completedAt: new Date(before).toISOString(),
+            events: [{ correct: true }],
+            scopes: {
+                key: "roman",
+                level: "expert",
+                streak: "5",
+                style: "race",
+            },
+        },
+        score: { xp: 60, appliedModifiers: [] },
+        awards: [],
+    }));
+    const sunday = progress(history, before);
+    assert.equal(sunday.level, 3);
+    assert.equal(sunday.required, 300);
+    assert.equal(sunday.challenges.filter((entry) => entry.weekly).length, 5);
+    assert.equal(sunday.challenges.filter((entry) => !entry.weekly).length, 3);
+    assert.ok(sunday.boosters.some((entry) => entry.id === "milestone-5"));
+    history[4].score.appliedModifiers = [
+        { id: "module:minigames:milestone-5" },
+    ];
+    const monday = progress(history, before + 1000);
+    assert.ok(
+        monday.challenges.every(
+            (entry) =>
+                !entry.count &&
+                !sunday.challenges.some((previous) => previous.id === entry.id),
+        ),
+    );
+    assert.equal(monday.boosters.length, 0);
+});
+
+function rankedFixture() {
+    let now = Date.parse("2026-12-21T12:00:00Z");
+    const clock = () => now;
+    const records = new Map();
+    const database = {
+        async ensureTable(definition) {
+            assert.equal(definition.name, "minigames_ranked_results");
+        },
+        transaction: (callback) => callback(database),
+        async executeCommand(command) {
+            if (command.option === "INSERT") {
+                const row = command.values;
+                const key = [row.account_id, row.competition, row.season].join(
+                    "/",
+                );
+                records.set(key, {
+                    ...row,
+                    ...records.get(key),
+                    ...command.conflict.update,
+                });
+                return { rowCount: 1 };
+            }
+            return {
+                rows: [...records.values()].filter((row) =>
+                    command.where.every(
+                        ({ column, value }) => row[column] === value,
+                    ),
+                ),
+            };
+        },
+    };
+    const store = ratingStore({
+        getCapability: (key) =>
+            key === "db:executor"
+                ? database
+                : key === "engagement:leaderboards"
+                  ? () => assert.fail("no public query")
+                  : undefined,
+    });
+    const rooms = createRooms(
+        catalog,
+        clock,
+        undefined,
+        (room) => settleMatch(room, null, queues),
+        assert.fail,
+    );
+    const queues = createQueues(store, rooms, clock);
+    const command = (actor, action, format = "duel") =>
+        queues.command(actor, { action, format });
+    return {
+        command,
+        rooms,
+        records,
+        store,
+        elapse: (amount) => {
+            now += amount;
+        },
+    };
+}
+
+test("concurrent queues are independent, readiness creates hostless matches, abandonment settles once", async () => {
+    const { command, rooms, records, store } = rankedFixture();
+    await command("later", "enqueue");
+    assert.deepEqual(await command("later", "cancel"), {});
+    const players = Array.from({ length: 10 }, (_, index) => "account" + index);
+    await Promise.all(
+        players.map((actor, index) =>
+            command(actor, "enqueue", index < 2 ? "duel" : "territory"),
+        ),
+    );
+    for (const actor of players)
+        assert.ok((await command(actor, "queue")).confirm);
+    await Promise.all(players.map((actor) => command(actor, "ready")));
+    const { code } = await command(players[0], "queue");
+    assert.notEqual(code, (await command(players[2], "queue")).code);
+    const play = (index, action) =>
+        rooms.run("account:" + players[index], { action, code });
+    assert.equal(play(0, "poll").host, false);
+    assert.throws(() => play(0, "kick"), /invalid/);
+    play(0, "leave");
+    assert.equal(play(1, "poll").phase, "finished");
+    await Promise.all([
+        rooms.completion("account:" + players[1], code),
+        rooms.completion("account:" + players[1], code),
+    ]);
+    assert.equal(records.size, 2);
+    assert.equal(await store.rating(players[0], "duel", "2026-12"), 984);
+    assert.equal(await store.rating(players[1], "duel", "2026-12"), 1016);
+    assert.equal(await store.rating(players[1], "territory", "2026-12"), 1000);
+    assert.equal(await store.rating(players[1], "duel", "2027-01"), 1000);
+    assert.equal(season(Date.parse("2027-01-01T00:00:00Z")), "2027-01");
+    assert.equal(elo(1000, 1000, 0.5), 1000);
+    const teams = balance(
+        [900, 1000, 950, 1050, 1100, 1200, 1150, 1250].map((rating) => ({
+            rating,
+        })),
+    );
+    assert.equal(teams.filter((entry) => entry.team === 1).length, 4);
+    assert.equal(
+        teams.reduce(
+            (sum, entry) =>
+                sum + (entry.team === 1 ? entry.rating : -entry.rating),
+            0,
+        ),
+        0,
+    );
+});
+
+test("rankings require explicit account consent across formats and seasons", async () => {
+    const { store } = rankedFixture();
+    await store.visibility("alice", true);
+    assert.equal((await store.standings("alice")).visible, true);
+    await store.visibility("alice", false);
+    for (const [format, month] of [
+        ["duel", "2026-12"],
+        ["territory", "2027-01"],
+    ]) {
+        await store.settle({
+            format,
+            month,
+            id: format,
+            completedAt: month + "-01T00:00:00Z",
+            winner: 1,
+            players: [
+                { actor: "alice", rating: 1000, team: 1 },
+                { actor: "bob", rating: 1000, team: 2 },
+            ],
+        });
+    }
+    assert.deepEqual(await store.standings("bob"), {
+        visible: false,
+        boards: [],
+    });
+    assert.equal(await store.rating("alice", "territory", "2027-01"), 1016);
+});
+test("missing readiness releases the whole group after thirty seconds", async () => {
+    const { command, elapse } = rankedFixture();
+    await command("alice", "enqueue");
+    await command("bob", "enqueue");
+    elapse(30000);
+    assert.deepEqual(await command("alice", "queue"), {});
+    assert.deepEqual(await command("bob", "queue"), {});
+});
+
+import english from "../../data/games/english.json" with { type: "json" };
+import japanese from "../../data/games/japanese.json" with { type: "json" };
+import { modes } from "../../ui/games/modes.js";
+import { formats } from "../rooms/formats.js";
+
+for (const [id, source] of Object.entries({ english, japanese })) {
+    for (const game of validatePack({ id, games: source.games }).games) {
+        for (const mode of game.modes) {
+            test(
+                id +
+                    " " +
+                    game.id +
+                    " supports " +
+                    mode +
+                    " in every eligible format",
+                async () => {
+                    const key = id + "/" + game.id;
+                    const library = { read: () => game };
+                    const sessions = createSessions(library, null);
+                    const solo = await sessions.play("host", {
+                        ...start,
+                        key,
+                        mode,
+                    });
+                    assert.ok(solo.state.board);
+                    if (modes[mode].soloOnly) return;
+                    for (const [style, rules] of Object.entries(formats)) {
+                        const rooms = createRooms(library);
+                        const { code, invitation } = rooms.run("host", {
+                            action: "create",
+                            style,
+                            mode,
+                            key,
+                            difficulty: "standard",
+                        });
+                        const players = ["host"];
+                        for (let index = 1; index < rules.capacity; index++) {
+                            const actor = "guest" + index;
+                            rooms.run(
+                                actor,
+                                { action: "join", code },
+                                { invitation },
+                            );
+                            players.push(actor);
+                        }
+                        const { board } = rooms.run("host", {
+                            action: "start",
+                            code,
+                        });
+                        const solution = new Map(game.pairs).get(board.prompt);
+                        const value =
+                            modes[mode].solution?.(board, solution) ?? solution;
+                        const results = await Promise.all(
+                            players.map(async (actor) =>
+                                rooms.run(actor, {
+                                    action: "answer",
+                                    code,
+                                    value,
+                                    round: 1,
+                                }),
+                            ),
+                        );
+                        const last = results.at(-1);
+                        assert.equal(last.phase, "reveal");
+                        assert.equal(last.feedback.correct, true);
+                        assert.equal(last.ranking.length, rules.capacity);
+                        rooms.dispose();
+                    }
+                },
+            );
+        }
+    }
+}
