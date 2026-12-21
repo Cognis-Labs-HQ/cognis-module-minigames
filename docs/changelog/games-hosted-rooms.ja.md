@@ -15,3 +15,5 @@
 2～24人。ロビーで役割を選び、回答前に行動を選びます。正解すると実行し、役割の能力が使えるときは効果が3倍になります。砦を守り、5波ごとに協力してボスと戦いましょう。
 
 ## コミット
+
+- [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
