@@ -67,11 +67,20 @@ export function registerSharing(ctx, rooms) {
               }
             : { resolved: false, reason: "resource_unavailable" };
     });
-    hook("resolve-share-token", "check-access", ({ stageResults }) =>
+    hook("resolve-share-token", "check-access", ({ input, stageResults }) =>
         stageResults["resolve-resource"]?.some(
             (entry) => entry?.resolved && entry.resourceType === resourceType,
         )
-            ? { allowed: true, directAccess: false }
+            ? {
+                  allowed: true,
+                  directAccess:
+                      typeof ctx.getCapability("share:liveAccount") ===
+                          "function" &&
+                      input?.requesterClaims?.purpose === "session" &&
+                      !input.requesterClaims.setupPending &&
+                      typeof input.requesterClaims.sub === "string" &&
+                      Boolean(input.requesterClaims.sub.trim()),
+              }
             : null,
     );
     hook("construct-share-page", "resolve-resource-renderer", ({ input }) =>
@@ -124,7 +133,17 @@ export function registerSharing(ctx, rooms) {
             ...target,
             accountId,
         });
-        if (!access?.authorized) throw new RoomError("unavailable");
+        if (!access?.authorized) {
+            const liveAccess =
+                typeof command.shareId === "string"
+                    ? await ctx.getCapability("share:liveAccount")?.(request, {
+                          ...target,
+                          shareId: command.shareId,
+                      })
+                    : null;
+            if (!liveAccess?.authorized || liveAccess.accountId !== accountId)
+                throw new RoomError("unavailable");
+        }
         return { ...identity, grant: { invitation: command.invitation } };
     };
 }

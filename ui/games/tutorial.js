@@ -8,6 +8,7 @@ const roomSteps = [
     "kick",
     "start",
     "boost",
+    "finished",
     "ranking",
     "leave",
 ];
@@ -79,6 +80,7 @@ export function tutorial(page, mode) {
         controls: ".minigames-turn",
         feedback: ".minigames-session .minigames-feedback",
         complete: ".minigames-session",
+        finished: ".minigames-room ~ .minigames-finished",
     };
     return {
         id,

@@ -10,6 +10,10 @@ Bei gewerteten Spielen bleiben Antworten auf dem Server. Räume und Warteschlang
 
 Gewertete Spiele nutzen je UTC-Tag die moduleigenen Zahlenaufgaben mit zehn vorgesehenen Multiple-Choice-Runden und bei Bedarf einer Entscheidungsrunde im Gebietsspiel. Bei fehlgeschlagener Raumerstellung bleibt die letzte Bestätigung wiederholbar. Nach einer unklaren Antwort prüft der Browser den Warteschlangenstatus, ohne eine Änderung zu wiederholen.
 
+Reine Teilnehmerlisten-Aktualisierungen erhalten die Antwortfelder in derselben Runde. Ranglistenspiele zeigen das Ergebnis für den aktuellen Spieler oder dessen Team. Bei vorübergehenden Server- oder Verbindungsfehlern wird die gemeinsame Verbindungsprüfung aufgerufen und der Platz innerhalb der Frist alle drei Sekunden abgefragt; Änderungen werden nicht wiederholt. Auf einem kompatiblen Host wird das laufende Spiel bei Verbindungsabbruch ausgeblendet, ohne Spielinhalte offline freizugeben oder Änderungen zu wiederholen.
+
+Der Zugang über Live-Links prüft mit `share:liveAccount` das verifizierte Konto und die kürzlich aufgelöste Freigabe-ID, wenn keine ausdrückliche Benutzerfreigabe gilt. Bestehende Plätze prüfen das Konto bei jeder Aktion; widerrufene oder abgelaufene Links erlauben keinen neuen Beitritt.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
@@ -18,7 +22,7 @@ Gewertete Spiele nutzen je UTC-Tag die moduleigenen Zahlenaufgaben mit zehn vorg
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:liveAccount`, `share:resolveUserAccess`
 - `POST /api/v1/modules/minigames/progression` → `minigames:progression`, `engagement:recordActivity`, `engagement:ledger`, `engagement:achievements`, `engagement:leaderboards`, `db:executor`
 
 ## Konfiguration

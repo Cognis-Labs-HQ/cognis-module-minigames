@@ -10,6 +10,10 @@
 
 ランク戦では UTC の日付ごとにモジュール内の数字の問題が切り替わり、両形式とも選択式10問を予定し、陣取りでは必要に応じて決着問題を追加します。ルーム割り当てに失敗しても最後の確認を再試行できます。応答が不明な場合、ブラウザーは変更を再送せず待機列の状態を再確認します。
 
+同じラウンドで参加者一覧だけが更新された場合、回答中の操作要素を保持します。ランク戦では現在の参加者またはそのチームの結果を示します。 一時的なサーバーや接続の障害時には共有の接続確認を行い、席の有効期限内に3秒間隔で状態を再取得します。変更は再送しません。 対応するホストでは接続切れの間、進行中の画面を一時停止し、オフラインでゲーム内容を公開したり操作を再送したりしません。
+
+明示的なユーザー共有がない場合、リンク参加時は `share:liveAccount` で確認済みのアカウントと直前に解決した共有 ID を検証します。参加済みの席では操作ごとにアカウント認証を確認し、リンクの無効化や期限切れ後は新規参加を許可しません。
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
@@ -18,7 +22,7 @@
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:liveAccount`, `share:resolveUserAccess`
 - `POST /api/v1/modules/minigames/progression` → `minigames:progression`, `engagement:recordActivity`, `engagement:ledger`, `engagement:achievements`, `engagement:leaderboards`, `db:executor`
 
 ## 設定

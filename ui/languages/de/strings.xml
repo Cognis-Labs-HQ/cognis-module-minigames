@@ -108,6 +108,7 @@
     <string name="module.minigames.guide.levels">Wähle ein Tempo. Auf Schwer läuft immer die Uhr.</string>
     <string name="module.minigames.guide.launch">Wähle „Allein spielen“, um hier zu üben. Falls Raumoptionen erscheinen, kannst du auch eine Gruppe einladen.</string>
     <string name="module.minigames.guide.room">Mit dem Raumcode kannst du innerhalb von 60 Sekunden auf deinen Platz zurückkehren.</string>
+    <string name="module.minigames.guide.finished">Prüfe, ob das gemeinsame Ziel erreicht wurde oder wer gewonnen hat. Ranglistenspiele zeigen dein eigenes Ergebnis oder das deines Teams. Angemeldete Spieler sehen darunter die verdienten EP.</string>
     <string name="module.minigames.guide.ranking">Im Wettkampf zählen schnelle richtige Antworten. Teams teilen ein Ziel und können nach der Antwort einmal pro Runde Zeit schenken.</string>
     <string name="module.minigames.guide.leave">Wenn der Gastgeber nicht innerhalb von 60 Sekunden zurückkehrt, schließt der Raum.</string>
     <string name="module.minigames.guide.start">Starte, wenn alle da sind. Nach dem Start gibt es keine neuen Plätze.</string>
@@ -180,6 +181,10 @@
     <string name="module.minigames.draw">Unentschieden</string>
     <string name="module.minigames.rank.duel">Ranglistenduell</string>
     <string name="module.minigames.rank.territory">Gebiet mit Rangliste</string>
+    <string name="module.minigames.rank.win">Du hast gewonnen!</string>
+    <string name="module.minigames.rank.loss">Du hast verloren</string>
+    <string name="module.minigames.rank.team.win">Dein Team hat gewonnen!</string>
+    <string name="module.minigames.rank.team.loss">Dein Team hat verloren</string>
     <string name="module.minigames.optin">Platzierungen anzeigen</string>
     <string name="module.minigames.optout">Platzierungen ausblenden</string>
     <string name="module.minigames.you">Du</string>

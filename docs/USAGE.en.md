@@ -10,9 +10,13 @@ Sign in after an administrator enables Games.
 
 ## Examples
 
+While another player reconnects, your unfinished answer remains in place. Ranked results identify your own or your team's win, loss or draw. A brief connection loss triggers read-only recovery checks; your seat is retained within the server's reconnect window.
+
 Ranked matches use a shared daily rotation of Roman numerals, perfect squares, powers of two, binary numbers and metric length conversions. If the connection drops, Games shows Reconnecting and checks your current queue again automatically. If room creation fails, choose Ready again before the confirmation deadline.
 
 The host invites accounts or guests through Share and starts once enough players join.
+
+On a host with live account admission, signed-in participants retain their own account even when joining a public Share link, and eligible casual play earns XP without changing ranked standings. Guests can play but earn no account rewards.
 
 Complete games to earn XP. Each level requires 100 more XP than the last. Join Duel for 1v1 or Territory for 4v4. Confirm within 30 seconds. Choose whether to show your monthly rankings. Leaving a match costs rating. Review your recent scores, daily and weekly goals, badges and monthly standings. Hide your rankings here. Select one earned booster before a solo game. It increases XP for that completion only.
 

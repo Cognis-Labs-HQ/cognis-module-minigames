@@ -108,6 +108,7 @@
     <string name="module.minigames.guide.levels">Pilih tempo. Tingkat mahir selalu dibatasi waktu.</string>
     <string name="module.minigames.guide.launch">Pilih Main sendiri untuk berlatih di sini. Jika tersedia, kamu juga bisa membuka ruang untuk bermain bersama.</string>
     <string name="module.minigames.guide.room">Gunakan kode ruang untuk kembali ke kursi yang sudah ditempati dalam 60 detik.</string>
+    <string name="module.minigames.guide.finished">Lihat apakah target bersama tercapai atau siapa yang menang. Pertandingan peringkat menunjukkan hasilmu atau timmu. Pemain yang masuk dapat melihat XP yang diperoleh di bawah hasil.</string>
     <string name="module.minigames.guide.ranking">Kompetisi memberi bonus untuk jawaban benar yang cepat. Tim berbagi target dan bisa menambah waktu sekali tiap ronde setelah menjawab.</string>
     <string name="module.minigames.guide.leave">Ruang ditutup jika tuan rumah tidak kembali dalam 60 detik.</string>
     <string name="module.minigames.guide.start">Mulai saat semua pemain terdaftar. Kursi baru ditutup saat ronde pertama.</string>
@@ -180,6 +181,10 @@
     <string name="module.minigames.draw">Seri</string>
     <string name="module.minigames.rank.duel">Duel peringkat</string>
     <string name="module.minigames.rank.territory">Wilayah peringkat</string>
+    <string name="module.minigames.rank.win">Kamu menang!</string>
+    <string name="module.minigames.rank.loss">Kamu kalah</string>
+    <string name="module.minigames.rank.team.win">Timmu menang!</string>
+    <string name="module.minigames.rank.team.loss">Timmu kalah</string>
     <string name="module.minigames.optin">Tampilkan peringkat saya</string>
     <string name="module.minigames.optout">Sembunyikan peringkat saya</string>
     <string name="module.minigames.you">Kamu</string>

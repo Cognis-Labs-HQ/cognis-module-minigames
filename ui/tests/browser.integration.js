@@ -558,6 +558,57 @@ test("mechanic and player filters open a compatible mechanic directly", async ()
     }
 });
 
+test("the active shared room registers only its own live view for suspension", async (context) => {
+    context.mock.timers.enable({ apis: ["setTimeout"] });
+    const originalRoom = client.room;
+    let lease;
+    const actions = [];
+    registry.set("offline:registerLiveView", (target, options) => {
+        assert.equal(target, root);
+        assert.equal(options.active(), false);
+        assert.equal(options.view(), root.querySelector(".minigames-panel"));
+        lease = options;
+    });
+    client.room = async ({ command }) => {
+        actions.push(command.action);
+        return {
+            phase: "lobby",
+            mode: "choice",
+            code: "AABBCCDD",
+            difficulty: "standard",
+            style: "team",
+            title: { en: "Test" },
+            seat: 2,
+            round: 0,
+            total: 3,
+            host: false,
+            capacity: 8,
+            minimum: 2,
+            ranking: [{ seat: 2, points: 0, hits: 0 }],
+        };
+    };
+    window.location.pathname = "/share/synthetic";
+    try {
+        await page.mount(root, {
+            shareContext: {
+                resourceType: "minigamesRoom",
+                payload: { code: "AABBCCDD", invitation: "synthetic" },
+            },
+        });
+        assert.ok(lease);
+        assert.equal(lease.active(), true);
+        assert.equal(lease.view(), root.querySelector(".minigames-panel"));
+        assert.deepEqual(actions, ["join"]);
+    } finally {
+        page.unmount(root);
+        registry.delete("offline:registerLiveView");
+        client.room = originalRoom;
+    }
+    assert.equal(lease.signal.aborted, true);
+    context.mock.timers.tick(3000);
+    assert.deepEqual(actions, ["join"]);
+});
+
 test("search and direct browse launch the same CTX games, even after remount", async () => {
     window.location.pathname = "/games";
     const initialDestructions = destroyed;

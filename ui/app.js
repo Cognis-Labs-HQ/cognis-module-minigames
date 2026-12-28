@@ -10,7 +10,7 @@ import {
     queueControls,
     renderRewards,
 } from "./reuse/progression.js";
-import { renderRoom, roomConnection } from "./reuse/room.js";
+import { renderRoom, renderRoomRoster, roomConnection } from "./reuse/room.js";
 import { pauseDialog } from "./reuse/pause.js";
 import { createClock } from "./reuse/clock.js";
 import { fire, aimWithKeys } from "./games/orbit.js";
@@ -86,6 +86,18 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         signal,
         render,
         report,
+        async recover() {
+            if (signal.aborted || globalThis.navigator?.onLine === false)
+                return;
+            const { isOffline, recheckConnectivity } =
+                await importReuseModule("offline-state.js");
+            if (!signal.aborted && isOffline()) await recheckConnectivity();
+        },
+        renderRoster() {
+            const panel = root.querySelector(".minigames-panel");
+            if (!signal.aborted && panel)
+                renderRoomRoster(panel, connection.current(), translate);
+        },
         onBoost(remaining) {
             const panel = root.querySelector(".minigames-panel");
             const counter = panel?.querySelector(".minigames-timer");
@@ -493,6 +505,16 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         }
         if (signal.aborted) return;
         await composer.init();
+        if (!signal.aborted)
+            uiCtx.capabilities.get("offline:registerLiveView")?.(root, {
+                signal,
+                active: () =>
+                    Boolean(
+                        connection.current() &&
+                        connection.current().phase !== "finished",
+                    ),
+                view: () => root.querySelector(".minigames-panel"),
+            });
         if (games && stats?.ranked) await queueAction("queue").catch(report);
         if (signal.aborted) return;
         if (shared) {
@@ -501,6 +523,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                     action: "join",
                     code: shareContext.payload.code,
                     invitation: shareContext.payload.invitation,
+                    shareId: shareContext.shareId,
                 });
             } catch (error) {
                 report(error);

@@ -14,6 +14,14 @@ Pilih Duel 1 lawan 1 atau Wilayah 4 lawan 4. Konfirmasi dalam 30 detik. Kamu bis
 
 Kedua format memakai rotasi harian lima kelompok soal angka. Jika pembuatan ruang gagal, konfirmasi terakhir tetap bisa diulang. Jika respons hilang, status diperiksa tanpa mengulang perubahan.
 
+## Pertahankan jawaban dan perjelas hasil
+
+Penyambungan ulang pemain memperbarui daftar tanpa menghapus draf jawaban. Pertandingan peringkat menampilkan hasil pemain atau timnya. Gangguan koneksi sementara memicu pemeriksaan konektivitas dan pembacaan status kursi tanpa mengulang perubahan.
+
+## Pertahankan akun peserta yang masuk
+
+Pemilik akun tetap menggunakan akunnya saat bergabung lewat tautan langsung dan dapat memperoleh XP santai; tamu tidak menerima hadiah akun.
+
 ## Komit
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

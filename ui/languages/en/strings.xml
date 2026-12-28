@@ -108,6 +108,7 @@
     <string name="module.minigames.guide.levels">Choose a pace. Hard puts every round on the clock.</string>
     <string name="module.minigames.guide.launch">Choose Play solo to practise here. If room options appear, you can host a group instead.</string>
     <string name="module.minigames.guide.room">Use your room code only to return to an existing seat within 60 seconds.</string>
+    <string name="module.minigames.guide.finished">Check whether the shared goal was reached or who won. Ranked matches show your own or your team's outcome. Signed-in players can review earned XP below the results.</string>
     <string name="module.minigames.guide.ranking">Competitions reward fast correct answers. Teams share a hit target and can extend the clock once per round after submitting.</string>
     <string name="module.minigames.guide.leave">If the host leaves, the room closes after 60 seconds without a reconnect.</string>
     <string name="module.minigames.guide.start">Start when all players are listed. New seats close on the first round.</string>
@@ -180,6 +181,10 @@
     <string name="module.minigames.draw">Draw</string>
     <string name="module.minigames.rank.duel">Ranked Duel</string>
     <string name="module.minigames.rank.territory">Ranked Territory</string>
+    <string name="module.minigames.rank.win">You won!</string>
+    <string name="module.minigames.rank.loss">You lost</string>
+    <string name="module.minigames.rank.team.win">Your team won!</string>
+    <string name="module.minigames.rank.team.loss">Your team lost</string>
     <string name="module.minigames.optin">Show my rankings</string>
     <string name="module.minigames.optout">Hide my rankings</string>
     <string name="module.minigames.you">You</string>

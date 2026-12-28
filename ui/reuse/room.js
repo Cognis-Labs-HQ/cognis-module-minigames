@@ -36,11 +36,10 @@ export function renderRoom(panel, room, translate, locale) {
     else if (phase === "finished") {
         const outcome = room.ranked
             ? room.winner
-                ? translate("winner") +
-                  " " +
-                  translate("squad") +
-                  " " +
-                  room.winner
+                ? translate(
+                      (room.ranked === "duel" ? "rank." : "rank.team.") +
+                          (room.winner === room.team ? "win" : "loss"),
+                  )
                 : translate("draw")
             : room.map
               ? translate("winner") +
@@ -58,7 +57,9 @@ export function renderRoom(panel, room, translate, locale) {
                         .filter((entry) => entry.points === ranking[0].points)
                         .map((entry) => entry.seat)
                         .join(", ");
-        panel.append(element("h2", "finished", outcome));
+        const result = element("h2", "finished", outcome);
+        result.setAttribute("aria-live", "polite");
+        panel.append(result);
     } else {
         const status = element("div", "status", round + " / " + total);
         status.append(timer(room.deadline, translate));
@@ -89,14 +90,24 @@ export function renderRoom(panel, room, translate, locale) {
     }
     if (room.boosted && phase === "playing")
         panel.append(element("p", "boosted", translate("boosted")));
-    if (style === "team" && phase !== "lobby")
-        panel.append(
-            element(
-                "strong",
-                "goal",
-                translate("goal") + " " + room.teamHits + " / " + room.goal,
-            ),
-        );
+    renderRoomRoster(panel, room, translate);
+    const leave = button("leave", translate(room.host ? "end" : "leave"));
+    leave.classList.replace(
+        "btn-confirm",
+        room.host ? "btn-cancel" : "btn-neutral",
+    );
+    panel.append(leave);
+}
+
+export function renderRoomRoster(panel, room, translate) {
+    const { phase, style, ranking, seat } = room;
+    if (style === "team" && phase !== "lobby") {
+        const goalText =
+            translate("goal") + " " + room.teamHits + " / " + room.goal;
+        const goal = panel.querySelector(".minigames-goal");
+        if (goal) goal.textContent = goalText;
+        else panel.append(element("strong", "goal", goalText));
+    }
     const list = element("ol", "ranking");
     for (const entry of ranking) {
         const score = style === "team" ? entry.hits : entry.points;
@@ -128,12 +139,18 @@ export function renderRoom(panel, room, translate, locale) {
         }
         list.append(row);
     }
-    const leave = button("leave", translate(room.host ? "end" : "leave"));
-    leave.classList.replace(
-        "btn-confirm",
-        room.host ? "btn-cancel" : "btn-neutral",
-    );
-    panel.append(list, leave);
+    const previous = panel.querySelector(".minigames-ranking");
+    const focused = panel.ownerDocument.activeElement;
+    const focusedSeat =
+        previous?.contains(focused) && focused?.dataset.action === "kick"
+            ? focused.value
+            : null;
+    if (previous) previous.replaceWith(list);
+    else panel.append(list);
+    if (focusedSeat)
+        [...list.querySelectorAll(".minigames-kick")]
+            .find((control) => control.value === focusedSeat)
+            ?.focus();
 }
 
 // Polls are superseded by player actions. Preserve active inputs across unchanged snapshots.
@@ -141,6 +158,8 @@ export function roomConnection({
     client,
     signal,
     render,
+    renderRoster,
+    recover,
     report,
     onBoost,
     shared,
@@ -153,22 +172,36 @@ export function roomConnection({
         once: true,
     });
 
-    function schedule() {
+    function schedule(delay = 900) {
         clearTimeout(handle);
         if (signal.aborted || !room || room.phase === "finished") return;
-        handle = setTimeout(() => void poll(), 900);
+        handle = setTimeout(() => void poll(), delay);
     }
 
     async function poll() {
+        const request = revision + 1;
         try {
             await send({ action: "poll" });
         } catch (error) {
-            if (signal.aborted) return;
-            if (error.roomCode || Date.now() - connectedAt >= 60000) {
+            if (signal.aborted || request !== revision) return;
+            clearTimeout(handle);
+            if (
+                (error.roomCode && error.roomCode !== "error") ||
+                Date.now() - connectedAt >= 60000
+            ) {
                 room = null;
-                clearTimeout(handle);
                 render();
                 report(error);
+                return;
+            }
+            report(error, false);
+            try {
+                await recover();
+            } catch (recoveryError) {
+                if (!signal.aborted && request === revision)
+                    report(recoveryError, false);
+            } finally {
+                if (!signal.aborted && request === revision) schedule(3000);
             }
         }
     }
@@ -190,7 +223,9 @@ export function roomConnection({
                 room.invitation !== snapshot.invitation ||
                 room.phase !== snapshot.phase ||
                 room.round !== snapshot.round ||
-                room.submitted !== snapshot.submitted ||
+                room.submitted !== snapshot.submitted;
+            const rosterChanged =
+                !changed &&
                 JSON.stringify(room.ranking) !==
                     JSON.stringify(snapshot.ranking);
             if (!changed && snapshot.boosted && !room.boosted) {
@@ -202,7 +237,13 @@ export function roomConnection({
                 ...snapshot,
                 deadline: Date.now() + snapshot.remainingMs,
             };
-            if (changed || showBoost) render();
+            if (
+                changed ||
+                showBoost ||
+                (rosterChanged && room.phase === "lobby")
+            )
+                render();
+            else if (rosterChanged) renderRoster();
         } catch (error) {
             if (request === revision) throw error;
         } finally {

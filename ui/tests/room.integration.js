@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { parseHTML } from "linkedom";
-import { roomConnection, renderRoom } from "../reuse/room.js";
+import { roomConnection, renderRoom, renderRoomRoster } from "../reuse/room.js";
 import { editTiles, answerControls } from "../games/boards.js";
 
 const { document } = parseHTML("<main></main>");
@@ -102,7 +102,10 @@ test("room polling preserves input through team boosts and stops on page abort",
             },
         },
         render: () => renderRoom(root, connection.current(), translate, "en"),
+        renderRoster: () =>
+            renderRoomRoster(root, connection.current(), translate),
         report: assert.fail,
+        recover: assert.fail,
         onBoost: (remaining) => (bonus = remaining),
     });
     await connection.send({ action: "join", code: data.code });
@@ -115,4 +118,177 @@ test("room polling preserves input through team boosts and stops on page abort",
     lifetime.abort();
     context.mock.timers.tick(2000);
     assert.deepEqual(actions, ["join", "poll"]);
+});
+
+test("peer reconnect updates the ranking without discarding the current recall or tile draft", async (context) => {
+    context.mock.timers.enable({ apis: ["setTimeout"] });
+    for (const mode of ["recall", "word"]) {
+        const lifetime = new AbortController();
+        const room = {
+            phase: "playing",
+            round: 1,
+            total: 3,
+            title: { en: "Test" },
+            seat: 1,
+            code: "AABBCCDD",
+            difficulty: "standard",
+            mode,
+            style: "team",
+            board:
+                mode === "recall"
+                    ? { prompt: "question" }
+                    : { prompt: "word", pieces: ["a", "b"] },
+            remainingMs: 10000,
+            ranking: [
+                { seat: 1, points: 0, hits: 0, connected: true },
+                { seat: 2, points: 0, hits: 0, connected: true },
+            ],
+            teamHits: 0,
+            goal: 5,
+        };
+        const connection = roomConnection({
+            signal: lifetime.signal,
+            client: {
+                async room({ command }) {
+                    return {
+                        ...room,
+                        ranking: room.ranking.map((entry) => ({
+                            ...entry,
+                            connected:
+                                entry.seat === 1 || command.action !== "poll",
+                        })),
+                    };
+                },
+            },
+            render: () =>
+                renderRoom(root, connection.current(), translate, "en"),
+            renderRoster: () =>
+                renderRoomRoster(root, connection.current(), translate),
+            report: assert.fail,
+            recover: assert.fail,
+            onBoost: assert.fail,
+        });
+        await connection.send({ action: "join", code: room.code });
+        const control = root.querySelector(
+            mode === "recall" ? ".minigames-input" : ".minigames-word",
+        );
+        if (mode === "recall") control.value = "unfinished";
+        else editTiles(root, "piece", "0", room.board.pieces);
+        context.mock.timers.tick(950);
+        await new Promise((resolve) => setImmediate(resolve));
+        lifetime.abort();
+        assert.ok(
+            root.querySelector(
+                mode === "recall" ? ".minigames-input" : ".minigames-word",
+            ) === control,
+            "the active answer control remains mounted",
+        );
+        assert.equal(
+            mode === "recall" ? control.value : control.textContent,
+            mode === "recall" ? "unfinished" : "a",
+        );
+        assert.match(
+            root.querySelector(".minigames-ranking").textContent,
+            /reconnecting/,
+        );
+    }
+});
+
+test("ranked results announce the current player's outcome", () => {
+    const room = {
+        title: { en: "Test" },
+        mode: "choice",
+        difficulty: "standard",
+        code: "AABBCCDD",
+        style: "race",
+        phase: "finished",
+        round: 10,
+        total: 10,
+        ranking: [
+            { seat: 1, points: 100, team: 1 },
+            { seat: 2, points: 0, team: 2 },
+        ],
+        ranked: "duel",
+        seat: 2,
+        team: 2,
+    };
+    for (const [ranked, winner, label] of [
+        ["duel", 1, "rank.loss"],
+        ["duel", 2, "rank.win"],
+        ["duel", 0, "draw"],
+        ["territory", 1, "rank.team.loss"],
+        ["territory", 2, "rank.team.win"],
+    ]) {
+        renderRoom(root, { ...room, ranked, winner }, translate, "en");
+        assert.equal(
+            root.querySelector(".minigames-finished").textContent,
+            label,
+        );
+    }
+});
+
+test("transient room polling failures recover without dropping the current seat or replaying writes", async (context) => {
+    context.mock.timers.enable({ apis: ["setTimeout"] });
+    const lifetime = new AbortController();
+    const data = {
+        phase: "playing",
+        round: 1,
+        total: 3,
+        code: "AABBCCDD",
+        title: { en: "Test" },
+        seat: 2,
+        difficulty: "standard",
+        mode: "recall",
+        style: "team",
+        board: { prompt: "question" },
+        remainingMs: 10000,
+        ranking: [{ seat: 2, points: 0, hits: 0 }],
+        teamHits: 0,
+        goal: 3,
+    };
+    const actions = [];
+    let recovered = 0;
+    let logged = 0;
+    const connection = roomConnection({
+        signal: lifetime.signal,
+        client: {
+            async room({ command }) {
+                actions.push(command.action);
+                if (actions.length === 2)
+                    throw Object.assign(new Error("upstream unavailable"), {
+                        roomCode: "error",
+                    });
+                if (actions.length === 3)
+                    throw new Error("offline_operation_unavailable");
+                return data;
+            },
+        },
+        render: () => {
+            if (connection.current())
+                renderRoom(root, connection.current(), translate, "en");
+            else root.replaceChildren();
+        },
+        renderRoster: assert.fail,
+        report(error, notify) {
+            if (notify === false) logged++;
+        },
+        async recover() {
+            recovered++;
+        },
+        onBoost: assert.fail,
+    });
+    await connection.send({ action: "join", code: data.code });
+    const input = root.querySelector(".minigames-input");
+    input.value = "draft";
+    for (const delay of [950, 3100, 3100]) {
+        context.mock.timers.tick(delay);
+        await new Promise((resolve) => setImmediate(resolve));
+    }
+    const seat = connection.current()?.seat;
+    lifetime.abort();
+    assert.equal(seat, 2);
+    assert.equal(recovered, 2);
+    assert.equal(logged, 2);
+    assert.deepEqual(actions, ["join", "poll", "poll", "poll"]);
+    assert.equal(root.querySelector(".minigames-input").value, "draft");
 });

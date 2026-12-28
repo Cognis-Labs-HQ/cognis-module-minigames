@@ -14,6 +14,14 @@ Wähle Duell für 1 gegen 1 oder Gebiet für 4 gegen 4. Bestätige in 30 Sekunde
 
 Beide gewerteten Formate verwenden täglich wechselnde Zahlenaufgaben aus fünf Kategorien. Bei fehlgeschlagener Raumerstellung kann erneut bestätigt werden. Nach einer verlorenen Antwort wird der Status geprüft, statt eine Änderung zu wiederholen.
 
+## Antworten erhalten und Ergebnisse verdeutlichen
+
+Die Teilnehmerliste wird bei erneuter Verbindung aktualisiert, ohne begonnene Antworten zu löschen. Ranglistenspiele zeigen das eigene Ergebnis oder das Teamergebnis. Bei vorübergehenden Verbindungsfehlern wird die Verbindung geprüft und der bestehende Platz ohne erneute Änderungen abgefragt.
+
+## Angemeldete Teilnehmer bleiben angemeldet
+
+Kontoinhaber behalten beim Beitritt über Live-Links ihr Konto und können EP für Gelegenheitsspiele sammeln; Gäste erhalten keine Kontobelohnungen.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

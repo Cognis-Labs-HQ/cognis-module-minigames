@@ -14,6 +14,14 @@ Join Duel for 1v1 or Territory for 4v4. Confirm within 30 seconds. Choose whethe
 
 Both ranked formats use a daily rotation of five numerical decks. Failed room allocation keeps the final Ready action available, and a lost response triggers a fresh status check rather than a repeated write.
 
+## Keep answers and make results clearer
+
+Peer reconnects update the roster without clearing a draft answer. Ranked matches show your own or your team's outcome. Temporary connection failures now recheck connectivity and poll the existing seat without replaying writes.
+
+## Keep signed-in participants signed in
+
+Account holders joining live Share links retain their account and can earn casual XP; guests remain uncredited.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

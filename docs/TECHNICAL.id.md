@@ -10,6 +10,10 @@ Jawaban sesi terverifikasi tetap di server. Ruang dan antrean berjalan dalam sat
 
 Permainan peringkat memakai rotasi soal angka milik modul berdasarkan hari UTC, dengan sepuluh ronde pilihan ganda terjadwal dan babak penentu Wilayah jika perlu. Kegagalan membuat ruang memungkinkan konfirmasi terakhir diulang. Setelah respons yang tidak pasti, peramban memeriksa status antrean tanpa mengulang perubahan.
 
+Pembaruan daftar pemain saja mempertahankan kontrol jawaban aktif pada ronde yang sama. Hasil peringkat menunjukkan hasil pemain saat ini atau timnya. Gangguan server atau koneksi sementara memicu pemeriksaan konektivitas bersama dan pembacaan ulang setiap tiga detik dalam batas waktu kursi; perubahan tidak diulang. Pada host yang kompatibel, tampilan pertandingan langsung ditangguhkan sementara saat terputus tanpa membuka konten permainan offline atau mengulang tindakan.
+
+Akses akun melalui tautan memakai `share:liveAccount` untuk memeriksa akun terverifikasi dan ID Bagikan yang baru diselesaikan jika tidak ada izin pengguna langsung. Kursi yang sudah ada memeriksa autentikasi akun pada setiap tindakan; tautan yang dicabut atau kedaluwarsa tidak menerima kursi baru.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
@@ -18,7 +22,7 @@ Permainan peringkat memakai rotasi soal angka milik modul berdasarkan hari UTC, 
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:liveAccount`, `share:resolveUserAccess`
 - `POST /api/v1/modules/minigames/progression` → `minigames:progression`, `engagement:recordActivity`, `engagement:ledger`, `engagement:achievements`, `engagement:leaderboards`, `db:executor`
 
 ## Konfigurasi

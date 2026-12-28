@@ -10,6 +10,10 @@ Verified sessions keep answers on the server. Rooms and queues run in one proces
 
 Ranked play uses the module-owned numerical deck rotation by UTC day, with ten scheduled multiple-choice rounds and Territory tiebreaks as needed. Failed room allocation leaves the final confirmation retryable; the browser reconciles queue status after an uncertain response without repeating a mutation.
 
+Room roster-only updates preserve the active answer controls during the same round. Ranked results identify the current player's or team's outcome. A transient server or transport failure triggers a shared connectivity recheck and read-only poll retries every three seconds within the seat timeout; mutations are not repeated. On a compatible host the ongoing live view is temporarily suspended while disconnected, without exposing offline game content or replaying moves.
+
+Signed-in link admission uses `share:liveAccount` against the verified account and recently resolved Share ID when no explicit user grant applies. Existing seats continue to authenticate the account on each action; the link cannot admit new seats after revocation or expiry.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
@@ -18,7 +22,7 @@ Ranked play uses the module-owned numerical deck rotation by UTC day, with ten s
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:liveAccount`, `share:resolveUserAccess`
 - `POST /api/v1/modules/minigames/progression` → `minigames:progression`, `engagement:recordActivity`, `engagement:ledger`, `engagement:achievements`, `engagement:leaderboards`, `db:executor`
 
 ## Configuration

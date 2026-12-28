@@ -10,9 +10,13 @@ Melde dich an, nachdem ein Administrator Spiele aktiviert hat.
 
 ## Beispiele
 
+Wenn sich andere Spieler erneut verbinden, bleibt deine begonnene Antwort erhalten. Das Ranglistenergebnis zeigt Sieg, Niederlage oder Unentschieden für dich oder dein Team. Bei einem kurzen Verbindungsabbruch wird der Zustand erneut abgefragt; dein Platz bleibt innerhalb der Frist erhalten.
+
 Gewertete Spiele nutzen einen gemeinsamen Tageswechsel aus römischen Zahlen, Quadratzahlen, Zweierpotenzen, Binärzahlen und metrischer Längenumrechnung. Bei Verbindungsproblemen zeigt Spiele die erneute Verbindung an und prüft die Warteschlange automatisch. Schlägt die Raumerstellung fehl, bestätige vor Ablauf der Frist erneut.
 
 Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.
+
+Auf einem Host mit Live-Kontozugang behalten angemeldete Teilnehmer auch bei öffentlichen Freigabelinks ihr Konto. Berechtigte Gelegenheitsspiele bringen EP ohne Änderung der Rangliste. Gäste können mitspielen, erhalten jedoch keine Kontobelohnungen.
 
 Schließe Spiele ab, um EP zu sammeln. Jede Stufe kostet 100 EP mehr als die letzte. Wähle Duell für 1 gegen 1 oder Gebiet für 4 gegen 4. Bestätige in 30 Sekunden. Du entscheidest, ob deine Platzierung sichtbar ist. Wer abbricht, verliert Punkte. Prüfe Ergebnisse, Tages- und Wochenaufgaben, Abzeichen und Monatsranglisten. Hier kannst du deine Platzierungen ausblenden. Wähle vor dem Solospiel einen Bonus. Er erhöht nur die EP dieses Abschlusses.
 
