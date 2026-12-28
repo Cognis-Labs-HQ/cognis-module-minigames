@@ -192,9 +192,10 @@
     <string name="module.minigames.cancel">Warteschlange verlassen</string>
     <string name="module.minigames.confirmtime">Bestätigen innerhalb von</string>
     <string name="module.minigames.estimate">Geschätzte Wartezeit</string>
+    <string name="module.minigames.rank.ready.notice">Ranglistenspiel gefunden. Bestätige oben auf der Spieleseite vor Ablauf der Zeit.</string>
     <string name="module.minigames.readycheck">Bereit</string>
     <string name="module.minigames.guide.dashboard">Schließe Spiele ab, um EP zu sammeln. Jede Stufe kostet 100 EP mehr als die letzte.</string>
-    <string name="module.minigames.guide.queues">Wähle Duell für 1 gegen 1 oder Gebiet für 4 gegen 4. Bestätige in 30 Sekunden. Du entscheidest, ob deine Platzierung sichtbar ist. Wer abbricht, verliert Punkte. Die Zahlenaufgaben wechseln täglich. Schlägt die Raumerstellung fehl, bestätige vor Ablauf der Frist erneut.</string>
+    <string name="module.minigames.guide.queues">Wähle Duell für 1 gegen 1 oder Gebiet für 4 gegen 4. Bestätige in 30 Sekunden. Du entscheidest, ob deine Platzierung sichtbar ist. Wer abbricht, verliert Punkte. Die Zahlenaufgaben wechseln täglich. Schlägt die Raumerstellung fehl, bestätige vor Ablauf der Frist erneut. Auch beim Durchsehen des Katalogs erscheint eine Benachrichtigung, wenn ein Ranglistenspiel gefunden wurde. Bestätige oben auf der Spieleseite, bevor die Zeit abläuft.</string>
     <string name="module.minigames.guide.history">Prüfe Ergebnisse, Tages- und Wochenaufgaben, Abzeichen und Monatsranglisten. Hier kannst du deine Platzierungen ausblenden.</string>
     <string name="module.minigames.guide.booster">Wähle vor dem Solospiel einen Bonus. Er erhöht nur die EP dieses Abschlusses.</string>
 </resources>

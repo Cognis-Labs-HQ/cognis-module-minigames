@@ -110,7 +110,7 @@ const registry = new Map(
     Object.entries({
         "ui:reuse": { importModule: (path) => resources[path] },
         "ui:log": () => {},
-        "ui:showToast": () => {},
+        "ui:showToast": () => () => {},
         "ui:navbarLinks": {
             contribute(id, link) {
                 navigationLink = link;
@@ -473,7 +473,11 @@ test("ranked queue polling recovers after a lost status response without repeati
     const originalLog = registry.get("ui:log");
     const originalToast = registry.get("ui:showToast");
     registry.set("ui:log", () => {});
-    registry.set("ui:showToast", (message) => notices.push(message));
+    const dismissed = [];
+    registry.set("ui:showToast", (message) => {
+        notices.push(message);
+        return () => dismissed.push(message);
+    });
     let reads = 0;
     let accepted = false;
     client.progression = async ({ command }) => {
@@ -522,23 +526,33 @@ test("ranked queue polling recovers after a lost status response without repeati
         await page.mount(root);
         root.querySelector(".minigames-enqueue").click();
         await tick();
+        assert.equal(
+            notices[0],
+            strings.get("module.minigames.rank.ready.notice"),
+        );
+        const ready = root.querySelector(".minigames-ready");
+        const cancel = root.querySelector(".minigames-cancel");
         context.mock.timers.tick(1500);
         await tick();
-        assert.equal(notices.length, 1);
+        assert.equal(notices.length, 2);
         assert.equal(
             root.querySelector(".minigames-queue-status").getAttribute("role"),
             "status",
         );
         assert.equal(root.querySelector(".minigames-ready").disabled, true);
+        assert.ok(root.querySelector(".minigames-ready") === ready);
+        assert.ok(root.querySelector(".minigames-cancel") === cancel);
         context.mock.timers.tick(3000);
         await tick();
         assert.equal(reads, 3);
-        assert.equal(notices.length, 1);
+        assert.equal(notices.length, 2);
         context.mock.timers.tick(3000);
         await tick();
         assert.equal(reads, 4);
         assert.equal(root.querySelector(".minigames-queue-status"), null);
         assert.equal(root.querySelector(".minigames-ready").disabled, false);
+        assert.ok(root.querySelector(".minigames-ready") === ready);
+        assert.ok(root.querySelector(".minigames-cancel") === cancel);
         assert.match(
             root.querySelector(".minigames-estimate").textContent,
             /20/,
@@ -546,12 +560,15 @@ test("ranked queue polling recovers after a lost status response without repeati
         assert.equal(calls.filter((action) => action === "enqueue").length, 1);
         root.querySelector(".minigames-ready").click();
         await tick();
-        assert.equal(notices.length, 2);
+        assert.equal(notices.length, 3);
         context.mock.timers.tick(3000);
         await tick();
         assert.equal(reads, 5);
         assert.equal(root.querySelector(".minigames-ready").disabled, true);
         assert.equal(calls.filter((action) => action === "ready").length, 1);
+        assert.deepEqual(dismissed, [
+            strings.get("module.minigames.rank.ready.notice"),
+        ]);
         page.unmount(root);
         context.mock.timers.tick(6000);
         await tick();

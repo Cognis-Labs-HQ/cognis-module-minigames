@@ -30,7 +30,7 @@ The host invites accounts or guests through Share and starts once enough players
 
 On a host with live account admission, signed-in participants retain their own account even when joining a public Share link, and eligible casual play earns XP without changing ranked standings. Guests can play but earn no account rewards.
 
-Complete games to earn XP. Each level requires 100 more XP than the last. Join Duel for 1v1 or Territory for 4v4. Confirm within 30 seconds. Choose whether to show your monthly rankings. Leaving a match costs rating. Review your recent scores, daily and weekly goals, badges and monthly standings. Hide your rankings here. Select one earned booster before a solo game. It increases XP for that completion only.
+Complete games to earn XP. Each level requires 100 more XP than the last. Join Duel for 1v1 or Territory for 4v4. Confirm within 30 seconds. Choose whether to show your monthly rankings. Leaving a match costs rating. Review your recent scores, daily and weekly goals, badges and monthly standings. Hide your rankings here. Select one earned booster before a solo game. It increases XP for that completion only. A match-found notification appears even when you are browsing the catalogue. Confirm at the top of Games before time runs out.
 
 For Roman Numerals, choose Multiple choice and select the number equal to IV when it appears. In Match pairs, select a numeral first, then its value. For Perfect Squares, choose Typed recall, enter 49 for 7² and check your answer.
 

@@ -192,9 +192,10 @@
     <string name="module.minigames.cancel">待機を取り消す</string>
     <string name="module.minigames.confirmtime">確認期限</string>
     <string name="module.minigames.estimate">予想待ち時間</string>
+    <string name="module.minigames.rank.ready.notice">ランク戦の対戦相手が見つかりました。時間内にゲーム画面の上部で確認してください。</string>
     <string name="module.minigames.readycheck">準備完了</string>
     <string name="module.minigames.guide.dashboard">ゲームを完了して経験値を獲得します。必要な経験値はレベルごとに100ずつ増えます。</string>
-    <string name="module.minigames.guide.queues">1対1の対決か4対4の陣取りを選び、30秒以内に確認します。月間順位の公開を選べます。途中退出するとレートが下がります。 数字の問題は日替わりです。ルーム作成に失敗した場合は確認期限までにもう一度準備完了を選んでください。</string>
+    <string name="module.minigames.guide.queues">1対1の対決か4対4の陣取りを選び、30秒以内に確認します。月間順位の公開を選べます。途中退出するとレートが下がります。 数字の問題は日替わりです。ルーム作成に失敗した場合は確認期限までにもう一度準備完了を選んでください。 一覧を閲覧中でも対戦相手が見つかると通知されます。時間内にゲーム画面の上部で確認してください。</string>
     <string name="module.minigames.guide.history">最近の成績、毎日と週間の課題、バッジ、月間順位を確認します。順位の公開も切り替えられます。</string>
     <string name="module.minigames.guide.booster">一人プレイ前に獲得済みのブーストを選ぶと、そのゲームの経験値だけが増えます。</string>
 </resources>

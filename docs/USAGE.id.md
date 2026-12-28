@@ -30,7 +30,7 @@ Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemai
 
 Pada host dengan izin masuk akun langsung, peserta yang sudah masuk tetap menggunakan akunnya walaupun bergabung lewat tautan Bagikan publik. Permainan santai yang memenuhi syarat memberi XP tanpa mengubah peringkat. Tamu bisa bermain tetapi tidak menerima hadiah akun.
 
-Selesaikan permainan untuk mendapatkan XP. Setiap level membutuhkan 100 XP lebih banyak. Pilih Duel 1 lawan 1 atau Wilayah 4 lawan 4. Konfirmasi dalam 30 detik. Kamu bisa memilih untuk menampilkan peringkat bulanan. Keluar dari pertandingan mengurangi nilai. Periksa hasil terbaru, target harian dan mingguan, lencana serta peringkat bulanan. Kamu bisa menyembunyikan peringkat di sini. Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu.
+Selesaikan permainan untuk mendapatkan XP. Setiap level membutuhkan 100 XP lebih banyak. Pilih Duel 1 lawan 1 atau Wilayah 4 lawan 4. Konfirmasi dalam 30 detik. Kamu bisa memilih untuk menampilkan peringkat bulanan. Keluar dari pertandingan mengurangi nilai. Periksa hasil terbaru, target harian dan mingguan, lencana serta peringkat bulanan. Kamu bisa menyembunyikan peringkat di sini. Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu. Notifikasi pertandingan muncul meskipun kamu sedang melihat katalog. Konfirmasi di bagian atas halaman Games sebelum waktu habis.
 
 Pada Angka Romawi, pilih jawaban 4 untuk IV. Dalam mode pasangan, pilih angka Romawi lalu nilainya. Pada Bilangan Kuadrat, ketik 49 untuk 7² dan periksa jawaban.
 

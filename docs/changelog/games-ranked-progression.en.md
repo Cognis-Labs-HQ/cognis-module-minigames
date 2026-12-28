@@ -42,6 +42,10 @@ Leaving an already completed room never removes earned rewards, even if settleme
 
 A lost round response no longer leaves the timer or feedback screen stalled. Reconcile the existing verified session without repeating the move.
 
+## Keep ranked controls responsive
+
+Queue polling now updates the countdown in place, so holding or focusing Ready and Cancel is not interrupted. A notification announces each new ready check.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

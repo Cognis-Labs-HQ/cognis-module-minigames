@@ -42,6 +42,10 @@ Das Verlassen eines abgeschlossenen Raums entfernt keine verdienten Belohnungen,
 
 Eine verlorene Antwort lässt weder den Timer noch die Ergebnisanzeige einer Runde hängen. Die bestehende verifizierte Sitzung wird ohne erneutes Senden des Spielzugs abgeglichen.
 
+## Reaktionsfähige Ranglistensteuerung
+
+Die Warteschlange aktualisiert den Countdown direkt, ohne den Fokus oder einen laufenden Tastendruck auf Bereit und Abbrechen zu unterbrechen. Eine Benachrichtigung kündigt jede neue Bestätigung an.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

@@ -42,6 +42,10 @@ Keluar dari ruang yang sudah selesai tidak menghapus imbalan yang diperoleh, mes
 
 Respons ronde yang hilang tidak lagi membuat penghitung waktu atau umpan balik macet. Sesi terverifikasi yang sama dipulihkan tanpa mengulangi langkah.
 
+## Kontrol peringkat tetap responsif
+
+Pembaruan antrean mengubah hitung mundur tanpa mengganggu fokus atau tekanan tombol Siap dan Batal. Notifikasi mengumumkan setiap konfirmasi baru.
+
 ## Komit
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

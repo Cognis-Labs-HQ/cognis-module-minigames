@@ -183,50 +183,79 @@ export function dashboard(panel, stats, games, locale, translate) {
 export function queueControls(panel, status, translate, reconnecting = false) {
     const area = panel.querySelector(".minigames-queues");
     if (!area) return;
-    const connectionStatus = reconnecting
-        ? element("span", "queue-status", translate("reconnecting"))
-        : null;
-    connectionStatus?.setAttribute("role", "status");
-    if (!status?.format) {
-        const choices = ["duel", "territory"].map((format) => {
-            const choice = button(
-                "enqueue",
-                translate("rank." + format),
-                format,
-            );
-            choice.disabled = reconnecting;
-            return choice;
-        });
-        area.replaceChildren(
-            ...choices,
-            ...(connectionStatus ? [connectionStatus] : []),
+    const focused =
+        document.activeElement && area.contains(document.activeElement)
+            ? document.activeElement
+            : null;
+    const previousFormat = area.dataset.format;
+    let connectionStatus = area.querySelector(".minigames-queue-status");
+    if (reconnecting && !connectionStatus) {
+        connectionStatus = element(
+            "span",
+            "queue-status",
+            translate("reconnecting"),
         );
+        connectionStatus.setAttribute("role", "status");
+        area.append(connectionStatus);
+    } else if (!reconnecting) {
+        connectionStatus?.remove();
+        connectionStatus = null;
+    }
+    function insert(control) {
+        area.insertBefore(control, connectionStatus);
+        return control;
+    }
+
+    if (!status?.format) {
+        for (const control of area.querySelectorAll(
+            ".minigames-estimate,.minigames-ready,.minigames-cancel",
+        ))
+            control.remove();
+        if (!area.querySelector(".minigames-enqueue"))
+            for (const format of ["duel", "territory"])
+                insert(button("enqueue", translate("rank." + format), format));
+        for (const choice of area.querySelectorAll(".minigames-enqueue"))
+            choice.disabled = reconnecting;
+        if (!reconnecting && focused && !area.contains(focused)) {
+            [...area.querySelectorAll(".minigames-enqueue")]
+                .find((choice) => choice.value === previousFormat)
+                ?.focus();
+        }
+        delete area.dataset.format;
         return;
     }
-    const cancel = button("cancel", translate("cancel"));
-    cancel.classList.replace("btn-confirm", "btn-neutral");
-    const description = element(
-        "span",
-        "estimate",
-        [
-            translate("rank." + status.format),
-            status.rating + " Elo",
-            translate(status.confirm ? "confirmtime" : "estimate"),
-            status.confirm ? status.remaining : status.estimate,
-            translate("seconds"),
-        ].join(" · "),
-    );
-    const ready = button("ready", translate("readycheck"));
-    ready.disabled = status.ready || reconnecting;
-    const focus =
-        document.activeElement && area.contains(document.activeElement)
-            ? document.activeElement.dataset.action
-            : null;
-    area.replaceChildren(
-        description,
-        ...(status.confirm ? [ready] : []),
-        cancel,
-        ...(connectionStatus ? [connectionStatus] : []),
-    );
-    if (focus) area.querySelector('[data-action="' + focus + '"]')?.focus();
+
+    area.dataset.format = status.format;
+    for (const choice of area.querySelectorAll(".minigames-enqueue"))
+        choice.remove();
+    const description =
+        area.querySelector(".minigames-estimate") ??
+        insert(element("span", "estimate"));
+    const text = [
+        translate("rank." + status.format),
+        status.rating + " Elo",
+        translate(status.confirm ? "confirmtime" : "estimate"),
+        status.confirm ? status.remaining : status.estimate,
+        translate("seconds"),
+    ].join(" · ");
+    if (description.textContent !== text) description.textContent = text;
+
+    let cancel = area.querySelector(".minigames-cancel");
+    if (!cancel) {
+        cancel = insert(button("cancel", translate("cancel")));
+        cancel.classList.replace("btn-confirm", "btn-neutral");
+    }
+    let ready = area.querySelector(".minigames-ready");
+    if (status.confirm) {
+        if (!ready) {
+            ready = button("ready", translate("readycheck"));
+            area.insertBefore(ready, cancel);
+        }
+        ready.disabled = status.ready || reconnecting;
+    } else {
+        ready?.remove();
+        ready = null;
+    }
+    if (focused && (!area.contains(focused) || focused.disabled))
+        (ready && !ready.disabled ? ready : cancel).focus();
 }

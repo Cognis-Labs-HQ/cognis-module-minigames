@@ -76,9 +76,17 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     let stats;
     let queue;
     let queueFailed = false;
+    let dismissReadyNotice;
     let timer;
     let generation = 0;
-    signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
+    signal.addEventListener(
+        "abort",
+        () => {
+            clearTimeout(timer);
+            dismissReadyNotice?.();
+        },
+        { once: true },
+    );
     let current = null;
     let rounds = game?.rounds;
     let difficulty = "standard";
@@ -239,7 +247,15 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 command: { action, format },
             });
             if (request !== generation || signal.aborted) return;
+            const readyCheck =
+                status.confirm &&
+                !status.ready &&
+                (!queue?.confirm || queue.ready);
             queue = status;
+            if (!status.confirm || status.ready || readyCheck) {
+                dismissReadyNotice?.();
+                dismissReadyNotice = null;
+            }
             if (status.code) {
                 await connection.send({ action: "join", code: status.code });
                 if (request !== generation || signal.aborted) return;
@@ -249,6 +265,11 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             }
             queueFailed = false;
             queueControls(root, status, translate);
+            if (readyCheck)
+                dismissReadyNotice = uiCtx.capabilities.get("ui:showToast")(
+                    translate("rank.ready.notice"),
+                    { variant: "info", duration: status.remaining * 1000 },
+                );
             if (status.format) scheduleQueue(1500);
         } catch (error) {
             if (request !== generation || signal.aborted) return;
