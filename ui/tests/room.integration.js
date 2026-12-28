@@ -272,6 +272,18 @@ test("ranked results announce the current player's outcome", () => {
             label,
         );
     }
+    for (const winner of [0, 1, 2]) {
+        renderRoom(
+            root,
+            { ...room, ranked: "territory", winner, forfeited: true },
+            translate,
+            "en",
+        );
+        assert.equal(
+            root.querySelector(".minigames-finished").textContent,
+            "rank.forfeit",
+        );
+    }
 });
 
 test("transient room polling failures recover without dropping the current seat or replaying writes", async (context) => {

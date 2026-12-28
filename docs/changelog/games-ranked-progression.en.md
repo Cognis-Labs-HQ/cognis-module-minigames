@@ -34,6 +34,10 @@ Deleting an account removes its live game state and prevents subsequent ranked s
 
 The same nine locale-neutral decks rotate across both ranked formats. Cancelling during a pending rating lookup prevents a late match entry; a fresh request can start immediately.
 
+## Preserve earned rewards and fair forfeit results
+
+Leaving an already completed room never removes earned rewards, even if settlement is still in progress. In ranked Territory, a simultaneous forfeit by both teams results in a draw for remaining players, while each player who forfeited loses rating. If the match expires without a map winner, it is a draw. Players who forfeited see their own forfeit result.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

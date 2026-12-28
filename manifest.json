@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.5.10",
+    "version": "1.5.11",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -143,7 +143,7 @@
         },
         {
             "path": "api/progression/matches.js",
-            "sha256": "2ced07da8cc253df4382737080503f2a1ea5c05acb7411d47e78de0373b5a144"
+            "sha256": "86430efe1d4b30086e79d9d8a19e5c642f07f7b7ce00835402302b70bb08daa0"
         },
         {
             "path": "api/progression/queues.js",
@@ -183,7 +183,7 @@
         },
         {
             "path": "api/rooms/index.js",
-            "sha256": "5c0cbadb77511dd6c73c28596d5dd0f2148afed5d4f1a1073e3982304f7a60a3"
+            "sha256": "44705125cce81ccf863d545de880044ead7dd4751f5e525f45de3b96adadf372"
         },
         {
             "path": "api/rooms/sharing.js",
@@ -247,7 +247,7 @@
         },
         {
             "path": "api/tests/progression.test.js",
-            "sha256": "9b9ccf9ac1779630d62aa01092e861826193e7e557e2e8734b7fe86a3721f20e"
+            "sha256": "6c01cdbd6d0f2c7a80c34d79040f3a376a49c9a17e3c75590da35863b7ee3d6f"
         },
         {
             "path": "api/tests/rooms.test.js",
@@ -335,27 +335,27 @@
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "c69ef5deaed0329f344072290cbf32222d959b0e17a84ebfea736e693be9c235"
+            "sha256": "f1ea6a1d46df50ab97d893a3e1a42962c29275fae5e3e0d2d02b904eee4689f1"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "a7f28504d1e611681048e55cc2462279797208a837f985d69b64e8c8b04783c6"
+            "sha256": "2477221ef3eb635d73d74ac7bbf342b0d978ad4ce693760c4262a0d02365ec43"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "436f9293e7ca4dd5f7b7b94adcf122c01d96fed066608d542d238b64dc0bad9c"
+            "sha256": "38347d73dd00ef9c54b705fe31da4f81fd0d78cc07f48fea15fef1a5310af74a"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "b30953192613c54561825b7ca2bb61dbf4e2ba330726150dfe6daa347dab8dcd"
+            "sha256": "06ba74aa6380d526e5559f3f97b71160c7bd79a0e4349bbb0f7d52cd646f6cae"
         },
         {
             "path": "package-lock.json",
-            "sha256": "36d63e4892e4ef188f0576991c2da2daba1aa00de6faa50c5f7f249fdc059bf1"
+            "sha256": "98354f97b8b7bea97be7d19776abd4a872766f199d69a9229c98e84a3533bee8"
         },
         {
             "path": "package.json",
-            "sha256": "609f61430d94ca78196ba6329f70ba6f30fc113b4111fa5c4422a9590125d5ab"
+            "sha256": "73eba13817c26e390f6f230e3e2c3e375859d40c6f0574c5cb9d6b9f7db86065"
         },
         {
             "path": "routes.json",
@@ -495,19 +495,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "3b1199275f276f55d1d6064e701f66804ead1de051a76338c5afc222961193a9"
+            "sha256": "7ab0f040f0139e021fa2e99936deb0fd20c3dbf92a9a6222473424c9e537f761"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "77760c90227860310bae2353b29e0722c6ee299ca988304614d2702d92713357"
+            "sha256": "efed084d6cc11a0010222677fd0512e9faba588ee80ef8dadcc9dd39261f44c9"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "b46e441a9ca3464860940da925dab2241ca6a37ae6eb57d2b98687bffeac5af2"
+            "sha256": "705195f510ae3eda8530d9f277884269043fcfe4ce37fa8023cd7392c868e37a"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "fb1f0ad06d01039db13f496c127b145acb6fdbb6d8a52c474f1d83abf3845d25"
+            "sha256": "9a12eb2ef3ec8c8f103114d7f74d947e207ba2f3ba14ef18c94e9bafb0953c3b"
         },
         {
             "path": "ui/navbar.js",
@@ -543,7 +543,7 @@
         },
         {
             "path": "ui/reuse/room.js",
-            "sha256": "cd8db7ba5496a70713e6209dfc932e33fe7d39212b8066eb48cf00789efbcd08"
+            "sha256": "80e30923a36a98e85436c7b9b1401199a6a5267e3c2b66ad15e6c0ae392793ed"
         },
         {
             "path": "ui/reuse/rounds.js",
@@ -587,7 +587,7 @@
         },
         {
             "path": "ui/tests/room.integration.js",
-            "sha256": "02552720b6e9a357efc9befcdde695f54b0bc91c9b0ea3da0cc9c3877bb06fc1"
+            "sha256": "ce624c2a55fe8e7dd4cd1699cfcc023b9fcffb20e668e7d91befd39a683fc46e"
         }
     ],
     "documentation": {

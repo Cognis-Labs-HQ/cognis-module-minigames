@@ -183,6 +183,7 @@
     <string name="module.minigames.rank.territory">Ranked Territory</string>
     <string name="module.minigames.rank.win">You won!</string>
     <string name="module.minigames.rank.loss">You lost</string>
+    <string name="module.minigames.rank.forfeit">You forfeited the match</string>
     <string name="module.minigames.rank.team.win">Your team won!</string>
     <string name="module.minigames.rank.team.loss">Your team lost</string>
     <string name="module.minigames.optin">Show my rankings</string>

@@ -183,6 +183,7 @@
     <string name="module.minigames.rank.territory">Wilayah peringkat</string>
     <string name="module.minigames.rank.win">Kamu menang!</string>
     <string name="module.minigames.rank.loss">Kamu kalah</string>
+    <string name="module.minigames.rank.forfeit">Kamu dianggap mengundurkan diri dari pertandingan</string>
     <string name="module.minigames.rank.team.win">Timmu menang!</string>
     <string name="module.minigames.rank.team.loss">Timmu kalah</string>
     <string name="module.minigames.optin">Tampilkan peringkat saya</string>

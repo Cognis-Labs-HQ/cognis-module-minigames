@@ -14,6 +14,8 @@ Die Strategieauswahl löscht deine begonnene Antwort nicht. Antwortest du währe
 
 Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste und Platzanzahl aktualisiert, ohne die Lobby-Steuerung neu aufzubauen. Start folgt der aktuellen Platzanzahl; Einladungssteuerung und Tastaturfokus bleiben erhalten, solange sich die Einladung selbst nicht ändert.
 
+Das Verlassen eines abgeschlossenen Raums entfernt keine verdienten Belohnungen, auch während der Abrechnung. Geben in der Ranglistenvariante Gebiet beide Teams gleichzeitig auf, erhalten die verbleibenden Spieler ein Unentschieden; jeder aufgebende Spieler verliert Wertungspunkte. Läuft das Spiel ohne Kartensieger ab, endet es unentschieden. Aufgebende Spieler sehen ihr eigenes Aufgabeergebnis.
+
 ## Voraussetzungen
 
 Melde dich an, nachdem ein Administrator Spiele aktiviert hat.

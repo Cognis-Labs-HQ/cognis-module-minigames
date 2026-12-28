@@ -183,6 +183,7 @@
     <string name="module.minigames.rank.territory">ランク陣取り</string>
     <string name="module.minigames.rank.win">勝利しました！</string>
     <string name="module.minigames.rank.loss">敗北しました</string>
+    <string name="module.minigames.rank.forfeit">試合は棄権扱いになりました</string>
     <string name="module.minigames.rank.team.win">チームが勝利しました！</string>
     <string name="module.minigames.rank.team.loss">チームが敗北しました</string>
     <string name="module.minigames.optin">順位を公開</string>

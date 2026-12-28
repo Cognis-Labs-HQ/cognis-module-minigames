@@ -4,7 +4,7 @@ import { createSessions } from "../progression/sessions.js";
 import { createRewards, progress } from "../progression/rewards.js";
 import { createQueues, balance } from "../progression/queues.js";
 import { ratingStore, season, elo } from "../progression/ratings.js";
-import { settleMatch } from "../progression/matches.js";
+import { finishMatch, settleMatch } from "../progression/matches.js";
 import { createRooms, RoomError } from "../rooms/index.js";
 import { registerProgression } from "../progression/index.js";
 import { createFlowRuntime } from "./flow-runtime-fake.js";
@@ -717,3 +717,216 @@ for (const [id, source] of Object.entries({ english, japanese })) {
         }
     }
 }
+
+for (const ranked of [false, true]) {
+    test(`completed ${ranked ? "ranked" : "casual"} room retains an earned reward when a second client leaves during settlement`, async () => {
+        let now = Date.parse("2026-12-28T00:00:00Z");
+        let release;
+        let begin;
+        const blocked = new Promise((resolve) => (release = resolve));
+        const started = new Promise((resolve) => (begin = resolve));
+        const paid = [];
+        const rewards = {
+            async settle(result) {
+                if (!ranked && result.actor === "alice") {
+                    begin();
+                    await blocked;
+                }
+                paid.push(result.actor);
+                return { xp: 25 };
+            },
+        };
+        const queues = {
+            async settle() {
+                begin();
+                await blocked;
+            },
+        };
+        const rooms = createRooms(
+            catalog,
+            () => now,
+            undefined,
+            (room) => settleMatch(room, rewards, queues),
+            assert.fail,
+        );
+        const actors = ["alice", "bob"].map((name) => "account:" + name);
+        let code;
+        if (ranked) {
+            code = rooms.ranked(
+                {
+                    id: "settlement-race",
+                    format: "duel",
+                    month: "2026-12",
+                    players: [
+                        { actor: "alice", rating: 1000, team: 1 },
+                        { actor: "bob", rating: 1000, team: 2 },
+                    ],
+                },
+                start.key,
+            );
+        } else {
+            const host = rooms.run(actors[0], {
+                action: "create",
+                key: start.key,
+                mode: "choice",
+                style: "race",
+                difficulty: "expert",
+                rounds: 2,
+            });
+            code = host.code;
+            rooms.run(
+                actors[1],
+                { action: "join", code },
+                { invitation: host.invitation },
+            );
+            rooms.run(actors[0], { action: "start", code });
+        }
+        const play = (actor, action, extra = {}) =>
+            rooms.run(actor, { action, code, ...extra });
+        for (let round = 1; round <= (ranked ? 1 : 2); round++) {
+            const board = play(actors[0], "poll").board;
+            for (const actor of actors)
+                play(actor, "answer", {
+                    round,
+                    value: answers.get(board.prompt),
+                });
+            now += 4500;
+            play(actors[1], "poll");
+        }
+        if (ranked) play(actors[0], "leave");
+        assert.equal(play(actors[1], "poll").phase, "finished");
+        const completion = rooms.completion(actors[1], code);
+        await started;
+        assert.equal(play(actors[1], "leave"), null);
+        release();
+        const receipt = await completion;
+        assert.ok(
+            paid.includes("bob"),
+            "finished participant's earned reward survives late leave",
+        );
+        assert.deepEqual(receipt, { xp: 25 });
+        if (ranked) assert.equal(play(actors[1], "poll").forfeited, false);
+        rooms.dispose();
+    });
+}
+
+test("when both Territory teams time out, active players draw and only abandoning players lose rating", async () => {
+    const { command, rooms, elapse, store } = rankedFixture();
+    const players = Array.from({ length: 8 }, (_, index) => "player" + index);
+    for (const actor of players) await command(actor, "enqueue", "territory");
+    for (const actor of players) await command(actor, "ready", "territory");
+    const { code } = await command(players[0], "queue", "territory");
+    const play = (actor, action, extra = {}) =>
+        rooms.run("account:" + actor, { action, code, ...extra });
+    const teams = players.map((actor) => ({
+        actor,
+        team: play(actor, "poll").team,
+    }));
+    const leavers = [
+        teams.find((entry) => entry.team === 1).actor,
+        teams.find((entry) => entry.team === 2).actor,
+    ];
+    const remaining = players.filter((actor) => !leavers.includes(actor));
+    const leader = remaining[0];
+    const snapshot = play(leader, "poll");
+    const game = pack.games.find((game) => game.title.en === snapshot.title.en);
+    const correct = new Map(game.pairs).get(snapshot.board.prompt);
+    assert.ok(correct);
+    for (const actor of players)
+        play(actor, "answer", {
+            round: 1,
+            value: actor === leader ? correct : "not a valid answer",
+        });
+    elapse(59999);
+    for (const actor of remaining) play(actor, "poll");
+    elapse(1);
+    for (const actor of remaining) {
+        const result = play(actor, "poll");
+        assert.equal(result.phase, "finished");
+        assert.equal(
+            result.winner,
+            0,
+            "simultaneous opposing forfeits cannot award a win from partial individual points",
+        );
+    }
+    await rooms.completion("account:" + leader, code);
+    for (const actor of remaining) {
+        assert.equal(await store.rating(actor, "territory", "2026-12"), 1000);
+        assert.equal(play(actor, "poll").forfeited, false);
+    }
+    for (const actor of leavers) {
+        assert.equal(await store.rating(actor, "territory", "2026-12"), 984);
+        assert.equal(play(actor, "poll").forfeited, true);
+    }
+    rooms.dispose();
+});
+
+test("a casual participant leaving after the final reveal deadline still earns their completed reward", async () => {
+    let now = 100;
+    const paid = [];
+    const rooms = createRooms(
+        catalog,
+        () => now,
+        undefined,
+        (room) =>
+            settleMatch(
+                room,
+                {
+                    async settle(result) {
+                        paid.push(result.actor);
+                        return { xp: 25 };
+                    },
+                },
+                null,
+            ),
+        assert.fail,
+    );
+    const host = rooms.run("account:alice", {
+        action: "create",
+        key: start.key,
+        mode: "choice",
+        style: "race",
+        difficulty: "expert",
+        rounds: 2,
+    });
+    const play = (actor, action, extra = {}, grant) =>
+        rooms.run(
+            "account:" + actor,
+            { action, code: host.code, ...extra },
+            grant,
+        );
+    play("bob", "join", {}, { invitation: host.invitation });
+    play("alice", "start");
+    for (let round = 1; round <= 2; round++) {
+        const board = play("alice", "poll").board;
+        for (const actor of ["alice", "bob"])
+            play(actor, "answer", { round, value: answers.get(board.prompt) });
+        now += 4500;
+        if (round === 1) play("alice", "poll");
+    }
+    assert.equal(play("bob", "leave"), null);
+    assert.equal(play("alice", "poll").phase, "finished");
+    assert.deepEqual(await rooms.completion("account:bob", host.code), {
+        xp: 25,
+    });
+    assert.deepEqual(paid, ["alice", "bob"]);
+    rooms.dispose();
+});
+
+test("a Territory match ending without a map winner does not substitute an individual score", () => {
+    const players = [
+        { actor: "alice", team: 1 },
+        { actor: "bob", team: 2 },
+    ];
+    const room = {
+        ranked: { format: "territory", players },
+        members: new Map([
+            ["account:alice", { team: 1, points: 300, hits: 2 }],
+            ["account:bob", { team: 2, points: 150, hits: 1 }],
+        ]),
+        map: { victory: [3, 3] },
+    };
+    finishMatch(room, 100);
+    assert.equal(room.ranked.winner, 0);
+    assert.ok([...room.members.values()].every((player) => !player.won));
+});

@@ -14,6 +14,8 @@ Memilih strategi tidak menghapus jawaban yang belum selesai. Jika menjawab saat 
 
 Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah kursi saat ini; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
 
+Keluar dari ruang yang sudah selesai tidak menghapus imbalan yang diperoleh, meskipun perhitungan masih berlangsung. Dalam Territory berperingkat, jika kedua tim mengundurkan diri bersamaan, pemain yang tersisa mendapat hasil seri, sedangkan setiap pemain yang mengundurkan diri kehilangan rating. Jika waktu pertandingan habis tanpa pemenang peta, hasilnya seri. Pemain yang mengundurkan diri melihat hasil pengunduran dirinya.
+
 ## Prasyarat
 
 Masuk setelah administrator mengaktifkan Permainan.

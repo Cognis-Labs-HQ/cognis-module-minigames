@@ -14,6 +14,8 @@ Selecting a strategy does not clear your unfinished answer. If you answer while 
 
 When a player joins, leaves or reconnects, the roster and seat count update without rebuilding the lobby controls. The Start button follows the current seat count; the invitation trigger and keyboard focus are retained unless the invitation itself changes.
 
+Leaving an already completed room never removes earned rewards, even if settlement is still in progress. In ranked Territory, a simultaneous forfeit by both teams results in a draw for remaining players, while each player who forfeited loses rating. If the match expires without a map winner, it is a draw. Players who forfeited see their own forfeit result.
+
 ## Prerequisites
 
 Sign in after an administrator enables Games.

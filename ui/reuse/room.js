@@ -57,12 +57,14 @@ export function renderRoom(panel, room, translate, locale) {
     if (phase === "lobby") renderLobby(panel, room, translate);
     else if (phase === "finished") {
         const outcome = room.ranked
-            ? room.winner
-                ? translate(
-                      (room.ranked === "duel" ? "rank." : "rank.team.") +
-                          (room.winner === room.team ? "win" : "loss"),
-                  )
-                : translate("draw")
+            ? room.forfeited
+                ? translate("rank.forfeit")
+                : room.winner
+                  ? translate(
+                        (room.ranked === "duel" ? "rank." : "rank.team.") +
+                            (room.winner === room.team ? "win" : "loss"),
+                    )
+                  : translate("draw")
             : room.map
               ? translate("winner") +
                 " " +

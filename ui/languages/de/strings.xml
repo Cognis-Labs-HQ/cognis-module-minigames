@@ -183,6 +183,7 @@
     <string name="module.minigames.rank.territory">Gebiet mit Rangliste</string>
     <string name="module.minigames.rank.win">Du hast gewonnen!</string>
     <string name="module.minigames.rank.loss">Du hast verloren</string>
+    <string name="module.minigames.rank.forfeit">Du hast das Spiel aufgegeben</string>
     <string name="module.minigames.rank.team.win">Dein Team hat gewonnen!</string>
     <string name="module.minigames.rank.team.loss">Dein Team hat verloren</string>
     <string name="module.minigames.optin">Platzierungen anzeigen</string>

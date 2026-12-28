@@ -138,6 +138,7 @@ function snapshot(room, actor, now) {
         remainingMs: Math.max(0, room.deadline - now),
         seat: player.seat,
         ranked: room.ranked?.format,
+        forfeited: room.ranked ? Boolean(player.abandoned) : undefined,
         rewards: player.rewards,
         winner: room.ranked?.winner,
         host: actor === room.host,
@@ -354,6 +355,10 @@ export function createRooms(
         const player = room.members.get(actor);
         requireState(player, "unavailable");
         if (action === "leave") {
+            // A completed match is immutable for ordinary leave requests. A
+            // concurrent tab must not remove a player's earned settlement.
+            advance(room, now);
+            if (room.phase === "finished") return null;
             if (room.ranked) player.abandoned = true;
             else if (actor === room.host) player.seen = now;
             else room.members.delete(actor);

@@ -18,8 +18,13 @@ export function finishMatch(room, now) {
         match.winner =
             forfeits.size === 1
                 ? 3 - [...forfeits][0]
-                : (room.map?.winner ??
-                  (winners.length === 1 ? winners[0].team : 0));
+                : forfeits.size > 1
+                  ? 0
+                  : room.map
+                    ? (room.map.winner ?? 0)
+                    : winners.length === 1
+                      ? winners[0].team
+                      : 0;
     }
     for (const player of participants) {
         player.won = room.ranked

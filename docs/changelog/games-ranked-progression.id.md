@@ -34,6 +34,10 @@ Penghapusan akun membersihkan status permainan aktif dan mencegah penyelesaian p
 
 Kedua format peringkat memakai sembilan dek yang tidak bergantung bahasa. Pembatalan saat pencarian peringkat berlangsung mencegah masuk antrean terlambat.
 
+## Pertahankan imbalan dan hasil pengunduran diri yang adil
+
+Keluar dari ruang yang sudah selesai tidak menghapus imbalan yang diperoleh, meskipun perhitungan masih berlangsung. Dalam Territory berperingkat, jika kedua tim mengundurkan diri bersamaan, pemain yang tersisa mendapat hasil seri, sedangkan setiap pemain yang mengundurkan diri kehilangan rating. Jika waktu pertandingan habis tanpa pemenang peta, hasilnya seri. Pemain yang mengundurkan diri melihat hasil pengunduran dirinya.
+
 ## Komit
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)
