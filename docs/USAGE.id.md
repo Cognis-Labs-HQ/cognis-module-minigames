@@ -12,6 +12,8 @@ Di Benteng, pilih Serang, Perbaiki, atau Perisai di lobi. Peran tetap aktif saat
 
 Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah kursi saat ini; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
 
+Saat koneksi terputus sebentar, Games mempertahankan tampilan langsung dan memeriksa kembali kursi yang ada setelah koneksi pulih. Jawaban atau tindakan strategi tidak dikirim ulang. Pemain lain yang terhubung kembali tidak menghapus jawaban yang sedang kamu ketik.
+
 ## Prasyarat
 
 Masuk setelah administrator mengaktifkan Permainan.

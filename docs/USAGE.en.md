@@ -12,6 +12,8 @@ In Bastion, choose Attack, Repair or Shield in the lobby. The selected role rema
 
 When a player joins, leaves or reconnects, the roster and seat count update without rebuilding the lobby controls. The Start button follows the current seat count; the invitation trigger and keyboard focus are retained unless the invitation itself changes.
 
+During a short connection loss, Games retains the current live view and checks the existing seat again when connectivity returns. It does not replay answer or strategy submissions. A peer reconnect does not clear the answer you are typing.
+
 ## Prerequisites
 
 Sign in after an administrator enables Games.

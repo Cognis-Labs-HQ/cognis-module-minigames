@@ -307,3 +307,69 @@ test("peer reconnect updates the ranking without discarding the current recall o
         );
     }
 });
+
+test("transient room polling failures recover without dropping the current seat or replaying writes", async (context) => {
+    context.mock.timers.enable({ apis: ["setTimeout"] });
+    const lifetime = new AbortController();
+    const data = {
+        phase: "playing",
+        round: 1,
+        total: 3,
+        code: "AABBCCDD",
+        title: { en: "Test" },
+        seat: 2,
+        difficulty: "standard",
+        mode: "recall",
+        style: "team",
+        board: { prompt: "question" },
+        remainingMs: 10000,
+        ranking: [{ seat: 2, points: 0, hits: 0 }],
+        teamHits: 0,
+        goal: 3,
+    };
+    const actions = [];
+    let recovered = 0;
+    let logged = 0;
+    const connection = roomConnection({
+        signal: lifetime.signal,
+        client: {
+            async room({ command }) {
+                actions.push(command.action);
+                if (actions.length === 2)
+                    throw Object.assign(new Error("upstream unavailable"), {
+                        roomCode: "error",
+                    });
+                if (actions.length === 3)
+                    throw new Error("offline_operation_unavailable");
+                return data;
+            },
+        },
+        render: () => {
+            if (connection.current())
+                renderRoom(root, connection.current(), translate, "en");
+            else root.replaceChildren();
+        },
+        renderRoster: assert.fail,
+        report(error, notify) {
+            if (notify === false) logged++;
+        },
+        async recover() {
+            recovered++;
+        },
+        onBoost: assert.fail,
+    });
+    await connection.send({ action: "join", code: data.code });
+    const input = root.querySelector(".minigames-input");
+    input.value = "draft";
+    for (const delay of [950, 3100, 3100]) {
+        context.mock.timers.tick(delay);
+        await new Promise((resolve) => setImmediate(resolve));
+    }
+    const seat = connection.current()?.seat;
+    lifetime.abort();
+    assert.equal(seat, 2);
+    assert.equal(recovered, 2);
+    assert.equal(logged, 2);
+    assert.deepEqual(actions, ["join", "poll", "poll", "poll"]);
+    assert.equal(root.querySelector(".minigames-input").value, "draft");
+});

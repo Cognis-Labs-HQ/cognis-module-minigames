@@ -26,6 +26,10 @@ The Share owner can revoke an individual game invitation even when a room is ful
 
 When a player joins, leaves or reconnects, the roster and seat count update without rebuilding the lobby controls. The Start button follows the current seat count; the invitation trigger and keyboard focus are retained unless the invitation itself changes.
 
+## Recover short room connection losses
+
+During a short connection loss, Games retains the current live view and checks the existing seat again when connectivity returns. It does not replay answer or strategy submissions. A peer reconnect does not clear the answer you are typing.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

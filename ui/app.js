@@ -73,6 +73,13 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         shared,
         signal,
         render,
+        async recover() {
+            if (signal.aborted || globalThis.navigator?.onLine === false)
+                return;
+            const { isOffline, recheckConnectivity } =
+                await importReuseModule("offline-state.js");
+            if (!signal.aborted && isOffline()) await recheckConnectivity();
+        },
         renderRoster() {
             const panel = root.querySelector(".minigames-panel");
             if (!signal.aborted && panel)
@@ -393,6 +400,16 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     );
     try {
         await composer.init();
+        if (!signal.aborted)
+            uiCtx.capabilities.get("offline:registerLiveView")?.(root, {
+                signal,
+                active: () =>
+                    Boolean(
+                        connection.current() &&
+                        connection.current().phase !== "finished",
+                    ),
+                view: () => root.querySelector(".minigames-panel"),
+            });
         if (signal.aborted) return;
         if (shared) {
             try {

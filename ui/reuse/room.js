@@ -149,6 +149,7 @@ export function roomConnection({
     signal,
     render,
     renderRoster,
+    recover,
     report,
     onBoost,
     shared,
@@ -156,27 +157,41 @@ export function roomConnection({
     let room;
     let revision = 0;
     let handle;
-    let failures = 0;
+    let connectedAt = Date.now();
     signal.addEventListener("abort", () => clearTimeout(handle), {
         once: true,
     });
 
-    function schedule() {
+    function schedule(delay = 900) {
         clearTimeout(handle);
         if (signal.aborted || !room || room.phase === "finished") return;
-        handle = setTimeout(() => void poll(), 900);
+        handle = setTimeout(() => void poll(), delay);
     }
 
     async function poll() {
+        const request = revision + 1;
         try {
             await send({ action: "poll" });
         } catch (error) {
-            if (signal.aborted) return;
-            if (error.roomCode || ++failures >= 65) {
+            if (signal.aborted || request !== revision) return;
+            clearTimeout(handle);
+            if (
+                (error.roomCode && error.roomCode !== "error") ||
+                Date.now() - connectedAt >= 60000
+            ) {
                 room = null;
-                clearTimeout(handle);
                 render();
                 report(error);
+                return;
+            }
+            report(error, false);
+            try {
+                await recover();
+            } catch (recoveryError) {
+                if (!signal.aborted && request === revision)
+                    report(recoveryError, false);
+            } finally {
+                if (!signal.aborted && request === revision) schedule(3000);
             }
         }
     }
@@ -191,7 +206,7 @@ export function roomConnection({
                 shared,
             });
             if (signal.aborted || revision !== request) return;
-            failures = 0;
+            connectedAt = Date.now();
             const changed =
                 command.action !== "poll" ||
                 room.difficulty !== snapshot.difficulty ||
