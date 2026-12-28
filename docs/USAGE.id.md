@@ -6,6 +6,8 @@ Pilih filter mode untuk membuka permainan yang cocok dalam mode tersebut. Filter
 
 Latih nomor atom 20 unsur pertama, konversi heksadesimal ke desimal, dan volume metrik. Setiap jawaban volume mewakili besaran berbeda sehingga pilihan pengecoh tidak setara.
 
+Pada tabel kebenaran Boolean, baca empat masukan AB sesuai urutan 00, 01, 10, 11 dan pilih atau masukkan empat bit keluaran. Pada permainan poligon, pilih poligon dengan jumlah sisi n yang ditampilkan.
+
 Di Benteng, pilih Serang, Perbaiki, atau Perisai di lobi. Peran tetap aktif saat tuan rumah memulai permainan. Di Wilayah, hanya petak sendiri atau tetangga yang bisa dipilih.
 
 ## Prasyarat

@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.4.3",
+    "version": "1.4.4",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -167,7 +167,7 @@
         },
         {
             "path": "api/tests/catalog.test.js",
-            "sha256": "8635334f3b50214ecb0e60472e9dc7ed1338bb34918fb2c1532b03875ceb13cf"
+            "sha256": "e4de06bc2c730c7b7c0d2165d9e7194265c5ec45bb0243caac117a4ecb0195f6"
         },
         {
             "path": "api/tests/documentation-content.test.js",
@@ -239,7 +239,7 @@
         },
         {
             "path": "data/games/builtin.json",
-            "sha256": "60d587a9e14742ca48c73191bb4997fc46325a31c82953c292654ae5cefee817"
+            "sha256": "0dbee7f9edba0d9f738a2ab9418d211b1cc550d1efe2dd5aabfc440cfbfdb3b2"
         },
         {
             "path": "data/games/english.json",
@@ -291,27 +291,27 @@
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "8e47e1f6359056eaabe7cbd77e9e9d42d1f724a2a6eea4dca937cca8bc015b72"
+            "sha256": "fafcf28a5bab76eaa108a57cc3ec26aa750e7f578ef1f880c3ac605099e417c6"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "051a9c5d22de3cef09ce6a27e0e1b1e09fbfa6d77f54a4003edf987bb255ce44"
+            "sha256": "4bb1479414b2f6bd1e228b2756e09d05809f1b2f4ffb616320577564a8858f4c"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "23b40d270171c387a38e63325beaf64f7924fe01696588e4c3dd17a92706c167"
+            "sha256": "ec0103f674a302baab9a848d548dd86d373684b5b1bd7d91a1204fe25b543187"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "1ed956f1bf7de43471222f9a1cc20db500684756ecc0f38170413b0d448c610a"
+            "sha256": "b5cd7b8c6ef8ca5c1adc6add224394df7ece8662a2eb1150dd682f128f6c3294"
         },
         {
             "path": "package-lock.json",
-            "sha256": "f1437376a2033cd95f3825b050d5fe1f800647edc13248140a24a2004ae817cd"
+            "sha256": "7b05aca7f859f09ae96bf8e97c494f0cd69848667c49fb71da3ab4d94fc675a0"
         },
         {
             "path": "package.json",
-            "sha256": "a919ece64be4bf66cc359bb86402e9d51b4adc848a9119e4dfabf9eef8a83409"
+            "sha256": "7808e23f739505c5162bf3348f9dfec7fa803b410f5cded042a82c0aa3f34567"
         },
         {
             "path": "routes.json",
@@ -376,6 +376,10 @@
         {
             "path": "ui/art/harbor.svg",
             "sha256": "f4119caf7b8b769942e25a4d50de25783aa6937b27e4e3b089c5aa23f07a37cf"
+        },
+        {
+            "path": "ui/art/polygons.svg",
+            "sha256": "f7a43f58b5b3f3874f4f3244e81fcd8fb53296634c6ab1279aa28852c930e311"
         },
         {
             "path": "ui/art/ship.svg",
