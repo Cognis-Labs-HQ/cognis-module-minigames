@@ -18,6 +18,10 @@ Gunakan kode ruang untuk kembali ke kursi yang sudah ditempati dalam 60 detik. R
 
 Pemilihan peran Benteng berfungsi sebelum permainan dimulai. Wilayah hanya mengaktifkan petak yang sah.
 
+## Cabut undangan permainan
+
+Pemilik berbagi dapat mencabut undangan permainan bahkan jika ruang penuh atau ditutup. Pencabutan menolak peserta baru tanpa menghapus kursi dengan kredensial yang sah.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

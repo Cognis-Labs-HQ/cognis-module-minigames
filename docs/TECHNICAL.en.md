@@ -98,6 +98,8 @@ Games loads these six decks automatically from [workshop.json](https://github.co
 
 Publish only public practice material for signed-in users. A game link can fetch its deck, so this is casual practice. No grades, XP or long-term results are stored. Account IDs and answers stay out of room logs.
 
+The Share owner can revoke an individual game invitation even when a room is full or closed. Revocation blocks new admissions without removing seats with valid credentials.
+
 ## Reference
 
 - [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)

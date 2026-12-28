@@ -84,3 +84,52 @@ test("registered Share hooks verify host, recipient and retained guest seat", as
     rooms.run("account:owner", { action: "kick", code: host.code, value: "3" });
     assert.equal(rooms.guest(host.code, guestRequest), undefined);
 });
+
+test("the Share token owner can revoke hosted room invitations without granting access to other accounts", async () => {
+    const runtime = createFlowRuntime();
+    runtime.registerFlow({
+        id: "revoke-share-token",
+        stages: ["authorize-revocation"],
+    });
+    runtime.registerFlow({
+        id: "construct-share-page",
+        stages: ["resolve-resource-renderer"],
+    });
+    registerSharing(runtime, {});
+    const page = await runtime.flow.run("construct-share-page", {
+        resourceType: "minigamesRoom",
+    });
+    assert.equal(
+        page.stageResults["resolve-resource-renderer"][0].liveGuestAdmission,
+        true,
+    );
+    const input = {
+        resourceType: "minigamesRoom",
+        resourceId: "invitation-id",
+        shareId: "share-id",
+        ownerAccountId: "owner",
+    };
+    const authorize = async (claims, extra = {}) =>
+        (
+            await runtime.flow.run("revoke-share-token", {
+                ...input,
+                claims,
+                ...extra,
+            })
+        ).stageResults["authorize-revocation"][0];
+    assert.deepEqual(await authorize({ sub: "owner" }), {
+        ...input,
+        authorized: true,
+    });
+    assert.equal((await authorize({ sub: "other" }))?.authorized, false);
+    assert.equal((await authorize({}))?.authorized, false);
+    assert.equal(
+        (await authorize({ sub: "owner" }, { shareId: "" }))?.authorized,
+        false,
+    );
+    assert.equal(
+        await authorize({ sub: "owner" }, { resourceType: "calendar" }),
+        null,
+    );
+    assert.equal(await authorize({ sub: "owner" }, { rejection: true }), null);
+});

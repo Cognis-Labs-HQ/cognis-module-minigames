@@ -98,6 +98,8 @@ Permainan memuat enam dek ini secara otomatis dari [workshop.json](https://githu
 
 Terbitkan hanya materi latihan umum untuk pengguna yang masuk. Tautan permainan dapat mengambil jawaban. Nilai, XP, dan hasil jangka panjang tidak disimpan. ID akun dan jawaban tidak masuk log ruang.
 
+Pemilik berbagi dapat mencabut undangan permainan bahkan jika ruang penuh atau ditutup. Pencabutan menolak peserta baru tanpa menghapus kursi dengan kredensial yang sah.
+
 ## Referensi
 
 - [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)

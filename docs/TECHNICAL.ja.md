@@ -98,6 +98,8 @@ export function bootstrapModule(ctx) {
 
 ログインした全員が利用できる練習教材だけを公開してください。ゲームのリンクから解答を取得できるため、練習用です。成績、XP、長期記録は保存しません。ルームのログにアカウント ID や解答を残しません。
 
+共有の所有者は、ルームが満員または閉鎖済みでも、個別の招待を取り消せます。取り消しは新規参加を禁止しますが、有効な認証情報を持つ既存の参加者の席は削除しません。
+
 ## リファレンス
 
 - [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)

@@ -18,6 +18,10 @@ Use your room code only to return to an existing seat within 60 seconds. If the 
 
 Bastion role selection works before starting; Territory enables only legal hexes while selecting an action.
 
+## Revoke game invitations
+
+The Share owner can revoke an individual game invitation even when a room is full or closed. Revocation blocks new admissions without removing seats with valid credentials.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
