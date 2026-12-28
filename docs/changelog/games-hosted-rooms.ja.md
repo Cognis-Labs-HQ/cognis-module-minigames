@@ -18,9 +18,14 @@
 
 砦の防衛で開始前に役割を選べるようにしました。陣取りで選択できるマスを合法なものだけに限定しました。
 
+## ゲームの招待を取り消す
+
+共有の所有者は、ルームが満員または閉鎖済みでも、個別の招待を取り消せます。取り消しは新規参加を禁止しますが、有効な認証情報を持つ既存の参加者の席は削除しません。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
 - [d65a831](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d65a8312a9a517a973f6b5b7b1f665a4350c0ecb)
 - [b0a9de5](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b0a9de54e2cb59bfb4e0babd1395b8eef360df86)
 - [d720009](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d720009d64cffe12d2a72d6b8449d41894f5909b)
+- [c7c11ae](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/c7c11aea5cf06b5984b8177a704241767b6a582c)

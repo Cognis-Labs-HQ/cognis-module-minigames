@@ -109,6 +109,8 @@ Permainan memuat enam dek ini secara otomatis dari [workshop.json](https://githu
 
 Selesaikan permainan untuk mendapatkan XP. Setiap level membutuhkan 100 XP lebih banyak. Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu.
 
+Pemilik berbagi dapat mencabut undangan permainan bahkan jika ruang penuh atau ditutup. Pencabutan menolak peserta baru tanpa menghapus kursi dengan kredensial yang sah.
+
 ## Referensi
 
 - [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)

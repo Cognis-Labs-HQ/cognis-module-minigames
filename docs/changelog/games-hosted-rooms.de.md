@@ -18,9 +18,14 @@ Mit dem Raumcode kannst du innerhalb von 60 Sekunden auf deinen Platz zurückkeh
 
 Die Rollenwahl in Bastion funktioniert vor dem Start. In Gebiet sind nur zulässige Felder auswählbar.
 
+## Spieleinladungen widerrufen
+
+Der Freigabeeigentümer kann einzelne Spieleinladungen auch bei vollem oder geschlossenem Raum widerrufen. Der Widerruf verhindert neue Beitritte, ohne Plätze mit gültigen Zugangsdaten zu entfernen.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
 - [d65a831](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d65a8312a9a517a973f6b5b7b1f665a4350c0ecb)
 - [b0a9de5](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b0a9de54e2cb59bfb4e0babd1395b8eef360df86)
 - [d720009](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d720009d64cffe12d2a72d6b8449d41894f5909b)
+- [c7c11ae](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/c7c11aea5cf06b5984b8177a704241767b6a582c)

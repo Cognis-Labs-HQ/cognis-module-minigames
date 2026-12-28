@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.5.8",
+    "version": "1.5.9",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -187,7 +187,7 @@
         },
         {
             "path": "api/rooms/sharing.js",
-            "sha256": "bd2709d7b487ac24d3a643104bc26540dd71482b69e1dfd9698ea35e97ef4960"
+            "sha256": "8381c9464cc33cf175a47a5cb11c0566adf7eb3f48274411ca1b71a42d3179da"
         },
         {
             "path": "api/routes/games/index.js",
@@ -255,7 +255,7 @@
         },
         {
             "path": "api/tests/sharing.test.js",
-            "sha256": "bccb684b52dcbcf083d37ebfdefc34f4b3e79881989fe36208c23f78eb6df972"
+            "sha256": "bb74b0dd47889a1ff7c41c51c66a50c750c5a12e26c7b9e49718abce417a05c1"
         },
         {
             "path": "api/tests/structural-compliance.test.js",
@@ -319,19 +319,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "99ecd54dd4fecf3021f7a6d5c7ca82229de893bb9b3a65c2032659559ca86585"
+            "sha256": "d2e23c2f81a14bd1f3d6a810a59d7683c14a43694ca1183300144e330bccb519"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "6f67a860db2145b1e2baffe1b7de5533900b071b64f6b0afa1fd6c9def147318"
+            "sha256": "35cb96c638674fbb33215a3df44da659bc1d178d83217afcda8c59de315cbb5e"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "f5d5e1ddc2feed00568e2491a86eb8761cf96725f1f4ae935eccb4c0f1abf5bb"
+            "sha256": "3abc5ae44a9ee3d6e7947d1ce7086cda16f9f0e1d947a7ec94690a02cc5830af"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "b6ae6e6a1741d08cb21a951158d4ed59e6b2db758db96c1aeb10a14dba59af09"
+            "sha256": "d04d1c841d80646a02262fd192e86a977f2942d8baf2b8698ee53c89fa28eb09"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -351,11 +351,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "141713960568e39df73a52cae15a37958f6ec02aefcc58f0a2e307f5ed21fdcd"
+            "sha256": "f32958a49a2746454a0acd425945fa0842b49043f24fd6b9a8d4cecdfe951a49"
         },
         {
             "path": "package.json",
-            "sha256": "86077162391a90702f01fa4b848fa9a83177ed64758946f7fa8a0ab38289a40e"
+            "sha256": "fa91e88087348855e8b89f9ffbd71dd52b6954fc2c94fe513951d5ec766c5e6c"
         },
         {
             "path": "routes.json",

@@ -47,6 +47,30 @@ export function registerSharing(ctx, rooms) {
             ? { authorized: true, ownerAccountId: room.ownerAccountId }
             : null;
     });
+    hook("revoke-share-token", "authorize-revocation", ({ input }) => {
+        if (input?.resourceType !== resourceType || input.rejection)
+            return null;
+        const ownerAccountId = input.claims?.sub;
+        // An invitation can be revoked even after the lobby fills or closes.
+        // Share supplies the persisted token owner and rechecks these identifiers on deletion.
+        if (
+            typeof ownerAccountId !== "string" ||
+            !ownerAccountId.trim() ||
+            ownerAccountId !== input.ownerAccountId ||
+            typeof input.shareId !== "string" ||
+            !input.shareId.trim() ||
+            typeof input.resourceId !== "string" ||
+            !input.resourceId.trim()
+        )
+            return { authorized: false, reason: "forbidden" };
+        return {
+            authorized: true,
+            shareId: input.shareId,
+            ownerAccountId,
+            resourceType,
+            resourceId: input.resourceId,
+        };
+    });
     hook("resolve-share-token", "resolve-resource", ({ stageResults }) => {
         const record = stageResults["validate-token"]?.find(
             (entry) =>
@@ -92,6 +116,7 @@ export function registerSharing(ctx, rooms) {
                       "/static/modules/minigames/styles/games.css",
                   ],
                   liveSession: true,
+                  liveGuestAdmission: true,
               }
             : null,
     );

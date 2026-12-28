@@ -109,6 +109,8 @@ Games loads these six decks automatically from [workshop.json](https://github.co
 
 Complete games to earn XP. Each level requires 100 more XP than the last. Select one earned booster before a solo game. It increases XP for that completion only.
 
+The Share owner can revoke an individual game invitation even when a room is full or closed. Revocation blocks new admissions without removing seats with valid credentials.
+
 ## Reference
 
 - [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)

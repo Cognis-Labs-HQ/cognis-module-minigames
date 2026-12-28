@@ -109,6 +109,8 @@ Spiele lädt diese sechs Kartensätze automatisch aus [workshop.json](https://gi
 
 Schließe Spiele ab, um EP zu sammeln. Jede Stufe kostet 100 EP mehr als die letzte. Wähle vor dem Solospiel einen Bonus. Er erhöht nur die EP dieses Abschlusses.
 
+Der Freigabeeigentümer kann einzelne Spieleinladungen auch bei vollem oder geschlossenem Raum widerrufen. Der Widerruf verhindert neue Beitritte, ohne Plätze mit gültigen Zugangsdaten zu entfernen.
+
 ## Referenz
 
 - [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)

@@ -109,6 +109,8 @@ export function bootstrapModule(ctx) {
 
 ゲームを完了して経験値を獲得します。必要な経験値はレベルごとに100ずつ増えます。 一人プレイ前に獲得済みのブーストを選ぶと、そのゲームの経験値だけが増えます。
 
+共有の所有者は、ルームが満員または閉鎖済みでも、個別の招待を取り消せます。取り消しは新規参加を禁止しますが、有効な認証情報を持つ既存の参加者の席は削除しません。
+
 ## リファレンス
 
 - [ui/reuse/rounds.js](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/blob/HEAD/ui/reuse/rounds.js)
