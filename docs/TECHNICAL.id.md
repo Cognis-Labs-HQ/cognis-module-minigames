@@ -14,6 +14,8 @@ Pembaruan daftar pemain saja mempertahankan kontrol jawaban aktif pada ronde yan
 
 Akses akun melalui tautan memakai `share:liveAccount` untuk memeriksa akun terverifikasi dan ID Bagikan yang baru diselesaikan jika tidak ada izin pengguna langsung. Kursi yang sudah ada memeriksa autentikasi akun pada setiap tindakan; tautan yang dicabut atau kedaluwarsa tidak menerima kursi baru.
 
+Alur penghapusan akun yang dikonfirmasi host mengeluarkan akun dari ruang aktif, sesi solo, dan antrean peringkat. Pertandingan peringkat yang sedang berlangsung berakhir sebagai kekalahan karena keluar; hasil peserta lain dipertahankan tanpa membuat ulang peringkat akun yang dihapus. Penulisan peringkat atau preferensi yang sudah dimulai ditunggu sebelum catatan dihapus. Rute ruang dan progres yang terautentikasi memeriksa akses kembali setelah membaca badan permintaan terbatas.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`

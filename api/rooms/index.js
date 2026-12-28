@@ -437,6 +437,32 @@ export function createRooms(
     return {
         run,
         sweep,
+        async removeAccount(account) {
+            const actor = "account:" + account;
+            const pending = [];
+            attempts.delete(actor);
+            for (const room of rooms.values()) {
+                if (!room.members.has(actor)) continue;
+                if (room.pending) pending.push(room.pending);
+                if (room.ranked) {
+                    const entry = room.ranked.players.find(
+                        (player) => player.actor === account,
+                    );
+                    if (entry) {
+                        // Preserve the team and pre-match rating for the
+                        // surviving players, not the deleted account identity.
+                        entry.actor = null;
+                        entry.abandoned = true;
+                    }
+                    room.members.delete(actor);
+                    if (room.phase !== "finished") finishMatch(room, clock());
+                } else if (room.host === actor) close(room);
+                else room.members.delete(actor);
+            }
+            // A settlement already underway must finish before ratings are
+            // cleared, so even an earlier write cannot recreate the account.
+            await Promise.all(pending);
+        },
         async completion(actor, code) {
             sweep();
             const room = rooms.get(code);

@@ -1,4 +1,4 @@
-import { respond } from "../../reuse/http.js";
+import { authenticatedAccount, respond } from "../../reuse/http.js";
 import { decode } from "../../reuse/decode.js";
 import { RoomError } from "../../rooms/index.js";
 
@@ -6,19 +6,15 @@ export function registerProgressionRoutes(ctx, requireAuth, run) {
     ctx.router.post(
         "/api/v1/modules/minigames/progression",
         async (request, response) => {
-            const claims = await requireAuth(request, response, "user");
-            if (!claims || response.writableEnded) return;
-            const actor = claims.accountId ?? claims.sub;
-            if (
-                claims.purpose === "share" ||
-                typeof actor !== "string" ||
-                !actor.trim()
-            )
-                return respond(response, 403, {
-                    error: { code: "unavailable" },
-                });
+            const requireAccount = () =>
+                authenticatedAccount(requireAuth, request, response);
+            const actor = await requireAccount();
+            if (!actor) return;
             try {
                 const command = await decode(request);
+                const current = await requireAccount();
+                if (!current) return;
+                if (current !== actor) throw new RoomError("unavailable");
                 const { result } = await run({ actor, command });
                 respond(response, 200, { data: result });
             } catch (error) {

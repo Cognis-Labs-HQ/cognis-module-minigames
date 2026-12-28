@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.5.5",
+    "version": "1.5.6",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -135,11 +135,11 @@
         },
         {
             "path": "api/index.js",
-            "sha256": "767509b38b4ba199245748c3fe1d181779678841bc52b67beef0115f4d777b5c"
+            "sha256": "af433c6e46045ceadaa1318097145f0afe5b6b9ce8de7bf2cfad3652876e9609"
         },
         {
             "path": "api/progression/index.js",
-            "sha256": "ebd5ea358a355e3d0bbd7e27f6938d28b0f0d7dcbe7f03741a6f252a5f3fe829"
+            "sha256": "7e596723c6b54596ce010aba41b7f7f70c85d3a5d128cfbf1ed6b8437aa2bbc5"
         },
         {
             "path": "api/progression/matches.js",
@@ -147,11 +147,11 @@
         },
         {
             "path": "api/progression/queues.js",
-            "sha256": "58426d6c99e01b69d365aa2416466e7098bc207db0ca8ff0bcf43b8c7a9dec7f"
+            "sha256": "7e061305dd086d8e5b1471c8a53f527f0af656133c47a056dfb5cb549b8c0991"
         },
         {
             "path": "api/progression/ratings.js",
-            "sha256": "b2e33006b86f9adb91259393246ed0231958560037d5c78e58b1be57a9116ed2"
+            "sha256": "0438b248d5c51f566ba89e6bcddc99a2467360d4cc30d8bad99b362976c36bac"
         },
         {
             "path": "api/progression/rewards.js",
@@ -159,7 +159,11 @@
         },
         {
             "path": "api/progression/sessions.js",
-            "sha256": "5b7943a5d16491753d4815de7082beb5d00c8b91164d8fa9cab28db3b253cc1f"
+            "sha256": "68ae5823d855b6f1305dbaa4a69ab7f00c6b4d8d0ff7703d61956d495da99711"
+        },
+        {
+            "path": "api/reuse/account-cleanup.js",
+            "sha256": "ee4f6d2422607eeae10ba2a918d642cd1c050e2df4eb5833197d05da3ecdaa11"
         },
         {
             "path": "api/reuse/decode.js",
@@ -171,7 +175,7 @@
         },
         {
             "path": "api/reuse/http.js",
-            "sha256": "8e2f9e5f6713cfbf95af697fc3342d2c5311d8eca4663007abe4b2dd6c765005"
+            "sha256": "553c1af0dada088f00f5d79b74e9f9166d59d8b720d65b53d4f0a83a80ee92a7"
         },
         {
             "path": "api/rooms/formats.js",
@@ -179,7 +183,7 @@
         },
         {
             "path": "api/rooms/index.js",
-            "sha256": "1cb1f6fc719b7af1624fda8118dd601154e594e9cf6d6fb0a274ceca0fcd159a"
+            "sha256": "5c0cbadb77511dd6c73c28596d5dd0f2148afed5d4f1a1073e3982304f7a60a3"
         },
         {
             "path": "api/rooms/sharing.js",
@@ -191,11 +195,11 @@
         },
         {
             "path": "api/routes/progression/index.js",
-            "sha256": "a0a9a0b9a173698aeca1eedfaf9813f16dfadf553ae15f71224e730f4fc73a5d"
+            "sha256": "dea83e56e9667870109c5c0814f3ccbdc0f977a61668b2d702ebcbd955de8cd4"
         },
         {
             "path": "api/routes/rooms/index.js",
-            "sha256": "5d5aa0433768ee01f71c6cf17fb8cdff6f02dd6ef216d7caf8711f2d594e01f7"
+            "sha256": "cd644c1af8dac366ebcd761447558d36025612f4fc52470764dcd774bf811b99"
         },
         {
             "path": "api/tests/catalog.test.js",
@@ -243,11 +247,11 @@
         },
         {
             "path": "api/tests/progression.test.js",
-            "sha256": "9cfd99564e6056c152cad2da421c62299f7d2d32c856cfcaa03c1337961fa28f"
+            "sha256": "de2d25c0f8723313841b4db34110dc4e81da48b9022e6a9e6014262ba2ab90e3"
         },
         {
             "path": "api/tests/rooms.test.js",
-            "sha256": "71ae077f85e328035066928e49f13831f11aa14fc64dcdcde624976a791a631f"
+            "sha256": "590d72d42a1863bab7dc3964411d3a2c59a51b1c854d52fd2bc8dce50494679f"
         },
         {
             "path": "api/tests/sharing.test.js",
@@ -315,19 +319,19 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "5b473363a400f73be5283025677a57267f86a0716cb5abf5ddbdec610b268b36"
+            "sha256": "2829d5a84fbd800b2116524908112db0ac9f99fe1b15c3f6240e03e8ad393e85"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "c8385686a506a97daf9e6dc3202320891516b9be0faab3c8edb5d2f12903c1b7"
+            "sha256": "f842d6002993886d7b2d02c37fc4326437f771c3879fe89d58016a2b53f61c98"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "6c14c4bd7f916d5cd2c530a175fb8ac76ac9b47f86edbdb86976c084effd32f6"
+            "sha256": "8fcf908c9cdf2f3915dc5fe3a21ff43829f894dba28b7690302d3f9431cdbabe"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "eb090e85150b2a6648dcf231585ecf95c861e02e11447aabcf7c4a8ae55d324c"
+            "sha256": "b6012db265884dbd8efd7ddf7fb51e0367d36f96f4ed42fb229961a37d13cd4f"
         },
         {
             "path": "docs/USAGE.de.md",
@@ -347,11 +351,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "7f1fcc1337b1c75f9398616655c94cd15fe7a47ad873edfe065654c017cb1e06"
+            "sha256": "a89af6f442515bd57aa0f1a94026614fd4e70a63d759cf4dddd167d43c28a26e"
         },
         {
             "path": "package.json",
-            "sha256": "3013c49e57f01d76de067717f1d4023bacc4e0ce1336f1fa35612cfbaf733dc1"
+            "sha256": "1389ffdaedd0a639f8ffc5b7939a7d0a0a6a5035e43a36b774b768f84b61d184"
         },
         {
             "path": "routes.json",

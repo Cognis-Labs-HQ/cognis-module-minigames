@@ -30,6 +30,7 @@ export function balance(players) {
 export function createQueues(store, rooms, clock = Date.now) {
     const entries = new Map();
     const active = new Map();
+    const enqueues = new Map();
     // A shared daily pool avoids advantages from optional language providers.
     const packs = [
         "minigames/roman",
@@ -89,9 +90,18 @@ export function createQueues(store, rooms, clock = Date.now) {
                 entries.size >= 5000
             )
                 throw new RoomError("invalid");
+            if (enqueues.has(actor)) throw new RoomError("waiting");
             const now = clock();
             const month = season(now);
-            const rating = await store.rating(actor, format, month);
+            const attempt = {};
+            enqueues.set(actor, attempt);
+            let rating;
+            try {
+                rating = await store.rating(actor, format, month);
+                if (attempt.cancelled) throw new RoomError("unavailable");
+            } finally {
+                if (enqueues.get(actor) === attempt) enqueues.delete(actor);
+            }
             if (entries.has(actor) || active.has(actor))
                 throw new RoomError("waiting");
             entry = {
@@ -156,13 +166,26 @@ export function createQueues(store, rooms, clock = Date.now) {
     }
     async function settle(match) {
         await store.settle(match);
-        for (const player of match.players) active.delete(player.actor);
+        for (const player of match.players)
+            if (player.actor !== null) active.delete(player.actor);
     }
     return {
         command,
         sweep,
         settle,
+        removeAccount(actor) {
+            const attempt = enqueues.get(actor);
+            if (attempt) {
+                attempt.cancelled = true;
+                enqueues.delete(actor);
+            }
+            const entry = entries.get(actor);
+            if (entry) cancel(entry);
+            active.delete(actor);
+        },
         dispose() {
+            for (const attempt of enqueues.values()) attempt.cancelled = true;
+            enqueues.clear();
             entries.clear();
             active.clear();
         },

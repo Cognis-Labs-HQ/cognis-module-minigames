@@ -26,6 +26,10 @@ Account holders joining live Share links retain their account and can earn casua
 
 A strategy response updates only the strategy controls and roster. A rapid answer waits for confirmation and is never submitted into the next round.
 
+## Account deletion during active games
+
+Deleting an account removes its live game state and prevents subsequent ranked settlement from restoring deleted ratings.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

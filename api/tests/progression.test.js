@@ -6,6 +6,10 @@ import { createQueues, balance } from "../progression/queues.js";
 import { ratingStore, season, elo } from "../progression/ratings.js";
 import { settleMatch } from "../progression/matches.js";
 import { createRooms, RoomError } from "../rooms/index.js";
+import { registerProgression } from "../progression/index.js";
+import { createFlowRuntime } from "./flow-runtime-fake.js";
+import { registerProgressionRoutes } from "../routes/progression/index.js";
+import { registerRoomRoutes } from "../routes/rooms/index.js";
 import { validatePack } from "../catalog/validate.js";
 import builtins from "../../data/games/builtin.json" with { type: "json" };
 
@@ -87,6 +91,19 @@ test("solo sessions reject a foreign seat and ignore replayed answers and client
     );
 });
 
+test("deprovisioning abandons the current solo session without blocking a later fresh session", async () => {
+    const sessions = createSessions(catalog, { settle: assert.fail });
+    const previous = await sessions.play("alice", start);
+    await sessions.removeAccount("alice");
+    await assert.rejects(
+        sessions.play("alice", { action: "next", session: previous.session }),
+        /unavailable/,
+    );
+    const fresh = await sessions.play("alice", start);
+    assert.notEqual(fresh.session.id, previous.session.id);
+    sessions.dispose();
+});
+
 test("UTC daily and Monday objectives reset, consumed milestone rewards stay spent", () => {
     const before = Date.parse("2026-12-20T23:59:59Z");
     const history = Array.from({ length: 5 }, () => ({
@@ -123,9 +140,7 @@ test("UTC daily and Monday objectives reset, consumed milestone rewards stay spe
     assert.equal(monday.boosters.length, 0);
 });
 
-function rankedFixture() {
-    let now = Date.parse("2026-12-21T12:00:00Z");
-    const clock = () => now;
+function ratingDatabase() {
     const records = new Map();
     const database = {
         async ensureTable(definition) {
@@ -145,6 +160,16 @@ function rankedFixture() {
                 });
                 return { rowCount: 1 };
             }
+            if (command.option === "DELETE") {
+                for (const [key, row] of records)
+                    if (
+                        command.where.every(
+                            ({ column, value }) => row[column] === value,
+                        )
+                    )
+                        records.delete(key);
+                return {};
+            }
             return {
                 rows: [...records.values()].filter((row) =>
                     command.where.every(
@@ -154,6 +179,13 @@ function rankedFixture() {
             };
         },
     };
+    return { records, database };
+}
+
+function rankedFixture() {
+    let now = Date.parse("2026-12-21T12:00:00Z");
+    const clock = () => now;
+    const { records, database } = ratingDatabase();
     const store = ratingStore({
         getCapability: (key) =>
             key === "db:executor"
@@ -229,6 +261,243 @@ test("concurrent queues are independent, readiness creates hostless matches, aba
         ),
         0,
     );
+});
+
+function deprovisionFixture() {
+    const { records, database } = ratingDatabase();
+    const runtime = createFlowRuntime();
+    runtime.registerFlow({
+        id: "deprovision-user",
+        stages: ["cleanup-dependencies"],
+    });
+    const ctx = {
+        ...runtime,
+        router: { post() {} },
+        log() {},
+        getCapability(key) {
+            return {
+                "db:executor": database,
+                "engagement:leaderboards": () =>
+                    assert.fail("unexpected scoreboard"),
+                "system:contracts": {
+                    resolve(id, version) {
+                        assert.equal(id, "auth:deprovisionOutcome");
+                        assert.equal(version, 1);
+                        return { deletedAccount: (input) => input.username };
+                    },
+                },
+            }[key];
+        },
+    };
+    let now = Date.now();
+    let progression;
+    const rooms = createRooms(
+        catalog,
+        () => now,
+        undefined,
+        (room) => settleMatch(room, null, progression.queues),
+        assert.fail,
+    );
+    progression = registerProgression(
+        ctx,
+        () => {},
+        catalog,
+        { dashboard: async () => ({}) },
+        rooms,
+    );
+    const command = (actor, action, extra = {}) =>
+        runtime.flow
+            .run("minigames:progression", {
+                actor,
+                command: { action, format: "duel", ...extra },
+            })
+            .then(({ data }) => data.result);
+    return {
+        records,
+        database,
+        runtime,
+        progression,
+        rooms,
+        command,
+        elapse: (amount) => {
+            now += amount;
+        },
+    };
+}
+
+test("account deletion cannot recreate ratings when an active ranked match settles", async () => {
+    const { records, runtime, progression, rooms, command, elapse } =
+        deprovisionFixture();
+    await command("alice", "visibility", { visible: true });
+    for (const actor of ["alice", "bob"]) await command(actor, "enqueue");
+    for (const actor of ["alice", "bob"]) await command(actor, "ready");
+    const { code } = await command("bob", "queue");
+    await runtime.flow.run("deprovision-user", { username: "alice" });
+    assert.ok([...records.values()].every((row) => row.account_id !== "alice"));
+    const result = rooms.run("account:bob", { action: "poll", code });
+    assert.equal(result.phase, "finished");
+    assert.equal(result.ranking.length, 1);
+    assert.throws(
+        () => rooms.run("account:alice", { action: "poll", code }),
+        /unavailable/,
+    );
+    elapse(1000);
+    await rooms.completion("account:bob", code);
+    assert.deepEqual(
+        [...records.values()].map(({ account_id, rating }) => [
+            account_id,
+            rating,
+        ]),
+        [["bob", 1016]],
+    );
+    assert.deepEqual(await command("bob", "queue"), {});
+    progression.dispose();
+    rooms.dispose();
+});
+
+test("account cleanup waits for an already in-flight ranked settlement before clearing records", async () => {
+    const { database, records, runtime, progression, rooms, command } =
+        deprovisionFixture();
+    const execute = database.executeCommand;
+    let releaseWrite;
+    let signalWrite;
+    const writing = new Promise((resolve) => (signalWrite = resolve));
+    database.executeCommand = async (request) => {
+        if (
+            request.option === "INSERT" &&
+            request.values.account_id === "alice" &&
+            request.values.competition === "duel"
+        ) {
+            signalWrite();
+            await new Promise((resolve) => (releaseWrite = resolve));
+        }
+        return execute(request);
+    };
+    for (const actor of ["alice", "bob"]) await command(actor, "enqueue");
+    for (const actor of ["alice", "bob"]) await command(actor, "ready");
+    const { code } = await command("bob", "queue");
+    rooms.run("account:alice", { action: "leave", code });
+    rooms.run("account:bob", { action: "poll", code });
+    const completion = rooms.completion("account:bob", code);
+    await writing;
+    let cleaned = false;
+    const cleanup = runtime.flow
+        .run("deprovision-user", { username: "alice" })
+        .then(() => {
+            cleaned = true;
+        });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(cleaned, false);
+    releaseWrite();
+    await Promise.all([completion, cleanup]);
+    assert.deepEqual(
+        [...records.values()].map(({ account_id, rating }) => [
+            account_id,
+            rating,
+        ]),
+        [["bob", 1016]],
+    );
+    progression.dispose();
+    rooms.dispose();
+});
+
+test("account cleanup waits for an in-flight privacy preference write", async () => {
+    const { database, records, runtime, progression, rooms, command } =
+        deprovisionFixture();
+    const execute = database.executeCommand;
+    let releaseWrite;
+    let signalWrite;
+    const writing = new Promise((resolve) => (signalWrite = resolve));
+    database.executeCommand = async (request) => {
+        if (
+            request.option === "INSERT" &&
+            request.values.competition === "privacy"
+        ) {
+            signalWrite();
+            await new Promise((resolve) => (releaseWrite = resolve));
+        }
+        return execute(request);
+    };
+    const preference = command("alice", "visibility", { visible: true });
+    await writing;
+    let cleaned = false;
+    const cleanup = runtime.flow
+        .run("deprovision-user", { username: "alice" })
+        .then(() => {
+            cleaned = true;
+        });
+    await new Promise((resolve) => setImmediate(resolve));
+    assert.equal(cleaned, false);
+    releaseWrite();
+    await Promise.all([preference, cleanup]);
+    assert.equal(records.size, 0);
+    progression.dispose();
+    rooms.dispose();
+});
+
+test("a deleted account cannot reenter the queue through a pending rating lookup", async () => {
+    let completeRating;
+    const queues = createQueues(
+        {
+            rating: () => new Promise((resolve) => (completeRating = resolve)),
+        },
+        { ranked: assert.fail },
+    );
+    const pending = queues.command("deleted", {
+        action: "enqueue",
+        format: "duel",
+    });
+    queues.removeAccount("deleted");
+    completeRating(1000);
+    await assert.rejects(pending, /unavailable/);
+    assert.deepEqual(await queues.command("deleted", { action: "queue" }), {});
+    queues.dispose();
+});
+
+test("room and progression requests recheck account access after reading a delayed body", async () => {
+    const handlers = new Map();
+    const router = { post: (path, handler) => handlers.set(path, handler) };
+    let revoked;
+    const requireAuth = (request, response) => {
+        if (!revoked) return { accountId: "alice" };
+        response.writeHead(401);
+        response.end("{}");
+        return null;
+    };
+    registerProgressionRoutes(
+        { router, log: assert.fail },
+        requireAuth,
+        assert.fail,
+    );
+    registerRoomRoutes(router, {
+        requireAuth,
+        run: assert.fail,
+        participant: assert.fail,
+        log: assert.fail,
+    });
+    for (const name of ["progression", "rooms"]) {
+        revoked = false;
+        const request = {
+            headers: { "content-type": "application/json" },
+            async *[Symbol.asyncIterator]() {
+                revoked = true;
+                yield JSON.stringify({ action: "poll" });
+            },
+        };
+        const response = {
+            writeHead(status) {
+                this.status = status;
+            },
+            end() {
+                this.writableEnded = true;
+            },
+        };
+        await handlers.get("/api/v1/modules/minigames/" + name)(
+            request,
+            response,
+        );
+        assert.equal(response.status, 401);
+    }
 });
 
 test("rankings require explicit account consent across formats and seasons", async () => {

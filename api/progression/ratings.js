@@ -71,6 +71,7 @@ export function ratingStore(ctx) {
         const ratings = [mean(1), mean(2)];
         await database.transaction(async (transaction) => {
             for (const player of match.players) {
+                if (player.actor === null) continue;
                 const outcome = player.abandoned
                     ? 0
                     : match.winner

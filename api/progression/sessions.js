@@ -112,5 +112,15 @@ export function createSessions(catalog, rewards, clock = Date.now) {
         };
     }
 
-    return { play, sweep, dispose: () => sessions.clear() };
+    return {
+        play,
+        sweep,
+        async removeAccount(actor) {
+            const session = sessions.get(actor);
+            sessions.delete(actor);
+            // The original request owns reporting any settlement failure.
+            await Promise.allSettled(session?.pending ? [session.pending] : []);
+        },
+        dispose: () => sessions.clear(),
+    };
 }

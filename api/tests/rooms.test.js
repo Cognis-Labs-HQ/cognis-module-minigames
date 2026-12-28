@@ -43,6 +43,35 @@ function setup(style = "race", rounds = 2) {
     };
 }
 
+test("account cleanup removes its casual seats and closes its hosted rooms without removing unrelated guests", async () => {
+    const game = { ...english.games[0], modes: ["choice"], rounds: 2 };
+    const revoked = [];
+    const service = createRooms(
+        { read: () => game },
+        () => 100,
+        (owner, id) => revoked.push({ owner, id }),
+    );
+    const host = service.run("account:host", {
+        action: "create",
+        style: "team",
+        key: "english/verbs",
+        mode: "choice",
+        difficulty: "easy",
+    });
+    const join = { action: "join", code: host.code };
+    const poll = { action: "poll", code: host.code };
+    service.run("account:member", join, { invitation: host.invitation });
+    service.run("guest:unrelated", join, { invitation: host.invitation });
+    await service.removeAccount("member");
+    assert.throws(() => service.run("account:member", poll), /unavailable/);
+    assert.equal(service.run("account:host", poll).ranking.length, 2);
+    assert.equal(service.run("guest:unrelated", poll).seat, 3);
+    await service.removeAccount("host");
+    assert.throws(() => service.run("guest:unrelated", poll), /unavailable/);
+    assert.deepEqual(revoked, [{ owner: "account:host", id: host.invitation }]);
+    service.dispose();
+});
+
 test("room membership, invitation, owner, capacity and lifecycle boundaries", () => {
     const { send, host, command, service, elapse } = setup();
     assert.match(host.code, /^[0-9A-F]{8}$/);

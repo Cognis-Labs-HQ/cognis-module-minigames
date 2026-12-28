@@ -14,6 +14,8 @@ Reine Teilnehmerlisten-Aktualisierungen erhalten die Antwortfelder in derselben 
 
 Der Zugang über Live-Links prüft mit `share:liveAccount` das verifizierte Konto und die kürzlich aufgelöste Freigabe-ID, wenn keine ausdrückliche Benutzerfreigabe gilt. Bestehende Plätze prüfen das Konto bei jeder Aktion; widerrufene oder abgelaufene Links erlauben keinen neuen Beitritt.
 
+Bei der bestätigten Kontolöschung durch den Host wird das Konto aus aktiven Räumen, Einzelspielsitzungen und Ranglistenwarteschlangen entfernt. Eine laufende Ranglistenpartie endet durch Aufgabe; Ergebnisse der übrigen Teilnehmer bleiben erhalten, ohne die Wertung des gelöschten Kontos wiederherzustellen. Bereits begonnene Wertungs- oder Einstellungsänderungen werden vor dem Löschen der Datensätze abgewartet. Authentifizierte Raum- und Fortschrittsendpunkte prüfen den Zugriff nach dem Einlesen des begrenzten Anfrageinhalts erneut.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`

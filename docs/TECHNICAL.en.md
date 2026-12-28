@@ -14,6 +14,8 @@ Room roster-only updates preserve the active answer controls during the same rou
 
 Signed-in link admission uses `share:liveAccount` against the verified account and recently resolved Share ID when no explicit user grant applies. Existing seats continue to authenticate the account on each action; the link cannot admit new seats after revocation or expiry.
 
+The host’s confirmed account-deletion flow removes the account from active rooms, solo sessions and ranked queues. An unfinished ranked match ends as a forfeit, preserving the remaining participants’ results without recreating the deleted account’s rating. Previously started rating or preference writes are awaited before clearing records. Authenticated room and progression routes recheck access after reading the bounded request body.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`

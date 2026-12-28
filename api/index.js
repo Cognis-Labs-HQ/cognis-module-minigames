@@ -3,6 +3,7 @@ import { settleMatch } from "./progression/matches.js";
 import { registerProgression } from "./progression/index.js";
 import { registerSharing, revokeShares } from "./rooms/sharing.js";
 import { register } from "./reuse/flow.js";
+import { registerAccountCleanup } from "./reuse/account-cleanup.js";
 import { createRooms, RoomError } from "./rooms/index.js";
 import { registerRoomRoutes } from "./routes/rooms/index.js";
 import { registerGameRoutes } from "./routes/games/index.js";
@@ -50,6 +51,7 @@ export function registerApi(ctx, catalog) {
     const progression =
         rewards &&
         registerProgression(ctx, requireAuth, catalog, rewards, rooms);
+    if (!progression) registerAccountCleanup(ctx, rooms.removeAccount);
     const interval = setInterval(() => {
         rooms.sweep();
         progression?.sweep();

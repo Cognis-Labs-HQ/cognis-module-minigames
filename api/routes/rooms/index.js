@@ -1,6 +1,6 @@
 import { decode } from "../../reuse/decode.js";
 import { RoomError } from "../../rooms/index.js";
-import { respond } from "../../reuse/http.js";
+import { authenticatedAccount, respond } from "../../reuse/http.js";
 
 export function registerRoomRoutes(
     router,
@@ -8,20 +8,8 @@ export function registerRoomRoutes(
 ) {
     function handler(shared) {
         return async (request, response) => {
-            async function requireAccount() {
-                const claims = await requireAuth(request, response, "user");
-                if (!claims || response.writableEnded) return null;
-                const actor = claims.accountId ?? claims.sub;
-                if (
-                    typeof actor !== "string" ||
-                    !actor.trim() ||
-                    claims.purpose === "share"
-                ) {
-                    respond(response, 403, { error: { code: "unavailable" } });
-                    return null;
-                }
-                return actor;
-            }
+            const requireAccount = () =>
+                authenticatedAccount(requireAuth, request, response);
 
             try {
                 const accountId = shared ? null : await requireAccount();
@@ -29,6 +17,12 @@ export function registerRoomRoutes(
                 const command = await decode(request);
                 if (!command || typeof command !== "object")
                     throw new RoomError("invalid");
+                if (!shared) {
+                    const current = await requireAccount();
+                    if (!current) return;
+                    if (current !== accountId)
+                        throw new RoomError("unavailable");
+                }
                 const identity = shared
                     ? await participant(request, command, requireAccount)
                     : { actor: "account:" + accountId };
