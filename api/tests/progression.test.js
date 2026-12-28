@@ -5,7 +5,7 @@ import { createRewards, progress } from "../progression/rewards.js";
 import { createQueues, balance } from "../progression/queues.js";
 import { ratingStore, season, elo } from "../progression/ratings.js";
 import { settleMatch } from "../progression/matches.js";
-import { createRooms } from "../rooms/index.js";
+import { createRooms, RoomError } from "../rooms/index.js";
 import { validatePack } from "../catalog/validate.js";
 import builtins from "../../data/games/builtin.json" with { type: "json" };
 
@@ -258,6 +258,64 @@ test("rankings require explicit account consent across formats and seasons", asy
     });
     assert.equal(await store.rating("alice", "territory", "2027-01"), 1016);
 });
+test("a failed ranked room allocation leaves the final ready action retryable", async () => {
+    let attempts = 0;
+    const queues = createQueues(
+        { rating: async () => 1000 },
+        {
+            ranked() {
+                attempts++;
+                if (attempts === 1) throw new RoomError("capacity");
+                return "1234ABCD";
+            },
+        },
+        () => Date.parse("2026-12-21T12:00:00Z"),
+    );
+    const command = (actor, action) =>
+        queues.command(actor, { action, format: "duel" });
+
+    await command("alice", "enqueue");
+    await command("bob", "enqueue");
+    assert.equal((await command("alice", "ready")).ready, true);
+    await assert.rejects(command("bob", "ready"), /capacity/);
+    const status = await command("bob", "queue");
+    assert.equal(status.confirm, true);
+    assert.equal(status.ready, false);
+    assert.equal((await command("alice", "queue")).ready, true);
+    assert.deepEqual(await command("bob", "ready"), { code: "1234ABCD" });
+    assert.deepEqual(await command("alice", "queue"), { code: "1234ABCD" });
+    assert.equal(attempts, 2);
+});
+
+test("ranked matches rotate through locale-neutral owned decks with the same round count", async () => {
+    const titles = new Set();
+    for (let day = 0; day < 5; day++) {
+        const { command, rooms, elapse } = rankedFixture();
+        elapse(day * 86400000);
+        await command("alice", "enqueue");
+        await command("bob", "enqueue");
+        await command("alice", "ready");
+        const { code } = await command("bob", "ready");
+        const alice = rooms.run("account:alice", { action: "poll", code });
+        const bob = rooms.run("account:bob", { action: "poll", code });
+        assert.deepEqual(alice.board, bob.board);
+        assert.equal(alice.mode, "choice");
+        assert.equal(alice.total, 10);
+        assert.equal(alice.difficulty, "standard");
+        titles.add(alice.title.en);
+    }
+    assert.deepEqual(
+        titles,
+        new Set([
+            "Roman Numerals",
+            "Perfect Squares",
+            "Powers of Two",
+            "Binary Numbers",
+            "Metric Length Conversions",
+        ]),
+    );
+});
+
 test("missing readiness releases the whole group after thirty seconds", async () => {
     const { command, elapse } = rankedFixture();
     await command("alice", "enqueue");

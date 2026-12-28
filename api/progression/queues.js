@@ -30,7 +30,14 @@ export function balance(players) {
 export function createQueues(store, rooms, clock = Date.now) {
     const entries = new Map();
     const active = new Map();
-    const packs = ["minigames/roman", "minigames/squares"];
+    // A shared daily pool avoids advantages from optional language providers.
+    const packs = [
+        "minigames/roman",
+        "minigames/squares",
+        "minigames/powers-of-two",
+        "minigames/binary-numbers",
+        "minigames/metric-length",
+    ];
     function cancel(entry) {
         entries.delete(entry.actor);
         for (const peer of entry.group ?? []) {
@@ -114,10 +121,18 @@ export function createQueues(store, rooms, clock = Date.now) {
                     format: entry.format,
                     players: balance(entry.group),
                 };
-                const code = rooms.ranked(
-                    match,
-                    packs[Math.floor(clock() / 86400000) % packs.length],
-                );
+                let code;
+                try {
+                    code = rooms.ranked(
+                        match,
+                        packs[Math.floor(clock() / 86400000) % packs.length],
+                    );
+                } catch (error) {
+                    // No room was allocated. Keep the final confirmation
+                    // available instead of leaving a permanently ready group.
+                    entry.ready = false;
+                    throw error;
+                }
                 for (const peer of entry.group) {
                     entries.delete(peer.actor);
                     active.set(peer.actor, code);

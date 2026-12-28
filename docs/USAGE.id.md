@@ -10,6 +10,8 @@ Masuk setelah administrator mengaktifkan Permainan.
 
 ## Contoh
 
+Pertandingan peringkat memakai rotasi harian bersama angka Romawi, bilangan kuadrat, pangkat bilangan dua, bilangan biner, dan konversi panjang metrik. Jika koneksi terputus, Permainan menampilkan status penyambungan ulang dan memeriksa antreanmu secara otomatis. Jika pembuatan ruang gagal, pilih Siap lagi sebelum batas konfirmasi.
+
 Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup.
 
 Selesaikan permainan untuk mendapatkan XP. Setiap level membutuhkan 100 XP lebih banyak. Pilih Duel 1 lawan 1 atau Wilayah 4 lawan 4. Konfirmasi dalam 30 detik. Kamu bisa memilih untuk menampilkan peringkat bulanan. Keluar dari pertandingan mengurangi nilai. Periksa hasil terbaru, target harian dan mingguan, lencana serta peringkat bulanan. Kamu bisa menyembunyikan peringkat di sini. Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu.

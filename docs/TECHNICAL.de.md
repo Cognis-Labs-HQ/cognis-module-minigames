@@ -8,6 +8,8 @@ Der Katalog liegt unter `/games`. Spiellinks folgen `/games/{module}/{game}/{mod
 
 Bei gewerteten Spielen bleiben Antworten auf dem Server. Räume und Warteschlangen laufen in einem Prozess. Das Journal speichert Belohnungen, die Datenbank monatliche Wertungen. Platzierungen sind zunächst verborgen. Tagesziele wechseln um Mitternacht UTC, Wochenziele am Montag.
 
+Gewertete Spiele nutzen je UTC-Tag die moduleigenen Zahlenaufgaben mit zehn vorgesehenen Multiple-Choice-Runden und bei Bedarf einer Entscheidungsrunde im Gebietsspiel. Bei fehlgeschlagener Raumerstellung bleibt die letzte Bestätigung wiederholbar. Nach einer unklaren Antwort prüft der Browser den Warteschlangenstatus, ohne eine Änderung zu wiederholen.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`

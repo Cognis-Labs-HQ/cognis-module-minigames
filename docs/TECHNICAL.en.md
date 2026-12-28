@@ -8,6 +8,8 @@ The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. T
 
 Verified sessions keep answers on the server. Rooms and queues run in one process. The ledger stores rewards and the database stores monthly ratings. Rankings are hidden until enabled. Daily goals reset at midnight UTC and weekly goals reset on Monday.
 
+Ranked play uses the module-owned numerical deck rotation by UTC day, with ten scheduled multiple-choice rounds and Territory tiebreaks as needed. Failed room allocation leaves the final confirmation retryable; the browser reconciles queue status after an uncertain response without repeating a mutation.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`

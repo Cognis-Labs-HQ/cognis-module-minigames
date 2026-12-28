@@ -411,6 +411,106 @@ test("verified catalogue shows earned progress and handles matchmaking readiness
     }
 });
 
+test("ranked queue polling recovers after a lost status response without repeating writes", async (context) => {
+    context.mock.timers.enable({ apis: ["Date", "setTimeout"], now: 1000 });
+    const calls = [];
+    const notices = [];
+    const originalProgression = client.progression;
+    const originalLog = registry.get("ui:log");
+    const originalToast = registry.get("ui:showToast");
+    registry.set("ui:log", () => {});
+    registry.set("ui:showToast", (message) => notices.push(message));
+    let reads = 0;
+    let accepted = false;
+    client.progression = async ({ command }) => {
+        calls.push(command.action);
+        if (command.action === "dashboard")
+            return {
+                level: 1,
+                earned: 0,
+                required: 100,
+                xp: 0,
+                best: {},
+                games: [],
+                challenges: [],
+                achievements: [],
+                boosters: [],
+                ranked: { visible: false, boards: [] },
+            };
+        if (command.action === "enqueue")
+            return {
+                format: "duel",
+                rating: 1000,
+                confirm: true,
+                remaining: 30,
+            };
+        if (command.action === "ready") {
+            accepted = true;
+            throw new Error("network_unavailable");
+        }
+        if (command.action === "queue") {
+            reads++;
+            if (reads === 1) return {};
+            if (reads < 4) throw new Error("network_unavailable");
+            return {
+                format: "duel",
+                rating: 1000,
+                confirm: true,
+                ready: accepted,
+                remaining: 20,
+            };
+        }
+        return {};
+    };
+    game.verified = true;
+    window.location.pathname = "/games";
+    try {
+        await page.mount(root);
+        root.querySelector(".minigames-enqueue").click();
+        await tick();
+        context.mock.timers.tick(1500);
+        await tick();
+        assert.equal(notices.length, 1);
+        assert.equal(
+            root.querySelector(".minigames-queue-status").getAttribute("role"),
+            "status",
+        );
+        assert.equal(root.querySelector(".minigames-ready").disabled, true);
+        context.mock.timers.tick(3000);
+        await tick();
+        assert.equal(reads, 3);
+        assert.equal(notices.length, 1);
+        context.mock.timers.tick(3000);
+        await tick();
+        assert.equal(reads, 4);
+        assert.equal(root.querySelector(".minigames-queue-status"), null);
+        assert.equal(root.querySelector(".minigames-ready").disabled, false);
+        assert.match(
+            root.querySelector(".minigames-estimate").textContent,
+            /20/,
+        );
+        assert.equal(calls.filter((action) => action === "enqueue").length, 1);
+        root.querySelector(".minigames-ready").click();
+        await tick();
+        assert.equal(notices.length, 2);
+        context.mock.timers.tick(3000);
+        await tick();
+        assert.equal(reads, 5);
+        assert.equal(root.querySelector(".minigames-ready").disabled, true);
+        assert.equal(calls.filter((action) => action === "ready").length, 1);
+        page.unmount(root);
+        context.mock.timers.tick(6000);
+        await tick();
+        assert.equal(reads, 5);
+    } finally {
+        page.unmount(root);
+        delete game.verified;
+        client.progression = originalProgression;
+        registry.set("ui:log", originalLog);
+        registry.set("ui:showToast", originalToast);
+    }
+});
+
 test("mechanic and player filters open a compatible mechanic directly", async () => {
     catalog = builtins.games
         .filter((entry) => ["roman", "squares"].includes(entry.id))

@@ -70,6 +70,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     const game = key && payload?.modes.includes(mode) ? payload : null;
     let stats;
     let queue;
+    let queueFailed = false;
     let timer;
     let generation = 0;
     signal.addEventListener("abort", () => clearTimeout(timer), { once: true });
@@ -100,7 +101,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     });
     const watch = createClock(signal, act);
 
-    function report(error) {
+    function report(error, notify = true) {
         if (signal.aborted) return;
         if (error.code === "missing_translation") throw error;
         uiCtx.capabilities.get("ui:log")("error", "minigames.play.failed", {
@@ -111,9 +112,10 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         )
             ? error.roomCode
             : "error";
-        uiCtx.capabilities.get("ui:showToast")(translate(key), {
-            variant: "error",
-        });
+        if (notify)
+            uiCtx.capabilities.get("ui:showToast")(translate(key), {
+                variant: "error",
+            });
     }
 
     async function refreshStats(command = { action: "dashboard" }) {
@@ -121,26 +123,47 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         for (const entry of games ?? []) entry.best = stats.best[entry.key];
     }
 
+    function scheduleQueue(delay) {
+        clearTimeout(timer);
+        if (signal.aborted || connection.current()) return;
+        timer = setTimeout(
+            () => void queueAction("queue").catch(report),
+            delay,
+        );
+    }
+
     async function queueAction(action, format) {
         const request = ++generation;
         clearTimeout(timer);
-        const status = await client.progression({
-            signal,
-            command: { action, format },
-        });
-        if (request !== generation || signal.aborted) return;
-        queue = status;
-        if (status.code) {
-            queue = null;
-            await connection.send({ action: "join", code: status.code });
-            return;
+        try {
+            const status = await client.progression({
+                signal,
+                command: { action, format },
+            });
+            if (request !== generation || signal.aborted) return;
+            queue = status;
+            if (status.code) {
+                await connection.send({ action: "join", code: status.code });
+                if (request !== generation || signal.aborted) return;
+                queue = null;
+                queueFailed = false;
+                return;
+            }
+            queueFailed = false;
+            queueControls(root, status, translate);
+            if (status.format) scheduleQueue(1500);
+        } catch (error) {
+            if (request !== generation || signal.aborted) return;
+            if (error.code === "missing_translation") throw error;
+            const firstFailure = !queueFailed;
+            queueFailed = true;
+            if (firstFailure) queueControls(root, queue, translate, true);
+            // Read current server state after an uncertain action or poll.
+            // Never replay a mutation (enqueue, ready, cancel).
+            scheduleQueue(3000);
+            if (action !== "queue" || firstFailure) throw error;
+            report(error, false);
         }
-        queueControls(root, status, translate);
-        if (status.format)
-            timer = setTimeout(
-                () => void queueAction("queue").catch(report),
-                1500,
-            );
     }
 
     let trigger;
@@ -186,7 +209,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             renderCatalog(panel, games, filter, translate);
             if (stats) {
                 dashboard(panel, stats, games, i18n.locale, translate);
-                queueControls(panel, queue, translate);
+                queueControls(panel, queue, translate, queueFailed);
             }
         } else if (game && !current)
             renderSetup(

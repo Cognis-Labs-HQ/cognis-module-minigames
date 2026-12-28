@@ -8,6 +8,8 @@ Katalog tersedia di `/games`. Tautan permainan mengikuti `/games/{module}/{game}
 
 Jawaban sesi terverifikasi tetap di server. Ruang dan antrean berjalan dalam satu proses. Buku besar menyimpan hadiah dan basis data menyimpan nilai bulanan. Peringkat tersembunyi sampai diaktifkan. Target harian berganti tengah malam UTC dan target mingguan setiap Senin.
 
+Permainan peringkat memakai rotasi soal angka milik modul berdasarkan hari UTC, dengan sepuluh ronde pilihan ganda terjadwal dan babak penentu Wilayah jika perlu. Kegagalan membuat ruang memungkinkan konfirmasi terakhir diulang. Setelah respons yang tidak pasti, peramban memeriksa status antrean tanpa mengulang perubahan.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`

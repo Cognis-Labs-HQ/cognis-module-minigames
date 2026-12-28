@@ -180,14 +180,26 @@ export function dashboard(panel, stats, games, locale, translate) {
     panel.prepend(section);
 }
 
-export function queueControls(panel, status, translate) {
+export function queueControls(panel, status, translate, reconnecting = false) {
     const area = panel.querySelector(".minigames-queues");
     if (!area) return;
+    const connectionStatus = reconnecting
+        ? element("span", "queue-status", translate("reconnecting"))
+        : null;
+    connectionStatus?.setAttribute("role", "status");
     if (!status?.format) {
+        const choices = ["duel", "territory"].map((format) => {
+            const choice = button(
+                "enqueue",
+                translate("rank." + format),
+                format,
+            );
+            choice.disabled = reconnecting;
+            return choice;
+        });
         area.replaceChildren(
-            ...["duel", "territory"].map((format) =>
-                button("enqueue", translate("rank." + format), format),
-            ),
+            ...choices,
+            ...(connectionStatus ? [connectionStatus] : []),
         );
         return;
     }
@@ -205,7 +217,7 @@ export function queueControls(panel, status, translate) {
         ].join(" · "),
     );
     const ready = button("ready", translate("readycheck"));
-    ready.disabled = status.ready;
+    ready.disabled = status.ready || reconnecting;
     const focus =
         document.activeElement && area.contains(document.activeElement)
             ? document.activeElement.dataset.action
@@ -214,6 +226,7 @@ export function queueControls(panel, status, translate) {
         description,
         ...(status.confirm ? [ready] : []),
         cancel,
+        ...(connectionStatus ? [connectionStatus] : []),
     );
     if (focus) area.querySelector('[data-action="' + focus + '"]')?.focus();
 }
