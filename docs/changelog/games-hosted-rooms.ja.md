@@ -14,7 +14,12 @@
 
 2～24人。ロビーで役割を選び、回答前に行動を選びます。正解すると実行し、役割の能力が使えるときは効果が3倍になります。砦を守り、5波ごとに協力してボスと戦いましょう。
 
+## 戦略操作の改善
+
+砦の防衛で開始前に役割を選べるようにしました。陣取りで選択できるマスを合法なものだけに限定しました。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
 - [d65a831](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d65a8312a9a517a973f6b5b7b1f665a4350c0ecb)
+- [b0a9de5](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b0a9de54e2cb59bfb4e0babd1395b8eef360df86)

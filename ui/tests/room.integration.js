@@ -55,6 +55,53 @@ test("room styling distinguishes leaving, removal and hard difficulty", () => {
     }
 });
 
+test("Territory offers only owned or adjacent hexes and locks the board after submission", () => {
+    const cells = [
+        { row: 0, column: -2, owner: 1, defense: 2 },
+        { row: 0, column: -1, owner: 0, defense: 0 },
+        { row: 0, column: 0, owner: 0, defense: 0, objective: true },
+        { row: 0, column: 1, owner: 0, defense: 0 },
+        { row: 0, column: 2, owner: 2, defense: 2 },
+    ];
+    const room = {
+        phase: "playing",
+        code: "AABBCCDD",
+        title: { en: "Territory" },
+        mode: "choice",
+        difficulty: "standard",
+        style: "territory",
+        round: 1,
+        total: 10,
+        deadline: Date.now() + 10000,
+        seat: 1,
+        team: 1,
+        resources: 0,
+        map: { cells, victory: [1, 1], sudden: false },
+        ranking: [{ seat: 1, points: 0, team: 1 }],
+        board: { prompt: "one", options: ["1", "2"] },
+    };
+    const selectable = (snapshot) => {
+        renderRoom(root, snapshot, translate, "en");
+        return [...root.querySelectorAll(".minigames-hex:not([disabled])")].map(
+            (control) => Number(control.value),
+        );
+    };
+    assert.deepEqual(selectable(room), [0, 1]);
+    assert.deepEqual(selectable({ ...room, team: 2 }), [3, 4]);
+    assert.deepEqual(selectable({ ...room, submitted: true }), []);
+    assert.deepEqual(
+        selectable({ ...room, map: { ...room.map, sudden: true } }),
+        [],
+    );
+    const expanded = cells.map((cell, index) =>
+        index === 1 ? { ...cell, owner: 1 } : cell,
+    );
+    assert.deepEqual(
+        selectable({ ...room, map: { ...room.map, cells: expanded } }),
+        [0, 1, 2],
+    );
+});
+
 test("undoing to an empty word keeps repeated tiles independently playable", () => {
     const pieces = ["a", "b", "a"];
     root.replaceChildren(answerControls({ board: { pieces } }, translate));

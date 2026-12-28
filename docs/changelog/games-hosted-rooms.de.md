@@ -14,7 +14,12 @@ Mit dem Raumcode kannst du innerhalb von 60 Sekunden auf deinen Platz zurückkeh
 
 2–24 Spieler. Wähle in der Lobby eine Rolle und vor jeder Antwort eine Aktion. Richtige Antworten aktivieren sie. Eine bereite Rollenfähigkeit verdreifacht die Wirkung. Verteidigt die Festung und bekämpft jede fünfte Welle gemeinsam einen Boss.
 
+## Zuverlässige Strategieauswahl
+
+Die Rollenwahl in Bastion funktioniert vor dem Start. In Gebiet sind nur zulässige Felder auswählbar.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
 - [d65a831](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d65a8312a9a517a973f6b5b7b1f665a4350c0ecb)
+- [b0a9de5](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b0a9de54e2cb59bfb4e0babd1395b8eef360df86)

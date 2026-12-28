@@ -22,6 +22,10 @@ Peer reconnects update the roster without clearing a draft answer. Ranked matche
 
 Account holders joining live Share links retain their account and can earn casual XP; guests remain uncredited.
 
+## Keep answers while choosing a strategy
+
+A strategy response updates only the strategy controls and roster. A rapid answer waits for confirmation and is never submitted into the next round.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

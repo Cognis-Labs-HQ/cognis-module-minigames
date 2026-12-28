@@ -2,6 +2,28 @@ import { renderLobby, renderStrategy } from "./formats.js";
 import { button, element, timer } from "./controls.js";
 import { answerControls, feedbackText, promptText } from "../games/boards.js";
 
+export function renderRoomStrategy(panel, room, translate) {
+    if (!["territory", "bastion"].includes(room.style)) return;
+    const previous = panel.querySelector(".minigames-strategy-controls");
+    const focused = panel.ownerDocument.activeElement;
+    const focusValue =
+        previous?.contains(focused) && focused?.dataset.action === "plan"
+            ? focused.value
+            : null;
+    const controls = element("div", "strategy-controls");
+    renderStrategy(controls, room, translate);
+    if (previous) previous.replaceWith(controls);
+    else panel.append(controls);
+    if (focusValue !== null)
+        [
+            ...controls.querySelectorAll(
+                'button[data-action="plan"]:not(:disabled)',
+            ),
+        ]
+            .find((control) => control.value === focusValue)
+            ?.focus();
+}
+
 export function renderRoom(panel, room, translate, locale) {
     const { phase, mode, code, style, ranking, title, seat, round, total } =
         room;
@@ -31,7 +53,7 @@ export function renderRoom(panel, room, translate, locale) {
         element("strong", "pin", translate("code") + " " + code),
     );
     panel.replaceChildren(heading);
-    renderStrategy(panel, room, translate);
+    renderRoomStrategy(panel, room, translate);
     if (phase === "lobby") renderLobby(panel, room, translate);
     else if (phase === "finished") {
         const outcome = room.ranked
@@ -159,6 +181,7 @@ export function roomConnection({
     signal,
     render,
     renderRoster,
+    renderPlan,
     recover,
     report,
     onBoost,
@@ -233,11 +256,20 @@ export function roomConnection({
             }
             const showBoost =
                 room?.submitted && room?.boosted !== snapshot?.boosted;
+            const planOnly =
+                command.action === "plan" &&
+                room?.code === snapshot?.code &&
+                room?.phase === "playing" &&
+                snapshot?.phase === "playing" &&
+                room.round === snapshot.round &&
+                !room.submitted &&
+                !snapshot.submitted;
             room = snapshot && {
                 ...snapshot,
                 deadline: Date.now() + snapshot.remainingMs,
             };
-            if (
+            if (planOnly && renderPlan) renderPlan();
+            else if (
                 changed ||
                 showBoost ||
                 (rosterChanged && room.phase === "lobby")

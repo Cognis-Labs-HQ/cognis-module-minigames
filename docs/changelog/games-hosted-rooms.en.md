@@ -14,7 +14,12 @@ Use your room code only to return to an existing seat within 60 seconds. If the 
 
 2–24 players. Pick a role in the lobby, then an action before answering. Correct answers power it. Your role triples the effect when ready. Defend the fort and coordinate every fifth wave against a boss.
 
+## Reliable strategy controls
+
+Bastion role selection works before starting; Territory enables only legal hexes while selecting an action.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
 - [d65a831](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d65a8312a9a517a973f6b5b7b1f665a4350c0ecb)
+- [b0a9de5](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b0a9de54e2cb59bfb4e0babd1395b8eef360df86)

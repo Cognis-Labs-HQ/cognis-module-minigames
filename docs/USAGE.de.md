@@ -6,6 +6,10 @@ Wähle einen Spielartfilter, um passende Spiele direkt in dieser Spielart zu öf
 
 Übe die Ordnungszahlen der ersten 20 Elemente, die Umrechnung von Hexadezimalzahlen in Dezimalzahlen und metrische Volumina. Die Volumenantworten entsprechen verschiedenen Mengen, damit keine falsche Antwort gleichwertig ist.
 
+Wähle in Bastion Angriff, Reparatur oder Schild in der Lobby. Die Rolle bleibt beim Spielstart erhalten. In Gebiet sind nur eigene oder benachbarte Felder auswählbar.
+
+Die Strategieauswahl löscht deine begonnene Antwort nicht. Antwortest du während der Bestätigung, wird die Antwort einmal danach übermittelt, sofern dieselbe Runde noch läuft.
+
 ## Voraussetzungen
 
 Melde dich an, nachdem ein Administrator Spiele aktiviert hat.

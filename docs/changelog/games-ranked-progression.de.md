@@ -22,6 +22,10 @@ Die Teilnehmerliste wird bei erneuter Verbindung aktualisiert, ohne begonnene An
 
 Kontoinhaber behalten beim Beitritt über Live-Links ihr Konto und können EP für Gelegenheitsspiele sammeln; Gäste erhalten keine Kontobelohnungen.
 
+## Antworten bei der Strategieauswahl erhalten
+
+Die Strategiebestätigung aktualisiert nur die Strategieauswahl und Spielerliste. Eine schnelle Antwort wartet auf die Bestätigung und wird nicht in der nächsten Runde übermittelt.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

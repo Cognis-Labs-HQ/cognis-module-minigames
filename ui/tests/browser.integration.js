@@ -609,6 +609,148 @@ test("mechanic and player filters open a compatible mechanic directly", async ()
     }
 });
 
+test("a quick answer during an in-flight strategy choice is submitted once after the plan", async () => {
+    const oldRoom = client.room;
+    const calls = [];
+    let finishPlan;
+    const room = {
+        phase: "playing",
+        title: { en: "Bastion" },
+        code: "AABBCCDD",
+        round: 2,
+        total: 5,
+        style: "bastion",
+        mode: "choice",
+        difficulty: "standard",
+        remainingMs: 25000,
+        seat: 2,
+        ranking: [{ seat: 2, points: 0, role: "attack" }],
+        board: { prompt: "H", options: ["1", "2"] },
+        fort: { health: 100, shield: 0, enemy: 2, required: 1, defeated: 1 },
+        role: "attack",
+        ready: 3,
+    };
+    client.room = async ({ command }) => {
+        calls.push({
+            action: command.action,
+            value: command.value,
+            round: command.round,
+        });
+        if (command.action === "plan") {
+            await new Promise((resolve) => (finishPlan = resolve));
+            return { ...room, target: "attack" };
+        }
+        if (command.action === "answer")
+            return { ...room, submitted: true, board: undefined };
+        return room;
+    };
+    window.location.pathname = "/share/strategy";
+    try {
+        await page.mount(root, {
+            shareContext: {
+                resourceType: "minigamesRoom",
+                payload: { code: room.code, invitation: "synthetic" },
+            },
+        });
+        [...root.querySelectorAll('button[data-action="plan"]')]
+            .find((button) => button.value === "attack")
+            .click();
+        assert.ok(finishPlan);
+        [...root.querySelectorAll('button[data-action="answer"]')]
+            .find((button) => button.value === "1")
+            .click();
+        [...root.querySelectorAll('button[data-action="answer"]')]
+            .find((button) => button.value === "2")
+            .click();
+        assert.deepEqual(
+            calls.map((entry) => entry.action),
+            ["join", "plan"],
+        );
+        finishPlan();
+        await tick();
+        assert.deepEqual(
+            calls.map((entry) => entry.action),
+            ["join", "plan", "answer"],
+        );
+        assert.deepEqual(calls.at(-1), {
+            action: "answer",
+            value: "1",
+            round: 2,
+        });
+    } finally {
+        page.unmount(root);
+        client.room = oldRoom;
+    }
+});
+
+test("a strategy update preserves an unfinished recall answer and never queues it into a later round", async () => {
+    const oldRoom = client.room;
+    const actions = [];
+    let finishPlan;
+    let advance = false;
+    const room = {
+        phase: "playing",
+        title: { en: "Bastion" },
+        code: "AABBCCDD",
+        round: 2,
+        total: 5,
+        style: "bastion",
+        mode: "recall",
+        difficulty: "standard",
+        remainingMs: 25000,
+        seat: 2,
+        ranking: [{ seat: 2, points: 0, role: "attack" }],
+        board: { prompt: "H" },
+        fort: { health: 100, shield: 0, enemy: 2, required: 1, defeated: 1 },
+        role: "attack",
+        ready: 3,
+    };
+    client.room = async ({ command }) => {
+        actions.push(command.action);
+        if (command.action === "plan") {
+            await new Promise((resolve) => (finishPlan = resolve));
+            return advance
+                ? { ...room, round: 3, board: { prompt: "He" } }
+                : { ...room, target: "shield" };
+        }
+        return room;
+    };
+    window.location.pathname = "/share/strategy";
+    try {
+        await page.mount(root, {
+            shareContext: {
+                resourceType: "minigamesRoom",
+                payload: { code: room.code, invitation: "synthetic" },
+            },
+        });
+        const draft = root.querySelector(".minigames-input");
+        draft.value = "unfinished";
+        const plan = () =>
+            [...root.querySelectorAll('button[data-action="plan"]')].find(
+                (button) => button.value === "shield",
+            );
+        plan().click();
+        finishPlan();
+        await tick();
+        assert.ok(root.querySelector(".minigames-input") === draft);
+        assert.equal(draft.value, "unfinished");
+        assert.equal(plan().getAttribute("aria-pressed"), "true");
+        advance = true;
+        plan().click();
+        root.querySelector(".minigames-form").dispatchEvent(
+            new window.Event("submit", { bubbles: true, cancelable: true }),
+        );
+        finishPlan();
+        await tick();
+        assert.deepEqual(actions, ["join", "plan", "plan"]);
+        assert.equal(root.querySelector(".minigames-prompt").textContent, "He");
+        assert.equal(root.querySelector(".minigames-input").value, "");
+    } finally {
+        page.unmount(root);
+        client.room = oldRoom;
+    }
+});
+
 test("the active shared room registers only its own live view for suspension", async (context) => {
     context.mock.timers.enable({ apis: ["setTimeout"] });
     const originalRoom = client.room;

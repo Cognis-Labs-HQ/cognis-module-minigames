@@ -6,6 +6,10 @@ Pilih filter mode untuk membuka permainan yang cocok dalam mode tersebut. Filter
 
 Latih nomor atom 20 unsur pertama, konversi heksadesimal ke desimal, dan volume metrik. Setiap jawaban volume mewakili besaran berbeda sehingga pilihan pengecoh tidak setara.
 
+Di Benteng, pilih Serang, Perbaiki, atau Perisai di lobi. Peran tetap aktif saat tuan rumah memulai permainan. Di Wilayah, hanya petak sendiri atau tetangga yang bisa dipilih.
+
+Memilih strategi tidak menghapus jawaban yang belum selesai. Jika menjawab saat rencana dikonfirmasi, Games mengirim jawaban sekali setelah konfirmasi selama ronde yang sama masih berlangsung.
+
 ## Prasyarat
 
 Masuk setelah administrator mengaktifkan Permainan.

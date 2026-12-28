@@ -10,7 +10,12 @@ import {
     queueControls,
     renderRewards,
 } from "./reuse/progression.js";
-import { renderRoom, renderRoomRoster, roomConnection } from "./reuse/room.js";
+import {
+    renderRoom,
+    renderRoomRoster,
+    renderRoomStrategy,
+    roomConnection,
+} from "./reuse/room.js";
 import { pauseDialog } from "./reuse/pause.js";
 import { createClock } from "./reuse/clock.js";
 import { fire, aimWithKeys } from "./games/orbit.js";
@@ -79,6 +84,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     let difficulty = "standard";
     let filter = "";
     let pending = false;
+    let pendingPlan;
     let closePause;
     const connection = roomConnection({
         client,
@@ -92,6 +98,13 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             const { isOffline, recheckConnectivity } =
                 await importReuseModule("offline-state.js");
             if (!signal.aborted && isOffline()) await recheckConnectivity();
+        },
+        renderPlan() {
+            const panel = root.querySelector(".minigames-panel");
+            if (!signal.aborted && panel) {
+                renderRoomStrategy(panel, connection.current(), translate);
+                renderRoomRoster(panel, connection.current(), translate);
+            }
         },
         renderRoster() {
             const panel = root.querySelector(".minigames-panel");
@@ -250,6 +263,12 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     }
 
     async function act(action, value, target) {
+        // A player can choose a strategy and immediately submit an answer.
+        // Keep only the first answer until the server confirms that plan.
+        if (pending && pendingPlan && action === "answer" && !signal.aborted) {
+            pendingPlan.answer ??= value;
+            return;
+        }
         if (
             pending ||
             signal.aborted ||
@@ -314,12 +333,31 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 render();
                 return;
             }
-            if (room)
-                return await connection.send({
-                    action,
-                    value:
-                        action === "plan" && room.map ? Number(value) : value,
-                });
+            if (room) {
+                if (action === "plan" && room.phase === "playing") {
+                    const plan = { code: room.code, round: room.round };
+                    pendingPlan = plan;
+                    await connection.send({
+                        action,
+                        value: room.map ? Number(value) : value,
+                    });
+                    const updated = connection.current();
+                    if (
+                        plan.answer !== undefined &&
+                        !signal.aborted &&
+                        updated?.code === plan.code &&
+                        updated.round === plan.round &&
+                        updated.phase === "playing" &&
+                        !updated.submitted
+                    )
+                        await connection.send({
+                            action: "answer",
+                            value: plan.answer,
+                        });
+                    return;
+                }
+                return await connection.send({ action, value });
+            }
             current = await client.play({
                 signal,
                 key,
@@ -369,6 +407,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         } catch (error) {
             report(error);
         } finally {
+            pendingPlan = undefined;
             pending = false;
             if (
                 document.hidden &&

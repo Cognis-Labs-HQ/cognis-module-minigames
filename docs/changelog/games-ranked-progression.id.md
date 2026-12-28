@@ -22,6 +22,10 @@ Penyambungan ulang pemain memperbarui daftar tanpa menghapus draf jawaban. Perta
 
 Pemilik akun tetap menggunakan akunnya saat bergabung lewat tautan langsung dan dapat memperoleh XP santai; tamu tidak menerima hadiah akun.
 
+## Pertahankan jawaban saat memilih strategi
+
+Respons strategi hanya memperbarui kontrol strategi dan daftar pemain. Jawaban cepat menunggu konfirmasi dan tidak terkirim ke ronde berikutnya.
+
 ## Komit
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

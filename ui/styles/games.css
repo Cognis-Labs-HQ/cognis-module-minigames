@@ -5,7 +5,8 @@
     overflow-wrap: anywhere;
 }
 .minigames-session,
-.minigames-turn {
+.minigames-turn,
+.minigames-strategy-controls {
     display: grid;
     gap: 1rem;
     min-width: 0;
@@ -415,6 +416,10 @@
 }
 .minigames-hex[data-objective="true"] {
     text-decoration: underline double;
+}
+.minigames-hex:disabled {
+    cursor: not-allowed;
+    filter: saturate(0.45);
 }
 .minigames-hex:is(:focus-visible, [aria-pressed="true"]) {
     background: #fff19b;
