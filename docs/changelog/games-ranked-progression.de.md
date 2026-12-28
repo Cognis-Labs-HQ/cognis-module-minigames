@@ -33,3 +33,4 @@ Die Strategiebestätigung aktualisiert nur die Strategieauswahl und Spielerliste
 - [91fd144](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/91fd144eaf9087f9f894df9e93de8390b5bffeb8)
 - [9a71486](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/9a714860243edfe5a28161c63d3a3f4702b74d91)
 - [1988f04](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1988f042a58ddd37804f3c043864e346108b2d3d)
+- [25a8b18](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/25a8b1807a1c67693ec7f6a2c0c528ce91fd3ebc)
