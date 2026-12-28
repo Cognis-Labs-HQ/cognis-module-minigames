@@ -6,6 +6,8 @@ Select a mechanic filter to open matching games in that mechanic. The player fil
 
 Explore atomic numbers of the first 20 elements, hexadecimal-to-decimal conversion, and metric volume. The volume answers represent distinct quantities, so multiple-choice distractors cannot be equivalent.
 
+In Bastion, choose Attack, Repair or Shield in the lobby. The selected role remains active when the host starts the match. In Territory, only owned or adjacent hexes are selectable.
+
 ## Prerequisites
 
 Sign in after an administrator enables Games.

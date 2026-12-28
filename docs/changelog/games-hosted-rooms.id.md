@@ -14,6 +14,10 @@ Gunakan kode ruang untuk kembali ke kursi yang sudah ditempati dalam 60 detik. R
 
 2–24 pemain. Pilih peran di lobi lalu tindakan sebelum menjawab. Jawaban benar mengaktifkannya. Peran yang siap melipatgandakan efek tiga kali. Pertahankan benteng bersama dan lawan bos setiap gelombang kelima.
 
+## Kontrol strategi yang andal
+
+Pemilihan peran Benteng berfungsi sebelum permainan dimulai. Wilayah hanya mengaktifkan petak yang sah.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

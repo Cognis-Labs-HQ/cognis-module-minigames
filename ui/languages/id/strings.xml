@@ -148,7 +148,7 @@
     <string name="module.minigames.ready">Kemampuan siap pada gelombang</string>
     <string name="module.minigames.reconnecting">Menghubungkan kembali</string>
     <string name="module.minigames.kick">Keluarkan pemain</string>
-    <string name="module.minigames.territory.help">4–24 pemain. Pilih petak tetangga untuk merebut atau menyerang, atau petak sendiri untuk memperkuat. Jawaban benar mendanai aksi serentak. Petak terhubung mendapat pertahanan ekstra. Garis bawah ganda menandai poin tiga kali lipat. Raih poin terbanyak setelah sepuluh ronde atau menangi babak penentu.</string>
+    <string name="module.minigames.territory.help">4–24 pemain. Pilih petak tetangga untuk merebut atau menyerang, atau petak sendiri untuk memperkuat. Jawaban benar mendanai aksi serentak. Petak terhubung mendapat pertahanan ekstra. Garis bawah ganda menandai poin tiga kali lipat. Raih poin terbanyak setelah sepuluh ronde atau menangi babak penentu. Hanya petak sendiri atau petak tetangga yang dapat dipilih.</string>
     <string name="module.minigames.bastion.help">2–24 pemain. Pilih peran di lobi lalu tindakan sebelum menjawab. Jawaban benar mengaktifkannya. Peran yang siap melipatgandakan efek tiga kali. Pertahankan benteng bersama dan lawan bos setiap gelombang kelima.</string>
     <string name="module.minigames.guide.kick">Keluarkan peserta dan batalkan undangan lama.</string>
     <string name="module.minigames.guide.settings">Ubah tingkat kesulitan sebelum mulai.</string>

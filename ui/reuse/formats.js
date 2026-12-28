@@ -1,4 +1,5 @@
 import { button, element, optionsRow } from "./controls.js";
+import { canSelectTerritoryCell } from "./territory.js";
 
 function drawMap(panel, room, translate) {
     const { cells, victory, sudden } = room.map;
@@ -28,7 +29,10 @@ function drawMap(panel, room, translate) {
             control.dataset.team = String(cell.owner);
             control.dataset.objective = String(cell.objective);
             control.disabled =
-                sudden || room.phase !== "playing" || room.submitted;
+                sudden ||
+                room.phase !== "playing" ||
+                room.submitted ||
+                !canSelectTerritoryCell(cells, room.team, index);
             control.setAttribute("aria-pressed", String(room.target === index));
             control.setAttribute(
                 "aria-label",

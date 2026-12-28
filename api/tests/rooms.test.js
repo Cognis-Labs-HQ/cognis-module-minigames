@@ -160,6 +160,69 @@ test("codes alone cannot admit, old invitations are sealed at capacity and remov
     assert.throws(() => send("participant1", "poll"), /unavailable/);
 });
 
+test("Bastion players choose a role before the fort exists and retain it through the first wave", () => {
+    const { send, answer } = setup("bastion", 5);
+    send("guest", "join");
+    assert.throws(() => send("guest", "plan", { value: "unknown" }), /invalid/);
+    const shield = send("guest", "plan", { value: "shield" });
+    assert.equal(shield.phase, "lobby");
+    assert.equal(shield.role, "shield");
+    assert.equal(
+        shield.ranking.find((entry) => entry.seat === shield.seat).role,
+        "shield",
+    );
+    assert.equal(
+        send("host-account", "plan", { value: "repair" }).role,
+        "repair",
+    );
+    const state = send("host-account", "start");
+    assert.equal(state.role, "repair");
+    const guest = send("guest", "poll");
+    assert.equal(guest.role, "shield");
+    assert.equal(
+        send("guest", "plan", { value: "shield", round: 1 }).target,
+        "shield",
+    );
+    send("host-account", "plan", { value: "repair", round: 1 });
+    for (const actor of ["host-account", "guest"])
+        send(actor, "answer", { value: answer(state.board), round: 1 });
+    const reveal = send("guest", "poll");
+    assert.equal(
+        reveal.ranking.find((entry) => entry.seat === guest.seat).contribution,
+        3,
+    );
+    assert.equal(reveal.ready, 3);
+});
+
+test("Territory rejects distant sectors and permits the home and connected frontier", () => {
+    const { send } = setup("territory", 10);
+    for (const actor of ["guest-a", "guest-b", "guest-c"]) send(actor, "join");
+    const state = send("host-account", "start");
+    const home = state.map.cells.findIndex((cell) => cell.owner === state.team);
+    const opposingHome = state.map.cells.findIndex(
+        (cell) => cell.owner && cell.owner !== state.team,
+    );
+    const frontier = state.map.cells.findIndex(
+        (cell) => cell.row === 0 && cell.column === (state.team === 1 ? -1 : 1),
+    );
+    const distant = state.map.cells.findIndex(
+        (cell) => cell.row === 0 && cell.column === 0,
+    );
+    for (const value of [opposingHome, distant, -1, 0.5])
+        assert.throws(
+            () => send("host-account", "plan", { round: 1, value }),
+            /invalid/,
+        );
+    assert.equal(
+        send("host-account", "plan", { round: 1, value: home }).target,
+        home,
+    );
+    assert.equal(
+        send("host-account", "plan", { round: 1, value: frontier }).target,
+        frontier,
+    );
+});
+
 for (const style of ["territory", "bastion"]) {
     test(
         style +

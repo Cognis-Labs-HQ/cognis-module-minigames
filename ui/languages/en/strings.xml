@@ -148,7 +148,7 @@
     <string name="module.minigames.ready">Ability ready on wave</string>
     <string name="module.minigames.reconnecting">Reconnecting</string>
     <string name="module.minigames.kick">Remove player</string>
-    <string name="module.minigames.territory.help">4–24 players. Choose a neighboring hex to capture or challenge, or your own to reinforce. Correct answers fund simultaneous actions. Connected hexes gain defense. Double underlines mark triple points. Lead after ten rounds or win the tiebreak.</string>
+    <string name="module.minigames.territory.help">4–24 players. Choose a neighboring hex to capture or challenge, or your own to reinforce. Correct answers fund simultaneous actions. Connected hexes gain defense. Double underlines mark triple points. Lead after ten rounds or win the tiebreak. Only owned or neighboring hexes can be selected.</string>
     <string name="module.minigames.bastion.help">2–24 players. Pick a role in the lobby, then an action before answering. Correct answers power it. Your role triples the effect when ready. Defend the fort and coordinate every fifth wave against a boss.</string>
     <string name="module.minigames.guide.kick">Remove a participant from this room and invalidate old invitations.</string>
     <string name="module.minigames.guide.settings">Change the difficulty before starting.</string>

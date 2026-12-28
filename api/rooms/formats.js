@@ -1,4 +1,5 @@
 import { shuffle } from "../../ui/reuse/rounds.js";
+import { adjacent, canSelectTerritoryCell } from "../../ui/reuse/territory.js";
 
 export const formats = {
     race: { minimum: 2, capacity: 8 },
@@ -6,18 +7,6 @@ export const formats = {
     territory: { minimum: 4, capacity: 24 },
     bastion: { minimum: 2, capacity: 24 },
 };
-
-function adjacent(left, right) {
-    const horizontal = left.column - right.column;
-    const vertical = left.row - right.row;
-    return (
-        Math.max(
-            Math.abs(horizontal),
-            Math.abs(vertical),
-            Math.abs(horizontal + vertical),
-        ) === 1
-    );
-}
 
 function territory() {
     const cells = [];
@@ -77,19 +66,15 @@ export function prepareWave(room) {
 
 export function chooseAction(room, player, value) {
     if (room.map && !room.map.sudden) {
-        const cell = room.map.cells[value];
-        if (!Number.isInteger(value) || !cell) return false;
-        if (
-            cell.owner !== player.team &&
-            !room.map.cells.some(
-                (other) => other.owner === player.team && adjacent(other, cell),
-            )
-        )
+        if (!canSelectTerritoryCell(room.map.cells, player.team, value))
             return false;
         player.target = value;
         return true;
     }
-    if (room.fort && ["attack", "repair", "shield"].includes(value)) {
+    if (
+        room.style === "bastion" &&
+        ["attack", "repair", "shield"].includes(value)
+    ) {
         if (room.phase === "lobby") player.role = value;
         else player.target = value;
         return true;

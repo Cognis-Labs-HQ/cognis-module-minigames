@@ -148,7 +148,7 @@
     <string name="module.minigames.ready">Fähigkeit bereit ab Welle</string>
     <string name="module.minigames.reconnecting">Verbindung wird wiederhergestellt</string>
     <string name="module.minigames.kick">Spieler entfernen</string>
-    <string name="module.minigames.territory.help">4–24 Spieler. Wähle ein Nachbarfeld zum Erobern oder Angreifen oder ein eigenes zur Verstärkung. Richtige Antworten ermöglichen gleichzeitige Aktionen. Verbundene Felder erhalten Schutz. Doppelt unterstrichene Felder zählen dreifach. Nach zehn Runden entscheidet der Punktestand oder eine Zusatzfrage.</string>
+    <string name="module.minigames.territory.help">4–24 Spieler. Wähle ein Nachbarfeld zum Erobern oder Angreifen oder ein eigenes zur Verstärkung. Richtige Antworten ermöglichen gleichzeitige Aktionen. Verbundene Felder erhalten Schutz. Doppelt unterstrichene Felder zählen dreifach. Nach zehn Runden entscheidet der Punktestand oder eine Zusatzfrage. Nur eigene oder benachbarte Felder sind auswählbar.</string>
     <string name="module.minigames.bastion.help">2–24 Spieler. Wähle in der Lobby eine Rolle und vor jeder Antwort eine Aktion. Richtige Antworten aktivieren sie. Eine bereite Rollenfähigkeit verdreifacht die Wirkung. Verteidigt die Festung und bekämpft jede fünfte Welle gemeinsam einen Boss.</string>
     <string name="module.minigames.guide.kick">Entferne einen Teilnehmer und widerrufe alte Einladungen.</string>
     <string name="module.minigames.guide.settings">Ändere den Schwierigkeitsgrad vor dem Start.</string>

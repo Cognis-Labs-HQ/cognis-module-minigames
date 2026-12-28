@@ -416,6 +416,10 @@
 .minigames-hex[data-objective="true"] {
     text-decoration: underline double;
 }
+.minigames-hex:disabled {
+    cursor: not-allowed;
+    filter: saturate(0.45);
+}
 .minigames-hex:is(:focus-visible, [aria-pressed="true"]) {
     background: #fff19b;
     color: #151515;
