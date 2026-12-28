@@ -10,6 +10,8 @@ Pada tabel kebenaran Boolean, baca empat masukan AB sesuai urutan 00, 01, 10, 11
 
 Di Benteng, pilih Serang, Perbaiki, atau Perisai di lobi. Peran tetap aktif saat tuan rumah memulai permainan. Di Wilayah, hanya petak sendiri atau tetangga yang bisa dipilih.
 
+Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah kursi saat ini; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
+
 ## Prasyarat
 
 Masuk setelah administrator mengaktifkan Permainan.

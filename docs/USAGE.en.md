@@ -10,6 +10,8 @@ For Boolean Truth Tables, read the four inputs AB in the printed order 00, 01, 1
 
 In Bastion, choose Attack, Repair or Shield in the lobby. The selected role remains active when the host starts the match. In Territory, only owned or adjacent hexes are selectable.
 
+When a player joins, leaves or reconnects, the roster and seat count update without rebuilding the lobby controls. The Start button follows the current seat count; the invitation trigger and keyboard focus are retained unless the invitation itself changes.
+
 ## Prerequisites
 
 Sign in after an administrator enables Games.

@@ -97,25 +97,28 @@ export function renderStrategy(panel, room, translate) {
     }
 }
 
+export function updateLobbyRoster(panel, room, translate) {
+    const seats = panel.querySelector(".minigames-seats");
+    if (seats)
+        seats.textContent =
+            room.ranking.length +
+            " / " +
+            room.capacity +
+            " · " +
+            translate("rounds") +
+            " " +
+            room.total;
+    const start = panel.querySelector(".minigames-start");
+    if (start) start.disabled = room.ranking.length < room.minimum;
+}
+
 export function renderLobby(panel, room, translate) {
     panel.append(
         element("p", "invite", translate("invite")),
-        element(
-            "p",
-            "seats",
-            room.ranking.length +
-                " / " +
-                room.capacity +
-                " · " +
-                translate("rounds") +
-                " " +
-                room.total,
-        ),
+        element("p", "seats"),
     );
     if (room.host) {
         if (room.invitation) panel.append(element("div", "share"));
-        const start = button("start", translate("start"));
-        start.disabled = room.ranking.length < room.minimum;
         panel.append(
             optionsRow(
                 ["easy", "standard", "expert"],
@@ -123,7 +126,7 @@ export function renderLobby(panel, room, translate) {
                 translate,
                 "settings",
             ),
-            start,
+            button("start", translate("start")),
         );
     } else panel.append(element("p", "waiting", translate("waiting")));
 }

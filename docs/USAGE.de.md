@@ -10,6 +10,8 @@ Lies bei booleschen Wahrheitstabellen die vier Eingaben AB in der angezeigten Re
 
 Wähle in Bastion Angriff, Reparatur oder Schild in der Lobby. Die Rolle bleibt beim Spielstart erhalten. In Gebiet sind nur eigene oder benachbarte Felder auswählbar.
 
+Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste und Platzanzahl aktualisiert, ohne die Lobby-Steuerung neu aufzubauen. Start folgt der aktuellen Platzanzahl; Einladungssteuerung und Tastaturfokus bleiben erhalten, solange sich die Einladung selbst nicht ändert.
+
 ## Voraussetzungen
 
 Melde dich an, nachdem ein Administrator Spiele aktiviert hat.

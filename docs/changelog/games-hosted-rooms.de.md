@@ -22,6 +22,10 @@ Die Rollenwahl in Bastion funktioniert vor dem Start. In Gebiet sind nur zuläss
 
 Der Freigabeeigentümer kann einzelne Spieleinladungen auch bei vollem oder geschlossenem Raum widerrufen. Der Widerruf verhindert neue Beitritte, ohne Plätze mit gültigen Zugangsdaten zu entfernen.
 
+## Lobby-Steuerung bei Teilnehmerwechseln erhalten
+
+Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste und Platzanzahl aktualisiert, ohne die Lobby-Steuerung neu aufzubauen. Start folgt der aktuellen Platzanzahl; Einladungssteuerung und Tastaturfokus bleiben erhalten, solange sich die Einladung selbst nicht ändert.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

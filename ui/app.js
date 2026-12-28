@@ -4,7 +4,7 @@ import {
     translations,
     describe,
 } from "./reuse/resources.js";
-import { renderRoom, roomConnection } from "./reuse/room.js";
+import { renderRoom, renderRoomRoster, roomConnection } from "./reuse/room.js";
 import { pauseDialog } from "./reuse/pause.js";
 import { createClock } from "./reuse/clock.js";
 import { fire, aimWithKeys } from "./games/orbit.js";
@@ -73,6 +73,11 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         shared,
         signal,
         render,
+        renderRoster() {
+            const panel = root.querySelector(".minigames-panel");
+            if (!signal.aborted && panel)
+                renderRoomRoster(panel, connection.current(), translate);
+        },
         report,
         onBoost(remaining) {
             const panel = root.querySelector(".minigames-panel");

@@ -1,4 +1,4 @@
-import { renderLobby, renderStrategy } from "./formats.js";
+import { renderLobby, renderStrategy, updateLobbyRoster } from "./formats.js";
 import { button, element, timer } from "./controls.js";
 import { answerControls, feedbackText, promptText } from "../games/boards.js";
 
@@ -79,14 +79,25 @@ export function renderRoom(panel, room, translate, locale) {
     }
     if (room.boosted && phase === "playing")
         panel.append(element("p", "boosted", translate("boosted")));
-    if (style === "team" && phase !== "lobby")
-        panel.append(
-            element(
-                "strong",
-                "goal",
-                translate("goal") + " " + room.teamHits + " / " + room.goal,
-            ),
-        );
+    renderRoomRoster(panel, room, translate);
+    const leave = button("leave", translate(room.host ? "end" : "leave"));
+    leave.classList.replace(
+        "btn-confirm",
+        room.host ? "btn-cancel" : "btn-neutral",
+    );
+    panel.append(leave);
+}
+
+export function renderRoomRoster(panel, room, translate) {
+    const { phase, style, ranking, seat } = room;
+    if (phase === "lobby") updateLobbyRoster(panel, room, translate);
+    if (style === "team" && phase !== "lobby") {
+        const goalText =
+            translate("goal") + " " + room.teamHits + " / " + room.goal;
+        const goal = panel.querySelector(".minigames-goal");
+        if (goal) goal.textContent = goalText;
+        else panel.append(element("strong", "goal", goalText));
+    }
     const list = element("ol", "ranking");
     for (const entry of ranking) {
         const score = style === "team" ? entry.hits : entry.points;
@@ -118,12 +129,18 @@ export function renderRoom(panel, room, translate, locale) {
         }
         list.append(row);
     }
-    const leave = button("leave", translate(room.host ? "end" : "leave"));
-    leave.classList.replace(
-        "btn-confirm",
-        room.host ? "btn-cancel" : "btn-neutral",
-    );
-    panel.append(list, leave);
+    const previous = panel.querySelector(".minigames-ranking");
+    const focused = panel.ownerDocument.activeElement;
+    const focusedSeat =
+        previous?.contains(focused) && focused?.dataset.action === "kick"
+            ? focused.value
+            : null;
+    if (previous) previous.replaceWith(list);
+    else panel.append(list);
+    if (focusedSeat)
+        [...list.querySelectorAll(".minigames-kick")]
+            .find((control) => control.value === focusedSeat)
+            ?.focus();
 }
 
 // Polls are superseded by player actions. Preserve active inputs across unchanged snapshots.
@@ -131,6 +148,7 @@ export function roomConnection({
     client,
     signal,
     render,
+    renderRoster,
     report,
     onBoost,
     shared,
@@ -180,7 +198,9 @@ export function roomConnection({
                 room.invitation !== snapshot.invitation ||
                 room.phase !== snapshot.phase ||
                 room.round !== snapshot.round ||
-                room.submitted !== snapshot.submitted ||
+                room.submitted !== snapshot.submitted;
+            const rosterChanged =
+                !changed &&
                 JSON.stringify(room.ranking) !==
                     JSON.stringify(snapshot.ranking);
             if (!changed && snapshot.boosted && !room.boosted) {
@@ -193,6 +213,7 @@ export function roomConnection({
                 deadline: Date.now() + snapshot.remainingMs,
             };
             if (changed || showBoost) render();
+            else if (rosterChanged) renderRoster();
         } catch (error) {
             if (request === revision) throw error;
         } finally {
