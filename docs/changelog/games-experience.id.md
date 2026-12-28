@@ -10,7 +10,12 @@ Tekan Escape atau pindah tab untuk menjeda permainan solo. Lanjutkan atau mulai 
 
 Latih pangkat dua, bilangan biner, dan konversi panjang metrik. Mode terpilih langsung terbuka; filter kelompok mengecualikan mode khusus solo.
 
+## Kimia, komputasi, dan pengukuran
+
+Latih lambang dan nomor atom 20 unsur pertama, konversi heksadesimal ke desimal, serta konversi volume metrik.
+
 ## Komit
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)
 - [ae66411](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ae66411122b70b20319690ef11572c649e7bc0ea)
+- [7b8ec9e](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/7b8ec9eb447402ec20e2099967f043ff5eb2a069)

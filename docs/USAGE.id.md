@@ -4,6 +4,8 @@ Gunakan kolom pencarian di /games untuk menyaring topik atau mode. Gabungkan fil
 
 Pilih filter mode untuk membuka permainan yang cocok dalam mode tersebut. Filter pemain mengecualikan mode khusus solo untuk kelompok. Latih pangkat dua, bilangan biner, atau konversi panjang metrik.
 
+Latih nomor atom 20 unsur pertama, konversi heksadesimal ke desimal, dan volume metrik. Setiap jawaban volume mewakili besaran berbeda sehingga pilihan pengecoh tidak setara.
+
 ## Prasyarat
 
 Masuk setelah administrator mengaktifkan Permainan.

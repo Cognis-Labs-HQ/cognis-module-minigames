@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.4.1",
+    "version": "1.4.2",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -167,7 +167,7 @@
         },
         {
             "path": "api/tests/catalog.test.js",
-            "sha256": "c2ae5713a8ea2a863d870dcdc3b7ebd902dfc741d66a91e8afd1700a85200527"
+            "sha256": "8635334f3b50214ecb0e60472e9dc7ed1338bb34918fb2c1532b03875ceb13cf"
         },
         {
             "path": "api/tests/documentation-content.test.js",
@@ -239,7 +239,7 @@
         },
         {
             "path": "data/games/builtin.json",
-            "sha256": "be56217b1c9bef3809b45ffae51b1afbfcd115352259f9f70cd45352ab2747ac"
+            "sha256": "60d587a9e14742ca48c73191bb4997fc46325a31c82953c292654ae5cefee817"
         },
         {
             "path": "data/games/english.json",
@@ -291,27 +291,27 @@
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "f8a93ecffc7e2ee0a6f1ff4fe225aef0e7a29a3ed8c832a66790230a5067ef96"
+            "sha256": "95437efc4d5ee95fda5352f029e4db8263bf830aac6b7dfab45d9bd049486c94"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "8029fd777f9f4eda897510cf4f3cf1e5d2cc60d7d0df84c946cabdb693f329f2"
+            "sha256": "0f65cba22b62d4ab23eb658f6ad269e32ae09a0019ea2c49bc8f605de918aa85"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "c4f222fd9976771773bbfd01e5c2f3637d0432226d71b4dfdeb860ae7508366a"
+            "sha256": "8916097accb3b8036f60926783760f89759c4d44287840a6e77e241f4534bfd6"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "06df2f20aa131d945328374b6594281dee0cdbda2feb8b2bba7db5b0ffd0ff1d"
+            "sha256": "a01a4377d0434bbdbe820bf18ef4efe91d890f474d7af85a0e8016dbf525161a"
         },
         {
             "path": "package-lock.json",
-            "sha256": "ae54fe990fff54fa1fcb39d29a8a059490706d637d1c0236e8f73d86db8118e0"
+            "sha256": "f8fe013dc8967ca0750e4fe072ed7f44c8db9f7c2025eafa278d30f795e6da9f"
         },
         {
             "path": "package.json",
-            "sha256": "7adcaac0b635ad78ae071b6c4aa23fa470b0eab371ada174a752f78a44ef2c52"
+            "sha256": "8d31715900a9baa96c04e002e521dba38aac5af58b9595d37373aa81d21f42cc"
         },
         {
             "path": "routes.json",
