@@ -17,3 +17,4 @@ Use your room code only to return to an existing seat within 60 seconds. If the 
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
+- [d65a831](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d65a8312a9a517a973f6b5b7b1f665a4350c0ecb)

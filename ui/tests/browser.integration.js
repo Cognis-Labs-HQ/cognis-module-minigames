@@ -511,6 +511,57 @@ test("ranked queue polling recovers after a lost status response without repeati
     }
 });
 
+test("new chemistry and conversion games use the existing topic facets and one catalog entry each", async () => {
+    const topics = new Map([
+        ["atomic-numbers", "Science"],
+        ["hexadecimal", "Mathematics"],
+        ["metric-capacity", "Mathematics"],
+    ]);
+    catalog = builtins.games
+        .filter((entry) => topics.has(entry.id))
+        .map((entry) => ({
+            ...entry,
+            key: "minigames/" + entry.id,
+            rounds: 10,
+        }));
+    window.location.pathname = "/games";
+    const dispose = await navbar.mountProvider(ctx);
+    try {
+        await page.mount(root);
+        const [{ items }] = await search();
+        assert.equal(items.length, 3);
+        const cards = [...root.querySelectorAll(".minigames-card")];
+        assert.equal(cards.length, 3);
+        for (const entry of catalog) {
+            const card = cards.find((candidate) =>
+                candidate.href.includes("/" + entry.id + "/"),
+            );
+            assert.ok(card);
+            assert.deepEqual(JSON.parse(card.dataset.properties).topic, [
+                topics.get(entry.id),
+            ]);
+            assert.ok(card.querySelector(".minigames-art").textContent.trim());
+        }
+        const topic = root.querySelector('[data-name="topic"]');
+        [...topic.options].find(
+            (option) => option.value === "Science",
+        ).selected = true;
+        topic.dispatchEvent(new window.Event("change", { bubbles: true }));
+        assert.equal(
+            root.querySelectorAll(".minigames-card:not([hidden])").length,
+            1,
+        );
+        assert.match(
+            root.querySelector(".minigames-card:not([hidden])").href,
+            /atomic-numbers/,
+        );
+    } finally {
+        page.unmount(root);
+        dispose();
+        catalog = [game];
+    }
+});
+
 test("mechanic and player filters open a compatible mechanic directly", async () => {
     catalog = builtins.games
         .filter((entry) => ["roman", "squares"].includes(entry.id))

@@ -4,6 +4,8 @@ Use the search field on /games to filter by topic or mode. Combine filters to fi
 
 Select a mechanic filter to open matching games in that mechanic. The player filter excludes solo-only mechanics for groups. Try Powers of Two, Binary Numbers or Metric Length Conversions for numerical practice.
 
+Explore atomic numbers of the first 20 elements, hexadecimal-to-decimal conversion, and metric volume. The volume answers represent distinct quantities, so multiple-choice distractors cannot be equivalent.
+
 ## Prerequisites
 
 Sign in after an administrator enables Games.
