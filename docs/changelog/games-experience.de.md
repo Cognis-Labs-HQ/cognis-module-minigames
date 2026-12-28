@@ -13,3 +13,4 @@ Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort ode
 ## Commits
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)
+- [ae66411](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ae66411122b70b20319690ef11572c649e7bc0ea)
