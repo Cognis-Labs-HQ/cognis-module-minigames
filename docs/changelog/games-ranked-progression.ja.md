@@ -38,3 +38,4 @@
 - [9a71486](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/9a714860243edfe5a28161c63d3a3f4702b74d91)
 - [1988f04](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1988f042a58ddd37804f3c043864e346108b2d3d)
 - [25a8b18](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/25a8b1807a1c67693ec7f6a2c0c528ce91fd3ebc)
+- [18de4e0](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/18de4e083474c7566b30f45e033ae5baa82a0429)
