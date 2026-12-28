@@ -127,5 +127,5 @@
     <string name="module.minigames.guide.mechanics">形式ごとに専用のリンクがあります。遊び方を選びましょう。</string>
     <string name="module.minigames.guide.count">開始前にラウンド数を選びます。</string>
     <string name="module.minigames.guide.pause">一人プレイ中に Escape キーを押すかタブを切り替えると一時停止します。再開するか、得点をリセットしてやり直せます。</string>
-    <string name="module.minigames.guide.facets">条件を組み合わせて参加者に合うゲームを探します。</string>
+    <string name="module.minigames.guide.facets">形式で絞り込むと、その形式でゲームを直接開けます。</string>
 </resources>

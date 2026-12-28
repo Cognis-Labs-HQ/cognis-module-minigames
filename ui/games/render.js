@@ -63,6 +63,12 @@ export function renderSetup(panel, mode, difficulty, translate, game, rounds) {
 }
 
 export function renderCatalog(panel, games, filter, translate) {
+    const priorFacets = new Map(
+        [...panel.querySelectorAll(".minigames-facet")].map((select) => [
+            select.dataset.name,
+            select.value,
+        ]),
+    );
     const input = element("input", "filter");
     input.type = "search";
     input.placeholder = translate("filter");
@@ -86,7 +92,7 @@ export function renderCatalog(panel, games, filter, translate) {
                 ? categories
                 : [translate(languages.size ? "language" : "category")],
             language: [...languages],
-            mechanic: game.modes.map(translate),
+            mechanic: game.modes,
             players: Array.from({ length: game.players }, (_, index) =>
                 String(index + 1),
             ),
@@ -105,17 +111,27 @@ export function renderCatalog(panel, games, filter, translate) {
             const option = element(
                 "option",
                 "option",
-                value || translate(name),
+                value
+                    ? name === "mechanic"
+                        ? translate(value)
+                        : value
+                    : translate(name),
             );
             option.value = value;
             select.append(option);
         }
+        const prior = priorFacets.get(name);
+        const selected = values.has(prior) ? prior : "";
+        [...select.options].find(
+            (option) => option.value === selected,
+        ).selected = true;
         facets.append(select);
     }
     const list = element("div", "list");
     for (const { game, properties } of entries) {
         const link = element("a", "card");
         link.href = game.url;
+        link.dataset.defaultUrl = game.url;
         link.dataset.properties = JSON.stringify(properties);
         const art = element("span", "art", Array.from(game.label)[0]);
         art.setAttribute("aria-hidden", "true");
@@ -166,15 +182,29 @@ export function filterCatalog(panel, filter) {
     const selected = [...panel.querySelectorAll(".minigames-facet")].filter(
         (select) => select.value,
     );
+    const filters = Object.fromEntries(
+        selected.map((select) => [select.dataset.name, select.value]),
+    );
     let visible = 0;
     for (const card of cards) {
         const properties = JSON.parse(card.dataset.properties);
+        const multiplayer = Number(filters.players) > 1;
+        const mechanic =
+            filters.mechanic ||
+            (multiplayer
+                ? properties.mechanic.find((name) => !modes[name].soloOnly)
+                : card.dataset.mode);
         card.hidden =
+            (multiplayer && (!mechanic || modes[mechanic].soloOnly)) ||
             selected.some(
                 (select) =>
                     !properties[select.dataset.name].includes(select.value),
-            ) || !card.dataset.search.includes(filter.trim().toLowerCase());
-        if (!card.hidden) visible++;
+            ) ||
+            !card.dataset.search.includes(filter.trim().toLowerCase());
+        if (!card.hidden) {
+            card.href = card.dataset.defaultUrl.replace(/[^/]+$/, mechanic);
+            visible++;
+        }
     }
     panel.querySelector(".minigames-empty").hidden = visible > 0;
 }
