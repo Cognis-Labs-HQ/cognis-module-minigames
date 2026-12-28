@@ -8,6 +8,8 @@ Der Katalog liegt unter `/games`. Spiellinks folgen `/games/{module}/{game}/{mod
 
 Bei gewerteten Spielen bleiben Antworten auf dem Server. Räume und Warteschlangen laufen in einem Prozess. Das Journal speichert Belohnungen, die Datenbank monatliche Wertungen. Platzierungen sind zunächst verborgen. Tagesziele wechseln um Mitternacht UTC, Wochenziele am Montag.
 
+Die authentifizierte Solo-State-Aktion liest die aktuelle Sitzung anhand ihrer ID, ohne die Revision zu erhöhen. Nach einer unklaren Antwort prüft der Client die Verbindung und fragt den Zustand ab, statt den Spielzug zu wiederholen. Das Wiederherstellungsfenster beträgt 60 Sekunden.
+
 Gewertete Spiele nutzen je UTC-Tag neun sprachunabhängige moduleigene Kartenstapel mit zehn vorgesehenen Multiple-Choice-Runden und bei Bedarf einer Entscheidungsrunde im Gebietsspiel. Bei fehlgeschlagener Raumerstellung bleibt die letzte Bestätigung wiederholbar. Nach einer unklaren Antwort prüft der Browser den Warteschlangenstatus, ohne eine Änderung zu wiederholen. Beim Abbrechen einer laufenden Wertungsabfrage wird deren Ergebnis verworfen. Überschreitet sie einen UTC-Monatswechsel, muss die Auswahl für die neue Saison erneut erfolgen.
 
 Reine Teilnehmerlisten-Aktualisierungen erhalten die Antwortfelder in derselben Runde. Ranglistenspiele zeigen das Ergebnis für den aktuellen Spieler oder dessen Team. Bei vorübergehenden Server- oder Verbindungsfehlern wird die gemeinsame Verbindungsprüfung aufgerufen und der Platz innerhalb der Frist alle drei Sekunden abgefragt; Änderungen werden nicht wiederholt. Auf einem kompatiblen Host wird das laufende Spiel bei Verbindungsabbruch ausgeblendet, ohne Spielinhalte offline freizugeben oder Änderungen zu wiederholen.

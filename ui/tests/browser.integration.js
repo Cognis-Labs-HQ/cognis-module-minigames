@@ -5,6 +5,7 @@ import { parseHTML } from "linkedom";
 import { setImmediate as tick } from "node:timers/promises";
 import { createFlowRuntime } from "../../api/tests/flow-runtime-fake.js";
 import { mountProvider } from "../provider.js";
+import { createSessions } from "../../api/progression/sessions.js";
 import builtins from "../../data/games/builtin.json" with { type: "json" };
 import japanese from "../../data/games/japanese.json" with { type: "json" };
 
@@ -24,10 +25,14 @@ const strings = new Map(
 );
 const game = { ...japanese.games[0], rounds: 2, key: "japanese-learning/kana" };
 let available = true;
+let verifiedSessions;
+let lostAction;
+const sentActions = [];
 let catalog = [game];
 let navigationLink, search, direct, guide;
 let destroyed = 0;
 const resources = {
+    "offline-state.js": { isOffline: () => false },
     "escape-html.js": {
         escapeHtml(value) {
             const text = document.createElement("div");
@@ -36,7 +41,23 @@ const resources = {
         },
     },
     "api-client.js": {
-        async apiFetch(url, { signal }) {
+        async apiFetch(url, { signal, body }) {
+            if (url.endsWith("/progression")) {
+                const command = JSON.parse(body);
+                if (command.action === "dashboard")
+                    return Response.json({ data: { best: {}, boosters: [] } });
+                const action = command.turn.action;
+                sentActions.push(action);
+                const result = await verifiedSessions.play(
+                    "alice",
+                    command.turn,
+                );
+                if (action === lostAction) {
+                    lostAction = null;
+                    throw new Error("response_lost");
+                }
+                return Response.json({ data: result });
+            }
             signal.throwIfAborted();
             if (url.endsWith("?game=japanese-learning%2Fkana"))
                 return available
@@ -88,6 +109,8 @@ const resources = {
 const registry = new Map(
     Object.entries({
         "ui:reuse": { importModule: (path) => resources[path] },
+        "ui:log": () => {},
+        "ui:showToast": () => {},
         "ui:navbarLinks": {
             contribute(id, link) {
                 navigationLink = link;
@@ -314,6 +337,37 @@ for (const [difficulty, style, delay] of [
         },
     );
 }
+
+test("a lost automatic next response reconciles without replaying the turn", async (context) => {
+    context.mock.timers.enable({ apis: ["Date", "setTimeout"], now: 1000 });
+    game.verified = true;
+    verifiedSessions = createSessions(
+        { read: () => game },
+        { settle: assert.fail },
+    );
+    sentActions.length = 0;
+    window.location.pathname = "/games/japanese-learning/kana/choice";
+    try {
+        await page.mount(root);
+        root.querySelector(".minigames-launch").click();
+        await tick();
+        root.querySelector(".minigames-answer").click();
+        await tick();
+        assert.ok(root.querySelector(".minigames-feedback"));
+        lostAction = "next";
+        context.mock.timers.tick(2500);
+        await tick();
+        context.mock.timers.tick(3000);
+        await tick();
+        assert.ok(root.querySelector(".minigames-answer"));
+        assert.deepEqual(sentActions, ["launch", "answer", "next", "state"]);
+    } finally {
+        page.unmount(root);
+        delete game.verified;
+        verifiedSessions.dispose();
+        lostAction = null;
+    }
+});
 
 test("Roman Numerals and Perfect Squares appear once with every mechanic indexed", async () => {
     catalog = builtins.games

@@ -59,6 +59,7 @@ export function createSessions(catalog, rewards, clock = Date.now) {
                 throw new RoomError("unavailable");
             if (
                 ![
+                    "state",
                     "answer",
                     "select",
                     "next",
@@ -69,7 +70,10 @@ export function createSessions(catalog, rewards, clock = Date.now) {
                 ].includes(action)
             )
                 throw new RoomError("invalid");
-            if (command.session.revision === session.revision) {
+            if (
+                action !== "state" &&
+                command.session.revision === session.revision
+            ) {
                 const before = session.game.view();
                 session.game.act(action, value);
                 const after = session.game.view();

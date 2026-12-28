@@ -38,6 +38,10 @@ The same nine locale-neutral decks rotate across both ranked formats. Cancelling
 
 Leaving an already completed room never removes earned rewards, even if settlement is still in progress. In ranked Territory, a simultaneous forfeit by both teams results in a draw for remaining players, while each player who forfeited loses rating. If the match expires without a map winner, it is a draw. Players who forfeited see their own forfeit result.
 
+## Recover interrupted solo games
+
+A lost round response no longer leaves the timer or feedback screen stalled. Reconcile the existing verified session without repeating the move.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

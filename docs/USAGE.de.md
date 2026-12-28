@@ -1,6 +1,6 @@
 # Spielen
 
-Filtere auf /games nach Thema oder Spielart. Kombiniere Filter für deine Gruppe. Öffne ein Spiel und wähle die Spielart. Lege vor dem Start die Rundenzahl fest. Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort oder starte mit null Punkten neu. Auf Leicht, Normal oder Schwer geht es nach 4, 2,5 oder 1,5 Sekunden automatisch weiter. Mit Weiter geht es schneller.
+Filtere auf /games nach Thema oder Spielart. Kombiniere Filter für deine Gruppe. Öffne ein Spiel und wähle die Spielart. Lege vor dem Start die Rundenzahl fest. Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort oder starte mit null Punkten neu. Auf Leicht, Normal oder Schwer geht es nach 4, 2,5 oder 1,5 Sekunden automatisch weiter. Mit Weiter geht es schneller. Wird eine Antwort im verifizierten Solospiel unterbrochen, warte auf die Wiederverbindung. Angenommene Spielzüge werden nicht erneut gesendet. Kann die Sitzung innerhalb einer Minute nicht wiederhergestellt werden, starte ein neues Spiel.
 
 Wähle einen Spielartfilter, um passende Spiele direkt in dieser Spielart zu öffnen. Der Spielerfilter schließt für Gruppen reine Einzelspielarten aus. Übe Zweierpotenzen, Binärzahlen oder metrische Längenumrechnung.
 

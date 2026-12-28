@@ -38,6 +38,10 @@ Beide gewerteten Formate wechseln zwischen neun sprachunabhängigen Kartenstapel
 
 Das Verlassen eines abgeschlossenen Raums entfernt keine verdienten Belohnungen, auch während der Abrechnung. Geben in der Ranglistenvariante Gebiet beide Teams gleichzeitig auf, erhalten die verbleibenden Spieler ein Unentschieden; jeder aufgebende Spieler verliert Wertungspunkte. Läuft das Spiel ohne Kartensieger ab, endet es unentschieden. Aufgebende Spieler sehen ihr eigenes Aufgabeergebnis.
 
+## Unterbrochene Solospiele wiederherstellen
+
+Eine verlorene Antwort lässt weder den Timer noch die Ergebnisanzeige einer Runde hängen. Die bestehende verifizierte Sitzung wird ohne erneutes Senden des Spielzugs abgeglichen.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

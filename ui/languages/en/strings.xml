@@ -127,7 +127,7 @@
     <string name="module.minigames.streak">Best streak</string>
     <string name="module.minigames.guide.mechanics">Choose how you want to play. Each mechanic has its own link.</string>
     <string name="module.minigames.guide.count">Select the number of rounds before starting.</string>
-    <string name="module.minigames.guide.pause">Pause solo play with Escape or by switching tabs. Resume to continue or restart to clear the score.</string>
+    <string name="module.minigames.guide.pause">Pause solo play with Escape or by switching tabs. Resume to continue or restart to clear the score. If a verified solo game's response is interrupted, wait for reconnection. Accepted moves are not submitted again; if the session cannot be restored within a minute, start a new game.</string>
     <string name="module.minigames.guide.facets">Select a mechanic to open matching games in that format.</string>
     <string name="module.minigames.territory">Territory</string>
     <string name="module.minigames.bastion">Bastion</string>

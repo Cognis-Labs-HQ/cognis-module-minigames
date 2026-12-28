@@ -127,7 +127,7 @@
     <string name="module.minigames.streak">最高連続正解数</string>
     <string name="module.minigames.guide.mechanics">形式ごとに専用のリンクがあります。遊び方を選びましょう。</string>
     <string name="module.minigames.guide.count">開始前にラウンド数を選びます。</string>
-    <string name="module.minigames.guide.pause">一人プレイ中に Escape キーを押すかタブを切り替えると一時停止します。再開するか、得点をリセットしてやり直せます。</string>
+    <string name="module.minigames.guide.pause">一人プレイ中に Escape キーを押すかタブを切り替えると一時停止します。再開するか、得点をリセットしてやり直せます。 認証済みの一人プレイで応答が途切れた場合は再接続をお待ちください。受理された操作は再送されません。1分以内にセッションを復元できない場合は新しいゲームを開始してください。</string>
     <string name="module.minigames.guide.facets">形式で絞り込むと、その形式でゲームを直接開けます。</string>
     <string name="module.minigames.territory">陣取り</string>
     <string name="module.minigames.bastion">砦の防衛</string>

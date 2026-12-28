@@ -85,6 +85,8 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     let filter = "";
     let pending = false;
     let pendingPlan;
+    let recoveringSolo = false;
+    let recoveryDeadline;
     let closePause;
     const connection = roomConnection({
         client,
@@ -92,13 +94,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         signal,
         render,
         report,
-        async recover() {
-            if (signal.aborted || globalThis.navigator?.onLine === false)
-                return;
-            const { isOffline, recheckConnectivity } =
-                await importReuseModule("offline-state.js");
-            if (!signal.aborted && isOffline()) await recheckConnectivity();
-        },
+        recover: recoverConnectivity,
         renderPlan() {
             const panel = root.querySelector(".minigames-panel");
             if (!signal.aborted && panel) {
@@ -125,6 +121,83 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         },
     });
     const watch = createClock(signal, act);
+
+    async function recoverConnectivity() {
+        if (signal.aborted || globalThis.navigator?.onLine === false) return;
+        const { isOffline, recheckConnectivity } =
+            await importReuseModule("offline-state.js");
+        if (!signal.aborted && isOffline()) await recheckConnectivity();
+    }
+
+    function showPause(panel) {
+        closePause = pauseDialog(panel, translate, () => void act("resume"));
+    }
+
+    function scheduleSoloRecovery() {
+        clearTimeout(timer);
+        if (!signal.aborted) timer = setTimeout(() => void recoverSolo(), 3000);
+    }
+
+    async function recoverSolo() {
+        if (signal.aborted || !recoveringSolo) return;
+        try {
+            await recoverConnectivity();
+            if (signal.aborted) return;
+            const previous = current;
+            current = await client.play({
+                signal,
+                game: { ...game, rounds },
+                session: previous.session,
+                action: "state",
+            });
+            if (signal.aborted) return;
+            recoveringSolo = false;
+            const panel = root.querySelector(".minigames-panel");
+            if (
+                previous.session.revision === current.session.revision &&
+                !current.state.rewards
+            ) {
+                const counter = panel.querySelector(".minigames-timer");
+                if (counter)
+                    counter.dataset.deadline =
+                        current.state.previewUntil ||
+                        current.state.feedbackUntil ||
+                        current.state.deadline;
+                watch(panel, current.state);
+            } else {
+                closePause?.();
+                closePause = null;
+                render();
+                if (current.state.paused) showPause(panel);
+                else
+                    panel
+                        .querySelector(
+                            ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
+                        )
+                        ?.focus();
+            }
+            if (
+                document.hidden &&
+                !closePause &&
+                (current.state.board || current.state.feedback)
+            )
+                void act("pause");
+        } catch (error) {
+            if (signal.aborted) return;
+            report(error, false);
+            if (
+                error.roomCode === "unavailable" ||
+                Date.now() >= recoveryDeadline
+            ) {
+                recoveringSolo = false;
+                closePause?.();
+                closePause = null;
+                current = null;
+                render();
+                report(new Error("solo_recovery_failed"));
+            } else scheduleSoloRecovery();
+        }
+    }
 
     function report(error, notify = true) {
         if (signal.aborted) return;
@@ -271,6 +344,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         }
         if (
             pending ||
+            recoveringSolo ||
             signal.aborted ||
             (closePause && !["restart", "resume"].includes(action))
         )
@@ -375,11 +449,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             const panel = root.querySelector(".minigames-panel");
             if (action === "pause" && current.state.paused) {
                 watch(panel, current.state);
-                closePause = pauseDialog(
-                    panel,
-                    translate,
-                    () => void act("resume"),
-                );
+                showPause(panel);
                 return;
             }
             if (closePause) {
@@ -405,7 +475,32 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                     : ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
             )?.focus();
         } catch (error) {
-            report(error);
+            if (
+                game?.verified &&
+                current &&
+                !connection.current() &&
+                [
+                    "select",
+                    "answer",
+                    "next",
+                    "pause",
+                    "resume",
+                    "hide",
+                    "timeout",
+                ].includes(action)
+            ) {
+                if (signal.aborted) return;
+                report(error, false);
+                uiCtx.capabilities.get("ui:showToast")(
+                    translate("reconnecting"),
+                    {
+                        variant: "info",
+                    },
+                );
+                recoveringSolo = true;
+                recoveryDeadline = Date.now() + 60000;
+                scheduleSoloRecovery();
+            } else report(error);
         } finally {
             pendingPlan = undefined;
             pending = false;
@@ -549,8 +644,13 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 signal,
                 active: () =>
                     Boolean(
-                        connection.current() &&
-                        connection.current().phase !== "finished",
+                        (connection.current() &&
+                            connection.current().phase !== "finished") ||
+                        (game?.verified &&
+                            current &&
+                            (current.state.board ||
+                                current.state.feedback ||
+                                recoveringSolo)),
                     ),
                 view: () => root.querySelector(".minigames-panel"),
             });

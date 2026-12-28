@@ -91,6 +91,30 @@ test("solo sessions reject a foreign seat and ignore replayed answers and client
     );
 });
 
+test("solo state recovery returns current revision without replaying an action", async () => {
+    const sessions = createSessions(catalog, { settle: assert.fail });
+    const launched = await sessions.play("alice", start);
+    const answered = await sessions.play("alice", {
+        action: "answer",
+        value: answers.get(launched.state.board.prompt),
+        session: launched.session,
+    });
+    const recovery = { action: "state", session: launched.session };
+    await assert.rejects(sessions.play("bob", recovery), /unavailable/);
+    for (let i = 0; i < 2; i++) {
+        const recovered = await sessions.play("alice", recovery);
+        assert.deepEqual(recovered.session, answered.session);
+        assert.deepEqual(recovered.state, answered.state);
+    }
+    const next = await sessions.play("alice", {
+        action: "next",
+        session: answered.session,
+    });
+    assert.equal(next.state.completed, 1);
+    assert.equal(next.state.feedback, null);
+    sessions.dispose();
+});
+
 test("deprovisioning abandons the current solo session without blocking a later fresh session", async () => {
     const sessions = createSessions(catalog, { settle: assert.fail });
     const previous = await sessions.play("alice", start);

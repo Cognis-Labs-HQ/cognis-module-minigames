@@ -1,6 +1,6 @@
 # Playing Games
 
-Use the search field on /games to filter by topic or mode. Combine filters to find a game for your group. Open a game to choose a mechanic. Select the number of rounds before starting. Pause solo play with Escape or by switching tabs. Resume to continue or restart to clear the score. Feedback advances automatically after 4, 2.5 or 1.5 seconds on Easy, Normal or Hard. Choose Next to continue sooner.
+Use the search field on /games to filter by topic or mode. Combine filters to find a game for your group. Open a game to choose a mechanic. Select the number of rounds before starting. Pause solo play with Escape or by switching tabs. Resume to continue or restart to clear the score. Feedback advances automatically after 4, 2.5 or 1.5 seconds on Easy, Normal or Hard. Choose Next to continue sooner. If a verified solo game's response is interrupted, wait for reconnection. Accepted moves are not submitted again; if the session cannot be restored within a minute, start a new game.
 
 Select a mechanic filter to open matching games in that mechanic. The player filter excludes solo-only mechanics for groups. Try Powers of Two, Binary Numbers or Metric Length Conversions for numerical practice.
 
