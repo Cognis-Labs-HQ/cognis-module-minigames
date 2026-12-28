@@ -28,3 +28,4 @@ Kontoinhaber behalten beim Beitritt über Live-Links ihr Konto und können EP f�
 - [6a9dcbf](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/6a9dcbf5de77a35d9befe737de42b2d93cfb51aa)
 - [91fd144](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/91fd144eaf9087f9f894df9e93de8390b5bffeb8)
 - [9a71486](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/9a714860243edfe5a28161c63d3a3f4702b74d91)
+- [1988f04](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1988f042a58ddd37804f3c043864e346108b2d3d)
