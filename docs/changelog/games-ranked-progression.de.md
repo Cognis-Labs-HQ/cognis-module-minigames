@@ -30,6 +30,10 @@ Die Strategiebestätigung aktualisiert nur die Strategieauswahl und Spielerliste
 
 Eine Kontolöschung entfernt aktive Spielzustände und verhindert, dass die spätere Auswertung gelöschte Ranglistenwerte wiederherstellt.
 
+## Mehr Vielfalt und zuverlässiger Abbruch in Ranglistenspielen
+
+Beide gewerteten Formate wechseln zwischen neun sprachunabhängigen Kartenstapeln. Der Abbruch einer laufenden Wertungsabfrage verhindert einen späteren Warteschlangeneintrag.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

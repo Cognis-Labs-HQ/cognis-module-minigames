@@ -20,7 +20,7 @@ Melde dich an, nachdem ein Administrator Spiele aktiviert hat.
 
 Wenn sich andere Spieler erneut verbinden, bleibt deine begonnene Antwort erhalten. Das Ranglistenergebnis zeigt Sieg, Niederlage oder Unentschieden für dich oder dein Team. Bei einem kurzen Verbindungsabbruch wird der Zustand erneut abgefragt; dein Platz bleibt innerhalb der Frist erhalten.
 
-Gewertete Spiele nutzen einen gemeinsamen Tageswechsel aus römischen Zahlen, Quadratzahlen, Zweierpotenzen, Binärzahlen und metrischer Längenumrechnung. Bei Verbindungsproblemen zeigt Spiele die erneute Verbindung an und prüft die Warteschlange automatisch. Schlägt die Raumerstellung fehl, bestätige vor Ablauf der Frist erneut.
+Gewertete Spiele wechseln täglich nach UTC zwischen neun moduleigenen Bereichen: römische Zahlen, Quadratzahlen, Zweierpotenzen, Binär- und Hexadezimalzahlen, Längen- und Volumeneinheiten, Ordnungszahlen und boolesche Wahrheitstabellen. Bei Verbindungsproblemen zeigt Spiele die erneute Verbindung an und prüft die Warteschlange automatisch. Schlägt die Raumerstellung fehl, bestätige vor Ablauf der Frist erneut.
 
 Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.
 

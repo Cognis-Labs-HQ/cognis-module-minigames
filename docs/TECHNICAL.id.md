@@ -8,7 +8,7 @@ Katalog tersedia di `/games`. Tautan permainan mengikuti `/games/{module}/{game}
 
 Jawaban sesi terverifikasi tetap di server. Ruang dan antrean berjalan dalam satu proses. Buku besar menyimpan hadiah dan basis data menyimpan nilai bulanan. Peringkat tersembunyi sampai diaktifkan. Target harian berganti tengah malam UTC dan target mingguan setiap Senin.
 
-Permainan peringkat memakai rotasi soal angka milik modul berdasarkan hari UTC, dengan sepuluh ronde pilihan ganda terjadwal dan babak penentu Wilayah jika perlu. Kegagalan membuat ruang memungkinkan konfirmasi terakhir diulang. Setelah respons yang tidak pasti, peramban memeriksa status antrean tanpa mengulang perubahan.
+Permainan peringkat memakai rotasi sembilan dek milik modul yang tidak bergantung bahasa berdasarkan hari UTC, dengan sepuluh ronde pilihan ganda terjadwal dan babak penentu Wilayah jika perlu. Kegagalan membuat ruang memungkinkan konfirmasi terakhir diulang. Setelah respons yang tidak pasti, peramban memeriksa status antrean tanpa mengulang perubahan. Membatalkan pencarian peringkat yang belum selesai membuang hasilnya. Pencarian yang melewati batas bulan UTC harus diulang pada musim baru.
 
 Pembaruan daftar pemain saja mempertahankan kontrol jawaban aktif pada ronde yang sama. Hasil peringkat menunjukkan hasil pemain saat ini atau timnya. Gangguan server atau koneksi sementara memicu pemeriksaan konektivitas bersama dan pembacaan ulang setiap tiga detik dalam batas waktu kursi; perubahan tidak diulang. Pada host yang kompatibel, tampilan pertandingan langsung ditangguhkan sementara saat terputus tanpa membuka konten permainan offline atau mengulang tindakan.
 

@@ -30,6 +30,10 @@ Respons strategi hanya memperbarui kontrol strategi dan daftar pemain. Jawaban c
 
 Penghapusan akun membersihkan status permainan aktif dan mencegah penyelesaian pertandingan membuat ulang peringkat yang telah dihapus.
 
+## Variasi peringkat dan pembatalan yang andal
+
+Kedua format peringkat memakai sembilan dek yang tidak bergantung bahasa. Pembatalan saat pencarian peringkat berlangsung mencegah masuk antrean terlambat.
+
 ## Komit
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

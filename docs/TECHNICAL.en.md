@@ -8,7 +8,7 @@ The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. T
 
 Verified sessions keep answers on the server. Rooms and queues run in one process. The ledger stores rewards and the database stores monthly ratings. Rankings are hidden until enabled. Daily goals reset at midnight UTC and weekly goals reset on Monday.
 
-Ranked play uses the module-owned numerical deck rotation by UTC day, with ten scheduled multiple-choice rounds and Territory tiebreaks as needed. Failed room allocation leaves the final confirmation retryable; the browser reconciles queue status after an uncertain response without repeating a mutation.
+Ranked play uses nine locale-neutral module-owned decks rotated by UTC day, with ten scheduled multiple-choice rounds and Territory tiebreaks as needed. Failed room allocation leaves the final confirmation retryable; the browser reconciles queue status after an uncertain response without repeating a mutation. Cancelling while a rating lookup is pending discards that lookup rather than entering a cancelled queue. A lookup crossing a UTC month boundary must be retried in the new season.
 
 Room roster-only updates preserve the active answer controls during the same round. Ranked results identify the current player's or team's outcome. A transient server or transport failure triggers a shared connectivity recheck and read-only poll retries every three seconds within the seat timeout; mutations are not repeated. On a compatible host the ongoing live view is temporarily suspended while disconnected, without exposing offline game content or replaying moves.
 

@@ -435,6 +435,52 @@ test("account cleanup waits for an in-flight privacy preference write", async ()
     rooms.dispose();
 });
 
+test("cancelling during a slow rating lookup prevents an abandoned queue entry and permits a fresh attempt", async () => {
+    const lookups = [];
+    const queues = createQueues(
+        { rating: () => new Promise((resolve) => lookups.push(resolve)) },
+        { ranked: assert.fail },
+    );
+    const oldRequest = queues.command("alice", {
+        action: "enqueue",
+        format: "duel",
+    });
+    assert.equal(lookups.length, 1);
+    assert.deepEqual(await queues.command("alice", { action: "cancel" }), {});
+    const freshRequest = queues.command("alice", {
+        action: "enqueue",
+        format: "territory",
+    });
+    assert.equal(lookups.length, 2);
+    lookups[1](1200);
+    assert.equal((await freshRequest).format, "territory");
+    lookups[0](1000);
+    await assert.rejects(oldRequest, /unavailable/);
+    const status = await queues.command("alice", { action: "queue" });
+    assert.equal(status.format, "territory");
+    assert.equal(status.rating, 1200);
+    queues.dispose();
+});
+
+test("rating lookup crossing a UTC season boundary cannot create a stale queue", async () => {
+    let now = Date.parse("2026-12-31T23:59:59Z");
+    let finishRating;
+    const queues = createQueues(
+        { rating: () => new Promise((resolve) => (finishRating = resolve)) },
+        { ranked: assert.fail },
+        () => now,
+    );
+    const pending = queues.command("alice", {
+        action: "enqueue",
+        format: "duel",
+    });
+    now += 2000;
+    finishRating(1100);
+    await assert.rejects(pending, /waiting/);
+    assert.deepEqual(await queues.command("alice", { action: "queue" }), {});
+    queues.dispose();
+});
+
 test("a deleted account cannot reenter the queue through a pending rating lookup", async () => {
     let completeRating;
     const queues = createQueues(
@@ -558,7 +604,7 @@ test("a failed ranked room allocation leaves the final ready action retryable", 
 
 test("ranked matches rotate through locale-neutral owned decks with the same round count", async () => {
     const titles = new Set();
-    for (let day = 0; day < 5; day++) {
+    for (let day = 0; day < 9; day++) {
         const { command, rooms, elapse } = rankedFixture();
         elapse(day * 86400000);
         await command("alice", "enqueue");
@@ -581,6 +627,10 @@ test("ranked matches rotate through locale-neutral owned decks with the same rou
             "Powers of Two",
             "Binary Numbers",
             "Metric Length Conversions",
+            "Chemical Symbols & Atomic Numbers",
+            "Hexadecimal Numbers",
+            "Metric Volume Conversions",
+            "Boolean Truth Tables (AB Order)",
         ]),
     );
 });

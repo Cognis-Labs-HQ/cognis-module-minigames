@@ -38,7 +38,19 @@ export function createQueues(store, rooms, clock = Date.now) {
         "minigames/powers-of-two",
         "minigames/binary-numbers",
         "minigames/metric-length",
+        "minigames/atomic-numbers",
+        "minigames/hexadecimal",
+        "minigames/metric-capacity",
+        "minigames/logic-tables",
     ];
+    function cancelEnqueue(actor) {
+        const attempt = enqueues.get(actor);
+        if (attempt) {
+            attempt.cancelled = true;
+            enqueues.delete(actor);
+        }
+    }
+
     function cancel(entry) {
         entries.delete(entry.actor);
         for (const peer of entry.group ?? []) {
@@ -83,11 +95,16 @@ export function createQueues(store, rooms, clock = Date.now) {
         sweep();
         if (active.has(actor)) return { code: active.get(actor) };
         let entry = entries.get(actor);
+        if (action === "cancel") {
+            cancelEnqueue(actor);
+            if (entry) cancel(entry);
+            return {};
+        }
         if (action === "enqueue" && !entry) {
             if (
                 !Object.hasOwn(sizes, format) ||
                 typeof format !== "string" ||
-                entries.size >= 5000
+                entries.size + enqueues.size >= 5000
             )
                 throw new RoomError("invalid");
             if (enqueues.has(actor)) throw new RoomError("waiting");
@@ -102,13 +119,17 @@ export function createQueues(store, rooms, clock = Date.now) {
             } finally {
                 if (enqueues.get(actor) === attempt) enqueues.delete(actor);
             }
-            if (entries.has(actor) || active.has(actor))
+            if (
+                entries.has(actor) ||
+                active.has(actor) ||
+                season(clock()) !== month
+            )
                 throw new RoomError("waiting");
             entry = {
                 actor,
                 format,
                 since: now,
-                seen: now,
+                seen: clock(),
                 month,
                 rating,
                 ready: false,
@@ -118,10 +139,6 @@ export function createQueues(store, rooms, clock = Date.now) {
         }
         if (!entry) return {};
         entry.seen = clock();
-        if (action === "cancel") {
-            cancel(entry);
-            return {};
-        }
         if (action === "ready" && entry.group) {
             entry.ready = true;
             if (entry.group.every((peer) => peer.ready)) {
@@ -174,11 +191,7 @@ export function createQueues(store, rooms, clock = Date.now) {
         sweep,
         settle,
         removeAccount(actor) {
-            const attempt = enqueues.get(actor);
-            if (attempt) {
-                attempt.cancelled = true;
-                enqueues.delete(actor);
-            }
+            cancelEnqueue(actor);
             const entry = entries.get(actor);
             if (entry) cancel(entry);
             active.delete(actor);

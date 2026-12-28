@@ -30,6 +30,10 @@ A strategy response updates only the strategy controls and roster. A rapid answe
 
 Deleting an account removes its live game state and prevents subsequent ranked settlement from restoring deleted ratings.
 
+## More ranked variety and reliable cancellation
+
+The same nine locale-neutral decks rotate across both ranked formats. Cancelling during a pending rating lookup prevents a late match entry; a fresh request can start immediately.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

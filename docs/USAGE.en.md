@@ -20,7 +20,7 @@ Sign in after an administrator enables Games.
 
 While another player reconnects, your unfinished answer remains in place. Ranked results identify your own or your team's win, loss or draw. A brief connection loss triggers read-only recovery checks; your seat is retained within the server's reconnect window.
 
-Ranked matches use a shared daily rotation of Roman numerals, perfect squares, powers of two, binary numbers and metric length conversions. If the connection drops, Games shows Reconnecting and checks your current queue again automatically. If room creation fails, choose Ready again before the confirmation deadline.
+Ranked matches use a shared UTC daily rotation of nine owned decks: Roman numerals, perfect squares, powers of two, binary and hexadecimal numbers, metric length and volume, atomic numbers, and Boolean truth tables. If the connection drops, Games shows Reconnecting and checks your current queue again automatically. If room creation fails, choose Ready again before the confirmation deadline.
 
 The host invites accounts or guests through Share and starts once enough players join.
 

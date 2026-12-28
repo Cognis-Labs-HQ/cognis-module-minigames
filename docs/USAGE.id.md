@@ -20,7 +20,7 @@ Masuk setelah administrator mengaktifkan Permainan.
 
 Saat pemain lain menyambung ulang, jawaban yang belum selesai tetap utuh. Hasil peringkat menunjukkan kemenangan, kekalahan atau seri untukmu atau timmu. Putus koneksi singkat memicu pemeriksaan ulang tanpa perubahan; kursimu tetap tersedia dalam batas penyambungan ulang server.
 
-Pertandingan peringkat memakai rotasi harian bersama angka Romawi, bilangan kuadrat, pangkat bilangan dua, bilangan biner, dan konversi panjang metrik. Jika koneksi terputus, Permainan menampilkan status penyambungan ulang dan memeriksa antreanmu secara otomatis. Jika pembuatan ruang gagal, pilih Siap lagi sebelum batas konfirmasi.
+Pertandingan peringkat memakai rotasi harian UTC sembilan dek milik modul: angka Romawi, kuadrat sempurna, pangkat dua, bilangan biner dan heksadesimal, panjang dan volume metrik, nomor atom, dan tabel kebenaran Boolean. Jika koneksi terputus, Permainan menampilkan status penyambungan ulang dan memeriksa antreanmu secara otomatis. Jika pembuatan ruang gagal, pilih Siap lagi sebelum batas konfirmasi.
 
 Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup.
 
