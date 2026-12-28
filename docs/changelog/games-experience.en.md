@@ -10,6 +10,10 @@ Pause solo play with Escape or by switching tabs. Resume to continue or restart 
 
 Practice powers of two, binary numbers and metric length conversions. The selected mechanic now opens directly, and group filters exclude solo-only formats.
 
+## Chemistry, computing and measurement
+
+Practice the first 20 element symbols and atomic numbers, read hexadecimal numerals as decimal values, and convert metric volumes.
+
 ## Commits
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)

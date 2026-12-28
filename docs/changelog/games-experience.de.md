@@ -10,6 +10,10 @@ Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort ode
 
 Übe Zweierpotenzen, Binärzahlen und metrische Längenumrechnung. Die gewählte Spielart öffnet sich direkt; Gruppenfilter schließen reine Einzelspielarten aus.
 
+## Chemie, Informatik und Maßeinheiten
+
+Übe Elementsymbole und Ordnungszahlen der ersten 20 Elemente, wandle Hexadezimalzahlen in Dezimalzahlen um und rechne metrische Volumina um.
+
 ## Commits
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)

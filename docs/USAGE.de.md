@@ -4,6 +4,8 @@ Filtere auf /games nach Thema oder Spielart. Kombiniere Filter für deine Gruppe
 
 Wähle einen Spielartfilter, um passende Spiele direkt in dieser Spielart zu öffnen. Der Spielerfilter schließt für Gruppen reine Einzelspielarten aus. Übe Zweierpotenzen, Binärzahlen oder metrische Längenumrechnung.
 
+Übe die Ordnungszahlen der ersten 20 Elemente, die Umrechnung von Hexadezimalzahlen in Dezimalzahlen und metrische Volumina. Die Volumenantworten entsprechen verschiedenen Mengen, damit keine falsche Antwort gleichwertig ist.
+
 ## Voraussetzungen
 
 Melde dich an, nachdem ein Administrator Spiele aktiviert hat.

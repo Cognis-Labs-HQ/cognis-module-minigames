@@ -113,7 +113,7 @@ test("user routes authorize before executing the staged read", async () => {
     assert.deepEqual(host.executions, []);
     const response = await host.request();
     assert.equal(response.status, 200);
-    assert.equal(response.body.data.length, 14);
+    assert.equal(response.body.data.length, 17);
     assert.ok(
         response.body.data.every((game) => !Object.hasOwn(game, "pairs")),
     );
@@ -154,6 +154,84 @@ test("expanded numeric library is advertised and playable through the catalog", 
     }
 });
 
+test("science and practical conversion decks contain accurate complete pairs", async () => {
+    const host = fixture();
+    host.enable();
+    const games = (await host.request()).body.data;
+    const expected = new Map([
+        [
+            "atomic-numbers",
+            "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca"
+                .split(" ")
+                .map((symbol, index) => [symbol, String(index + 1)]),
+        ],
+        [
+            "hexadecimal",
+            [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "10",
+                "1F",
+                "20",
+                "2A",
+                "40",
+                "64",
+                "80",
+                "FF",
+            ].map((hex) => [hex + "₁₆", String(Number.parseInt(hex, 16))]),
+        ],
+        [
+            "metric-capacity",
+            [
+                ["250 mL", "0.25 L"],
+                ["500 mL", "0.5 L"],
+                ["750 mL", "0.75 L"],
+                ["1 L", "1000 mL"],
+                ["1.25 L", "1250 mL"],
+                ["1.5 L", "1500 mL"],
+                ["2 L", "2000 mL"],
+                ["3 L", "3000 mL"],
+                ["5 L", "5000 mL"],
+                ["4 dm³", "4 L"],
+                ["1 cm³", "1 mL"],
+                ["2 m³", "2000 L"],
+            ],
+        ],
+    ]);
+    const millilitres = (quantity) => {
+        const [number, unit] = quantity.split(" ");
+        return (
+            Number(number) *
+            { mL: 1, L: 1000, "cm³": 1, "dm³": 1000, "m³": 1000000 }[unit]
+        );
+    };
+    const capacities = expected.get("metric-capacity");
+    for (const [prompt, answer] of capacities)
+        assert.equal(millilitres(prompt), millilitres(answer));
+    assert.equal(
+        new Set(capacities.map(([, answer]) => millilitres(answer))).size,
+        capacities.length,
+    );
+    for (const [id, pairs] of expected) {
+        const key = "minigames/" + id;
+        assert.ok(games.some((game) => game.key === key));
+        const response = await host.request("?game=" + encodeURIComponent(key));
+        assert.equal(response.status, 200);
+        assert.deepEqual(response.body.data.pairs, pairs);
+        assert.equal(response.body.data.rounds, 10);
+        assert.deepEqual(Object.keys(response.body.data.title).sort(), [
+            "de",
+            "en",
+            "id",
+            "ja",
+        ]);
+    }
+});
+
 test("providers load in either order and disappear or reactivate without stale games", async () => {
     const host = fixture();
     const remove = host.contribute("english-learning", english);
@@ -162,7 +240,7 @@ test("providers load in either order and disappear or reactivate without stale g
     host.contribute("future", english, 2);
     host.contribute("broken", { games: [{}] });
     const games = (await host.request()).body.data;
-    assert.equal(games.length, 16);
+    assert.equal(games.length, 19);
     assert.ok(games.some((entry) => entry.key === "japanese-learning/kana"));
     assert.deepEqual(host.errors, [["error", "minigames.pack.invalid"]]);
     const query = "?game=english-learning%2Fpast-tense";
@@ -313,7 +391,7 @@ test("all workshop modes are available on enable without external providers", as
     const host = fixture();
     host.enable();
     const catalog = (await host.request()).body.data;
-    assert.equal(catalog.flatMap((game) => game.modes).length, 41);
+    assert.equal(catalog.flatMap((game) => game.modes).length, 53);
     for (const deck of workshop.games) {
         const key = "minigames/" + deck.id;
         const entries = catalog.filter((game) => game.key === key);
