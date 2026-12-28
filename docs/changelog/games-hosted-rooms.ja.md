@@ -22,6 +22,10 @@
 
 共有の所有者は、ルームが満員または閉鎖済みでも、個別の招待を取り消せます。取り消しは新規参加を禁止しますが、有効な認証情報を持つ既存の参加者の席は削除しません。
 
+## 参加者の変動時もロビーの操作を維持
+
+プレイヤーの参加、退出、再接続時は、ロビーの操作部品を再生成せずに参加者一覧と席数を更新します。開始ボタンは現在の席数に応じて切り替わり、招待自体が変更されない限り招待ボタンとキーボードフォーカスを維持します。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -29,3 +33,4 @@
 - [b0a9de5](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b0a9de54e2cb59bfb4e0babd1395b8eef360df86)
 - [d720009](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d720009d64cffe12d2a72d6b8449d41894f5909b)
 - [c7c11ae](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/c7c11aea5cf06b5984b8177a704241767b6a582c)
+- [dc4764d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dc4764d6729b9af12025f663297327b2f3cb674c)

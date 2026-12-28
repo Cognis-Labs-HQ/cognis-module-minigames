@@ -339,3 +339,73 @@ test("transient room polling failures recover without dropping the current seat 
     assert.deepEqual(actions, ["join", "poll", "poll", "poll"]);
     assert.equal(root.querySelector(".minigames-input").value, "draft");
 });
+
+test("lobby roster polling preserves the active controls and updates capacity and start", async (context) => {
+    context.mock.timers.enable({ apis: ["setTimeout"] });
+    const lifetime = new AbortController();
+    const room = {
+        phase: "lobby",
+        code: "AABBCCDD",
+        title: { en: "Room" },
+        seat: 1,
+        host: true,
+        mode: "recall",
+        style: "team",
+        difficulty: "standard",
+        invitation: "existing-share",
+        capacity: 8,
+        minimum: 2,
+        round: 0,
+        total: 3,
+        remainingMs: 0,
+        ranking: [{ seat: 1, points: 0, connected: true }],
+    };
+    const connection = roomConnection({
+        signal: lifetime.signal,
+        client: {
+            async room({ command }) {
+                return {
+                    ...room,
+                    ranking:
+                        command.action === "poll"
+                            ? [
+                                  ...room.ranking,
+                                  { seat: 2, points: 0, connected: true },
+                              ]
+                            : room.ranking,
+                };
+            },
+        },
+        render: () => renderRoom(root, connection.current(), translate, "en"),
+        renderRoster: () =>
+            renderRoomRoster(root, connection.current(), translate),
+        report: assert.fail,
+        recover: assert.fail,
+        onBoost: assert.fail,
+    });
+    await connection.send({ action: "join", code: room.code });
+    const findControl = () =>
+        [...root.querySelectorAll('button[data-action="settings"]')].find(
+            (button) => button.value === "expert",
+        );
+    const control = findControl();
+    assert.ok(control);
+    const share = root.querySelector(".minigames-share");
+    const start = root.querySelector(".minigames-start");
+    assert.equal(start.disabled, true);
+    context.mock.timers.tick(950);
+    await new Promise((resolve) => setImmediate(resolve));
+    lifetime.abort();
+    assert.ok(findControl() === control, "difficulty control stays mounted");
+    assert.ok(
+        root.querySelector(".minigames-share") === share,
+        "share trigger stays mounted",
+    );
+    assert.ok(
+        root.querySelector(".minigames-start") === start,
+        "start control stays mounted",
+    );
+    assert.equal(start.disabled, false);
+    assert.match(root.querySelector(".minigames-seats").textContent, /^2 \/ 8/);
+    assert.equal(root.querySelectorAll(".minigames-ranking li").length, 2);
+});

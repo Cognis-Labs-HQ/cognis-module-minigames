@@ -22,6 +22,10 @@ Pemilihan peran Benteng berfungsi sebelum permainan dimulai. Wilayah hanya menga
 
 Pemilik berbagi dapat mencabut undangan permainan bahkan jika ruang penuh atau ditutup. Pencabutan menolak peserta baru tanpa menghapus kursi dengan kredensial yang sah.
 
+## Pertahankan kontrol lobi saat peserta berubah
+
+Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah kursi saat ini; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -29,3 +33,4 @@ Pemilik berbagi dapat mencabut undangan permainan bahkan jika ruang penuh atau d
 - [b0a9de5](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b0a9de54e2cb59bfb4e0babd1395b8eef360df86)
 - [d720009](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d720009d64cffe12d2a72d6b8449d41894f5909b)
 - [c7c11ae](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/c7c11aea5cf06b5984b8177a704241767b6a582c)
+- [dc4764d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dc4764d6729b9af12025f663297327b2f3cb674c)

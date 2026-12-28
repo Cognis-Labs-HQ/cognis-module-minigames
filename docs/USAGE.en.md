@@ -12,6 +12,8 @@ In Bastion, choose Attack, Repair or Shield in the lobby. The selected role rema
 
 Selecting a strategy does not clear your unfinished answer. If you answer while the plan is being confirmed, Games submits it once after the plan, provided the same round is still open.
 
+When a player joins, leaves or reconnects, the roster and seat count update without rebuilding the lobby controls. The Start button follows the current seat count; the invitation trigger and keyboard focus are retained unless the invitation itself changes.
+
 ## Prerequisites
 
 Sign in after an administrator enables Games.

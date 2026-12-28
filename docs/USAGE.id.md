@@ -12,6 +12,8 @@ Di Benteng, pilih Serang, Perbaiki, atau Perisai di lobi. Peran tetap aktif saat
 
 Memilih strategi tidak menghapus jawaban yang belum selesai. Jika menjawab saat rencana dikonfirmasi, Games mengirim jawaban sekali setelah konfirmasi selama ronde yang sama masih berlangsung.
 
+Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah kursi saat ini; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
+
 ## Prasyarat
 
 Masuk setelah administrator mengaktifkan Permainan.

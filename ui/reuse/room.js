@@ -1,4 +1,4 @@
-import { renderLobby, renderStrategy } from "./formats.js";
+import { renderLobby, renderStrategy, updateLobbyRoster } from "./formats.js";
 import { button, element, timer } from "./controls.js";
 import { answerControls, feedbackText, promptText } from "../games/boards.js";
 
@@ -123,6 +123,7 @@ export function renderRoom(panel, room, translate, locale) {
 
 export function renderRoomRoster(panel, room, translate) {
     const { phase, style, ranking, seat } = room;
+    if (phase === "lobby") updateLobbyRoster(panel, room, translate);
     if (style === "team" && phase !== "lobby") {
         const goalText =
             translate("goal") + " " + room.teamHits + " / " + room.goal;
@@ -269,12 +270,7 @@ export function roomConnection({
                 deadline: Date.now() + snapshot.remainingMs,
             };
             if (planOnly && renderPlan) renderPlan();
-            else if (
-                changed ||
-                showBoost ||
-                (rosterChanged && room.phase === "lobby")
-            )
-                render();
+            else if (changed || showBoost) render();
             else if (rosterChanged) renderRoster();
         } catch (error) {
             if (request === revision) throw error;
