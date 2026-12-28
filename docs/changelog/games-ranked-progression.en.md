@@ -52,3 +52,4 @@ Leaving an already completed room never removes earned rewards, even if settleme
 - [257d80d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/257d80da9e3a83d6b46f6ace16b21f8fdbc660b3)
 - [af23f56](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/af23f5610015ddeabdb2451b382ed8c70e481930)
 - [0e3e7cf](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0e3e7cf4bb3cfae85d62ba390863e8c051902370)
+- [2a9472e](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2a9472eefebd074ca7fb4262954ecc878ebb63db)
