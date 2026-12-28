@@ -6,6 +6,11 @@
 
 Pause solo play with Escape or by switching tabs. Resume to continue or restart to clear the score. Feedback advances automatically after 4, 2.5 or 1.5 seconds on Easy, Normal or Hard. Choose Next to continue sooner.
 
+## More numerical practice and compatible filters
+
+Practice powers of two, binary numbers and metric length conversions. The selected mechanic now opens directly, and group filters exclude solo-only formats.
+
 ## Commits
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)
+- [ae66411](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ae66411122b70b20319690ef11572c649e7bc0ea)

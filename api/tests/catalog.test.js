@@ -113,7 +113,7 @@ test("user routes authorize before executing the staged read", async () => {
     assert.deepEqual(host.executions, []);
     const response = await host.request();
     assert.equal(response.status, 200);
-    assert.equal(response.body.data.length, 11);
+    assert.equal(response.body.data.length, 14);
     assert.ok(
         response.body.data.every((game) => !Object.hasOwn(game, "pairs")),
     );
@@ -126,6 +126,34 @@ test("user routes authorize before executing the staged read", async () => {
     assert.equal((await host.request("?game=missing/deck")).status, 404);
 });
 
+test("expanded numeric library is advertised and playable through the catalog", async () => {
+    const host = fixture();
+    host.enable();
+    const catalog = (await host.request()).body.data;
+    for (const [id, prompt, answer] of [
+        ["powers-of-two", "2^8", "256"],
+        ["binary-numbers", "1010₂", "10"],
+        ["metric-length", "1 km", "1000 m"],
+    ]) {
+        const key = "minigames/" + id;
+        assert.ok(catalog.find((entry) => entry.key === key));
+        const result = await host.request("?game=" + encodeURIComponent(key));
+        assert.equal(result.status, 200);
+        assert.ok(
+            result.body.data.pairs.some(
+                ([question, solution]) =>
+                    question === prompt && solution === answer,
+            ),
+        );
+        assert.deepEqual(Object.keys(result.body.data.title).sort(), [
+            "de",
+            "en",
+            "id",
+            "ja",
+        ]);
+    }
+});
+
 test("providers load in either order and disappear or reactivate without stale games", async () => {
     const host = fixture();
     const remove = host.contribute("english-learning", english);
@@ -134,7 +162,7 @@ test("providers load in either order and disappear or reactivate without stale g
     host.contribute("future", english, 2);
     host.contribute("broken", { games: [{}] });
     const games = (await host.request()).body.data;
-    assert.equal(games.length, 13);
+    assert.equal(games.length, 16);
     assert.ok(games.some((entry) => entry.key === "japanese-learning/kana"));
     assert.deepEqual(host.errors, [["error", "minigames.pack.invalid"]]);
     const query = "?game=english-learning%2Fpast-tense";
@@ -285,7 +313,7 @@ test("all workshop modes are available on enable without external providers", as
     const host = fixture();
     host.enable();
     const catalog = (await host.request()).body.data;
-    assert.equal(catalog.flatMap((game) => game.modes).length, 30);
+    assert.equal(catalog.flatMap((game) => game.modes).length, 41);
     for (const deck of workshop.games) {
         const key = "minigames/" + deck.id;
         const entries = catalog.filter((game) => game.key === key);

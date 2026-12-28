@@ -127,7 +127,7 @@
     <string name="module.minigames.guide.mechanics">Pilih cara bermain lewat tautan masing-masing mode.</string>
     <string name="module.minigames.guide.count">Tentukan jumlah ronde sebelum mulai.</string>
     <string name="module.minigames.guide.pause">Tekan Escape atau pindah tab untuk menjeda permainan solo. Lanjutkan atau mulai ulang dari nol.</string>
-    <string name="module.minigames.guide.facets">Gabungkan filter untuk menemukan permainan bagi kelompokmu.</string>
+    <string name="module.minigames.guide.facets">Pilih mode untuk langsung membuka permainan yang sesuai.</string>
     <string name="module.minigames.territory">Wilayah</string>
     <string name="module.minigames.bastion">Benteng</string>
     <string name="module.minigames.attack">Serang</string>

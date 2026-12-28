@@ -354,6 +354,53 @@ test("Roman Numerals and Perfect Squares appear once with every mechanic indexed
     }
 });
 
+test("mechanic and player filters open a compatible mechanic directly", async () => {
+    catalog = builtins.games
+        .filter((entry) => ["roman", "squares"].includes(entry.id))
+        .map((entry) => ({
+            ...entry,
+            key: "minigames/" + entry.id,
+            tags: [],
+            rounds: entry.pairs.length,
+        }));
+    window.location.pathname = "/games";
+    const dispose = await navbar.mountProvider(ctx);
+    try {
+        await page.mount(root);
+        function selectFacet(name, value) {
+            const select = root.querySelector('[data-name="' + name + '"]');
+            [...select.options].find(
+                (option) => option.value === value,
+            ).selected = true;
+            select.dispatchEvent(new window.Event("change", { bubbles: true }));
+        }
+
+        selectFacet("mechanic", "memory");
+        let cards = [...root.querySelectorAll(".minigames-card:not([hidden])")];
+        assert.equal(cards.length, 1);
+        assert.equal(cards[0].href, "/games/minigames/roman/memory");
+        selectFacet("players", "2");
+        assert.equal(
+            root.querySelectorAll(".minigames-card:not([hidden])").length,
+            0,
+        );
+        selectFacet("mechanic", "choice");
+        cards = [...root.querySelectorAll(".minigames-card:not([hidden])")];
+        assert.equal(cards.length, 2);
+        assert.ok(cards.every((card) => card.href.endsWith("/choice")));
+        selectFacet("players", "");
+        selectFacet("mechanic", "");
+        assert.equal(
+            root.querySelector('[href="/games/minigames/roman/choice"]').hidden,
+            false,
+        );
+    } finally {
+        page.unmount(root);
+        dispose();
+        catalog = [game];
+    }
+});
+
 test("search and direct browse launch the same CTX games, even after remount", async () => {
     window.location.pathname = "/games";
     const initialDestructions = destroyed;

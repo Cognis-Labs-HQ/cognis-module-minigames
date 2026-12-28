@@ -127,7 +127,7 @@
     <string name="module.minigames.guide.mechanics">Choose how you want to play. Each mechanic has its own link.</string>
     <string name="module.minigames.guide.count">Select the number of rounds before starting.</string>
     <string name="module.minigames.guide.pause">Pause solo play with Escape or by switching tabs. Resume to continue or restart to clear the score.</string>
-    <string name="module.minigames.guide.facets">Combine filters to find a game for your group.</string>
+    <string name="module.minigames.guide.facets">Select a mechanic to open matching games in that format.</string>
     <string name="module.minigames.territory">Territory</string>
     <string name="module.minigames.bastion">Bastion</string>
     <string name="module.minigames.attack">Attack</string>

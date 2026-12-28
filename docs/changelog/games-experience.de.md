@@ -6,6 +6,11 @@
 
 Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort oder starte mit null Punkten neu. Auf Leicht, Normal oder Schwer geht es nach 4, 2,5 oder 1,5 Sekunden automatisch weiter. Mit Weiter geht es schneller.
 
+## Mehr Zahlenübungen und passende Filter
+
+Übe Zweierpotenzen, Binärzahlen und metrische Längenumrechnung. Die gewählte Spielart öffnet sich direkt; Gruppenfilter schließen reine Einzelspielarten aus.
+
 ## Commits
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)
+- [ae66411](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ae66411122b70b20319690ef11572c649e7bc0ea)
