@@ -6,6 +6,8 @@ Wähle einen Spielartfilter, um passende Spiele direkt in dieser Spielart zu öf
 
 Übe die Ordnungszahlen der ersten 20 Elemente, die Umrechnung von Hexadezimalzahlen in Dezimalzahlen und metrische Volumina. Die Volumenantworten entsprechen verschiedenen Mengen, damit keine falsche Antwort gleichwertig ist.
 
+Lies bei booleschen Wahrheitstabellen die vier Eingaben AB in der angezeigten Reihenfolge 00, 01, 10, 11 und wähle oder gib die vier Ausgabebits ein. Wähle beim Vieleckspiel das Vieleck mit der angegebenen Seitenzahl n.
+
 ## Voraussetzungen
 
 Melde dich an, nachdem ein Administrator Spiele aktiviert hat.

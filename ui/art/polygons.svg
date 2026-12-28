@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 480">
+    <defs>
+        <linearGradient id="surface" x2="1" y2="1"><stop stop-color="#182b47"/><stop offset="1" stop-color="#101f35"/></linearGradient>
+        <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#7c9db8" stroke-opacity=".12" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="800" height="480" fill="url(#surface)"/>
+    <rect width="800" height="480" fill="url(#grid)"/>
+    <rect x="10" y="14" width="180" height="212" rx="18" fill="#213958" stroke="#789ac0" stroke-opacity=".38"/>
+    <polygon id="polygon-5" points="100.00,46.00 170.38,97.13 143.50,179.87 56.50,179.87 29.62,97.13" fill="#2c6579" stroke="#b8f3ef" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="210" y="14" width="180" height="212" rx="18" fill="#213958" stroke="#789ac0" stroke-opacity=".38"/>
+    <polygon id="polygon-9" points="300.00,46.00 347.57,63.31 372.88,107.15 364.09,157.00 325.31,189.54 274.69,189.54 235.91,157.00 227.12,107.15 252.43,63.31" fill="#2c6579" stroke="#b8f3ef" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="410" y="14" width="180" height="212" rx="18" fill="#213958" stroke="#789ac0" stroke-opacity=".38"/>
+    <polygon id="polygon-3" points="500.00,46.00 564.09,157.00 435.91,157.00" fill="#2c6579" stroke="#b8f3ef" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="610" y="14" width="180" height="212" rx="18" fill="#213958" stroke="#789ac0" stroke-opacity=".38"/>
+    <polygon id="polygon-7" points="700.00,46.00 757.86,73.86 772.14,136.47 732.11,186.67 667.89,186.67 627.86,136.47 642.14,73.86" fill="#2c6579" stroke="#b8f3ef" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="10" y="254" width="180" height="212" rx="18" fill="#213958" stroke="#789ac0" stroke-opacity=".38"/>
+    <polygon id="polygon-10" points="100.00,286.00 143.50,300.13 170.38,337.13 170.38,382.87 143.50,419.87 100.00,434.00 56.50,419.87 29.62,382.87 29.62,337.13 56.50,300.13" fill="#2c6579" stroke="#b8f3ef" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="210" y="254" width="180" height="212" rx="18" fill="#213958" stroke="#789ac0" stroke-opacity=".38"/>
+    <polygon id="polygon-4" points="300.00,286.00 374.00,360.00 300.00,434.00 226.00,360.00" fill="#2c6579" stroke="#b8f3ef" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="410" y="254" width="180" height="212" rx="18" fill="#213958" stroke="#789ac0" stroke-opacity=".38"/>
+    <polygon id="polygon-8" points="500.00,286.00 552.33,307.67 574.00,360.00 552.33,412.33 500.00,434.00 447.67,412.33 426.00,360.00 447.67,307.67" fill="#2c6579" stroke="#b8f3ef" stroke-width="5" stroke-linejoin="round"/>
+    <rect x="610" y="254" width="180" height="212" rx="18" fill="#213958" stroke="#789ac0" stroke-opacity=".38"/>
+    <polygon id="polygon-6" points="700.00,286.00 764.09,323.00 764.09,397.00 700.00,434.00 635.91,397.00 635.91,323.00" fill="#2c6579" stroke="#b8f3ef" stroke-width="5" stroke-linejoin="round"/>
+</svg>

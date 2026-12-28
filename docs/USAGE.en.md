@@ -6,6 +6,8 @@ Select a mechanic filter to open matching games in that mechanic. The player fil
 
 Explore atomic numbers of the first 20 elements, hexadecimal-to-decimal conversion, and metric volume. The volume answers represent distinct quantities, so multiple-choice distractors cannot be equivalent.
 
+For Boolean Truth Tables, read the four inputs AB in the printed order 00, 01, 10, 11 and choose or enter the four output bits. For Find the Polygon by Side Count, select the polygon with the indicated number of sides n.
+
 ## Prerequisites
 
 Sign in after an administrator enables Games.

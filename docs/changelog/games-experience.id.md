@@ -14,6 +14,10 @@ Latih pangkat dua, bilangan biner, dan konversi panjang metrik. Mode terpilih la
 
 Latih lambang dan nomor atom 20 unsur pertama, konversi heksadesimal ke desimal, serta konversi volume metrik.
 
+## Logika dan geometri visual
+
+Latih tabel kebenaran Boolean dalam urutan masukan tetap dan kenali poligon dalam adegan visual asli.
+
 ## Komit
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)
