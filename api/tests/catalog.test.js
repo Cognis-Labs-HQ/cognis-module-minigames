@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { bootstrapModule } from "../../bootstrap.js";
 import { createFlowRuntime } from "./flow-runtime-fake.js";
 import workshop from "../../data/games/workshop.json" with { type: "json" };
@@ -113,7 +114,7 @@ test("user routes authorize before executing the staged read", async () => {
     assert.deepEqual(host.executions, []);
     const response = await host.request();
     assert.equal(response.status, 200);
-    assert.equal(response.body.data.length, 17);
+    assert.equal(response.body.data.length, 19);
     assert.ok(
         response.body.data.every((game) => !Object.hasOwn(game, "pairs")),
     );
@@ -232,6 +233,76 @@ test("science and practical conversion decks contain accurate complete pairs", a
     }
 });
 
+test("logic tables and polygon identification have independent correct solutions and valid scene targets", async () => {
+    const host = fixture();
+    host.enable();
+    const logic = (await host.request("?game=minigames%2Flogic-tables")).body
+        .data;
+    const inputs = [
+        [0, 0],
+        [0, 1],
+        [1, 0],
+        [1, 1],
+    ];
+    const gates = {
+        AND: (inputA, inputB) => inputA & inputB,
+        NAND: (inputA, inputB) => 1 - (inputA & inputB),
+        OR: (inputA, inputB) => inputA | inputB,
+        NOR: (inputA, inputB) => 1 - (inputA | inputB),
+        XOR: (inputA, inputB) => inputA ^ inputB,
+        XNOR: (inputA, inputB) => 1 - (inputA ^ inputB),
+        A: (inputA) => inputA,
+        B: (_, inputB) => inputB,
+        "NOT A": (inputA) => 1 - inputA,
+        "NOT B": (_, inputB) => 1 - inputB,
+        "A → B": (inputA, inputB) => Number(!inputA || inputB),
+        "B → A": (inputA, inputB) => Number(!inputB || inputA),
+    };
+    assert.deepEqual(
+        logic.pairs,
+        Object.entries(gates).map(([label, calculate]) => [
+            label + " · AB: 00 01 10 11",
+            inputs
+                .map(([inputA, inputB]) => calculate(inputA, inputB))
+                .join(""),
+        ]),
+    );
+    assert.equal(logic.rounds, 10);
+    assert.equal(new Set(logic.pairs.map(([, answer]) => answer)).size, 12);
+    const geometry = (await host.request("?game=minigames%2Fpolygon-sides"))
+        .body.data;
+    assert.equal(
+        geometry.scene.image,
+        "/static/modules/minigames/art/polygons.svg",
+    );
+    const svg = readFileSync(
+        new URL("../../ui/art/polygons.svg", import.meta.url),
+        "utf8",
+    );
+    const shapes = [
+        ...svg.matchAll(/<polygon id="polygon-(\d+)" points="([^"]+)"/g),
+    ];
+    assert.equal(shapes.length, 8);
+    for (const [, count, points] of shapes) {
+        const vertices = points
+            .split(" ")
+            .map((point) => point.split(",").map(Number));
+        assert.equal(vertices.length, Number(count));
+        assert.ok(
+            geometry.pairs.some(
+                ([prompt, answer]) =>
+                    prompt === "n = " + count && answer === count,
+            ),
+        );
+        const [left, top, width, height] = geometry.scene.targets[count];
+        for (const [vertexX, vertexY] of vertices) {
+            assert.ok(Math.abs(vertexX / 8 - left) < width / 2);
+            assert.ok(Math.abs(vertexY / 4.8 - top) < height / 2);
+        }
+    }
+    assert.equal(geometry.rounds, 8);
+});
+
 test("providers load in either order and disappear or reactivate without stale games", async () => {
     const host = fixture();
     const remove = host.contribute("english-learning", english);
@@ -240,7 +311,7 @@ test("providers load in either order and disappear or reactivate without stale g
     host.contribute("future", english, 2);
     host.contribute("broken", { games: [{}] });
     const games = (await host.request()).body.data;
-    assert.equal(games.length, 19);
+    assert.equal(games.length, 21);
     assert.ok(games.some((entry) => entry.key === "japanese-learning/kana"));
     assert.deepEqual(host.errors, [["error", "minigames.pack.invalid"]]);
     const query = "?game=english-learning%2Fpast-tense";
@@ -391,7 +462,7 @@ test("all workshop modes are available on enable without external providers", as
     const host = fixture();
     host.enable();
     const catalog = (await host.request()).body.data;
-    assert.equal(catalog.flatMap((game) => game.modes).length, 53);
+    assert.equal(catalog.flatMap((game) => game.modes).length, 58);
     for (const deck of workshop.games) {
         const key = "minigames/" + deck.id;
         const entries = catalog.filter((game) => game.key === key);

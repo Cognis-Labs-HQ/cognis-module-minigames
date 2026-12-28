@@ -265,6 +265,65 @@
                 ["1 cm³", "1 mL"],
                 ["2 m³", "2000 L"]
             ]
+        },
+        {
+            "id": "logic-tables",
+            "title": {
+                "en": "Boolean Truth Tables (AB Order)",
+                "de": "Boolesche Wahrheitstabellen (AB-Reihenfolge)",
+                "id": "Tabel Kebenaran Boolean (Urutan AB)",
+                "ja": "論理演算の真理値表（ABの順）"
+            },
+            "tags": ["mathematics", "logic"],
+            "modes": ["choice", "recall", "match", "verdict"],
+            "pairs": [
+                ["AND · AB: 00 01 10 11", "0001"],
+                ["NAND · AB: 00 01 10 11", "1110"],
+                ["OR · AB: 00 01 10 11", "0111"],
+                ["NOR · AB: 00 01 10 11", "1000"],
+                ["XOR · AB: 00 01 10 11", "0110"],
+                ["XNOR · AB: 00 01 10 11", "1001"],
+                ["A · AB: 00 01 10 11", "0011"],
+                ["B · AB: 00 01 10 11", "0101"],
+                ["NOT A · AB: 00 01 10 11", "1100"],
+                ["NOT B · AB: 00 01 10 11", "1010"],
+                ["A → B · AB: 00 01 10 11", "1101"],
+                ["B → A · AB: 00 01 10 11", "1011"]
+            ]
+        },
+        {
+            "id": "polygon-sides",
+            "title": {
+                "en": "Find the Polygon by Side Count",
+                "de": "Vielecke nach Seitenzahl finden",
+                "id": "Cari Poligon Berdasarkan Jumlah Sisi",
+                "ja": "辺の数から多角形を探す"
+            },
+            "tags": ["mathematics", "geometry"],
+            "modes": ["mystery"],
+            "pairs": [
+                ["n = 3", "3"],
+                ["n = 4", "4"],
+                ["n = 5", "5"],
+                ["n = 6", "6"],
+                ["n = 7", "7"],
+                ["n = 8", "8"],
+                ["n = 9", "9"],
+                ["n = 10", "10"]
+            ],
+            "scene": {
+                "image": "art/polygons.svg",
+                "targets": {
+                    "5": [12.5, 25.0, 23, 44],
+                    "9": [37.5, 25.0, 23, 44],
+                    "3": [62.5, 25.0, 23, 44],
+                    "7": [87.5, 25.0, 23, 44],
+                    "10": [12.5, 75.0, 23, 44],
+                    "4": [37.5, 75.0, 23, 44],
+                    "8": [62.5, 75.0, 23, 44],
+                    "6": [87.5, 75.0, 23, 44]
+                }
+            }
         }
     ]
 }

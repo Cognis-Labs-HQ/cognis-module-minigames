@@ -12,6 +12,8 @@ const artwork = new Map([
     ["minigames/metric-length", ["↔", "numbers"]],
     ["minigames/hexadecimal", ["A₁₆", "numbers"]],
     ["minigames/metric-capacity", ["mL", "numbers"]],
+    ["minigames/logic-tables", ["A⊕B", "numbers"]],
+    ["minigames/polygon-sides", ["⬡", "numbers"]],
     ["minigames/atomic-numbers", ["⚛", "science"]],
     ["minigames/element-lab", ["⚗", "science"]],
     ["minigames/boarding-gate", ["✈", "world"]],

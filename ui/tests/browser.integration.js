@@ -511,27 +511,29 @@ test("ranked queue polling recovers after a lost status response without repeati
     }
 });
 
-test("new chemistry and conversion games use the existing topic facets and one catalog entry each", async () => {
+test("new science, conversion, logic and geometry games use the existing topic facets and one catalog entry each", async () => {
     const topics = new Map([
         ["atomic-numbers", "Science"],
         ["hexadecimal", "Mathematics"],
         ["metric-capacity", "Mathematics"],
+        ["logic-tables", "Mathematics"],
+        ["polygon-sides", "Mathematics"],
     ]);
     catalog = builtins.games
         .filter((entry) => topics.has(entry.id))
         .map((entry) => ({
             ...entry,
             key: "minigames/" + entry.id,
-            rounds: 10,
+            rounds: Math.min(10, entry.pairs.length),
         }));
     window.location.pathname = "/games";
     const dispose = await navbar.mountProvider(ctx);
     try {
         await page.mount(root);
         const [{ items }] = await search();
-        assert.equal(items.length, 3);
+        assert.equal(items.length, 5);
         const cards = [...root.querySelectorAll(".minigames-card")];
-        assert.equal(cards.length, 3);
+        assert.equal(cards.length, 5);
         for (const entry of catalog) {
             const card = cards.find((candidate) =>
                 candidate.href.includes("/" + entry.id + "/"),
