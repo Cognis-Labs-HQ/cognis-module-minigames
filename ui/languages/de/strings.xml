@@ -127,7 +127,7 @@
     <string name="module.minigames.guide.mechanics">Wähle eine Spielart über ihren eigenen Link.</string>
     <string name="module.minigames.guide.count">Lege vor dem Start die Rundenzahl fest.</string>
     <string name="module.minigames.guide.pause">Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort oder starte mit null Punkten neu.</string>
-    <string name="module.minigames.guide.facets">Kombiniere Filter für deine Gruppe.</string>
+    <string name="module.minigames.guide.facets">Wähle eine Spielart, um passende Spiele direkt darin zu öffnen.</string>
     <string name="module.minigames.territory">Gebiet</string>
     <string name="module.minigames.bastion">Bastion</string>
     <string name="module.minigames.attack">Angreifen</string>

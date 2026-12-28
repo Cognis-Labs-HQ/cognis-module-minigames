@@ -6,6 +6,11 @@
 
 一人プレイ中に Escape キーを押すかタブを切り替えると一時停止します。再開するか、得点をリセットしてやり直せます。 かんたん、ふつう、むずかしいの順に4秒、2.5秒、1.5秒で自動的に進みます。次へを選ぶとすぐ進めます。
 
+## 数の練習と形式の絞り込み
+
+2の累乗、2進数、長さの単位換算を追加しました。選択した形式で直接開け、複数人の条件では一人専用形式が除外されます。
+
 ## コミット
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)
+- [ae66411](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ae66411122b70b20319690ef11572c649e7bc0ea)
