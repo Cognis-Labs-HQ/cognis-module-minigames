@@ -26,6 +26,10 @@
 
 プレイヤーの参加、退出、再接続時は、ロビーの操作部品を再生成せずに参加者一覧と席数を更新します。開始ボタンは現在の席数に応じて切り替わり、招待自体が変更されない限り招待ボタンとキーボードフォーカスを維持します。
 
+## 短時間の接続切断から復帰
+
+短時間の接続切断時も現在のライブ画面を維持し、接続が戻ると既存の席を再確認します。回答や戦略操作は再送信しません。他のプレイヤーが再接続しても入力中の回答は消えません。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -34,3 +38,4 @@
 - [d720009](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d720009d64cffe12d2a72d6b8449d41894f5909b)
 - [c7c11ae](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/c7c11aea5cf06b5984b8177a704241767b6a582c)
 - [dc4764d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dc4764d6729b9af12025f663297327b2f3cb674c)
+- [85abc9b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/85abc9b8c0782e772a12248c7de6555a047775fc)

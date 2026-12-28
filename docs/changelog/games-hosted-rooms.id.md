@@ -26,6 +26,10 @@ Pemilik berbagi dapat mencabut undangan permainan bahkan jika ruang penuh atau d
 
 Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah kursi saat ini; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
 
+## Pulihkan koneksi ruang yang terputus sebentar
+
+Saat koneksi terputus sebentar, Games mempertahankan tampilan langsung dan memeriksa kembali kursi yang ada setelah koneksi pulih. Jawaban atau tindakan strategi tidak dikirim ulang. Pemain lain yang terhubung kembali tidak menghapus jawaban yang sedang kamu ketik.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -34,3 +38,4 @@ Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah 
 - [d720009](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d720009d64cffe12d2a72d6b8449d41894f5909b)
 - [c7c11ae](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/c7c11aea5cf06b5984b8177a704241767b6a582c)
 - [dc4764d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dc4764d6729b9af12025f663297327b2f3cb674c)
+- [85abc9b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/85abc9b8c0782e772a12248c7de6555a047775fc)
