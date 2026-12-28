@@ -46,3 +46,4 @@ The same nine locale-neutral decks rotate across both ranked formats. Cancelling
 - [b98e17b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b98e17b4746a138b509f23b8ba6eedc7f409b2a6)
 - [d629e05](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d629e05a38dfdcdbac243ce7551bd29c8e6cc866)
 - [257d80d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/257d80da9e3a83d6b46f6ace16b21f8fdbc660b3)
+- [af23f56](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/af23f5610015ddeabdb2451b382ed8c70e481930)
