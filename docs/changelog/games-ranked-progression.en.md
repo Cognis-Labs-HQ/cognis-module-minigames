@@ -68,3 +68,4 @@ Language modules can publish `<moduleId>:gameSource` version 1, an object with a
 - [41049ae](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/41049ae59a0d929286ef6a4f4f49f1386f79c1b3)
 - [e441b4c](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/e441b4c5c129f9df8b478aad65d7fa237f421534)
 - [4b3b6c3](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4b3b6c3b6d122145c0c4c8f40396eec22564144b)
+- [dfe21dc](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dfe21dc8190cfc42c2a6b1c88122bedd0651473b)
