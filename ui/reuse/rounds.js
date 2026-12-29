@@ -29,6 +29,7 @@ export function accepts(answer, value) {
 }
 
 export function duration(mode, difficulty, multiplayer = false) {
+    if (mode.untimed && !multiplayer) return 0;
     const seconds = difficulties[difficulty].seconds;
     return multiplayer || mode.timed || difficulty === "expert"
         ? seconds * 1000

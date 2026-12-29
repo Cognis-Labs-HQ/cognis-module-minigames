@@ -31,8 +31,8 @@ function fixture() {
             return values.get(id);
         },
     };
-    function contribute(id, pack, version = 1) {
-        const name = id + ":gamePack";
+    function contribute(id, pack, version = 1, kind = "gamePack") {
+        const name = id + ":" + kind;
         contracts.define(name, { version });
         values.set(name, pack);
         return () => {
@@ -472,4 +472,53 @@ test("all workshop modes are available on enable without external providers", as
         assert.equal(result.status, 200);
         assert.deepEqual(result.body.data.pairs, deck.pairs);
     }
+});
+
+test("authenticated catalogue routes ignore submitted identity, exclude Share principals, and keep private answers out of browse metadata", async () => {
+    const host = fixture();
+    const seen = [];
+    const remove = host.contribute(
+        "language",
+        {
+            async read(actor) {
+                seen.push(actor);
+                return {
+                    games: [
+                        {
+                            id: "library-private",
+                            title: "Private Practice",
+                            modes: ["recall"],
+                            pairs: [
+                                ["first", actor.accountId],
+                                ["second", "example"],
+                            ],
+                        },
+                    ],
+                };
+            },
+        },
+        1,
+        "gameSource",
+    );
+    host.enable();
+    const alice = { sub: "alice", role: "user" };
+    const bob = { sub: "bob", role: "teacher" };
+    const key = "?game=language%2Flibrary-private&accountId=bob&role=admin";
+    const detail = await host.request(key, alice);
+    assert.equal(detail.status, 200);
+    assert.equal(detail.body.data.pairs[0][1], "alice");
+    assert.equal(detail.body.data.soloOnly, true);
+    assert.deepEqual(seen[0], { accountId: "alice", role: "user" });
+    assert.equal((await host.request(key, bob)).body.data.pairs[0][1], "bob");
+    const browse = (await host.request("", alice)).body.data.find(
+        (game) => game.id === "library-private",
+    );
+    assert.equal(browse.soloOnly, true);
+    assert.equal(browse.pairs, undefined);
+    assert.equal(
+        (await host.request(key, { ...alice, purpose: "share" })).status,
+        404,
+    );
+    remove();
+    assert.equal((await host.request(key, alice)).status, 404);
 });

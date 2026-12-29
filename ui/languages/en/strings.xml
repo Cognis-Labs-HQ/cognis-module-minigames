@@ -48,6 +48,7 @@
     <string name="module.minigames.solo">Play solo</string>
     <string name="module.minigames.team">Host co-op</string>
     <string name="module.minigames.race">Host competition</string>
+    <string name="module.minigames.practice.private">This practice uses your current Study Library, including cards you and your classes can access. Solo practice does not award Games XP or rank.</string>
     <string name="module.minigames.rooms.help">The host invites accounts or guests through Share and starts once enough players join. If the host leaves, the room closes after 60 seconds without a reconnect.</string>
     <string name="module.minigames.code">Room code</string>
     <string name="module.minigames.join">Reconnect</string>
@@ -76,6 +77,8 @@
     <string name="module.minigames.orbit.help">Fire at the correct answer before it lands. Tap, press a number, or aim with the arrow keys and fire with Space.</string>
     <string name="module.minigames.mystery">Harbor detective</string>
     <string name="module.minigames.mystery.help">Follow the clue and select the hidden object in the picture.</string>
+    <string name="module.minigames.sequence">Sentence Workshop</string>
+    <string name="module.minigames.sequence.help">Arrange the word or phrase tiles to reconstruct the exact sentence. Undo removes the last tile.</string>
     <string name="module.minigames.tiles">Letter Workshop</string>
     <string name="module.minigames.tiles.help">Arrange the tiles to spell the answer. Undo removes the last tile.</string>
     <string name="module.minigames.verdict">Fact Check</string>

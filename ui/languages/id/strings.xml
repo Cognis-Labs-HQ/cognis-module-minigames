@@ -48,6 +48,7 @@
     <string name="module.minigames.solo">Main sendiri</string>
     <string name="module.minigames.team">Buat tim</string>
     <string name="module.minigames.race">Buat kompetisi</string>
+    <string name="module.minigames.practice.private">Latihan ini menggunakan Pustaka Study saat ini, termasuk kartu pribadi dan kartu kelas yang dapat kamu akses. Latihan sendiri tidak memberikan XP atau peringkat Games.</string>
     <string name="module.minigames.rooms.help">Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup. Ruang ditutup jika tuan rumah tidak kembali dalam 60 detik.</string>
     <string name="module.minigames.code">Kode ruang</string>
     <string name="module.minigames.join">Hubungkan kembali</string>
@@ -76,6 +77,8 @@
     <string name="module.minigames.orbit.help">Tembak jawaban yang benar sebelum mendarat. Ketuk, tekan angka, atau bidik dengan tombol panah dan tembak dengan spasi.</string>
     <string name="module.minigames.mystery">Detektif pelabuhan</string>
     <string name="module.minigames.mystery.help">Ikuti petunjuk dan pilih benda tersembunyi pada gambar.</string>
+    <string name="module.minigames.sequence">Bengkel Kalimat</string>
+    <string name="module.minigames.sequence.help">Susun kepingan kata atau frasa untuk membentuk kalimat yang tepat. Urungkan menghapus kepingan terakhir.</string>
     <string name="module.minigames.tiles">Bengkel Huruf</string>
     <string name="module.minigames.tiles.help">Susun kepingan menjadi jawaban. Urungkan menghapus kepingan terakhir.</string>
     <string name="module.minigames.verdict">Cek Fakta</string>

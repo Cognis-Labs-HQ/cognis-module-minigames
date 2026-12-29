@@ -46,6 +46,10 @@ Respons ronde yang hilang tidak lagi membuat penghitung waktu atau umpan balik m
 
 Pembaruan antrean mengubah hitung mundur tanpa mengganggu fokus atau tekanan tombol Siap dan Batal. Notifikasi mengumumkan setiap konfirmasi baru.
 
+## Latihan Pustaka langsung dan susunan kalimat
+
+Modul bahasa dapat menerbitkan `<moduleId>:gameSource` versi 1 berupa objek dengan fungsi `read(actor)` yang mengembalikan `{ games }`. Gunakan ID akun dan peran terverifikasi hanya melalui kontrak otorisasi Pustaka host. ID permainan diawali `library-`; daftar kosong diperbolehkan jika tidak ada konten yang cocok. Dek yang valid tidak terpengaruh dek yang tidak valid, dan katalog tidak memuat jawaban. Berbeda dengan gamePack publik, sumber ini dibaca ulang per akun dan tidak digunakan untuk ruang, peringkat, atau XP. Mulai dan mulai ulang mengambil dek baru; ronde yang sudah dimuat tetap di peramban dan tidak disimpan. Bengkel Kalimat (`sequence`) menyusun kalimat tepat dari 2–24 segmen kata Unicode dengan spasi dan tanda baca, sendiri tanpa batas waktu.
+
 ## Komit
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

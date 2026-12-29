@@ -49,6 +49,7 @@ export async function mountProvider(ctx) {
                 title: localize(game),
                 key: game.key,
                 verified: game.verified,
+                soloOnly: game.soloOnly,
                 mode: game.modes[0],
                 modes: game.modes,
                 tags: game.tags ?? [],

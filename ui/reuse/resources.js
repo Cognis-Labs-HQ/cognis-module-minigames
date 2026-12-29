@@ -16,7 +16,8 @@ export function describe(game, i18n) {
     const mode = game.modes
         .map((name) => i18n.t("module.minigames." + name))
         .join(" · ");
-    const multiplayer = game.modes.some((name) => !modes[name].soloOnly);
+    const multiplayer =
+        !game.soloOnly && game.modes.some((name) => !modes[name].soloOnly);
     const availability = i18n.t(
         "module.minigames." + (multiplayer ? "group" : "one"),
     );

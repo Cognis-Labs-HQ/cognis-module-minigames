@@ -107,6 +107,10 @@ Spiele lädt diese sechs Kartensätze automatisch aus [workshop.json](https://gi
 - **Kompassteam** (`match`, `choice`, `orbit`) Ordne Gradangaben und Himmelsrichtungen zu und navigiert danach gemeinsam unter Zeitdruck. Benachbarte Winkel erschweren die Auswahl.
 - **Japanische Nachtwache** (`mystery`) Suche mit japanischen Hinweisen im Hafenbild. Auf Leicht sind Ziele umrandet. Wer früh fertig ist, kann die Suchzeit des Teams verlängern.
 
+### Aktuelle Bibliotheksübungen und Satzreihenfolge
+
+Sprachmodule können `<moduleId>:gameSource` Version 1 als Objekt mit `read(actor)` veröffentlichen, das `{ games }` zurückgibt. Verwende die verifizierte Konto-ID und Rolle nur über die Bibliotheksberechtigung des Hosts. Spiel-IDs beginnen mit `library-`; ohne geeignete sichtbare Inhalte ist eine leere Liste zulässig. Gültige Decks bleiben unabhängig von fehlerhaften Decks, und der Katalog enthält keine Antworten. Anders als das öffentliche gamePack wird diese Quelle pro Konto neu aufgelöst und nie für Räume, Ranglisten oder EP verwendet. Start und Neustart lesen neu; bereits geladene Runden bleiben im Browser und werden nicht gespeichert. Die Satzwerkstatt (`sequence`) setzt exakte Sätze aus 2–24 Unicode-Wortsegmenten mit Satzzeichen und Leerzeichen zusammen, allein und ohne Zeitlimit.
+
 ## Sicherheit
 
 Schließe Spiele ab, um EP zu sammeln. Jede Stufe kostet 100 EP mehr als die letzte. Wähle vor dem Solospiel einen Bonus. Er erhöht nur die EP dieses Abschlusses.

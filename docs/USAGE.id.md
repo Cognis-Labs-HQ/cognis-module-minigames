@@ -57,6 +57,10 @@ Di Gerbang Keberangkatan, pilih Bengkel Huruf dan susun ADL untuk Adelaide. Di J
 
 Dalam panduan, pilih Main sendiri, jawab di permainan dan pilih Ronde berikutnya setelah membaca umpan balik. Lanjutkan hingga memilih Lihat hasil. Panduan menjelaskan skor dan Main lagi. Tombol Berikutnya di panduan melewati tindakan tersebut.
 
+### Latihan Pustaka langsung dan susunan kalimat
+
+Buka dek latihan Pustaka untuk belajar dari kartu Study saat ini, termasuk kartu pribadi dan kelas yang dapat diakses. Pilih Bengkel Kalimat untuk menyusun kata menjadi kalimat nyata. Latihan solo pribadi ini tidak memberikan XP atau peringkat.
+
 ## Hasil yang Diharapkan
 
 Saat sendiri, tiap jawaban benar bernilai satu poin. Dalam kompetisi, jawaban benar menghasilkan 100 poin dan bonus kecepatan hingga 50 poin. Skor tertinggi yang sama berbagi kemenangan. Dalam tim, jawab benar minimal 70% dari seluruh jawaban pemain. Setelah menjawab, satu pemain dapat memberi tambahan lima detik per ronde. Jawaban muncul setelah semua menjawab atau waktu habis.

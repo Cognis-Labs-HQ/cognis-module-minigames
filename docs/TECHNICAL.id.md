@@ -107,6 +107,10 @@ Permainan memuat enam dek ini secara otomatis dari [workshop.json](https://githu
 - **Tim Kompas** (`match`, `choice`, `orbit`) Cocokkan sudut dengan arah mata angin lalu bernavigasi bersama dalam ronde cepat. Sudut yang berdekatan menjadi pengecoh.
 - **Jaga Malam Bahasa Jepang** (`mystery`) Ikuti petunjuk bahasa Jepang di gambar pelabuhan. Tingkat Mudah menandai sasaran. Pemain yang selesai lebih awal dapat menambah waktu pencarian tim.
 
+### Latihan Pustaka langsung dan susunan kalimat
+
+Modul bahasa dapat menerbitkan `<moduleId>:gameSource` versi 1 berupa objek dengan fungsi `read(actor)` yang mengembalikan `{ games }`. Gunakan ID akun dan peran terverifikasi hanya melalui kontrak otorisasi Pustaka host. ID permainan diawali `library-`; daftar kosong diperbolehkan jika tidak ada konten yang cocok. Dek yang valid tidak terpengaruh dek yang tidak valid, dan katalog tidak memuat jawaban. Berbeda dengan gamePack publik, sumber ini dibaca ulang per akun dan tidak digunakan untuk ruang, peringkat, atau XP. Mulai dan mulai ulang mengambil dek baru; ronde yang sudah dimuat tetap di peramban dan tidak disimpan. Bengkel Kalimat (`sequence`) menyusun kalimat tepat dari 2–24 segmen kata Unicode dengan spasi dan tanda baca, sendiri tanpa batas waktu.
+
 ## Keamanan
 
 Selesaikan permainan untuk mendapatkan XP. Setiap level membutuhkan 100 XP lebih banyak. Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu.

@@ -72,7 +72,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     if (signal.aborted) return;
     const games =
         key || shared ? null : payload.map((game) => describe(game, i18n));
-    const game = key && payload?.modes.includes(mode) ? payload : null;
+    let game = key && payload?.modes.includes(mode) ? payload : null;
     let stats;
     let queue;
     let queueFailed = false;
@@ -340,7 +340,8 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 rounds,
             );
         else renderGame(panel, current?.state, translate);
-        if (game && !current && !room) boosterSelect(panel, stats, translate);
+        if (game && !game.soloOnly && !current && !room)
+            boosterSelect(panel, stats, translate);
         renderRewards(
             panel,
             room?.rewards ?? current?.state.rewards,
@@ -452,6 +453,25 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                     return;
                 }
                 return await connection.send({ action, value });
+            }
+            if (game?.soloOnly && ["launch", "restart"].includes(action)) {
+                const fresh = await client.load({
+                    key,
+                    signal,
+                    locale: i18n.locale,
+                });
+                if (signal.aborted) return;
+                if (!fresh?.soloOnly || !fresh.modes.includes(mode)) {
+                    game = null;
+                    current = null;
+                    render();
+                    throw Object.assign(new Error("practice_unavailable"), {
+                        roomCode: "unavailable",
+                    });
+                }
+                game = fresh;
+                rounds = Math.min(rounds, fresh.rounds);
+                current = null;
             }
             current = await client.play({
                 signal,

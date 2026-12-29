@@ -16,19 +16,24 @@ export function registerApi(ctx, catalog) {
     const stages = {
         validate({ input, data }) {
             if (
-                input !== null &&
-                !/^[a-z0-9-]{1,64}\/[a-z0-9-]{1,64}$/.test(input)
+                input.key !== null &&
+                !/^[a-z0-9-]{1,64}\/[a-z0-9-]{1,64}$/.test(input.key)
             )
                 data.status = 400;
         },
-        resolve({ input, data }) {
-            if (!data.status) data.gameData = catalog.read(input);
+        async resolve({ input, data }) {
+            if (!data.status)
+                data.gameData = await catalog.readForActor(
+                    input.key,
+                    input.actor,
+                );
         },
         present({ data }) {
             if (rewards && data.gameData) {
                 if (Array.isArray(data.gameData))
-                    for (const game of data.gameData) game.verified = true;
-                else {
+                    for (const game of data.gameData)
+                        game.verified = !game.soloOnly;
+                else if (!data.gameData.soloOnly) {
                     delete data.gameData.pairs;
                     data.gameData.verified = true;
                 }

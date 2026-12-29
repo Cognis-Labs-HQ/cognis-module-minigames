@@ -106,7 +106,7 @@ export function renderRoom(panel, room, translate, locale) {
                 element(
                     "h2",
                     "prompt",
-                    promptText(room.board.prompt, translate),
+                    promptText(room.board.prompt, translate, mode),
                 ),
                 answerControls(room, translate),
             );

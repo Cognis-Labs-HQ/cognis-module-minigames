@@ -69,6 +69,7 @@ export function tutorial(page, mode) {
             "levels",
             "pause",
             "booster",
+            "privatepractice",
             "formats",
             ...roundSteps,
             "result",
@@ -104,11 +105,13 @@ export function tutorial(page, mode) {
             titleKey: "module.minigames.name",
             bodyKey:
                 "module.minigames." +
-                (name === "controls"
-                    ? mode + ".help"
-                    : name === "formats"
-                      ? "guide.launch"
-                      : "guide." + name),
+                (name === "privatepractice"
+                    ? "practice.private"
+                    : name === "controls"
+                      ? mode + ".help"
+                      : name === "formats"
+                        ? "guide.launch"
+                        : "guide." + name),
         })),
     };
 }

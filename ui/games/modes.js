@@ -28,6 +28,29 @@ function tiles({ prompt, answer }) {
     return { prompt, pieces };
 }
 
+const wordSegmenter = new Intl.Segmenter(undefined, { granularity: "word" });
+
+export function sequenceParts(answer) {
+    const parts = [];
+    let prefix = "";
+    for (const { segment, isWordLike } of wordSegmenter.segment(answer)) {
+        if (isWordLike) {
+            parts.push(prefix + segment);
+            prefix = "";
+        } else if (parts.length) {
+            parts[parts.length - 1] += segment;
+        } else prefix += segment;
+    }
+    return parts;
+}
+
+function sequence({ prompt, answer }) {
+    const parts = sequenceParts(answer);
+    const pieces = shuffle(parts);
+    if (pieces.join("") === answer) pieces.push(pieces.shift());
+    return { prompt, pieces };
+}
+
 function verdict({ game, prompt, answer }) {
     const wrong = shuffle(
         game.pairs.filter((pair) => pair[1] !== answer),
@@ -65,6 +88,20 @@ export const modes = Object.freeze({
             cards.every(
                 ([, answer]) => answer.length >= 2 && answer.length <= 32,
             ),
+    },
+    sequence: {
+        prepare: sequence,
+        soloOnly: true,
+        untimed: true,
+        validate: (cards) =>
+            cards.every(([, answer]) => {
+                const parts = sequenceParts(answer);
+                return (
+                    parts.length >= 2 &&
+                    parts.length <= 24 &&
+                    parts.join("") === answer
+                );
+            }),
     },
     verdict: {
         prepare: verdict,

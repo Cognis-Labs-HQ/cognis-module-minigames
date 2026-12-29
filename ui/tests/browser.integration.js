@@ -875,6 +875,43 @@ test("the active shared room registers only its own live view for suspension", a
     assert.deepEqual(actions, ["join"]);
 });
 
+test("private practice reloads authorized content on launch and refuses a revoked deck", async () => {
+    const previous = { ...game };
+    const actions = sentActions.length;
+    window.location.pathname = "/games/japanese-learning/kana/choice";
+    Object.assign(game, { soloOnly: true, verified: false });
+    try {
+        await page.mount(root);
+        assert.equal(root.querySelectorAll(".minigames-launch").length, 1);
+        assert.ok(visibleSteps().includes("privatepractice"));
+        game.pairs = [
+            ["new class prompt", "first"],
+            ["new personal prompt", "second"],
+        ];
+        root.querySelector(".minigames-launch").click();
+        await tick();
+        assert.ok(
+            root
+                .querySelector(".minigames-prompt")
+                .textContent.startsWith("new "),
+        );
+        assert.equal(sentActions.length, actions);
+        page.unmount(root);
+        await page.mount(root);
+        available = false;
+        root.querySelector(".minigames-launch").click();
+        await tick();
+        assert.ok(root.querySelector(".minigames-missing"));
+        assert.equal(root.querySelector(".minigames-answer"), null);
+    } finally {
+        page.unmount(root);
+        available = true;
+        Object.assign(game, previous);
+        delete game.soloOnly;
+        delete game.verified;
+    }
+});
+
 test("search and direct browse launch the same CTX games, even after remount", async () => {
     window.location.pathname = "/games";
     const initialDestructions = destroyed;

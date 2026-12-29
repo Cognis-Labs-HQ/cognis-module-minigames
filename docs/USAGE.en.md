@@ -57,6 +57,10 @@ In Boarding Gate, choose Letter Workshop and arrange ADL for Adelaide. In Japane
 
 In the walkthrough, choose Play solo, answer in the game and select Next round after reviewing the feedback. Continue until you choose See results. The guide explains your score and Play again. Using the guide’s own Next button skips the interaction.
 
+### Live Library practice and sentence ordering
+
+Open a Library practice deck to learn from current Study cards, including your own and accessible class cards. Choose Sentence Workshop to arrange word tiles into a real sentence. These private solo exercises have no XP or ranking.
+
 ## Expected Results
 
 Solo play gives one point per correct answer. In a competition, each correct answer earns 100 points plus up to 50 for speed. Equal leaders share the win. In co-op, get at least 70% of all player answers right. After submitting, one player per round can give teammates five extra seconds. The answer appears after everyone locks in or time runs out.

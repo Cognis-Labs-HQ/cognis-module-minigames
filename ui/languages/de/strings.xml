@@ -48,6 +48,7 @@
     <string name="module.minigames.solo">Allein spielen</string>
     <string name="module.minigames.team">Teamspiel erstellen</string>
     <string name="module.minigames.race">Wettkampf erstellen</string>
+    <string name="module.minigames.practice.private">Diese Übungen nutzen deine aktuelle Lernbibliothek, einschließlich deiner eigenen und der für deine Klassen zugänglichen Karten. Einzelübungen bringen keine Spiele-EP oder Rangwertung.</string>
     <string name="module.minigames.rooms.help">Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern. Wenn der Gastgeber nicht innerhalb von 60 Sekunden zurückkehrt, schließt der Raum.</string>
     <string name="module.minigames.code">Raumcode</string>
     <string name="module.minigames.join">Wieder verbinden</string>
@@ -76,6 +77,8 @@
     <string name="module.minigames.orbit.help">Triff die richtige Antwort vor der Landung. Tippe darauf, nutze eine Ziffer oder ziele mit den Pfeiltasten und feuere mit der Leertaste.</string>
     <string name="module.minigames.mystery">Hafendetektiv</string>
     <string name="module.minigames.mystery.help">Folge dem Hinweis und wähle das versteckte Objekt im Bild.</string>
+    <string name="module.minigames.sequence">Satzwerkstatt</string>
+    <string name="module.minigames.sequence.help">Ordne die Wort- und Satzteilkarten zum genauen Satz. Zurücknehmen entfernt den letzten Stein.</string>
     <string name="module.minigames.tiles">Buchstabenwerkstatt</string>
     <string name="module.minigames.tiles.help">Ordne die Buchstaben zur Antwort. Zurücknehmen entfernt den letzten Stein.</string>
     <string name="module.minigames.verdict">Faktencheck</string>

@@ -46,6 +46,10 @@ Eine verlorene Antwort lässt weder den Timer noch die Ergebnisanzeige einer Run
 
 Die Warteschlange aktualisiert den Countdown direkt, ohne den Fokus oder einen laufenden Tastendruck auf Bereit und Abbrechen zu unterbrechen. Eine Benachrichtigung kündigt jede neue Bestätigung an.
 
+## Aktuelle Bibliotheksübungen und Satzreihenfolge
+
+Sprachmodule können `<moduleId>:gameSource` Version 1 als Objekt mit `read(actor)` veröffentlichen, das `{ games }` zurückgibt. Verwende die verifizierte Konto-ID und Rolle nur über die Bibliotheksberechtigung des Hosts. Spiel-IDs beginnen mit `library-`; ohne geeignete sichtbare Inhalte ist eine leere Liste zulässig. Gültige Decks bleiben unabhängig von fehlerhaften Decks, und der Katalog enthält keine Antworten. Anders als das öffentliche gamePack wird diese Quelle pro Konto neu aufgelöst und nie für Räume, Ranglisten oder EP verwendet. Start und Neustart lesen neu; bereits geladene Runden bleiben im Browser und werden nicht gespeichert. Die Satzwerkstatt (`sequence`) setzt exakte Sätze aus 2–24 Unicode-Wortsegmenten mit Satzzeichen und Leerzeichen zusammen, allein und ohne Zeitlimit.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

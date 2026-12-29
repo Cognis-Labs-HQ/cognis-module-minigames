@@ -46,6 +46,10 @@ A lost round response no longer leaves the timer or feedback screen stalled. Rec
 
 Queue polling now updates the countdown in place, so holding or focusing Ready and Cancel is not interrupted. A notification announces each new ready check.
 
+## Live Library practice and sentence ordering
+
+Language modules can publish `<moduleId>:gameSource` version 1, an object with a `read(actor)` function returning `{ games }`. Use the authenticated account ID and role only through the host Library authorization contract. Game IDs start with `library-`; an empty list is allowed if no suitable content is visible. Each valid deck is isolated from invalid siblings, and the catalogue does not include answers. Unlike the public gamePack, this source is resolved afresh for each account and never used for rooms, ranked play or XP. Launch and restart re-read the deck; an already loaded round stays in the browser and is not persisted. Sentence Workshop (`sequence`) assembles exact sentences from 2–24 Unicode word-like segments, retaining punctuation and spaces; it is solo-only and untimed.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)

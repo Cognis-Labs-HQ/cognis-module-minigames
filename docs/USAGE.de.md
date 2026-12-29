@@ -57,6 +57,10 @@ Wähle am Flugsteig die Buchstabenwerkstatt und lege ADL für Adelaide. Suche be
 
 Wähle in der Anleitung „Allein spielen“, antworte im Spiel und wähle nach der Rückmeldung „Nächste Runde“. Spiele bis „Ergebnis ansehen“. Die Anleitung erklärt die Punktzahl und „Erneut spielen“. Mit „Weiter“ in der Anleitung überspringst du die Aktion.
 
+### Aktuelle Bibliotheksübungen und Satzreihenfolge
+
+Öffne ein Bibliotheks-Übungsdeck mit aktuellen Lernkarten, darunter eigene und lesbare Klassenkarten. In der Satzwerkstatt ordnest du Wörter zu einem echten Satz. Diese privaten Einzelübungen bringen keine EP oder Rangwertung.
+
 ## Erwartete Ergebnisse
 
 Allein gibt jede richtige Antwort einen Punkt. Im Wettkampf gibt es 100 Punkte und bis zu 50 Bonuspunkte für schnelle richtige Antworten. Bei Gleichstand gewinnen alle Führenden. Im Team müssen mindestens 70 % aller Antworten stimmen. Nach der Abgabe kann pro Runde eine Person dem Team fünf Sekunden schenken. Nach allen Antworten oder Zeitablauf erscheint die Lösung.

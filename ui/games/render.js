@@ -61,9 +61,10 @@ export function renderSetup(panel, mode, difficulty, translate, game, rounds) {
     count.append(selector);
     const back = element("a", "back", translate("back"));
     back.href = "/games";
-    const formats = modes[mode].soloOnly
-        ? ["solo"]
-        : ["solo", "race", "team", "territory", "bastion"];
+    const formats =
+        game.soloOnly || modes[mode].soloOnly
+            ? ["solo"]
+            : ["solo", "race", "team", "territory", "bastion"];
     const levels = optionsRow(
         Object.keys(difficulties),
         difficulty,
@@ -80,6 +81,9 @@ export function renderSetup(panel, mode, difficulty, translate, game, rounds) {
         element("strong", "leveltitle", translate("difficulty")),
         levels,
         element("p", "rule", translate(difficulty + ".help")),
+        ...(game.soloOnly
+            ? [element("p", "privatepractice", translate("practice.private"))]
+            : []),
         start,
     );
     if (formats.length > 1)
@@ -306,7 +310,11 @@ export function renderGame(panel, state, translate) {
     } else if (board) {
         if (board.prompt)
             status.append(
-                element("h2", "prompt", promptText(board.prompt, translate)),
+                element(
+                    "h2",
+                    "prompt",
+                    promptText(board.prompt, translate, state.mode),
+                ),
             );
         turn.replaceChildren(status, answerControls(state, translate));
         session.append(turn);

@@ -281,6 +281,9 @@
 }
 .minigames-panel .minigames-piece {
     min-width: 2.5rem;
+    max-width: 100%;
+    overflow-wrap: anywhere;
+    white-space: normal;
     padding: 0.65rem;
 }
 .minigames-undo {
@@ -291,7 +294,8 @@
     --game-accent: #5780e7;
 }
 [data-mode="mystery"].minigames-card,
-[data-mode="tiles"].minigames-card {
+[data-mode="tiles"].minigames-card,
+[data-mode="sequence"].minigames-card {
     --game-accent: #b8508a;
 }
 @media (prefers-reduced-motion: reduce) {
