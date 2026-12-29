@@ -73,6 +73,7 @@ export function tutorial(page, mode) {
             "formats",
             ...roundSteps,
             "result",
+            "review",
             "restart",
             ...roomSteps,
         ],

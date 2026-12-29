@@ -59,7 +59,7 @@ Wähle in der Anleitung „Allein spielen“, antworte im Spiel und wähle nach 
 
 ### Aktuelle Bibliotheksübungen und Satzreihenfolge
 
-Öffne ein Bibliotheks-Übungsdeck mit aktuellen Lernkarten, darunter eigene und lesbare Klassenkarten. In der Satzwerkstatt ordnest du Wörter zu einem echten Satz. Diese privaten Einzelübungen bringen keine EP oder Rangwertung.
+Öffne ein Bibliotheks-Übungsdeck mit aktuellen Lernkarten, darunter eigene und lesbare Klassenkarten. In der Satzwerkstatt ordnest du Wörter zu einem echten Satz. Diese privaten Einzelübungen bringen keine EP oder Rangwertung. Wiederhole nach einer Bibliotheksübung nur die falsch beantworteten Karten. Die Rückmeldung wartet auf Weiter. Geänderte oder nicht verfügbare Karten werden ausgelassen.
 
 ## Erwartete Ergebnisse
 

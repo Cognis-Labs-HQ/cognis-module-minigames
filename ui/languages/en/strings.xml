@@ -32,9 +32,10 @@
     <string name="module.minigames.guide.back">Return to the list to choose another game. Leaving ends this session.</string>
     <string name="module.minigames.guide.progress">The bar tracks completed rounds. Each correct answer earns one point.</string>
     <string name="module.minigames.guide.feedback">Compare your answer with the correct pair shown here. A missed round also reveals the answer.</string>
-    <string name="module.minigames.guide.next">Feedback advances automatically after 4, 2.5 or 1.5 seconds on Easy, Normal or Hard. Choose Next to continue sooner.</string>
+    <string name="module.minigames.guide.next">Choose Next when you are ready. Public games advance automatically after 4, 2.5 or 1.5 seconds; Library practice waits for you.</string>
     <string name="module.minigames.guide.complete">Keep playing until your results appear.</string>
     <string name="module.minigames.guide.result">Your final score shows how many rounds you answered correctly out of the total.</string>
+    <string name="module.minigames.guide.review">Review only the cards you missed, using the latest available Study content.</string>
     <string name="module.minigames.guide.restart">Start over with shuffled cards and a new score.</string>
     <string name="module.minigames.guide.missing">Go back to the list to choose an available game.</string>
     <string name="module.minigames.rounds">rounds</string>
@@ -49,6 +50,8 @@
     <string name="module.minigames.team">Host co-op</string>
     <string name="module.minigames.race">Host competition</string>
     <string name="module.minigames.practice.private">This practice uses your current Study Library, including cards you and your classes can access. Solo practice does not award Games XP or rank.</string>
+    <string name="module.minigames.practice.review">Review missed cards</string>
+    <string name="module.minigames.practice.review.unavailable">Those missed cards are no longer available. Start a new practice session with the current deck.</string>
     <string name="module.minigames.rooms.help">The host invites accounts or guests through Share and starts once enough players join. If the host leaves, the room closes after 60 seconds without a reconnect.</string>
     <string name="module.minigames.code">Room code</string>
     <string name="module.minigames.join">Reconnect</string>

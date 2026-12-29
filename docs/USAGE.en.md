@@ -59,7 +59,7 @@ In the walkthrough, choose Play solo, answer in the game and select Next round a
 
 ### Live Library practice and sentence ordering
 
-Open a Library practice deck to learn from current Study cards, including your own and accessible class cards. Choose Sentence Workshop to arrange word tiles into a real sentence. These private solo exercises have no XP or ranking.
+Open a Library practice deck to learn from current Study cards, including your own and accessible class cards. Choose Sentence Workshop to arrange word tiles into a real sentence. These private solo exercises have no XP or ranking. After a Library practice session, review just the missed cards. Feedback waits for you to choose Next. Changed or unavailable cards are omitted from the review.
 
 ## Expected Results
 

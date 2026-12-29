@@ -32,9 +32,10 @@
     <string name="module.minigames.guide.back">Kembali ke daftar untuk memilih permainan lain. Sesi ini akan berakhir.</string>
     <string name="module.minigames.guide.progress">Bilah menunjukkan ronde yang selesai. Setiap jawaban benar bernilai satu poin.</string>
     <string name="module.minigames.guide.feedback">Bandingkan jawabanmu dengan pasangan yang benar di sini. Jawaban tetap ditampilkan jika waktu habis.</string>
-    <string name="module.minigames.guide.next">Pada tingkat Mudah, Sedang atau Mahir, ronde berlanjut setelah 4, 2,5 atau 1,5 detik. Pilih Berikutnya untuk mempercepatnya.</string>
+    <string name="module.minigames.guide.next">Pilih Berikutnya saat siap. Permainan publik berlanjut otomatis setelah 4, 2,5 atau 1,5 detik; latihan Pustaka menunggu Anda.</string>
     <string name="module.minigames.guide.complete">Terus bermain sampai hasil muncul.</string>
     <string name="module.minigames.guide.result">Skor akhir menunjukkan jumlah jawaban benar dari seluruh ronde.</string>
+    <string name="module.minigames.guide.review">Ulangi hanya kartu yang salah dijawab dengan konten belajar terbaru yang tersedia.</string>
     <string name="module.minigames.guide.restart">Mulai lagi dengan kartu yang dikocok dan skor nol.</string>
     <string name="module.minigames.guide.missing">Kembali ke daftar dan pilih permainan yang tersedia.</string>
     <string name="module.minigames.rounds">ronde</string>
@@ -49,6 +50,8 @@
     <string name="module.minigames.team">Buat tim</string>
     <string name="module.minigames.race">Buat kompetisi</string>
     <string name="module.minigames.practice.private">Latihan ini menggunakan Pustaka Study saat ini, termasuk kartu pribadi dan kartu kelas yang dapat kamu akses. Latihan sendiri tidak memberikan XP atau peringkat Games.</string>
+    <string name="module.minigames.practice.review">Ulangi kartu yang salah</string>
+    <string name="module.minigames.practice.review.unavailable">Kartu yang salah itu tidak lagi tersedia. Mulai latihan baru dengan dek terkini.</string>
     <string name="module.minigames.rooms.help">Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup. Ruang ditutup jika tuan rumah tidak kembali dalam 60 detik.</string>
     <string name="module.minigames.code">Kode ruang</string>
     <string name="module.minigames.join">Hubungkan kembali</string>

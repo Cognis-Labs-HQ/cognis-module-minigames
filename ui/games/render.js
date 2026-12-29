@@ -331,6 +331,16 @@ export function renderGame(panel, state, translate) {
             ),
             element("p", "streak", translate("streak") + " " + state.longest),
         );
+        if (state.missedCount)
+            panel.append(
+                button(
+                    "review",
+                    translate("practice.review") +
+                        " (" +
+                        state.missedCount +
+                        ")",
+                ),
+            );
         panel.append(button("restart", translate("restart")));
     }
 }

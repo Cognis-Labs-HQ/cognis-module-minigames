@@ -59,7 +59,7 @@ Dalam panduan, pilih Main sendiri, jawab di permainan dan pilih Ronde berikutnya
 
 ### Latihan Pustaka langsung dan susunan kalimat
 
-Buka dek latihan Pustaka untuk belajar dari kartu Study saat ini, termasuk kartu pribadi dan kelas yang dapat diakses. Pilih Bengkel Kalimat untuk menyusun kata menjadi kalimat nyata. Latihan solo pribadi ini tidak memberikan XP atau peringkat.
+Buka dek latihan Pustaka untuk belajar dari kartu Study saat ini, termasuk kartu pribadi dan kelas yang dapat diakses. Pilih Bengkel Kalimat untuk menyusun kata menjadi kalimat nyata. Latihan solo pribadi ini tidak memberikan XP atau peringkat. Setelah latihan Pustaka, ulangi hanya kartu yang salah dijawab. Umpan balik menunggu pilihan Berikutnya. Kartu yang berubah atau tidak tersedia dilewati.
 
 ## Hasil yang Diharapkan
 

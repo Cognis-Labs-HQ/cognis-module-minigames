@@ -180,7 +180,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 else
                     panel
                         .querySelector(
-                            ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
+                            ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-review,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
                         )
                         ?.focus();
             }
@@ -454,7 +454,10 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 }
                 return await connection.send({ action, value });
             }
-            if (game?.soloOnly && ["launch", "restart"].includes(action)) {
+            if (
+                game?.soloOnly &&
+                ["launch", "restart", "review"].includes(action)
+            ) {
                 const fresh = await client.load({
                     key,
                     signal,
@@ -465,13 +468,15 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                     game = null;
                     current = null;
                     render();
-                    throw Object.assign(new Error("practice_unavailable"), {
-                        roomCode: "unavailable",
-                    });
+                    uiCtx.capabilities.get("ui:showToast")(
+                        translate("missing"),
+                        { variant: "error" },
+                    );
+                    return;
                 }
                 game = fresh;
                 rounds = Math.min(rounds, fresh.rounds);
-                current = null;
+                if (action !== "review") current = null;
             }
             current = await client.play({
                 signal,
@@ -485,6 +490,15 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 value,
             });
             if (signal.aborted) return;
+            if (action === "review" && !current.state) {
+                current = null;
+                render();
+                uiCtx.capabilities.get("ui:showToast")(
+                    translate("practice.review.unavailable"),
+                    { variant: "info" },
+                );
+                return;
+            }
             if (shot) await shot;
             if (signal.aborted) return;
             const panel = root.querySelector(".minigames-panel");
@@ -513,7 +527,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             root.querySelector(
                 action === "select"
                     ? ".minigames-answer"
-                    : ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
+                    : ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-review,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
             )?.focus();
         } catch (error) {
             if (

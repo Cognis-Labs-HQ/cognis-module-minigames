@@ -32,9 +32,10 @@
     <string name="module.minigames.guide.back">一覧に戻って別のゲームを選べます。今のプレイは終了します。</string>
     <string name="module.minigames.guide.progress">バーは終了した問題数を示します。正解ごとに1点入ります。</string>
     <string name="module.minigames.guide.feedback">ここに表示される正しい組み合わせと自分の答えを比べましょう。時間切れでも正解が表示されます。</string>
-    <string name="module.minigames.guide.next">かんたん、ふつう、むずかしいの順に4秒、2.5秒、1.5秒で自動的に進みます。次へを選ぶとすぐ進めます。</string>
+    <string name="module.minigames.guide.next">準備ができたら次へを選びます。公開ゲームは4秒、2.5秒、1.5秒で自動的に進みますが、ライブラリ練習では操作を待ちます。</string>
     <string name="module.minigames.guide.complete">結果が出るまで続けましょう。</string>
     <string name="module.minigames.guide.result">最終スコアには、全問題数のうち何問正解したかが表示されます。</string>
+    <string name="module.minigames.guide.review">現在利用できる学習コンテンツで、間違えたカードだけを復習します。</string>
     <string name="module.minigames.guide.restart">カードをシャッフルして0点からやり直します。</string>
     <string name="module.minigames.guide.missing">一覧に戻り、利用できるゲームを選んでください。</string>
     <string name="module.minigames.rounds">問</string>
@@ -49,6 +50,8 @@
     <string name="module.minigames.team">協力ルームを作成</string>
     <string name="module.minigames.race">対戦ルームを作成</string>
     <string name="module.minigames.practice.private">この練習では、自分のカードや閲覧できるクラスのカードを含む現在の学習ライブラリを使用します。一人での練習ではゲームXPやランクは獲得できません。</string>
+    <string name="module.minigames.practice.review">間違えたカードを復習</string>
+    <string name="module.minigames.practice.review.unavailable">間違えたカードは現在利用できません。最新のデッキで新しく練習を始めてください。</string>
     <string name="module.minigames.rooms.help">主催者は共有からユーザーやゲストを招待し、参加者がそろったら開始します。 主催者が60秒以内に戻らなければルームは閉じます。</string>
     <string name="module.minigames.code">ルームコード</string>
     <string name="module.minigames.join">再接続</string>

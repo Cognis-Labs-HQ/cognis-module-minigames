@@ -7,9 +7,15 @@ export const importReuseModule = (path) => resources.importModule(path);
 
 export async function translations() {
     const { createI18n } = await importReuseModule("i18n.js");
-    return createI18n({
+    const resolver = await createI18n({
         componentStringBaseUrls: ["/static/modules/minigames/languages"],
     });
+    if (typeof resolver.translate === "function") return resolver;
+    // Released hosts still publish the original resolver contract while the
+    // descriptive method lands in the host's translation migration.
+    if (typeof resolver.t !== "function")
+        throw new Error("missing_translation_resolver");
+    return { ...resolver, translate: resolver.t.bind(resolver) };
 }
 
 export function describe(game, i18n) {

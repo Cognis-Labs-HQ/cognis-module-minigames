@@ -103,13 +103,16 @@ export async function mountProvider(ctx) {
             }
             ctx.signal.throwIfAborted();
             data.session = input.session
-                ? input.session.act(input.action, input.value)
+                ? input.session.act(
+                      input.action,
+                      input.action === "review" ? input.game : input.value,
+                  )
                 : startGame(input.game, input.mode, input.difficulty);
         },
         present({ data }) {
             data.result ??= {
                 session: data.session,
-                state: data.session.view(),
+                state: data.session?.view() ?? null,
             };
         },
     });
