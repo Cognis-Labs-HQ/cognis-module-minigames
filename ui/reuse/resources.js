@@ -14,11 +14,11 @@ export async function translations() {
 
 export function describe(game, i18n) {
     const mode = game.modes
-        .map((name) => i18n.t("module.minigames." + name))
+        .map((name) => i18n.translate("module.minigames." + name))
         .join(" · ");
     const multiplayer =
         !game.soloOnly && game.modes.some((name) => !modes[name].soloOnly);
-    const availability = i18n.t(
+    const availability = i18n.translate(
         "module.minigames." + (multiplayer ? "group" : "one"),
     );
     const description = [mode, availability, ...game.tags].join(" · ");
@@ -36,7 +36,7 @@ export function describe(game, i18n) {
         searchText: [
             game.title,
             description,
-            i18n.t("module.minigames.name"),
+            i18n.translate("module.minigames.name"),
         ].join(" "),
     };
 }

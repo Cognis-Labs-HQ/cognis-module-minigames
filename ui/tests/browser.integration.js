@@ -90,7 +90,7 @@ const resources = {
     "i18n.js": {
         createI18n: () => ({
             locale: "en",
-            t(key) {
+            translate(key) {
                 assert.ok(strings.has(key), key);
                 return strings.get(key);
             },
@@ -122,7 +122,7 @@ const registry = new Map(
         "ui:tutorials": {
             mountPage({ definitions, i18n }) {
                 guide = definitions[0];
-                for (const step of guide.steps) i18n.t(step.bodyKey);
+                for (const step of guide.steps) i18n.translate(step.bodyKey);
                 return () => {
                     guide = null;
                 };

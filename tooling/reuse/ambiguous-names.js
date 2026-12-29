@@ -1,5 +1,5 @@
 /**
- * Inspects JavaScript and TypeScript binding names and static table aliases.
+ * Inspects JavaScript and TypeScript bindings, method names and static table aliases.
  * Exports ambiguousNameIssues(source), returning name, line, offset and kind for each violation.
  * @example ambiguousNameIssues("export const a = 1;") // [{ name: "a", line: 1, offset: 13, kind: "binding" }]
  */
@@ -77,8 +77,35 @@ function hasCounterUpdate(node, name) {
     );
 }
 
+/** Static callable names are distinct from public data fields and dynamic lookups. */
+function singleLetterMethod(node) {
+    const call =
+        node.type === "CallExpression" &&
+        node.callee.type === "MemberExpression";
+    const method =
+        ["MethodDefinition", "TSMethodSignature"].includes(node.type) &&
+        node.kind !== "get" &&
+        node.kind !== "set";
+    const callableProperty =
+        ["Property", "PropertyDefinition", "TSPropertySignature"].includes(
+            node.type,
+        ) &&
+        !["get", "set"].includes(node.kind) &&
+        (["FunctionExpression", "ArrowFunctionExpression"].includes(
+            node.value?.type,
+        ) ||
+            node.typeAnnotation?.typeAnnotation?.type === "TSFunctionType");
+    if (!call && !method && !callableProperty) return null;
+    const owner = call ? node.callee : node;
+    const key = call ? owner.property : owner.key;
+    if (owner.accessibility === "private" || key.type === "PrivateIdentifier")
+        return null;
+    const name = owner.computed ? key.value : (key.name ?? key.value);
+    return typeof name === "string" && /^[a-z]$/i.test(name) ? key : null;
+}
+
 /**
- * Checks variables, imports, signature labels and private members independently of formatting.
+ * Checks variables, imports, signature labels and methods independently of formatting.
  * Public data keys, type identities and literal text retain their contract roles.
  * @param {string} source Complete JavaScript or TypeScript source; parse failures propagate.
  * @returns {{name:string,line:number,offset:number,kind:string}[]} Ordered violations with one-based lines.
@@ -130,6 +157,8 @@ export function ambiguousNameIssues(source) {
             binding(node.parameter, false, false);
     };
     const visit = (node, parent, relation) => {
+        const shortMethod = singleLetterMethod(node);
+        if (shortMethod) report(shortMethod, "method");
         if (node.type === "VariableDeclaration")
             for (const declaration of node.declarations)
                 binding(

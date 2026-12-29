@@ -10,7 +10,7 @@ export async function mountProvider(ctx) {
         importReuseModule("search-util/popup.js"),
     ]);
     ctx.signal.throwIfAborted();
-    const label = i18n.t("module.minigames.name");
+    const label = i18n.translate("module.minigames.name");
     const release = ctx.capabilities
         .get("ui:navbarLinks")
         .contribute("minigames:games", { label, href: "/games" });
