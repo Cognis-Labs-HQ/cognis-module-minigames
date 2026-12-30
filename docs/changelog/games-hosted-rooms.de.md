@@ -54,6 +54,10 @@ Angemeldete Gastgeber können die Steuerung auf der Freigabeseite nutzen. Beim V
 
 Die Hilfe erklärt die Steuerung des angemeldeten Gastgebers nur, wenn diese verfügbar ist. Teilnehmer erhalten passende Hinweise zum Beitreten und Verlassen. Die Hilfe ist auf Abruf verfügbar, ohne das Spiel anzuhalten.
 
+## Teamziel nach anwesenden Spielern
+
+Das Teamziel richtet sich nach den beim Start anwesenden Spielern. Ein reservierter Platz eines abwesenden Spielers erhöht das Ziel nicht; nach der Rückkehr kann er weiterhin beitragen.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -71,3 +75,4 @@ Die Hilfe erklärt die Steuerung des angemeldeten Gastgebers nur, wenn diese ver
 - [d0901ed](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d0901edfe97634ead1a08fc5143fd6c7372f4873)
 - [5a4228f](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/5a4228f932829250a5748f8057cd3df7015d8e2f)
 - [a41f372](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a41f372d074a7267041da5effca1afc7e1207cc5)
+- [66490fb](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/66490fb35fc919843e6e3a1c6b9bb26e5098ca31)
