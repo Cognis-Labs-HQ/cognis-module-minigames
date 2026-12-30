@@ -28,3 +28,4 @@ Category and language labels in filters, cards and search use the current interf
 - [ae66411](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ae66411122b70b20319690ef11572c649e7bc0ea)
 - [7b8ec9e](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/7b8ec9eb447402ec20e2099967f043ff5eb2a069)
 - [c5b27b4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/c5b27b47e35429279d1b65306c3edf66a8bce64b)
+- [22414b4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/22414b4b53253a1b65937fbfed2152f494f59be5)
