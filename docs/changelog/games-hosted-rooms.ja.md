@@ -42,6 +42,10 @@
 
 共有機能がなくても一人でのプレイや既存の席への再接続は可能です。主催するには招待・参加認可の機能が必要で、共有機能が利用できない場合は説明が表示されます。
 
+## 進行中のゲームへの招待を再度開く
+
+有効な共有リンクから満員または開始済みのルームを開き、参加者が自分の席に再接続できます。古い招待から新規参加はできません。招待の更新、除外、有効期限は引き続き適用されます。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -56,3 +60,4 @@
 - [0f235f4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0f235f497a4159356dd240682ef47c0e2518f613)
 - [e59faa2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/e59faa2320dd37e283702b06df6da2b58c5e7fe8)
 - [93b2383](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/93b23832d917818a7ecd410c4bf8545a73750d31)
+- [d0901ed](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d0901edfe97634ead1a08fc5143fd6c7372f4873)
