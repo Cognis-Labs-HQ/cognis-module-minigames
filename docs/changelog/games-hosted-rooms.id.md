@@ -42,6 +42,10 @@ Jawaban benar yang telah diterima tetap dihitung untuk target awal tim meskipun 
 
 Permainan solo serta kembali ke kursi yang sudah ditempati tetap tersedia tanpa Bagikan. Untuk menjadi tuan rumah, kemampuan undangan dan penerimaan peserta harus tersedia. Pesan penjelasan muncul jika Bagikan tidak tersedia.
 
+## Buka kembali undangan permainan langsung
+
+Tautan Bagikan yang masih berlaku dapat membuka ruang yang penuh atau sudah dimulai agar peserta dapat kembali ke kursinya. Undangan lama tidak menerima peserta baru. Rotasi, pengeluaran peserta, dan kedaluwarsa tetap berlaku.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -56,3 +60,4 @@ Permainan solo serta kembali ke kursi yang sudah ditempati tetap tersedia tanpa 
 - [0f235f4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0f235f497a4159356dd240682ef47c0e2518f613)
 - [e59faa2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/e59faa2320dd37e283702b06df6da2b58c5e7fe8)
 - [93b2383](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/93b23832d917818a7ecd410c4bf8545a73750d31)
+- [d0901ed](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d0901edfe97634ead1a08fc5143fd6c7372f4873)

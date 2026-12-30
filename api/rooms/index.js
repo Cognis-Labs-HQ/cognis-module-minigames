@@ -455,6 +455,13 @@ export function createRooms(
         return snapshot(room, actor, now);
     }
 
+    function findSharedRoom(resourceId, owner) {
+        sweep();
+        return [...rooms.values()].find(
+            (room) => room.host === owner && room.shares.has(resourceId),
+        );
+    }
+
     return {
         run,
         sweep,
@@ -520,15 +527,21 @@ export function createRooms(
             return code;
         },
         invitation(resourceId, owner) {
-            sweep();
-            const room = [...rooms.values()].find(
-                (room) =>
-                    room.invitation === resourceId &&
-                    room.host === owner &&
-                    room.phase === "lobby" &&
-                    room.members.size < formats[room.style].capacity,
-            );
-            return room && { code: room.code, title: room.game.title.en };
+            const room = findSharedRoom(resourceId, owner);
+            if (
+                !room ||
+                room.invitation !== resourceId ||
+                room.phase !== "lobby" ||
+                room.members.size >= formats[room.style].capacity
+            )
+                return;
+            return { code: room.code, title: room.game.title.en };
+        },
+        resolveSharedRoom(resourceId, owner) {
+            const room = findSharedRoom(resourceId, owner);
+            // Resolution keeps an existing Share grant navigable for seated
+            // participants. Only invitation() and run() permit new seats.
+            return room && { code: room.code };
         },
         live(resourceId) {
             sweep();
