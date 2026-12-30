@@ -54,6 +54,10 @@ Authenticated hosts can use their controls from the Share page. Leaving reserves
 
 The shared help explains owner controls only when the signed-in host has them; participants receive the appropriate join and leave guidance. It remains available on demand without pausing play.
 
+## Co-op goal follows present players
+
+The team goal is based on players present when the match starts. An away lobby seat remains reserved but does not raise the goal; returning players can still contribute.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

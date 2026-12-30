@@ -54,6 +54,10 @@ Tuan rumah yang masuk dapat menggunakan kontrol di halaman Bagikan. Keluar mempe
 
 Panduan menjelaskan kontrol tuan rumah yang masuk hanya jika tersedia; peserta mendapat petunjuk bergabung dan keluar yang sesuai. Panduan tersedia saat diminta tanpa menjeda permainan.
 
+## Target tim sesuai pemain yang hadir
+
+Target tim dihitung berdasarkan pemain yang hadir saat pertandingan dimulai. Kursi yang dicadangkan tidak menaikkan target; pemain yang kembali tetap dapat berkontribusi.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

@@ -54,8 +54,12 @@ function beginRound(room, now) {
     }
 }
 
+function presentPlayers(room) {
+    return [...room.members.values()].filter((player) => !player.away);
+}
+
 function advance(room, now) {
-    const active = [...room.members.values()].filter((player) => !player.away);
+    const active = presentPlayers(room);
     if (
         room.phase === "playing" &&
         (now >= room.deadline ||
@@ -348,14 +352,14 @@ export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
             );
             requireState(chooseAction(room, player, input.value));
         } else if (action === "start") {
+            const startingPlayers = presentPlayers(room).length;
             requireState(
                 actor === room.host &&
                     room.phase === "lobby" &&
-                    [...room.members.values()].filter((member) => !member.away)
-                        .length >= formats[room.style].minimum,
+                    startingPlayers >= formats[room.style].minimum,
                 "waiting",
             );
-            room.initialSize = room.members.size;
+            room.initialSize = startingPlayers;
             room.cards = [];
             while (room.cards.length < room.game.rounds)
                 room.cards.push(
