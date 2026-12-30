@@ -34,6 +34,10 @@ Bei einer kurzen Verbindungsunterbrechung behält Games die aktuelle Live-Ansich
 
 Die Kopfzeile des geteilten Raums bietet eingeladenen Konten und Gästen eine Anleitung. Öffne sie bei Bedarf; sie startet nicht automatisch und pausiert das Spiel nicht. Eine Strategieänderung in derselben unbeantworteten Runde erhält Text- und Buchstabenstein-Eingaben. Kurze Abfragefehler werden still erneut versucht; ein endgültiger Platzverlust wird gemeldet.
 
+## Erbrachte Teambeiträge erhalten
+
+Bereits akzeptierte richtige Antworten zählen weiterhin zum ursprünglichen Teamziel, auch wenn jemand den Raum verlässt, entfernt wird oder der Platz abläuft.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

@@ -34,6 +34,10 @@ Saat koneksi terputus sebentar, Games mempertahankan tampilan langsung dan memer
 
 Judul ruangan bersama menawarkan panduan bagi akun undangan dan tamu. Buka jika diperlukan; panduan tidak dimulai otomatis atau menjeda pertandingan. Mengubah strategi pada ronde yang sama sebelum menjawab mempertahankan teks atau ubin jawaban. Kegagalan pemeriksaan singkat dicoba ulang tanpa pemberitahuan; kehilangan kursi secara permanen menampilkan kesalahan.
 
+## Pertahankan kontribusi tim
+
+Jawaban benar yang telah diterima tetap dihitung untuk target awal tim meskipun pemain keluar, dikeluarkan, atau kursinya kedaluwarsa.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
