@@ -1,3 +1,4 @@
+import { mountRoomShare } from "./reuse/sharing.js";
 import {
     uiCtx,
     importReuseModule,
@@ -301,32 +302,13 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             renderRoom(panel, room, translate, i18n.locale);
             const container = panel.querySelector(".minigames-share");
             if (container) {
-                trigger = uiCtx.capabilities
-                    .get("share:uiGateway")
-                    ?.mountTrigger(container, {
-                        signal,
-                        onActivate: async () => {
-                            try {
-                                await uiCtx.capabilities.get("share:openPopup")(
-                                    {
-                                        resourceType: "minigamesRoom",
-                                        resourceId: room.invitation,
-                                        contentUrl: "/games",
-                                        grantedCapabilities: [
-                                            "minigames:participate",
-                                        ],
-                                        supportsReadOnly: true,
-                                        allowedPermissions: ["read"],
-                                        title:
-                                            room.title[i18n.locale] ||
-                                            room.title.en,
-                                    },
-                                );
-                            } catch (error) {
-                                report(error);
-                            }
-                        },
-                    });
+                trigger = mountRoomShare(container, {
+                    capabilities: uiCtx.capabilities,
+                    room,
+                    locale: i18n.locale,
+                    signal,
+                    report,
+                });
             }
         } else if (games) {
             renderCatalog(panel, games, filter, translate);

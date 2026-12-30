@@ -30,7 +30,7 @@ While another player reconnects, your unfinished answer remains in place. Ranked
 
 Ranked matches use a shared UTC daily rotation of nine owned decks: Roman numerals, perfect squares, powers of two, binary and hexadecimal numbers, metric length and volume, atomic numbers, and Boolean truth tables. If the connection drops, Games shows Reconnecting and checks your current queue again automatically. If room creation fails, choose Ready again before the confirmation deadline.
 
-The host invites accounts or guests through Share and starts once enough players join.
+For multiplayer invitations, use the host’s Share button to grant access to users or guests and start when enough players join. If Share is unavailable, no invitation button appears; an existing participant can still reconnect using their room code within 60 seconds.
 
 On a host with live account admission, signed-in participants retain their own account even when joining a public Share link, and eligible casual play earns XP without changing ranked standings. Guests can play but earn no account rewards.
 

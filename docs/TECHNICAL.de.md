@@ -18,11 +18,14 @@ Der Zugang über Live-Links prüft mit `share:liveAccount` das verifizierte Kont
 
 Bei der bestätigten Kontolöschung durch den Host wird das Konto aus aktiven Räumen, Einzelspielsitzungen und Ranglistenwarteschlangen entfernt. Eine laufende Ranglistenpartie endet durch Aufgabe; Ergebnisse der übrigen Teilnehmer bleiben erhalten, ohne die Wertung des gelöschten Kontos wiederherzustellen. Bereits begonnene Wertungs- oder Einstellungsänderungen werden vor dem Löschen der Datensätze abgewartet. Authentifizierte Raum- und Fortschrittsendpunkte prüfen den Zugriff nach dem Einlesen des begrenzten Anfrageinhalts erneut.
 
+Browserbilder gehören in Spiele unter `ui/assets/` und werden durch die statische UI-Registrierung unter `/static/modules/minigames/assets/` bereitgestellt. Die Navigation registriert mit `ui:navbarLinks` einen stabilen Link; Beschriftung und Suchkategorie verwenden das XML-Sprachpaket von Spiele in der aktuellen Anzeigesprache. Einladungen verwenden `share:uiGateway.mountTrigger` und `share:openPopup` mit der auf die Teilnahme begrenzten Fähigkeit. Raumcodes verbinden nur bestehende Plätze wieder; Spiele erstellt keine Freigabetoken selbst.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
 - `ui:reuse` → `registerSearchIndex`
 - `ui:navbarLinks`, `ui:tutorials`
+- `share:uiGateway`, `share:openPopup`
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
@@ -90,7 +93,7 @@ Lege für ein eigenes Suchbild eine Bilddatei im Ordner ui des Moduls ab und erg
         ["Write", "pen"]
     ],
     "scene": {
-        "image": "art/desk.webp",
+        "image": "assets/desk.webp",
         "targets": { "book": [50, 50, 20, 10], "pen": [20, 10, 10, 10] }
     }
 }

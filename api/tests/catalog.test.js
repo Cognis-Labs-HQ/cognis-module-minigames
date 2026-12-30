@@ -273,10 +273,10 @@ test("logic tables and polygon identification have independent correct solutions
         .body.data;
     assert.equal(
         geometry.scene.image,
-        "/static/modules/minigames/art/polygons.svg",
+        "/static/modules/minigames/assets/polygons.svg",
     );
     const svg = readFileSync(
-        new URL("../../ui/art/polygons.svg", import.meta.url),
+        new URL("../../ui/assets/polygons.svg", import.meta.url),
         "utf8",
     );
     const shapes = [
@@ -521,4 +521,34 @@ test("authenticated catalogue routes ignore submitted identity, exclude Share pr
     );
     remove();
     assert.equal((await host.request(key, alice)).status, 404);
+});
+
+test("runtime artwork lives under assets and all registered scene and stylesheet paths exist", async () => {
+    const { existsSync, readdirSync } = await import("node:fs");
+    const root = new URL("../../", import.meta.url);
+    assert.equal(existsSync(new URL("ui/art/", root)), false);
+    const files = readdirSync(new URL("ui/assets/", root));
+    assert.ok(files.includes("polygons.svg"));
+    const host = fixture();
+    host.enable();
+    try {
+        const game = (await host.request("?game=minigames%2Fpolygon-sides"))
+            .body.data;
+        assert.equal(host.routes.static, "/modules/minigames/ui");
+        assert.ok(
+            existsSync(
+                new URL("ui/" + game.scene.image.split("/minigames/")[1], root),
+            ),
+        );
+        const stylesheet = readFileSync(
+            new URL("ui/styles/games.css", root),
+            "utf8",
+        );
+        for (const [, url] of stylesheet.matchAll(
+            /url\("\.\.\/(assets\/[^"]+)"\)/g,
+        ))
+            assert.ok(existsSync(new URL("ui/" + url, root)), url);
+    } finally {
+        host.routes.dispose();
+    }
 });

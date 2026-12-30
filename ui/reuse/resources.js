@@ -6,9 +6,10 @@ const resources = uiCtx?.capabilities.get("ui:reuse");
 if (!resources) throw new Error("Required UI capability unavailable: ui:reuse");
 export const importReuseModule = (path) => resources.importModule(path);
 
-export async function translations() {
+export async function translations(options = {}) {
     const { createI18n } = await importReuseModule("i18n.js");
     const resolver = await createI18n({
+        ...options,
         componentStringBaseUrls: ["/static/modules/minigames/languages"],
     });
     if (typeof resolver.translate === "function") return resolver;

@@ -30,7 +30,7 @@ Wenn sich andere Spieler erneut verbinden, bleibt deine begonnene Antwort erhalt
 
 Gewertete Spiele wechseln täglich nach UTC zwischen neun moduleigenen Bereichen: römische Zahlen, Quadratzahlen, Zweierpotenzen, Binär- und Hexadezimalzahlen, Längen- und Volumeneinheiten, Ordnungszahlen und boolesche Wahrheitstabellen. Bei Verbindungsproblemen zeigt Spiele die erneute Verbindung an und prüft die Warteschlange automatisch. Schlägt die Raumerstellung fehl, bestätige vor Ablauf der Frist erneut.
 
-Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.
+Für Mehrspielereinladungen nutzt der Gastgeber die Schaltfläche „Teilen“, um Benutzern oder Gästen Zugang zu gewähren, und startet mit genügend Teilnehmern. Ist Teilen nicht verfügbar, erscheint keine Einladungsschaltfläche. Bestehende Teilnehmer können sich weiterhin innerhalb von 60 Sekunden mit ihrem Raumcode wieder verbinden.
 
 Auf einem Host mit Live-Kontozugang behalten angemeldete Teilnehmer auch bei öffentlichen Freigabelinks ihr Konto. Berechtigte Gelegenheitsspiele bringen EP ohne Änderung der Rangliste. Gäste können mitspielen, erhalten jedoch keine Kontobelohnungen.
 

@@ -18,11 +18,14 @@ Akses akun melalui tautan memakai `share:liveAccount` untuk memeriksa akun terve
 
 Alur penghapusan akun yang dikonfirmasi host mengeluarkan akun dari ruang aktif, sesi solo, dan antrean peringkat. Pertandingan peringkat yang sedang berlangsung berakhir sebagai kekalahan karena keluar; hasil peserta lain dipertahankan tanpa membuat ulang peringkat akun yang dihapus. Penulisan peringkat atau preferensi yang sudah dimulai ditunggu sebelum catatan dihapus. Rute ruang dan progres yang terautentikasi memeriksa akses kembali setelah membaca badan permintaan terbatas.
 
+Gambar peramban Permainan berada di `ui/assets/` dan disajikan melalui registrasi UI statis modul pada `/static/modules/minigames/assets/`. Navigasi mendaftarkan tautan tetap melalui `ui:navbarLinks`; label dan kategori pencarian memakai bundel XML Permainan dalam bahasa tampilan saat ini. Undangan menggunakan `share:uiGateway.mountTrigger` dan `share:openPopup` dengan kapabilitas partisipasi terbatas. Kode ruang hanya menghubungkan kembali peserta yang memiliki kursi; Permainan tidak membuat token berbagi sendiri.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
 - `ui:reuse` → `registerSearchIndex`
 - `ui:navbarLinks`, `ui:tutorials`
+- `share:uiGateway`, `share:openPopup`
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
@@ -78,7 +81,7 @@ Terbitkan larik permainan yang tetap. Validasi dilakukan untuk seluruh paket. Gu
 
 Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup. Gunakan kode ruang untuk kembali ke kursi yang sudah ditempati dalam 60 detik. Ruang ditutup jika tuan rumah tidak kembali dalam 60 detik. (2–8 / 4–24 / 2–24)
 
-Untuk misteri khusus, simpan gambar di folder ui modul dan tambahkan adegan ke permainan. Nama sasaran harus sama dengan jawaban. Persegi panjang menyatakan pusat x, pusat y, lebar, dan tinggi dalam persen. Pakai 2–64 sasaran di dalam gambar. URL eksternal tidak diterima.
+Untuk misteri khusus, simpan gambar di direktori UI modul terdaftar di bawah `assets/` dan tambahkan adegan ke permainan. Nama sasaran harus sama dengan jawaban. Persegi panjang menyatakan pusat x, pusat y, lebar, dan tinggi dalam persen. Pakai 2–64 sasaran di dalam gambar. URL eksternal tidak diterima.
 
 ```json
 {
@@ -90,7 +93,7 @@ Untuk misteri khusus, simpan gambar di folder ui modul dan tambahkan adegan ke p
         ["Write", "pen"]
     ],
     "scene": {
-        "image": "art/desk.webp",
+        "image": "assets/desk.webp",
         "targets": { "book": [50, 50, 20, 10], "pen": [20, 10, 10, 10] }
     }
 }

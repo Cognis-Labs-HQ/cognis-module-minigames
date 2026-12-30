@@ -152,7 +152,7 @@
     aspect-ratio: 5/3;
     width: min(100%, 52rem);
     margin-inline: auto;
-    background: #142649 url("../art/harbor.svg") center/cover;
+    background: #142649 url("../assets/harbor.svg") center/cover;
     border-radius: 1rem;
     overflow: hidden;
 }
@@ -236,7 +236,7 @@
     width: 4rem;
     height: 3.6rem;
     transition: left 0.15s ease-out;
-    background: url("../art/ship.svg") center/contain no-repeat;
+    background: url("../assets/ship.svg") center/contain no-repeat;
     pointer-events: none;
 }
 @keyframes minigames-fire {
