@@ -1,4 +1,8 @@
-import { registerSharing, revokeShares } from "./rooms/sharing.js";
+import {
+    hostingAvailability,
+    registerSharing,
+    revokeShares,
+} from "./rooms/sharing.js";
 import { register } from "./reuse/flow.js";
 import { createRooms, RoomError } from "./rooms/index.js";
 import { registerRoomRoutes } from "./routes/rooms/index.js";
@@ -34,6 +38,7 @@ export function registerApi(ctx, catalog) {
         clearInterval(interval);
         rooms.dispose();
     });
+    const hostingAvailable = hostingAvailability(ctx);
     const participant = registerSharing(ctx, rooms);
     const run = register(ctx, "minigames:room", {
         validate({ input }) {
@@ -54,6 +59,8 @@ export function registerApi(ctx, catalog) {
                 throw new RoomError("invalid");
         },
         execute({ input, data }) {
+            if (input.command.action === "create" && !hostingAvailable())
+                throw new RoomError("share.unavailable");
             data.result = rooms.run(input.actor, input.command, input.grant);
         },
         audit({ input }) {

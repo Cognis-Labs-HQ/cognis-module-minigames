@@ -48,6 +48,7 @@
     <string name="module.minigames.solo">Allein spielen</string>
     <string name="module.minigames.team">Teamspiel erstellen</string>
     <string name="module.minigames.race">Wettkampf erstellen</string>
+    <string name="module.minigames.share.unavailable">Zum Hosten von Spielen ist die Freigabefunktion erforderlich. Einzelspiele sind weiterhin verfügbar.</string>
     <string name="module.minigames.rooms.help">Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern. Wenn der Gastgeber nicht innerhalb von 60 Sekunden zurückkehrt, schließt der Raum.</string>
     <string name="module.minigames.code">Raumcode</string>
     <string name="module.minigames.join">Wieder verbinden</string>

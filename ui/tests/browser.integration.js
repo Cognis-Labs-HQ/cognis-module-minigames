@@ -1,3 +1,4 @@
+import { registerHostingTests } from "./fixtures/hosting.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -27,7 +28,7 @@ let available = true;
 let catalog = [game];
 let navigationLink, search, direct, guide;
 let destroyed = 0;
-let participation, guideOptions;
+let participation, guideOptions, hosting;
 const roomLogs = [];
 const roomToasts = [];
 const resources = {
@@ -40,6 +41,7 @@ const resources = {
     },
     "api-client.js": {
         async apiFetch(url, { signal, body }) {
+            if (url.endsWith("/rooms")) return hosting(JSON.parse(body));
             if (url.endsWith("/participation"))
                 return participation(JSON.parse(body));
             signal.throwIfAborted();
@@ -135,6 +137,16 @@ await mountProvider(ctx);
 const navbar = await import("../navbar.js");
 const page = await import("../app.js");
 const client = registry.get("minigames:client");
+registerHostingTests({
+    page,
+    root,
+    window,
+    registry,
+    setHosting: (value) => {
+        hosting = value;
+    },
+    toasts: roomToasts,
+});
 
 test("browser contract resolves preferred, English and missing titles", async () => {
     const load = (locale) => client.load({ locale, signal: controller.signal });

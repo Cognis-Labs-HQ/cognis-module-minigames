@@ -48,6 +48,7 @@
     <string name="module.minigames.solo">Play solo</string>
     <string name="module.minigames.team">Host co-op</string>
     <string name="module.minigames.race">Host competition</string>
+    <string name="module.minigames.share.unavailable">Hosted games require Share. Solo games are still available.</string>
     <string name="module.minigames.rooms.help">The host invites accounts or guests through Share and starts once enough players join. If the host leaves, the room closes after 60 seconds without a reconnect.</string>
     <string name="module.minigames.code">Room code</string>
     <string name="module.minigames.join">Reconnect</string>

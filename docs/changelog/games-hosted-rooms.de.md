@@ -38,6 +38,10 @@ Die Kopfzeile des geteilten Raums bietet eingeladenen Konten und Gästen eine An
 
 Bereits akzeptierte richtige Antworten zählen weiterhin zum ursprünglichen Teamziel, auch wenn jemand den Raum verlässt, entfernt wird oder der Platz abläuft.
 
+## Gehostete Spiele benötigen die Freigabefunktion
+
+Einzelspiele und die Rückkehr zu einem bestehenden Platz bleiben auch ohne die Freigabefunktion möglich. Zum Hosten sind Einladungs- und Zugangsberechtigungen erforderlich. Fehlt die Freigabefunktion, wird ein entsprechender Hinweis angezeigt.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

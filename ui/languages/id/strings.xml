@@ -48,6 +48,7 @@
     <string name="module.minigames.solo">Main sendiri</string>
     <string name="module.minigames.team">Buat tim</string>
     <string name="module.minigames.race">Buat kompetisi</string>
+    <string name="module.minigames.share.unavailable">Untuk menjadi tuan rumah permainan, fitur Bagikan harus tersedia. Permainan solo tetap tersedia.</string>
     <string name="module.minigames.rooms.help">Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup. Ruang ditutup jika tuan rumah tidak kembali dalam 60 detik.</string>
     <string name="module.minigames.code">Kode ruang</string>
     <string name="module.minigames.join">Hubungkan kembali</string>
