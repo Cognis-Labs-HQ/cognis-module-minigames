@@ -123,3 +123,30 @@ test("difficulty changes distractors, deadlines and scene clues", () => {
         assert.equal(run.view().feedback.expired, true);
     }
 });
+
+test("pausing freezes the memory preview and timed answer independently", () => {
+    let now = 1000;
+    const session = startGame(
+        catalog.games.find((entry) => entry.modes.includes("memory")),
+        "memory",
+        "expert",
+        () => now,
+    );
+    for (const [field, action] of [
+        ["previewUntil", "hide"],
+        ["deadline", "timeout"],
+    ]) {
+        const end = session.view()[field];
+        now = end - 100;
+        session.act("pause");
+        now += 60000;
+        session.act(action);
+        assert.equal(session.view().completed, 0);
+        session.act("resume");
+        assert.equal(session.view()[field], now + 100);
+        now += 100;
+        session.act(action);
+        assert.equal(session.view()[field], 0);
+    }
+    assert.equal(session.view().feedback.expired, true);
+});

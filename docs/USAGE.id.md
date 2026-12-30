@@ -1,6 +1,14 @@
 # Cara Bermain
 
-Gunakan kolom pencarian di /games untuk menyaring topik atau mode.
+Gunakan kolom pencarian di /games untuk menyaring topik atau mode. Gabungkan filter untuk menemukan permainan bagi kelompokmu. Buka permainan untuk memilih mode. Tentukan jumlah ronde sebelum mulai. Tekan Escape atau pindah tab untuk menjeda permainan solo. Lanjutkan atau mulai ulang dari nol. Pada tingkat Mudah, Sedang atau Mahir, ronde berlanjut setelah 4, 2,5 atau 1,5 detik. Pilih Berikutnya untuk mempercepatnya.
+
+Pilih kategori atau bahasa dalam bahasa antarmuka. Mengubah bahasa antarmuka tidak mengubah kategori yang dipilih.
+
+Pilih filter mode untuk membuka permainan yang cocok dalam mode tersebut. Filter pemain mengecualikan mode khusus solo untuk kelompok. Latih pangkat dua, bilangan biner, atau konversi panjang metrik.
+
+Latih nomor atom 20 unsur pertama, konversi heksadesimal ke desimal, dan volume metrik. Setiap jawaban volume mewakili besaran berbeda sehingga pilihan pengecoh tidak setara.
+
+Pada tabel kebenaran Boolean, baca empat masukan AB sesuai urutan 00, 01, 10, 11 dan pilih atau masukkan empat bit keluaran. Pada permainan poligon, pilih poligon dengan jumlah sisi n yang ditampilkan.
 
 ## Prasyarat
 
