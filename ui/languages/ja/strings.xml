@@ -164,7 +164,8 @@
     <string name="module.minigames.style.bastion">砦の防衛</string>
     <string name="module.minigames.guide.share">主催者は共有からユーザーやゲストを招待し、参加者がそろったら開始します。</string>
     <string name="module.minigames.guide.strategy">陣取り / 砦の防衛</string>
-    <string name="module.minigames.guide.plan">2～24人。ロビーで役割を選び、回答前に行動を選びます。正解すると実行し、役割の能力が使えるときは効果が3倍になります。砦を守り、5波ごとに協力してボスと戦いましょう。</string>
+    <string name="module.minigames.guide.plan">回答を送信する前に、今回の波の攻撃・修復・シールドを選びましょう。正解で選んだ行動が発動します。役割の能力が使用可能なときは同じ行動の効果が3倍になります。回答送信後は選択できません。</string>
+    <string name="module.minigames.guide.bastion.role">ホストが開始する前に攻撃・修復・シールドから役割を選びましょう。試合中は役割が維持され、能力が使用可能なときに役割と同じ行動を選ぶと効果が3倍になります。</string>
     <string name="module.minigames.guide.owner.lobby">参加者を招待し、必要な人数がそろったら開始します。</string>
     <string name="module.minigames.guide.owner.share">共有からユーザーやゲストをロビーに招待します。</string>
     <string name="module.minigames.guide.owner.start">必要な人数がそろったら開始します。最初の問題が始まると新規参加できません。</string>

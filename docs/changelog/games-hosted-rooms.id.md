@@ -66,6 +66,10 @@ Wilayah menyeimbangkan pemain hadir sebelum kursi cadangan. Benteng menyesuaikan
 
 Panduan Wilayah menyorot petak yang dapat dipilih pada halaman ruangan biasa dan bersama. Pencabutan undangan mencegah penerimaan baru, tetapi peserta terautentikasi dengan kursi yang masih disimpan dapat kembali dalam masa tenggang tanpa izin Bagikan baru. Kursi yang dihapus atau kedaluwarsa tetap tidak tersedia.
 
+## Peran Benteng dan tindakan gelombang
+
+Panduan Benteng menyorot tombol peran di lobi dan tombol tindakan sebelum menjawab gelombang, pada halaman biasa maupun bersama. Perannya tetap, sedangkan tindakan dipilih kembali sebelum mengirim jawaban. Panduan tidak menjeda pertandingan.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

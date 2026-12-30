@@ -481,13 +481,64 @@ test("normal host tutorials select concrete controls for multi-button groups", (
         tutorial("/games"),
         tutorial("/games/minigames/squares/recall", "recall"),
     ]) {
-        for (const id of ["settings", "plan", "kick"]) {
+        for (const id of ["settings", "bastion-role", "kick"]) {
             const step = guide.steps.find((step) => step.id === id);
             const controls = root.querySelectorAll(step.selector);
             assert.ok(controls.length > 1);
             assert.equal(step.targetMatch, "first");
             assert.equal(step.when({ targetAvailable: true }), true);
             assert.equal(step.when({ targetAvailable: false }), false);
+        }
+    }
+});
+
+test("Bastion guides select actual role and wave action controls only in their applicable phase", () => {
+    const room = {
+        phase: "lobby",
+        code: "AABBCCDD",
+        title: { en: "Room" },
+        mode: "recall",
+        style: "bastion",
+        difficulty: "standard",
+        host: false,
+        seat: 2,
+        round: 0,
+        total: 5,
+        remainingMs: 10000,
+        capacity: 24,
+        minimum: 2,
+        ranking: [{ seat: 2, points: 0, connected: true }],
+        role: "repair",
+        board: { prompt: "one" },
+    };
+    const guides = [
+        tutorial("/games"),
+        tutorial("/games/minigames/squares/recall", "recall"),
+        participantTutorial("/share/room", () => false),
+        participantTutorial("/share/room", () => true),
+    ];
+    for (const phase of ["lobby", "playing", "reveal", "finished"]) {
+        for (const submitted of [false, true]) {
+            renderRoom(root, { ...room, phase, submitted }, translate, "en");
+            for (const guide of guides) {
+                for (const [id, applicable, key] of [
+                    ["bastion-role", phase === "lobby", "guide.bastion.role"],
+                    ["plan", phase === "playing" && !submitted, "guide.plan"],
+                ]) {
+                    const step = guide.steps.find(
+                        (candidate) => candidate.id === id,
+                    );
+                    const controls = root.querySelectorAll(step.selector);
+                    assert.equal(controls.length, applicable ? 3 : 0);
+                    assert.equal(
+                        step.when({ targetAvailable: controls.length > 0 }),
+                        applicable,
+                    );
+                    assert.equal(step.targetMatch, "first");
+                    assert.equal(step.interaction, "free");
+                    assert.equal(step.bodyKey, "module.minigames." + key);
+                }
+            }
         }
     }
 });

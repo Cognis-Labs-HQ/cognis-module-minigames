@@ -57,6 +57,8 @@ Use lowercase letters, digits and hyphens in stable IDs. Each pack contains 1–
 
 ## Behavior
 
+The Bastion guide highlights the actual role buttons in the lobby and the action buttons before answering a wave, on both normal and shared room pages. These are distinct steps: the role persists, while an action is selected anew before each submission. The guides do not pause the match.
+
 The Territory guide highlights selectable hexes on the normal and shared room pages. Revoking an invitation prevents new admission, but an authenticated participant with a retained seat can reconnect within the grace period without a fresh Share grant. Kicked and expired seats remain unavailable.
 
 Shared participants mount the guide through ui:tutorials with allowGuest and automatic disabled. Steps are scoped to visible participant controls and allow free interaction. The host stores completion only for authenticated accounts. Same-round plan updates replace strategy and ranking controls without replacing the answer board. Transient polling failures are logged without toasts; terminal failures are reported.

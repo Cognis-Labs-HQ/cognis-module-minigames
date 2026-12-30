@@ -164,7 +164,8 @@
     <string name="module.minigames.style.bastion">Benteng</string>
     <string name="module.minigames.guide.share">Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup.</string>
     <string name="module.minigames.guide.strategy">Wilayah / Benteng</string>
-    <string name="module.minigames.guide.plan">2–24 pemain. Pilih peran di lobi lalu tindakan sebelum menjawab. Jawaban benar mengaktifkannya. Peran yang siap melipatgandakan efek tiga kali. Pertahankan benteng bersama dan lawan bos setiap gelombang kelima.</string>
+    <string name="module.minigames.guide.plan">Pilih Serang, Perbaiki, atau Perisai untuk gelombang ini sebelum mengirim jawaban. Jawaban benar mengaktifkan tindakan pilihan. Saat kemampuan peran siap, tindakan yang sesuai berefek tiga kali lipat. Pilihan terkunci setelah jawaban dikirim.</string>
+    <string name="module.minigames.guide.bastion.role">Pilih Serang, Perbaiki, atau Perisai sebagai peran sebelum tuan rumah memulai. Peran tetap selama pertandingan; saat kemampuan siap, tindakan yang sesuai memiliki efek tiga kali lipat.</string>
     <string name="module.minigames.guide.owner.lobby">Undang pemain dan mulai setelah jumlah pemain yang hadir mencukupi.</string>
     <string name="module.minigames.guide.owner.share">Undang akun atau tamu ke lobi lewat Bagikan.</string>
     <string name="module.minigames.guide.owner.start">Mulai saat cukup pemain hadir. Kursi baru ditutup saat ronde pertama.</string>
