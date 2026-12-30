@@ -203,7 +203,7 @@
         },
         {
             "path": "api/tests/hosting-availability.test.js",
-            "sha256": "b4e58c3e9ba6f8a0e0c0365284a2c3acac86b6a87eb5d78a226b42f162d18fc5"
+            "sha256": "43869a8180b892be9ab856dd977aec93a8f35ac7ddb4210c09fc11e1a9114295"
         },
         {
             "path": "api/tests/logging-boundary.test.js",
