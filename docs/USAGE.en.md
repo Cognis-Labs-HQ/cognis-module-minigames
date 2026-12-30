@@ -20,6 +20,8 @@ Leaving an already completed room never removes earned rewards, even if settleme
 
 The Share room header offers a participant guide for invited accounts and guests. Open it when needed; it never starts automatically or pauses the match. Selecting a strategy within the same unanswered round retains typed or tile answers. Short polling failures are retried silently; a terminal loss of the seat shows an error.
 
+The Territory guide highlights selectable hexes on the normal and shared room pages. Revoking an invitation prevents new admission, but an authenticated participant with a retained seat can reconnect within the grace period without a fresh Share grant. Kicked and expired seats remain unavailable.
+
 ## Prerequisites
 
 Sign in after an administrator enables Games.

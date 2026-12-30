@@ -4,6 +4,7 @@ const roomSteps = [
     "strategy",
     "share",
     "plan",
+    "territory-plan",
     "settings",
     "kick",
     "start",
@@ -84,6 +85,7 @@ export function tutorial(page, mode) {
         complete: ".minigames-session",
         finished: ".minigames-room ~ .minigames-finished",
         plan: ".minigames-plan:not(:disabled)",
+        "territory-plan": ".minigames-hex:not(:disabled)",
     };
     return {
         id,
@@ -104,7 +106,7 @@ export function tutorial(page, mode) {
                 targetAvailable &&
                 (name !== "progress" || !skipped.includes("controls")),
             selector: targets[name] ?? ".minigames-" + name,
-            ...(["settings", "plan", "kick"].includes(name)
+            ...(["settings", "plan", "territory-plan", "kick"].includes(name)
                 ? { targetMatch: "first" }
                 : {}),
             titleKey: "module.minigames.name",
@@ -116,7 +118,9 @@ export function tutorial(page, mode) {
                       ? mode + ".help"
                       : name === "formats"
                         ? "guide.launch"
-                        : "guide." + name),
+                        : name === "territory-plan"
+                          ? "guide.territory.plan"
+                          : "guide." + name),
         })),
     };
 }
@@ -129,6 +133,13 @@ export function participantTutorial(page, isHost) {
         ["lobby", ".minigames-seats", "participant.lobby", false],
         ["owner-lobby", ".minigames-seats", "owner.lobby", true],
         ["strategy", ".minigames-strategy", "participant.strategy"],
+        [
+            "territory-plan",
+            ".minigames-hex:not(:disabled)",
+            "territory.plan",
+            undefined,
+            "first",
+        ],
         ["share", ".minigames-share button", "owner.share", true],
         ["settings", ".minigames-settings", "settings", true, "first"],
         ["kick", ".minigames-kick", "kick", true, "first"],

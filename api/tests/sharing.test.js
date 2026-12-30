@@ -369,3 +369,76 @@ test("retained Share links resolve a live room without reopening admission", asy
         rooms.dispose();
     }
 });
+
+test("revoked Share admission does not revoke a retained authenticated seat", async () => {
+    let now = 100;
+    let authorized = true;
+    let checks = 0;
+    const rooms = createRooms(
+        {
+            read: () => ({
+                ...english.games[0],
+                modes: ["choice"],
+                rounds: 3,
+                title: { en: "Test" },
+            }),
+        },
+        () => now,
+    );
+    const host = rooms.run("account:owner", {
+        action: "create",
+        key: "english/game",
+        mode: "choice",
+        difficulty: "standard",
+        style: "race",
+    });
+    const participant = registerSharing(
+        {
+            ...createFlowRuntime(),
+            getCapability: (key) =>
+                key === "share:resolveUserAccess"
+                    ? () => {
+                          checks++;
+                          return { authorized };
+                      }
+                    : undefined,
+        },
+        rooms,
+    );
+    const command = {
+        action: "join",
+        code: host.code,
+        invitation: host.invitation,
+    };
+    const join = async (accountId, input = command) => {
+        const identity = await participant({}, input, () => accountId);
+        return rooms.run(identity.actor, input, identity.grant);
+    };
+    const first = await join("recipient");
+    const second = await join("second");
+    const third = await join("third");
+    rooms.run("account:owner", { action: "start", code: host.code });
+    authorized = false;
+    rooms.run("account:recipient", { action: "leave", code: host.code });
+    const rejoined = await join("recipient");
+    assert.equal(rejoined.seat, first.seat);
+    assert.equal(checks, 3, "retained seat skips fresh Share admission");
+    await assert.rejects(join("outsider"), /unavailable/);
+    await assert.rejects(
+        join("recipient", { ...command, code: "FFFFFFFF" }),
+        /unavailable/,
+    );
+    rooms.run("account:owner", {
+        action: "kick",
+        code: host.code,
+        value: second.seat,
+    });
+    await assert.rejects(join("second"), /unavailable/);
+    rooms.run("account:third", { action: "leave", code: host.code });
+    now += 30_000;
+    rooms.run("account:owner", { action: "poll", code: host.code });
+    now += 30_001;
+    assert.equal(rooms.hasSeat(host.code, "account:owner"), true);
+    assert.equal(third.seat, 4);
+    await assert.rejects(join("third"), /unavailable/);
+});

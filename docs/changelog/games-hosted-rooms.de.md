@@ -62,6 +62,10 @@ Das Teamziel richtet sich nach den beim Start anwesenden Spielern. Ein reservier
 
 Gebiet verteilt anwesende Spieler vor reservierten Plätzen. Bastion bemisst Wellen nach anwesenden, verbundenen Spielern. Die normale Host-Hilfe wählt das erste verfügbare Element in den Gruppen für Einstellungen, Strategie und Entfernen.
 
+## Gebietsanleitung und reservierte Kontoplätze
+
+Die Gebietsanleitung hebt auf der normalen und geteilten Raumseite auswählbare Felder hervor. Der Widerruf einer Einladung verhindert neue Beitritte; authentifizierte Teilnehmer mit reserviertem Platz können innerhalb der Frist ohne neue Freigabe zurückkehren. Entfernte und abgelaufene Plätze bleiben unzugänglich.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -81,3 +85,4 @@ Gebiet verteilt anwesende Spieler vor reservierten Plätzen. Bastion bemisst Wel
 - [a41f372](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a41f372d074a7267041da5effca1afc7e1207cc5)
 - [66490fb](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/66490fb35fc919843e6e3a1c6b9bb26e5098ca31)
 - [be2d791](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/be2d7917ce3d24399e4d85b6322348470a755e50)
+- [41bca71](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/41bca71a7acdea138258d71eb674c33f9bfe104c)

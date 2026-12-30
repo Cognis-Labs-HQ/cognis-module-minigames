@@ -62,6 +62,10 @@
 
 陣取りは予約席より先に在席プレイヤーを均等に振り分けます。砦の防衛は在席・接続中の人数に応じて敵の強さを調整します。通常の主催者ガイドでは設定、戦略、除外の操作群から利用可能な最初の操作を選びます。
 
+## 陣取りガイドと予約済みアカウント席
+
+通常画面と共有ルームの陣取りガイドでは選択可能な六角形のマスを強調します。招待の取り消しは新規参加を拒否しますが、席が保持されている認証済み参加者は猶予期間内なら新たな共有許可なしで復帰できます。強制退出または期限切れの席には復帰できません。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -81,3 +85,4 @@
 - [a41f372](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a41f372d074a7267041da5effca1afc7e1207cc5)
 - [66490fb](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/66490fb35fc919843e6e3a1c6b9bb26e5098ca31)
 - [be2d791](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/be2d7917ce3d24399e4d85b6322348470a755e50)
+- [41bca71](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/41bca71a7acdea138258d71eb674c33f9bfe104c)
