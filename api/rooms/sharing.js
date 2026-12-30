@@ -8,6 +8,7 @@ export function hostingAvailability(ctx) {
         "mint-share-token",
         "resolve-share-token",
         "construct-share-page",
+        "share:guestSessionStatus",
     ];
     // These flows must be present when our scoped stages are registered.
     const registered = flows.every((id) => ctx.flow.exists(id));
