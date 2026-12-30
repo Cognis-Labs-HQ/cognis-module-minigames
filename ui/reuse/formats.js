@@ -109,7 +109,9 @@ export function updateLobbyRoster(panel, room, translate) {
             " " +
             room.total;
     const start = panel.querySelector(".minigames-start");
-    if (start) start.disabled = room.ranking.length < room.minimum;
+    if (start)
+        start.disabled =
+            room.ranking.filter((entry) => !entry.away).length < room.minimum;
 }
 
 export function renderLobby(panel, room, translate) {

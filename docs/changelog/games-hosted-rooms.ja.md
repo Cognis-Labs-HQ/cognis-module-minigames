@@ -46,6 +46,10 @@
 
 有効な共有リンクから満員または開始済みのルームを開き、参加者が自分の席に再接続できます。古い招待から新規参加はできません。招待の更新、除外、有効期限は引き続き適用されます。
 
+## 主催者の操作と再接続猶予
+
+ログイン済みの主催者は共有ページでも主催者の操作を利用できます。退出してもほかの参加者の進行を止めずに60秒間席を保持し、同じ共有ページやルームコードで復帰できます。参加者の除外は引き続き即時に反映されます。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -61,3 +65,4 @@
 - [e59faa2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/e59faa2320dd37e283702b06df6da2b58c5e7fe8)
 - [93b2383](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/93b23832d917818a7ecd410c4bf8545a73750d31)
 - [d0901ed](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d0901edfe97634ead1a08fc5143fd6c7372f4873)
+- [5a4228f](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/5a4228f932829250a5748f8057cd3df7015d8e2f)

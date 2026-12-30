@@ -218,5 +218,5 @@
     <string name="module.minigames.guide.participant.answer">Answer the current prompt before the timer runs out.</string>
     <string name="module.minigames.guide.participant.boost">After submitting, extend the clock for your teammates once per round if available.</string>
     <string name="module.minigames.guide.participant.ranking">Follow your team's progress and the other participants here.</string>
-    <string name="module.minigames.guide.participant.leave">Leave the room. Your existing seat can be recovered within 60 seconds.</string>
+    <string name="module.minigames.guide.participant.leave">Leave the room. Use Reconnect to return to your seat within 60 seconds.</string>
 </resources>

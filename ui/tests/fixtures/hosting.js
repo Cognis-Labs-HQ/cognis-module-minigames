@@ -1,3 +1,4 @@
+import { registerHostedControlsTests } from "./hosted-controls.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
@@ -8,8 +9,17 @@ export function registerHostingTests({
     window,
     registry,
     setHosting,
+    setParticipation,
     toasts,
 }) {
+    if (setParticipation)
+        registerHostedControlsTests({
+            page,
+            root,
+            window,
+            setParticipation,
+            setHosting,
+        });
     test("hosted formats require both live Share UI capabilities and solo remains playable", async () => {
         const gateway = { mountTrigger: () => ({ destroy() {} }) };
         const open = () => {};

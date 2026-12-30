@@ -239,7 +239,7 @@ export function roomConnection({
             const snapshot = await client.room({
                 command: { code: room?.code, round: room?.round, ...command },
                 signal,
-                shared,
+                shared: shared && !room?.host,
             });
             if (signal.aborted || revision !== request) return;
             connectedAt = Date.now();
