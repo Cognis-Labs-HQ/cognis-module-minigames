@@ -30,6 +30,10 @@ Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste
 
 Bei einer kurzen Verbindungsunterbrechung behält Games die aktuelle Live-Ansicht und prüft den vorhandenen Platz nach Wiederherstellung erneut. Antworten und Strategieaktionen werden nicht wiederholt. Die Wiederverbindung eines Mitspielers löscht deine laufende Eingabe nicht.
 
+## Teilnehmeranleitung und stabile Antwortentwürfe
+
+Die Kopfzeile des geteilten Raums bietet eingeladenen Konten und Gästen eine Anleitung. Öffne sie bei Bedarf; sie startet nicht automatisch und pausiert das Spiel nicht. Eine Strategieänderung in derselben unbeantworteten Runde erhält Text- und Buchstabenstein-Eingaben. Kurze Abfragefehler werden still erneut versucht; ein endgültiger Platzverlust wird gemeldet.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -40,3 +44,4 @@ Bei einer kurzen Verbindungsunterbrechung behält Games die aktuelle Live-Ansich
 - [dc4764d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dc4764d6729b9af12025f663297327b2f3cb674c)
 - [85abc9b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/85abc9b8c0782e772a12248c7de6555a047775fc)
 - [4ba9a6b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ba9a6b4ecedf53fb48dc4913a11844edb8ea10d)
+- [1fc2bf2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1fc2bf22805f9246bfd137220629b8e0e458f3c5)

@@ -30,6 +30,10 @@
 
 短時間の接続切断時も現在のライブ画面を維持し、接続が戻ると既存の席を再確認します。回答や戦略操作は再送信しません。他のプレイヤーが再接続しても入力中の回答は消えません。
 
+## 参加者ガイドと回答入力の保持
+
+共有ルームの見出しから、招待されたアカウントとゲストは参加者向けガイドを開けます。ガイドは自動開始せず、試合も一時停止しません。同じ未回答ラウンド内で戦略を変えても、入力中の文字やタイルは保持されます。一時的な通信エラーは通知せず再試行し、席を完全に失った場合はエラーを表示します。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -40,3 +44,4 @@
 - [dc4764d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dc4764d6729b9af12025f663297327b2f3cb674c)
 - [85abc9b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/85abc9b8c0782e772a12248c7de6555a047775fc)
 - [4ba9a6b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ba9a6b4ecedf53fb48dc4913a11844edb8ea10d)
+- [1fc2bf2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1fc2bf22805f9246bfd137220629b8e0e458f3c5)

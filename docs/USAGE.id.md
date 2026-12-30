@@ -18,6 +18,8 @@ Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah 
 
 Keluar dari ruang yang sudah selesai tidak menghapus imbalan yang diperoleh, meskipun perhitungan masih berlangsung. Dalam Territory berperingkat, jika kedua tim mengundurkan diri bersamaan, pemain yang tersisa mendapat hasil seri, sedangkan setiap pemain yang mengundurkan diri kehilangan rating. Jika waktu pertandingan habis tanpa pemenang peta, hasilnya seri. Pemain yang mengundurkan diri melihat hasil pengunduran dirinya.
 
+Judul ruangan bersama menawarkan panduan bagi akun undangan dan tamu. Buka jika diperlukan; panduan tidak dimulai otomatis atau menjeda pertandingan. Mengubah strategi pada ronde yang sama sebelum menjawab mempertahankan teks atau ubin jawaban. Kegagalan pemeriksaan singkat dicoba ulang tanpa pemberitahuan; kehilangan kursi secara permanen menampilkan kesalahan.
+
 ## Prasyarat
 
 Masuk setelah administrator mengaktifkan Permainan.

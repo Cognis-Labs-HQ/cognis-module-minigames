@@ -70,6 +70,8 @@ Gunakan huruf kecil, angka, dan tanda hubung untuk ID tetap. Paket berisi 1–10
 
 ## Perilaku
 
+Tampilan peserta bersama memasang panduan melalui ui:tutorials dengan allowGuest dan awal otomatis dinonaktifkan. Langkah dibatasi pada kontrol peserta yang terlihat dan mengizinkan interaksi bebas. Host menyimpan penyelesaian hanya untuk akun terautentikasi. Perubahan strategi pada ronde yang sama mengganti kontrol strategi dan peringkat tanpa mengganti papan jawaban. Kegagalan pemeriksaan sementara dicatat tanpa pemberitahuan; kegagalan terminal dilaporkan.
+
 Panduan menunggu tampilan awal permainan, umpan balik, ronde, dan hasil. Setiap penantian terikat pada langkah aktif. Melewati tindakan setelah umpan balik juga melewati panduan ronde yang tersisa.
 
 Terbitkan larik permainan yang tetap. Validasi dilakukan untuk seluruh paket. Gunakan beberapa mode pada pasangan yang sama. Orbit menerima jawaban hingga 16 unit UTF-16 dan tiles menerima 2–32. Kepingan tidak memisahkan grafem Unicode. Misteri bawaan memakai sasaran pelabuhan dalam daftar mode.

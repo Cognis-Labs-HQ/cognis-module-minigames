@@ -30,6 +30,10 @@ Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah 
 
 Saat koneksi terputus sebentar, Games mempertahankan tampilan langsung dan memeriksa kembali kursi yang ada setelah koneksi pulih. Jawaban atau tindakan strategi tidak dikirim ulang. Pemain lain yang terhubung kembali tidak menghapus jawaban yang sedang kamu ketik.
 
+## Panduan peserta dan draf jawaban yang stabil
+
+Judul ruangan bersama menawarkan panduan bagi akun undangan dan tamu. Buka jika diperlukan; panduan tidak dimulai otomatis atau menjeda pertandingan. Mengubah strategi pada ronde yang sama sebelum menjawab mempertahankan teks atau ubin jawaban. Kegagalan pemeriksaan singkat dicoba ulang tanpa pemberitahuan; kehilangan kursi secara permanen menampilkan kesalahan.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -40,3 +44,4 @@ Saat koneksi terputus sebentar, Games mempertahankan tampilan langsung dan memer
 - [dc4764d](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dc4764d6729b9af12025f663297327b2f3cb674c)
 - [85abc9b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/85abc9b8c0782e772a12248c7de6555a047775fc)
 - [4ba9a6b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ba9a6b4ecedf53fb48dc4913a11844edb8ea10d)
+- [1fc2bf2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1fc2bf22805f9246bfd137220629b8e0e458f3c5)

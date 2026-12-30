@@ -116,3 +116,33 @@ export function tutorial(page, mode) {
         })),
     };
 }
+
+// Shared rooms admit both guests and account holders. Explain only controls
+// available to participants, on request, without pausing a live room.
+export function participantTutorial(page) {
+    const targets = {
+        room: ".minigames-room",
+        lobby: ".minigames-seats",
+        strategy: ".minigames-strategy",
+        answer: ".minigames-roomhelp",
+        boost: ".minigames-boost",
+        ranking: ".minigames-ranking",
+        leave: ".minigames-leave",
+    };
+    return {
+        id: "participant",
+        page,
+        automatic: false,
+        visibleWhen: ".minigames-room",
+        titleKey: "module.minigames.name",
+        steps: Object.entries(targets).map(([name, selector]) => ({
+            id: name,
+            selector,
+            highlightNext: true,
+            interaction: "free",
+            when: ({ targetAvailable }) => targetAvailable,
+            titleKey: "module.minigames.name",
+            bodyKey: "module.minigames.guide.participant." + name,
+        })),
+    };
+}

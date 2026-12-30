@@ -26,7 +26,11 @@ import {
     renderGame,
     renderSetup,
 } from "./games/render.js";
-import { announceTransition, tutorial } from "./games/tutorial.js";
+import {
+    announceTransition,
+    participantTutorial,
+    tutorial,
+} from "./games/tutorial.js";
 
 const [{ createPageComposer }, { mountWhenDirect }, { escapeHtml }] =
     await Promise.all([
@@ -722,15 +726,22 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             } catch (error) {
                 report(error);
             }
-            return;
+            if (signal.aborted) return;
         }
         const dispose = await uiCtx.capabilities.get("ui:tutorials").mountPage({
             owner: "minigames",
             root,
             signal,
             i18n,
-            minRole: "user",
-            definitions: [tutorial(pathname, game ? mode : null)],
+            ...(shared
+                ? {
+                      allowGuest: true,
+                      definitions: [participantTutorial(pathname)],
+                  }
+                : {
+                      minRole: "user",
+                      definitions: [tutorial(pathname, game ? mode : null)],
+                  }),
         });
         if (signal.aborted) dispose();
         else signal.addEventListener("abort", dispose, { once: true });

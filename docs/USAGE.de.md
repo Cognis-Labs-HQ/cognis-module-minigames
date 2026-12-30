@@ -18,6 +18,8 @@ Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste
 
 Das Verlassen eines abgeschlossenen Raums entfernt keine verdienten Belohnungen, auch während der Abrechnung. Geben in der Ranglistenvariante Gebiet beide Teams gleichzeitig auf, erhalten die verbleibenden Spieler ein Unentschieden; jeder aufgebende Spieler verliert Wertungspunkte. Läuft das Spiel ohne Kartensieger ab, endet es unentschieden. Aufgebende Spieler sehen ihr eigenes Aufgabeergebnis.
 
+Die Kopfzeile des geteilten Raums bietet eingeladenen Konten und Gästen eine Anleitung. Öffne sie bei Bedarf; sie startet nicht automatisch und pausiert das Spiel nicht. Eine Strategieänderung in derselben unbeantworteten Runde erhält Text- und Buchstabenstein-Eingaben. Kurze Abfragefehler werden still erneut versucht; ein endgültiger Platzverlust wird gemeldet.
+
 ## Voraussetzungen
 
 Melde dich an, nachdem ein Administrator Spiele aktiviert hat.

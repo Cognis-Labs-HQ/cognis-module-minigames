@@ -1,3 +1,7 @@
+import {
+    registerParticipantTests,
+    createParticipantHarness,
+} from "./fixtures/participant.js";
 import assert from "node:assert/strict";
 import { registerPrivatePracticeTests } from "./fixtures/private-practice.js";
 import test from "node:test";
@@ -32,6 +36,7 @@ const sentActions = [];
 let catalog = [game];
 let navigationLink, search, direct, guide;
 let destroyed = 0;
+const participant = createParticipantHarness();
 const resources = {
     "offline-state.js": { isOffline: () => false },
     "escape-html.js": {
@@ -43,6 +48,8 @@ const resources = {
     },
     "api-client.js": {
         async apiFetch(url, { signal, body }) {
+            if (url.endsWith("/participation"))
+                return participant.request(JSON.parse(body));
             if (url.endsWith("/progression")) {
                 const command = JSON.parse(body);
                 if (command.action === "dashboard")
@@ -110,8 +117,8 @@ const resources = {
 const registry = new Map(
     Object.entries({
         "ui:reuse": { importModule: (path) => resources[path] },
-        "ui:log": () => {},
-        "ui:showToast": () => () => {},
+        "ui:log": participant.log,
+        "ui:showToast": participant.toast,
         "ui:navbarLinks": {
             contribute(id, link) {
                 navigationLink = link;
@@ -121,11 +128,14 @@ const registry = new Map(
             },
         },
         "ui:tutorials": {
-            mountPage({ definitions, i18n }) {
+            mountPage(options) {
+                const { definitions, i18n } = options;
+                participant.options = options;
                 guide = definitions[0];
                 for (const step of guide.steps) i18n.translate(step.bodyKey);
                 return () => {
                     guide = null;
+                    participant.options = null;
                 };
             },
         },
@@ -149,7 +159,6 @@ await mountProvider(ctx);
 const navbar = await import("../navbar.js");
 const page = await import("../app.js");
 const client = registry.get("minigames:client");
-
 test("browser contract resolves preferred, English and missing titles", async () => {
     const load = (locale) => client.load({ locale, signal: controller.signal });
     assert.equal((await load("ja-JP"))[0].title, "ひらがな");
@@ -159,7 +168,6 @@ test("browser contract resolves preferred, English and missing titles", async ()
     await assert.rejects(load("de"), /missing_game_title/);
     game.title = original;
 });
-
 function trackStep(id) {
     const step = guide.steps.find((candidate) => candidate.id === id);
     const target = root.querySelector(step.selector);
@@ -172,7 +180,6 @@ function trackStep(id) {
     });
     return () => advanced;
 }
-
 function visibleSteps(completed = [], skipped = []) {
     return guide.steps
         .filter(
@@ -186,7 +193,6 @@ function visibleSteps(completed = [], skipped = []) {
         )
         .map((step) => step.id);
 }
-
 test("tutorial follows accepted answers through feedback, all remaining rounds, results and replay", async () => {
     window.location.pathname = "/games/japanese-learning/kana/choice";
     await page.mount(root);
@@ -236,7 +242,6 @@ test("tutorial follows accepted answers through feedback, all remaining rounds, 
     page.unmount(root);
     assert.equal(guide, null);
 });
-
 test("a timed round advances on expiry but not on an empty submission", async (context) => {
     context.mock.timers.enable({ apis: ["Date", "setTimeout"], now: 1000 });
     window.location.pathname = "/games/japanese-learning/kana/recall";
@@ -265,7 +270,6 @@ test("a timed round advances on expiry but not on an empty submission", async (c
     assert.ok(visibleSteps().includes("feedback"));
     page.unmount(root);
 });
-
 for (const [difficulty, style, delay] of [
     ["easy", "btn-confirm", 4000],
     ["standard", "btn-neutral", 2500],
@@ -891,6 +895,14 @@ registerPrivatePracticeTests({
     },
 });
 
+registerParticipantTests({
+    page,
+    root,
+    window,
+    resources,
+    ...participant,
+    getGuide: () => guide,
+});
 test("search and direct browse launch the same CTX games, even after remount", async () => {
     window.location.pathname = "/games";
     const initialDestructions = destroyed;
