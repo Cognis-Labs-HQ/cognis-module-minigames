@@ -73,6 +73,8 @@ Gunakan huruf kecil, angka, dan tanda hubung untuk ID tetap. Paket berisi 1–10
 
 ## Perilaku
 
+Mengeluarkan peserta lain saat ronde masih dapat dijawab memperbarui kontrol strategi dan peringkat tanpa mengganti papan jawaban atau pewaktu. Pergantian ronde atau pengiriman jawaban tetap mengganti papan lama.
+
 Panduan Benteng menyorot tombol peran di lobi dan tombol tindakan sebelum menjawab gelombang, pada halaman biasa maupun bersama. Perannya tetap, sedangkan tindakan dipilih kembali sebelum mengirim jawaban. Panduan tidak menjeda pertandingan.
 
 Panduan Wilayah menyorot petak yang dapat dipilih pada halaman ruangan biasa dan bersama. Pencabutan undangan mencegah penerimaan baru, tetapi peserta terautentikasi dengan kursi yang masih disimpan dapat kembali dalam masa tenggang tanpa izin Bagikan baru. Kursi yang dihapus atau kedaluwarsa tetap tidak tersedia.

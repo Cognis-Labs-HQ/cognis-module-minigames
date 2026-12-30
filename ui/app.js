@@ -110,7 +110,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         render,
         report,
         recover: recoverConnectivity,
-        renderPlan() {
+        renderRoundControls() {
             const panel = root.querySelector(".minigames-panel");
             if (!signal.aborted && panel) {
                 renderRoomStrategy(panel, connection.current(), translate);
