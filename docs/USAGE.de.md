@@ -18,6 +18,8 @@ Bei einer kurzen Verbindungsunterbrechung behält Games die aktuelle Live-Ansich
 
 Die Kopfzeile des geteilten Raums bietet eingeladenen Konten und Gästen eine Anleitung. Öffne sie bei Bedarf; sie startet nicht automatisch und pausiert das Spiel nicht. Eine Strategieänderung in derselben unbeantworteten Runde erhält Text- und Buchstabenstein-Eingaben. Kurze Abfragefehler werden still erneut versucht; ein endgültiger Platzverlust wird gemeldet.
 
+Die Gebietsanleitung hebt auf der normalen und geteilten Raumseite auswählbare Felder hervor. Der Widerruf einer Einladung verhindert neue Beitritte; authentifizierte Teilnehmer mit reserviertem Platz können innerhalb der Frist ohne neue Freigabe zurückkehren. Entfernte und abgelaufene Plätze bleiben unzugänglich.
+
 ## Voraussetzungen
 
 Melde dich an, nachdem ein Administrator Spiele aktiviert hat.

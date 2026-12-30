@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { parseHTML } from "linkedom";
 import { roomConnection, renderRoom, renderRoomRoster } from "../reuse/room.js";
 import { editTiles, answerControls } from "../games/boards.js";
-import { tutorial } from "../games/tutorial.js";
+import { participantTutorial, tutorial } from "../games/tutorial.js";
 
 const { document } = parseHTML("<main></main>");
 globalThis.document = document;
@@ -88,6 +88,27 @@ test("Territory offers only owned or adjacent hexes and locks the board after su
         );
     };
     assert.deepEqual(selectable(room), [0, 1]);
+    for (const guide of [
+        tutorial("/games"),
+        tutorial("/games/minigames/squares/choice", "choice"),
+        participantTutorial("/share/room", () => false),
+        participantTutorial("/share/room", () => true),
+    ]) {
+        const step = guide.steps.find(
+            (candidate) => candidate.id === "territory-plan",
+        );
+        assert.equal(step.bodyKey, "module.minigames.guide.territory.plan");
+        assert.equal(step.targetMatch, "first");
+        assert.deepEqual(
+            [...root.querySelectorAll(step.selector)].map((control) =>
+                Number(control.value),
+            ),
+            [0, 1],
+        );
+        assert.equal(step.when({ targetAvailable: true }), true);
+        assert.equal(step.when({ targetAvailable: false }), false);
+    }
+
     assert.deepEqual(selectable({ ...room, team: 2 }), [3, 4]);
     assert.deepEqual(selectable({ ...room, submitted: true }), []);
     assert.deepEqual(

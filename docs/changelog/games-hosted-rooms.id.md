@@ -62,6 +62,10 @@ Target tim dihitung berdasarkan pemain yang hadir saat pertandingan dimulai. Kur
 
 Wilayah menyeimbangkan pemain hadir sebelum kursi cadangan. Benteng menyesuaikan gelombang dengan pemain hadir yang terhubung. Panduan tuan rumah biasa memilih kontrol pertama yang tersedia dalam grup pengaturan, strategi dan pengeluaran peserta.
 
+## Panduan Wilayah dan kursi akun yang dipertahankan
+
+Panduan Wilayah menyorot petak yang dapat dipilih pada halaman ruangan biasa dan bersama. Pencabutan undangan mencegah penerimaan baru, tetapi peserta terautentikasi dengan kursi yang masih disimpan dapat kembali dalam masa tenggang tanpa izin Bagikan baru. Kursi yang dihapus atau kedaluwarsa tetap tidak tersedia.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

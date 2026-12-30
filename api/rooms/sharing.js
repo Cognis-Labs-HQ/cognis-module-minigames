@@ -162,6 +162,10 @@ export function registerSharing(ctx, rooms) {
         const identity = { actor: "account:" + accountId };
         if (command.action !== "join" || typeof command.invitation !== "string")
             return identity;
+        // The authenticated account owns its live seat independently of
+        // the invitation that admitted it. Expired or kicked seats cannot
+        // receive a new grant through this path.
+        if (rooms.hasSeat(command.code, identity.actor)) return identity;
         const access = await ctx.getCapability("share:resolveUserAccess")?.({
             ...target,
             accountId,
