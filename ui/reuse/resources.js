@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "./translation-resolver.js";
 import { modes } from "../games/modes.js";
 
 export const uiCtx = globalThis[Symbol.for("cognis.uiCtx")];
@@ -7,14 +8,16 @@ export const importReuseModule = (path) => resources.importModule(path);
 
 export async function translations() {
     const { createI18n } = await importReuseModule("i18n.js");
-    return createI18n({
-        componentStringBaseUrls: ["/static/modules/minigames/languages"],
-    });
+    return normalizeTranslationResolver(
+        await createI18n({
+            componentStringBaseUrls: ["/static/modules/minigames/languages"],
+        }),
+    );
 }
 
 export function describe(game, i18n) {
-    const mode = i18n.t("module.minigames." + game.mode);
-    const availability = i18n.t(
+    const mode = i18n.translate("module.minigames." + game.mode);
+    const availability = i18n.translate(
         "module.minigames." + (modes[game.mode].soloOnly ? "one" : "group"),
     );
     const description = [mode, availability, ...game.tags].join(" · ");
@@ -28,7 +31,7 @@ export function describe(game, i18n) {
         searchText: [
             game.title,
             description,
-            i18n.t("module.minigames.name"),
+            i18n.translate("module.minigames.name"),
         ].join(" "),
     };
 }

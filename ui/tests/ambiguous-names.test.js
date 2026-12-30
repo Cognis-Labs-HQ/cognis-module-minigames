@@ -13,7 +13,7 @@ const fixtures = JSON.parse(
     ),
 );
 
-test("all module bindings and table aliases use descriptive names", () => {
+test("all module bindings, methods and table aliases use descriptive names", () => {
     const violations = [];
     for (const file of sourceFiles(root)) {
         if (!/\.[cm]?[jt]sx?$/.test(file)) continue;
@@ -26,7 +26,7 @@ test("all module bindings and table aliases use descriptive names", () => {
 });
 
 for (const fixture of fixtures) {
-    test(`binding names: ${fixture.name}`, () => {
+    test(`descriptive names: ${fixture.name}`, () => {
         assert.deepEqual(
             ambiguousNameIssues(fixture.source).map((issue) => issue.name),
             fixture.names,

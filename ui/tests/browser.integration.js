@@ -67,7 +67,7 @@ const resources = {
     "i18n.js": {
         createI18n: () => ({
             locale: "en",
-            t(key) {
+            translate(key) {
                 assert.ok(strings.has(key), key);
                 return strings.get(key);
             },
@@ -97,7 +97,7 @@ const registry = new Map(
         "ui:tutorials": {
             mountPage({ definitions, i18n }) {
                 guide = definitions[0];
-                for (const step of guide.steps) i18n.t(step.bodyKey);
+                for (const step of guide.steps) i18n.translate(step.bodyKey);
                 return () => {
                     guide = null;
                 };
@@ -227,6 +227,36 @@ test("a timed round advances on expiry but not on an empty submission", async (c
     assert.ok(answered());
     assert.ok(visibleSteps().includes("feedback"));
     page.unmount(root);
+});
+
+test("the released host can register, search and re-enable Games", async (context) => {
+    const resource = resources["i18n.js"];
+    const createI18n = resource.createI18n;
+    context.after(() => {
+        resource.createI18n = createI18n;
+    });
+    resource.createI18n = () => ({ locale: "en", t: createI18n().translate });
+    for (const pathname of ["/dashboard", "/games"]) {
+        window.location.pathname = pathname;
+        const dispose = await navbar.mountProvider(ctx);
+        try {
+            assert.equal(
+                navigationLink.label,
+                strings.get("module.minigames.name"),
+            );
+            const [{ items }] = await search();
+            const choice = items.find((item) => item.mode === "choice");
+            assert.ok(
+                choice.description.includes(
+                    strings.get("module.minigames.choice"),
+                ),
+            );
+        } finally {
+            dispose();
+        }
+        assert.equal(navigationLink, null);
+        assert.equal(search, null);
+    }
 });
 
 test("search and direct browse launch the same CTX games, even after remount", async () => {

@@ -398,5 +398,20 @@
         "name": "unit-bearing composites still require canonical exports",
         "source": "const INVITE_EXPIRY_MS = 1; export { INVITE_EXPIRY_MS as INVITE_EXPIRY_MILLISECONDS };",
         "names": ["INVITE_EXPIRY_MILLISECONDS"]
+    },
+    {
+        "name": "single-letter translator calls including optional and computed access",
+        "source": "i18n.t('title'); i18n?.t('label'); i18n.t?.('name'); i18n?.['t']?.('help');",
+        "names": ["t", "t", "t", "t"]
+    },
+    {
+        "name": "single-letter methods and callable declarations",
+        "source": "const resolver = { t(key) {}, 'x': () => true }; class Reader { y() {} } interface Messages { t(key: string): string; z: () => void; }",
+        "names": ["t", "x", "y", "t", "z"]
+    },
+    {
+        "name": "data fields, computed names and descriptive translation methods",
+        "source": "const point = { t: 12 }; const label = i18n.translate('title'); handlers[method](); const text = \"i18n.t('example')\"; returnValue(point.t);",
+        "names": []
     }
 ]
