@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.5.24",
+    "version": "1.5.25",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -367,11 +367,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "6cb3a47ecf8de5de8e91b0a6a725e60ae3c6e55988d67311aea1d2c8787f816a"
+            "sha256": "11d2f1e43ff66266fb201d497cc03a33c8d8610fd980f725ac12c42a22c1e557"
         },
         {
             "path": "package.json",
-            "sha256": "89572943862c78a7c889f4223d00e7c0ad44f2b699a6c8b71f1a31f6fa8d1aa0"
+            "sha256": "3fc58d40c3d3f871847982ed18f0f6795a860e462c8554beb0de563d44f64017"
         },
         {
             "path": "routes.json",
@@ -431,7 +431,7 @@
         },
         {
             "path": "ui/app.js",
-            "sha256": "0cf831a38702a3d993a0d1f238245699611d6ec13463df9efb09b2b34a419ad8"
+            "sha256": "a734cf16f91a6fe5b5dcec49cb07cac3830094d2b79447ec967652331747617d"
         },
         {
             "path": "ui/assets/consistent.svg",
@@ -503,7 +503,7 @@
         },
         {
             "path": "ui/games/tutorial.js",
-            "sha256": "016b157899f62d3a6bcba4a5ae2f89ea46a7db755e82b092f5cbef36c6792038"
+            "sha256": "015031a43f170e606a9b900ee8a0723d9577fe6d69abe67eb9927775472e9fbe"
         },
         {
             "path": "ui/index.html",
@@ -511,19 +511,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "e5b56714d265dbfbb27ee489138d3f809bd4fdabfb2c76541d16e624f22e4677"
+            "sha256": "2e90b5a09a9c69cd6674348d57c3ebe695ea3d57d769ec57897cd09de86cb96f"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "2ff3d2f187984ddf3da7a465ca3ba63636b0f2ceb3e963a62120247f965bcec3"
+            "sha256": "13f9ebf1cb229d0c3dd41239dc3d25de6b66a4af11342163d73f121ad4d40119"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "ec7589b2a67df2903d7fe24139e8755b112c33110b2ab83c6e152053e3a28b35"
+            "sha256": "3cbbc204bff1bb48ceecd05c356ad148b39e6395600c56dc15f1fac82e6e2331"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "654167797a32f3c6130da75fcabec2e68baad1a9706a65cc0b519c719fdb9bbb"
+            "sha256": "f2a893a7638058fedb11142a91b55f2e91f999bc66070454e097ce1d06406ba2"
         },
         {
             "path": "ui/navbar.js",
@@ -587,7 +587,7 @@
         },
         {
             "path": "ui/tests/browser.integration.js",
-            "sha256": "bcd1d67f599b1c711ad639df51d65392aa47ba6e5a700a8bd4c4760882c38746"
+            "sha256": "fc2871d4be9c6065f99e39a7c7f3a29396c2c922b50a928e56fe1c29dd96d3fb"
         },
         {
             "path": "ui/tests/catalog-labels.test.js",
@@ -603,11 +603,11 @@
         },
         {
             "path": "ui/tests/fixtures/hosted-controls.js",
-            "sha256": "ed4774d9f77b9e8b28001788a1bbe103994a2bd377a663ad2c613125396423e9"
+            "sha256": "4049f9cbdf8089472ea028adf4c7fc02c004012132a65394f06237abbf8ff1d0"
         },
         {
             "path": "ui/tests/fixtures/hosting.js",
-            "sha256": "2b2f3d8f6f1c06c14602b5145f0a169b43c9a8d68ef9d97f0e4a4544b46438ac"
+            "sha256": "7999f66de92e8dee9feb62660303cf198410e6901ebe1fb58560b170a6f98cec"
         },
         {
             "path": "ui/tests/fixtures/naming-cases.json",
@@ -615,7 +615,7 @@
         },
         {
             "path": "ui/tests/fixtures/participant.js",
-            "sha256": "126d880d375ddebad0489e69dbf011d580e9e04f3933f75a7b7030b904dac7cd"
+            "sha256": "5ca6f234545749edafdf3be25093f4abb1fa8b81bff1361e1e2854adb400bde6"
         },
         {
             "path": "ui/tests/fixtures/private-practice.js",

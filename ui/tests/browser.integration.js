@@ -172,6 +172,7 @@ registerHostingTests({
     },
     toasts: participant.roomToasts,
     setParticipation: participant.setParticipation,
+    getGuide: () => guide,
 });
 registerCatalogContractTests({ client, controller, game });
 

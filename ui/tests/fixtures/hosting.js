@@ -10,10 +10,13 @@ export function registerHostingTests({
     registry,
     setHosting,
     setParticipation,
+    getGuide,
     toasts,
 }) {
     if (setParticipation)
         registerHostedControlsTests({
+            registry,
+            getGuide,
             page,
             root,
             window,

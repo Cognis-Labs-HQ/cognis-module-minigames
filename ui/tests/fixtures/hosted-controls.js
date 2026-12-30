@@ -3,6 +3,8 @@ import test from "node:test";
 import { setImmediate as tick } from "node:timers/promises";
 
 export function registerHostedControlsTests({
+    registry,
+    getGuide,
     page,
     root,
     window,
@@ -13,6 +15,34 @@ export function registerHostedControlsTests({
         test(`shared ${host ? "owner" : "guest"} controls and same-view rejoin use the appropriate endpoint`, async () => {
             const original = window.location.pathname;
             const calls = [];
+            registry.set("share:uiGateway", {
+                mountTrigger(container) {
+                    const trigger =
+                        container.ownerDocument.createElement("button");
+                    container.append(trigger);
+                    return { destroy: () => trigger.remove() };
+                },
+            });
+            registry.set("share:openPopup", () => {});
+            function visibleGuideSteps() {
+                const guide = getGuide();
+                assert.equal(guide.automatic, false);
+                assert.equal(guide.visibleWhen, ".minigames-room");
+                return guide.steps
+                    .filter((step) => {
+                        assert.equal(step.interaction, "free");
+                        const count = root.querySelectorAll(
+                            step.selector,
+                        ).length;
+                        return step.when({
+                            targetAvailable:
+                                step.targetMatch === "first"
+                                    ? count > 0
+                                    : count === 1,
+                        });
+                    })
+                    .map((step) => step.id);
+            }
             const room = {
                 code: "AABBCCDD",
                 invitation: host ? "invitation" : null,
@@ -42,6 +72,12 @@ export function registerHostedControlsTests({
                     room.ranking = room.ranking.filter(
                         (entry) => entry.seat !== Number(command.value),
                     );
+                if (command.action === "start") {
+                    room.phase = "playing";
+                    room.round = 1;
+                    room.board = { prompt: "Test question" };
+                    room.remainingMs = 15000;
+                }
                 return Response.json({
                     data: command.action === "leave" ? null : room,
                 });
@@ -57,6 +93,21 @@ export function registerHostedControlsTests({
                         payload: { code: room.code, invitation: "invitation" },
                     },
                 });
+                assert.deepEqual(
+                    visibleGuideSteps(),
+                    host
+                        ? [
+                              "room",
+                              "owner-lobby",
+                              "share",
+                              "settings",
+                              "kick",
+                              "start",
+                              "ranking",
+                              "owner-leave",
+                          ]
+                        : ["room", "lobby", "ranking", "leave"],
+                );
                 if (host) {
                     [...root.querySelectorAll(".minigames-settings")]
                         .find((control) => control.value === "easy")
@@ -68,6 +119,13 @@ export function registerHostedControlsTests({
                     await tick();
                     root.querySelector(".minigames-start").click();
                     await tick();
+                    assert.deepEqual(visibleGuideSteps(), [
+                        "room",
+                        "kick",
+                        "answer",
+                        "ranking",
+                        "owner-leave",
+                    ]);
                 } else
                     assert.equal(root.querySelector(".minigames-start"), null);
                 root.querySelector(".minigames-leave").click();
@@ -104,6 +162,8 @@ export function registerHostedControlsTests({
                 window.location.pathname = original;
                 setParticipation(null);
                 setHosting(undefined);
+                registry.delete("share:uiGateway");
+                registry.delete("share:openPopup");
             }
         });
     }

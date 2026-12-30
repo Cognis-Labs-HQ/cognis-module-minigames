@@ -212,6 +212,10 @@
     <string name="module.minigames.guide.queues">Pilih Duel 1 lawan 1 atau Wilayah 4 lawan 4. Konfirmasi dalam 30 detik. Kamu bisa memilih untuk menampilkan peringkat bulanan. Keluar dari pertandingan mengurangi nilai. Soal angka berganti setiap hari. Jika pembuatan ruang gagal, pilih Siap lagi sebelum batas konfirmasi. Notifikasi pertandingan muncul meskipun kamu sedang melihat katalog. Konfirmasi di bagian atas halaman Games sebelum waktu habis.</string>
     <string name="module.minigames.guide.history">Periksa hasil terbaru, target harian dan mingguan, lencana serta peringkat bulanan. Kamu bisa menyembunyikan peringkat di sini.</string>
     <string name="module.minigames.guide.booster">Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu.</string>
+    <string name="module.minigames.guide.owner.lobby">Undang pemain dan mulai setelah jumlah pemain yang hadir mencukupi.</string>
+    <string name="module.minigames.guide.owner.share">Undang akun atau tamu ke lobi lewat Bagikan.</string>
+    <string name="module.minigames.guide.owner.start">Mulai saat cukup pemain hadir. Kursi baru ditutup saat ronde pertama.</string>
+    <string name="module.minigames.guide.owner.leave">Keluar sebagai tuan rumah. Gunakan Hubungkan kembali dalam 60 detik; ruang ditutup jika kamu tidak kembali.</string>
     <string name="module.minigames.guide.participant.room">Kursi dan kode ruanganmu ditampilkan di sini.</string>
     <string name="module.minigames.guide.participant.lobby">Tunggu hingga tuan rumah memulai setelah pemain cukup.</string>
     <string name="module.minigames.guide.participant.strategy">Pilih petak heksagonal atau tindakan yang tersedia sebelum menjawab. Jawaban benar menguatkan tindakan pilihanmu.</string>
