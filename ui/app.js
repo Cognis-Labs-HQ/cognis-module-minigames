@@ -493,7 +493,12 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             ...(shared
                 ? {
                       allowGuest: true,
-                      definitions: [participantTutorial(pathname)],
+                      definitions: [
+                          participantTutorial(
+                              pathname,
+                              () => connection.current()?.host === true,
+                          ),
+                      ],
                   }
                 : {
                       minRole: "user",

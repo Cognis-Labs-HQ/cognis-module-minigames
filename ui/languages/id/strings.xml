@@ -165,6 +165,10 @@
     <string name="module.minigames.guide.share">Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup.</string>
     <string name="module.minigames.guide.strategy">Wilayah / Benteng</string>
     <string name="module.minigames.guide.plan">2–24 pemain. Pilih peran di lobi lalu tindakan sebelum menjawab. Jawaban benar mengaktifkannya. Peran yang siap melipatgandakan efek tiga kali. Pertahankan benteng bersama dan lawan bos setiap gelombang kelima.</string>
+    <string name="module.minigames.guide.owner.lobby">Undang pemain dan mulai setelah jumlah pemain yang hadir mencukupi.</string>
+    <string name="module.minigames.guide.owner.share">Undang akun atau tamu ke lobi lewat Bagikan.</string>
+    <string name="module.minigames.guide.owner.start">Mulai saat cukup pemain hadir. Kursi baru ditutup saat ronde pertama.</string>
+    <string name="module.minigames.guide.owner.leave">Keluar sebagai tuan rumah. Gunakan Hubungkan kembali dalam 60 detik; ruang ditutup jika kamu tidak kembali.</string>
     <string name="module.minigames.guide.participant.room">Kursi dan kode ruanganmu ditampilkan di sini.</string>
     <string name="module.minigames.guide.participant.lobby">Tunggu hingga tuan rumah memulai setelah pemain cukup.</string>
     <string name="module.minigames.guide.participant.strategy">Pilih petak heksagonal atau tindakan yang tersedia sebelum menjawab. Jawaban benar menguatkan tindakan pilihanmu.</string>

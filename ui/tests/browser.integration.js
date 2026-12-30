@@ -139,6 +139,8 @@ const navbar = await import("../navbar.js");
 const page = await import("../app.js");
 const client = registry.get("minigames:client");
 registerHostedControlsTests({
+    registry,
+    getGuide: () => guide,
     page,
     root,
     window,
@@ -507,23 +509,34 @@ for (const mode of ["recall", "tiles"]) {
             assert.equal(guideOptions.signal.aborted, false);
             assert.equal(guide.visibleWhen, ".minigames-room");
             assert.ok(
-                guide.steps.every((step) =>
-                    [
-                        "room",
-                        "lobby",
-                        "strategy",
-                        "answer",
-                        "boost",
-                        "ranking",
-                        "leave",
-                    ].includes(step.id),
-                ),
+                guide.steps
+                    .filter((step) => step.when({ targetAvailable: true }))
+                    .every((step) =>
+                        [
+                            "room",
+                            "lobby",
+                            "strategy",
+                            "answer",
+                            "boost",
+                            "ranking",
+                            "leave",
+                        ].includes(step.id),
+                    ),
             );
             for (const step of guide.steps) {
                 const available = Boolean(root.querySelector(step.selector));
                 assert.equal(
                     step.when({ targetAvailable: available }),
-                    available,
+                    available &&
+                        [
+                            "room",
+                            "lobby",
+                            "strategy",
+                            "answer",
+                            "boost",
+                            "ranking",
+                            "leave",
+                        ].includes(step.id),
                 );
                 assert.equal(step.interaction, "free");
             }

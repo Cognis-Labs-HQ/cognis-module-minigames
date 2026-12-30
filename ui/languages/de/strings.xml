@@ -165,6 +165,10 @@
     <string name="module.minigames.guide.share">Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.</string>
     <string name="module.minigames.guide.strategy">Gebiet / Bastion</string>
     <string name="module.minigames.guide.plan">2–24 Spieler. Wähle in der Lobby eine Rolle und vor jeder Antwort eine Aktion. Richtige Antworten aktivieren sie. Eine bereite Rollenfähigkeit verdreifacht die Wirkung. Verteidigt die Festung und bekämpft jede fünfte Welle gemeinsam einen Boss.</string>
+    <string name="module.minigames.guide.owner.lobby">Lade Spieler ein und starte, sobald genügend Spieler anwesend sind.</string>
+    <string name="module.minigames.guide.owner.share">Lade Konten oder Gäste über Teilen in die Lobby ein.</string>
+    <string name="module.minigames.guide.owner.start">Starte, wenn genügend Spieler anwesend sind. Ab der ersten Runde gibt es keine neuen Plätze.</string>
+    <string name="module.minigames.guide.owner.leave">Verlasse den Raum als Gastgeber. Kehre innerhalb von 60 Sekunden über Wieder verbinden zurück, andernfalls schließt der Raum.</string>
     <string name="module.minigames.guide.participant.room">Hier stehen dein Platz und der Raumcode.</string>
     <string name="module.minigames.guide.participant.lobby">Warte, bis die Spielleitung mit genügend Spielern startet.</string>
     <string name="module.minigames.guide.participant.strategy">Wähle vor der Antwort ein zulässiges Sechseck oder eine Aktion. Richtige Antworten ermöglichen die gewählte Aktion.</string>

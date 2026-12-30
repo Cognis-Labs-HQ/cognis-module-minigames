@@ -165,6 +165,10 @@
     <string name="module.minigames.guide.share">主催者は共有からユーザーやゲストを招待し、参加者がそろったら開始します。</string>
     <string name="module.minigames.guide.strategy">陣取り / 砦の防衛</string>
     <string name="module.minigames.guide.plan">2～24人。ロビーで役割を選び、回答前に行動を選びます。正解すると実行し、役割の能力が使えるときは効果が3倍になります。砦を守り、5波ごとに協力してボスと戦いましょう。</string>
+    <string name="module.minigames.guide.owner.lobby">参加者を招待し、必要な人数がそろったら開始します。</string>
+    <string name="module.minigames.guide.owner.share">共有からユーザーやゲストをロビーに招待します。</string>
+    <string name="module.minigames.guide.owner.start">必要な人数がそろったら開始します。最初の問題が始まると新規参加できません。</string>
+    <string name="module.minigames.guide.owner.leave">主催者として退出します。60秒以内に「再接続」で戻らなければルームは閉じます。</string>
     <string name="module.minigames.guide.participant.room">ここに自分の席とルームコードが表示されます。</string>
     <string name="module.minigames.guide.participant.lobby">参加者がそろい、ホストが開始するまで待ちましょう。</string>
     <string name="module.minigames.guide.participant.strategy">回答する前に選択可能なマスまたは行動を選びましょう。正解すると、選んだ行動の効果が発揮されます。</string>

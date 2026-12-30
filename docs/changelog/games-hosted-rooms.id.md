@@ -50,6 +50,10 @@ Tautan Bagikan yang masih berlaku dapat membuka ruang yang penuh atau sudah dimu
 
 Tuan rumah yang masuk dapat menggunakan kontrol di halaman Bagikan. Keluar mempertahankan kursi selama 60 detik tanpa menunda pemain lain; kembali melalui halaman Bagikan yang sama atau kode ruang. Pengeluaran peserta tetap berlaku langsung.
 
+## Panduan ruang bersama sesuai peran
+
+Panduan menjelaskan kontrol tuan rumah yang masuk hanya jika tersedia; peserta mendapat petunjuk bergabung dan keluar yang sesuai. Panduan tersedia saat diminta tanpa menjeda permainan.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

@@ -50,6 +50,10 @@ Ein noch gültiger Freigabelink kann einen laufenden oder vollen Raum öffnen, d
 
 Angemeldete Gastgeber können die Steuerung auf der Freigabeseite nutzen. Beim Verlassen bleibt der Platz 60 Sekunden reserviert, ohne andere Spieler aufzuhalten. Kehre auf derselben Freigabeseite oder über den Raumcode zurück. Das Entfernen eines Spielers bleibt sofort wirksam.
 
+## Rollenabhängige Hilfe für geteilte Spiele
+
+Die Hilfe erklärt die Steuerung des angemeldeten Gastgebers nur, wenn diese verfügbar ist. Teilnehmer erhalten passende Hinweise zum Beitreten und Verlassen. Die Hilfe ist auf Abruf verfügbar, ohne das Spiel anzuhalten.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

@@ -100,32 +100,40 @@ export function tutorial(page, mode) {
     };
 }
 
-// Shared rooms admit both guests and account holders. Explain only controls
-// available to participants, on request, without pausing a live room.
-export function participantTutorial(page) {
-    const targets = {
-        room: ".minigames-room",
-        lobby: ".minigames-seats",
-        strategy: ".minigames-strategy",
-        answer: ".minigames-roomhelp",
-        boost: ".minigames-boost",
-        ranking: ".minigames-ranking",
-        leave: ".minigames-leave",
-    };
+// Shared help is manual and role-aware. Use the live server-owned seat,
+// not the link or a local role, so reconnects update the available steps.
+export function participantTutorial(page, isHost) {
+    const targets = [
+        ["room", ".minigames-room", "participant.room"],
+        ["lobby", ".minigames-seats", "participant.lobby", false],
+        ["owner-lobby", ".minigames-seats", "owner.lobby", true],
+        ["strategy", ".minigames-strategy", "participant.strategy"],
+        ["share", ".minigames-share button", "owner.share", true],
+        ["settings", ".minigames-settings", "settings", true, "first"],
+        ["kick", ".minigames-kick", "kick", true, "first"],
+        ["start", ".minigames-start", "owner.start", true],
+        ["answer", ".minigames-roomhelp", "participant.answer"],
+        ["boost", ".minigames-boost", "participant.boost"],
+        ["ranking", ".minigames-ranking", "participant.ranking"],
+        ["leave", ".minigames-leave", "participant.leave", false],
+        ["owner-leave", ".minigames-leave", "owner.leave", true],
+    ];
     return {
         id: "participant",
         page,
         automatic: false,
         visibleWhen: ".minigames-room",
         titleKey: "module.minigames.name",
-        steps: Object.entries(targets).map(([name, selector]) => ({
-            id: name,
+        steps: targets.map(([id, selector, body, host, targetMatch]) => ({
+            id,
             selector,
+            ...(targetMatch ? { targetMatch } : {}),
             highlightNext: true,
             interaction: "free",
-            when: ({ targetAvailable }) => targetAvailable,
+            when: ({ targetAvailable }) =>
+                targetAvailable && (host === undefined || isHost() === host),
             titleKey: "module.minigames.name",
-            bodyKey: "module.minigames.guide.participant." + name,
+            bodyKey: "module.minigames.guide." + body,
         })),
     };
 }
