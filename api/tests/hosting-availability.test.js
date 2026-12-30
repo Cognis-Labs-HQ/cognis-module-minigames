@@ -77,6 +77,8 @@ for (const missing of [null, ...capabilities, "flows"]) {
                     (await execute(create)).data.result.phase,
                     "lobby",
                 );
+                runtime.unregisterFlow("share:guestSessionStatus");
+                await assert.rejects(execute(create), /share\.unavailable/);
             }
         } finally {
             disposers.forEach((dispose) => dispose());

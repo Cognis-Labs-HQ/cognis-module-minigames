@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.5.20",
+    "version": "1.5.21",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -191,7 +191,7 @@
         },
         {
             "path": "api/rooms/sharing.js",
-            "sha256": "3aa3711891ac02710bd6c49021f94e4b1375925b02235acf81f23a08d10c0846"
+            "sha256": "60a014a564ed5471b13b16c79372a7c5ee35ed2bd8897dc05b80d69e8e2bbdd5"
         },
         {
             "path": "api/routes/games/index.js",
@@ -235,15 +235,15 @@
         },
         {
             "path": "api/tests/fixtures/share.js",
-            "sha256": "54e39550c592685caddc1372963e43ed7764f29a38e3da8b2286b30845968aec"
+            "sha256": "d9ec8e147df66970ef7df6617411c5fdfeaed17cc7aa329d4927551069dd4860"
         },
         {
             "path": "api/tests/flow-runtime-fake.js",
-            "sha256": "57a085c1236f0c48bf32df467557e4e479a6cdf5273f212168204d6f7bc725dd"
+            "sha256": "7653503ae3e9a9864620faff9959ff49ea53fe8891c14faef0a29cd79615079d"
         },
         {
             "path": "api/tests/hosting-availability.test.js",
-            "sha256": "3711c0fa5bedd9ae18f468d505436eca6595ac5b6935dc7853aeab2d8620b388"
+            "sha256": "0681a006fbb367c7e234cde8defb26e97deab2738da8c614ed38e6547b34e9ff"
         },
         {
             "path": "api/tests/logging-boundary.test.js",
@@ -367,11 +367,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "736f5da9f31664046710fd59b61d4e4ca83171f8ffd3f31890f5c5af3bbea545"
+            "sha256": "cf35211c8f8fc900188c09c02a7127878512bcf0bfc5beb7913baa3e35a21069"
         },
         {
             "path": "package.json",
-            "sha256": "88b92c8dec707df3fc8600700b9f3a9d67e8aba8c6314459995d2e3418d5c14e"
+            "sha256": "3560144c579f43cd7e45be61fe6f058bdff20fd64ee55a71ab8bafe4acf84031"
         },
         {
             "path": "routes.json",

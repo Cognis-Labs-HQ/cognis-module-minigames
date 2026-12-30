@@ -1,6 +1,6 @@
 {
     "name": "@cognis/module-minigames",
-    "version": "1.5.20",
+    "version": "1.5.21",
     "private": false,
     "type": "module",
     "scripts": {

@@ -4,6 +4,7 @@ export function createFlowRuntime() {
     const executions = [];
     return {
         executions,
+        unregisterFlow: (id) => flows.delete(id),
         registerFlow(flow) {
             if (flows.has(flow.id)) throw new Error("flow_conflict");
             flows.set(flow.id, flow.stages);
