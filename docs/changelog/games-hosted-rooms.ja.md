@@ -66,6 +66,10 @@
 
 通常画面と共有ルームの陣取りガイドでは選択可能な六角形のマスを強調します。招待の取り消しは新規参加を拒否しますが、席が保持されている認証済み参加者は猶予期間内なら新たな共有許可なしで復帰できます。強制退出または期限切れの席には復帰できません。
 
+## 砦の役割と各波の行動
+
+通常画面と共有ルームの砦ガイドでは、ロビーの役割ボタンと各波の回答前の行動ボタンを強調します。役割は試合中に維持されますが、行動は回答を送信する前に選択します。ガイドは試合を一時停止しません。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -86,3 +90,4 @@
 - [66490fb](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/66490fb35fc919843e6e3a1c6b9bb26e5098ca31)
 - [be2d791](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/be2d7917ce3d24399e4d85b6322348470a755e50)
 - [41bca71](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/41bca71a7acdea138258d71eb674c33f9bfe104c)
+- [0ba2583](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0ba258313b52ae2b4fe9872f1fd07c6c16551e0a)

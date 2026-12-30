@@ -70,6 +70,8 @@ Verwende Kleinbuchstaben, Ziffern und Bindestriche für stabile IDs. Jedes Paket
 
 ## Verhalten
 
+Die Bastion-Anleitung hebt auf normalen und geteilten Raumseiten die Rollen-Schaltflächen in der Lobby und die Aktions-Schaltflächen vor der Antwort hervor. Die Schritte unterscheiden sich: Die Rolle bleibt erhalten, die Aktion wird vor jeder Abgabe gewählt. Die Anleitung pausiert das Spiel nicht.
+
 Die Gebietsanleitung hebt auf der normalen und geteilten Raumseite auswählbare Felder hervor. Der Widerruf einer Einladung verhindert neue Beitritte; authentifizierte Teilnehmer mit reserviertem Platz können innerhalb der Frist ohne neue Freigabe zurückkehren. Entfernte und abgelaufene Plätze bleiben unzugänglich.
 
 Geteilte Teilnehmeransichten binden die Anleitung über ui:tutorials mit allowGuest und deaktiviertem automatischem Start ein. Schritte beschränken sich auf sichtbare Teilnehmersteuerungen und erlauben freie Interaktion. Der Host speichert den Abschluss nur für authentifizierte Konten. Strategieänderungen innerhalb derselben Runde ersetzen Strategie- und Ranglistensteuerungen, nicht die Antwortfläche. Vorübergehende Abfragefehler werden ohne Meldungsfenster protokolliert; endgültige Fehler werden gemeldet.

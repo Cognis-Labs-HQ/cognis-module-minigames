@@ -171,7 +171,8 @@
     <string name="module.minigames.style.bastion">Bastion</string>
     <string name="module.minigames.guide.share">Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.</string>
     <string name="module.minigames.guide.strategy">Gebiet / Bastion</string>
-    <string name="module.minigames.guide.plan">2–24 Spieler. Wähle in der Lobby eine Rolle und vor jeder Antwort eine Aktion. Richtige Antworten aktivieren sie. Eine bereite Rollenfähigkeit verdreifacht die Wirkung. Verteidigt die Festung und bekämpft jede fünfte Welle gemeinsam einen Boss.</string>
+    <string name="module.minigames.guide.plan">Wähle vor der Abgabe Angriff, Reparatur oder Schild für diese Welle. Eine richtige Antwort aktiviert die gewählte Aktion. Die passende Aktion verdreifacht bei bereiter Rollenfähigkeit ihre Wirkung. Nach der Abgabe ist die Auswahl gesperrt.</string>
+    <string name="module.minigames.guide.bastion.role">Wähle vor Spielbeginn Angriff, Reparatur oder Schild als Rolle. Sie bleibt während des Spiels bestehen. Ist deine Rollenfähigkeit bereit, verdreifacht die passende Aktion ihre Wirkung.</string>
     <string name="module.minigames.levelname">Stufe</string>
     <string name="module.minigames.best">Persönlicher Rekord</string>
     <string name="module.minigames.history">Ergebnisse, Aufgaben und Abzeichen</string>

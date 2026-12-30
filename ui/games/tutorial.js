@@ -3,6 +3,7 @@ const roomSteps = [
     "room",
     "strategy",
     "share",
+    "bastion-role",
     "plan",
     "territory-plan",
     "settings",
@@ -84,7 +85,9 @@ export function tutorial(page, mode) {
         feedback: ".minigames-session .minigames-feedback",
         complete: ".minigames-session",
         finished: ".minigames-room ~ .minigames-finished",
-        plan: ".minigames-plan:not(:disabled)",
+        "bastion-role":
+            '[data-plan-purpose="role"] .minigames-plan:not(:disabled)',
+        plan: '[data-plan-purpose="action"] .minigames-plan:not(:disabled)',
         "territory-plan": ".minigames-hex:not(:disabled)",
     };
     return {
@@ -94,6 +97,9 @@ export function tutorial(page, mode) {
         steps: steps[id].map((name) => ({
             id: name,
             highlightNext: !gates[name],
+            ...(["bastion-role", "plan"].includes(name) && {
+                interaction: "free",
+            }),
             ...(gates[name] && {
                 interaction: "target",
                 advance: gates[name],
@@ -106,7 +112,13 @@ export function tutorial(page, mode) {
                 targetAvailable &&
                 (name !== "progress" || !skipped.includes("controls")),
             selector: targets[name] ?? ".minigames-" + name,
-            ...(["settings", "plan", "territory-plan", "kick"].includes(name)
+            ...([
+                "settings",
+                "bastion-role",
+                "plan",
+                "territory-plan",
+                "kick",
+            ].includes(name)
                 ? { targetMatch: "first" }
                 : {}),
             titleKey: "module.minigames.name",
@@ -118,9 +130,11 @@ export function tutorial(page, mode) {
                       ? mode + ".help"
                       : name === "formats"
                         ? "guide.launch"
-                        : name === "territory-plan"
-                          ? "guide.territory.plan"
-                          : "guide." + name),
+                        : name === "bastion-role"
+                          ? "guide.bastion.role"
+                          : name === "territory-plan"
+                            ? "guide.territory.plan"
+                            : "guide." + name),
         })),
     };
 }
@@ -133,6 +147,20 @@ export function participantTutorial(page, isHost) {
         ["lobby", ".minigames-seats", "participant.lobby", false],
         ["owner-lobby", ".minigames-seats", "owner.lobby", true],
         ["strategy", ".minigames-strategy", "participant.strategy"],
+        [
+            "bastion-role",
+            '[data-plan-purpose="role"] .minigames-plan:not(:disabled)',
+            "bastion.role",
+            undefined,
+            "first",
+        ],
+        [
+            "plan",
+            '[data-plan-purpose="action"] .minigames-plan:not(:disabled)',
+            "plan",
+            undefined,
+            "first",
+        ],
         [
             "territory-plan",
             ".minigames-hex:not(:disabled)",
