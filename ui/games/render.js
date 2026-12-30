@@ -41,7 +41,15 @@ function joinForm(translate) {
     return form;
 }
 
-export function renderSetup(panel, mode, difficulty, translate, game, rounds) {
+export function renderSetup(
+    panel,
+    mode,
+    difficulty,
+    translate,
+    game,
+    rounds,
+    canHost,
+) {
     const mechanics = element("nav", "mechanics");
     mechanics.setAttribute("aria-label", translate("mechanic"));
     for (const name of game.modes) {
@@ -63,7 +71,7 @@ export function renderSetup(panel, mode, difficulty, translate, game, rounds) {
     const back = element("a", "back", translate("back"));
     back.href = "/games";
     const formats =
-        game.soloOnly || modes[mode].soloOnly
+        game.soloOnly || modes[mode].soloOnly || !canHost
             ? ["solo"]
             : ["solo", "race", "team", "territory", "bastion"];
     const levels = optionsRow(
@@ -89,6 +97,8 @@ export function renderSetup(panel, mode, difficulty, translate, game, rounds) {
     );
     if (formats.length > 1)
         panel.append(element("p", "rule", translate("rooms.help")));
+    else if (!game.soloOnly && !modes[mode].soloOnly && !canHost)
+        panel.append(element("p", "rule", translate("share.unavailable")));
 }
 
 export function renderCatalog(panel, games, filter, translate) {

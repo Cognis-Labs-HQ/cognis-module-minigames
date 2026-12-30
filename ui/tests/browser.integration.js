@@ -2,6 +2,8 @@ import {
     registerParticipantTests,
     createParticipantHarness,
 } from "./fixtures/participant.js";
+import { registerHostingTests } from "./fixtures/hosting.js";
+import { registerCatalogContractTests } from "./fixtures/catalog-contract.js";
 import assert from "node:assert/strict";
 import { registerPrivatePracticeTests } from "./fixtures/private-practice.js";
 import test from "node:test";
@@ -31,7 +33,7 @@ const strings = new Map(
 const game = { ...japanese.games[0], rounds: 2, key: "japanese-learning/kana" };
 let available = true;
 let verifiedSessions;
-let lostAction;
+let lostAction, hosting;
 const sentActions = [];
 let catalog = [game];
 let navigationLink, search, direct, guide;
@@ -48,6 +50,7 @@ const resources = {
     },
     "api-client.js": {
         async apiFetch(url, { signal, body }) {
+            if (url.endsWith("/rooms")) return hosting(JSON.parse(body));
             if (url.endsWith("/participation"))
                 return participant.request(JSON.parse(body));
             if (url.endsWith("/progression")) {
@@ -159,15 +162,18 @@ await mountProvider(ctx);
 const navbar = await import("../navbar.js");
 const page = await import("../app.js");
 const client = registry.get("minigames:client");
-test("browser contract resolves preferred, English and missing titles", async () => {
-    const load = (locale) => client.load({ locale, signal: controller.signal });
-    assert.equal((await load("ja-JP"))[0].title, "ひらがな");
-    assert.equal((await load("de"))[0].title, "Hiragana");
-    const original = game.title;
-    game.title = { ja: "ひらがな" };
-    await assert.rejects(load("de"), /missing_game_title/);
-    game.title = original;
+registerHostingTests({
+    page,
+    root,
+    window,
+    registry,
+    setHosting: (value) => {
+        hosting = value;
+    },
+    toasts: participant.roomToasts,
 });
+registerCatalogContractTests({ client, controller, game });
+
 function trackStep(id) {
     const step = guide.steps.find((candidate) => candidate.id === id);
     const target = root.querySelector(step.selector);

@@ -3,6 +3,22 @@ import { RoomError } from "./index.js";
 const resourceType = "minigamesRoom";
 const requiredCapability = "minigames:participate";
 
+export function hostingAvailability(ctx) {
+    const flows = [
+        "mint-share-token",
+        "resolve-share-token",
+        "construct-share-page",
+    ];
+    // These flows must be present when our scoped stages are registered.
+    const registered = flows.every((id) => ctx.flow.exists(id));
+    return () =>
+        registered &&
+        flows.every((id) => ctx.flow.exists(id)) &&
+        ["share:mintToken", "share:resolveUserAccess", "share:liveGuest"].every(
+            (id) => typeof ctx.getCapability(id) === "function",
+        );
+}
+
 export function registerSharing(ctx, rooms) {
     function hook(flow, stage, handler) {
         if (

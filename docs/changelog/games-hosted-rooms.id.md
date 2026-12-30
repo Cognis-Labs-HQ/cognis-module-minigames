@@ -38,6 +38,10 @@ Judul ruangan bersama menawarkan panduan bagi akun undangan dan tamu. Buka jika 
 
 Jawaban benar yang telah diterima tetap dihitung untuk target awal tim meskipun pemain keluar, dikeluarkan, atau kursinya kedaluwarsa.
 
+## Permainan yang dihosting memerlukan fitur Bagikan
+
+Permainan solo serta kembali ke kursi yang sudah ditempati tetap tersedia tanpa Bagikan. Untuk menjadi tuan rumah, kemampuan undangan dan penerimaan peserta harus tersedia. Pesan penjelasan muncul jika Bagikan tidak tersedia.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -50,3 +54,4 @@ Jawaban benar yang telah diterima tetap dihitung untuk target awal tim meskipun 
 - [4ba9a6b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ba9a6b4ecedf53fb48dc4913a11844edb8ea10d)
 - [1fc2bf2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1fc2bf22805f9246bfd137220629b8e0e458f3c5)
 - [0f235f4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0f235f497a4159356dd240682ef47c0e2518f613)
+- [e59faa2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/e59faa2320dd37e283702b06df6da2b58c5e7fe8)

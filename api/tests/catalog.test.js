@@ -1,3 +1,4 @@
+import { shareFlows, shareCapabilities } from "./fixtures/share.js";
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -8,8 +9,11 @@ import japanese from "../../data/games/japanese.json" with { type: "json" };
 import english from "../../data/games/english.json" with { type: "json" };
 import { validatePack } from "../catalog/validate.js";
 
-function fixture() {
+function fixture(share = false) {
     const runtime = createFlowRuntime();
+    if (share)
+        for (const [id, stages] of Object.entries(shareFlows))
+            runtime.registerFlow({ id, stages });
     const definitions = new Map();
     const values = new Map();
     const errors = [];
@@ -47,13 +51,15 @@ function fixture() {
             moduleId: "minigames",
             moduleRoot: "/modules/minigames",
             getCapability: (key) =>
-                ({
-                    "system:contracts": contracts,
-                    "auth:requireAuth": (request, response, role) => {
-                        assert.equal(role, "user");
-                        return request.user;
-                    },
-                })[key],
+                share && shareCapabilities.includes(key)
+                    ? () => {}
+                    : {
+                          "system:contracts": contracts,
+                          "auth:requireAuth": (request, response, role) => {
+                              assert.equal(role, "user");
+                              return request.user;
+                          },
+                      }[key],
             contributePublicCapability: (id, value) => values.set(id, value),
             log: (level, event) => errors.push([level, event]),
             registerStaticDirectory: (prefix, path) => (routes.static = path),
@@ -360,7 +366,7 @@ test("pack validation rejects ambiguous, unsafe and unplayable data atomically",
 });
 
 test("room route checks authentication, bounded JSON and executes registered stages", async () => {
-    const host = fixture();
+    const host = fixture(true);
     host.enable();
     const route = host.routes.rooms;
     assert.equal(route.options.access.minRole, "user");

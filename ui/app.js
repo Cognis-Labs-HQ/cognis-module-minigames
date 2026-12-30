@@ -217,9 +217,13 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         uiCtx.capabilities.get("ui:log")("error", "minigames.play.failed", {
             operation: "play",
         });
-        const key = ["capacity", "waiting", "unavailable", "invalid"].includes(
-            error.roomCode,
-        )
+        const key = [
+            "capacity",
+            "waiting",
+            "unavailable",
+            "invalid",
+            "share.unavailable",
+        ].includes(error.roomCode)
             ? error.roomCode
             : "error";
         if (notify)
@@ -289,6 +293,16 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         }
     }
 
+    let hostingRejected = false;
+    function canHost() {
+        return (
+            !hostingRejected &&
+            typeof uiCtx.capabilities.get("share:uiGateway")?.mountTrigger ===
+                "function" &&
+            typeof uiCtx.capabilities.get("share:openPopup") === "function"
+        );
+    }
+
     let trigger;
     function render() {
         if (signal.aborted) return;
@@ -300,7 +314,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         if (room) {
             renderRoom(panel, room, translate, i18n.locale);
             const container = panel.querySelector(".minigames-share");
-            if (container) {
+            if (container && canHost()) {
                 trigger = uiCtx.capabilities
                     .get("share:uiGateway")
                     ?.mountTrigger(container, {
@@ -327,7 +341,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                             }
                         },
                     });
-            }
+            } else container?.remove();
         } else if (games) {
             renderCatalog(panel, games, filter, translate);
             if (stats) {
@@ -342,6 +356,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 translate,
                 { ...game, key },
                 rounds,
+                canHost(),
             );
         else renderGame(panel, current?.state, translate);
         if (game && !game.soloOnly && !current && !room)
@@ -413,7 +428,17 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                     action,
                     code: value.trim().toUpperCase(),
                 });
-            if (action === "launch" && value !== "solo")
+            if (action === "launch" && value !== "solo") {
+                if (!canHost()) {
+                    render();
+                    uiCtx.capabilities.get("ui:showToast")(
+                        translate("share.unavailable"),
+                        {
+                            variant: "error",
+                        },
+                    );
+                    return;
+                }
                 return await connection.send({
                     action: "create",
                     style: value,
@@ -422,6 +447,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                     rounds,
                     mode,
                 });
+            }
             if (
                 room &&
                 action === "leave" &&
@@ -534,6 +560,10 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                     : ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-review,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
             )?.focus();
         } catch (error) {
+            if (error.roomCode === "share.unavailable") {
+                hostingRejected = true;
+                render();
+            }
             if (
                 game?.verified &&
                 current &&

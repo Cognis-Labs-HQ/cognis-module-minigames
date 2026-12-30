@@ -1,7 +1,11 @@
 import { createRewards } from "./progression/rewards.js";
 import { settleMatch } from "./progression/matches.js";
 import { registerProgression } from "./progression/index.js";
-import { registerSharing, revokeShares } from "./rooms/sharing.js";
+import {
+    hostingAvailability,
+    registerSharing,
+    revokeShares,
+} from "./rooms/sharing.js";
 import { register } from "./reuse/flow.js";
 import { registerAccountCleanup } from "./reuse/account-cleanup.js";
 import { createRooms, RoomError } from "./rooms/index.js";
@@ -67,6 +71,7 @@ export function registerApi(ctx, catalog) {
         rooms.dispose();
         progression?.dispose();
     });
+    const hostingAvailable = hostingAvailability(ctx);
     const participant = registerSharing(ctx, rooms);
     const run = register(ctx, "minigames:room", {
         validate({ input }) {
@@ -87,6 +92,8 @@ export function registerApi(ctx, catalog) {
                 throw new RoomError("invalid");
         },
         async execute({ input, data }) {
+            if (input.command.action === "create" && !hostingAvailable())
+                throw new RoomError("share.unavailable");
             data.result = rooms.run(input.actor, input.command, input.grant);
             if (data.result?.phase === "finished")
                 data.result.rewards = await rooms.completion(
