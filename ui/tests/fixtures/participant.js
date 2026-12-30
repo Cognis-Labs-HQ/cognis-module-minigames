@@ -86,17 +86,21 @@ export function registerParticipantTests({
                 assert.equal(getGuideOptions().signal.aborted, false);
                 assert.equal(getGuide().visibleWhen, ".minigames-room");
                 assert.ok(
-                    getGuide().steps.every((step) =>
-                        [
-                            "room",
-                            "lobby",
-                            "strategy",
-                            "answer",
-                            "boost",
-                            "ranking",
-                            "leave",
-                        ].includes(step.id),
-                    ),
+                    getGuide()
+                        .steps.filter((step) =>
+                            step.when({ targetAvailable: true }),
+                        )
+                        .every((step) =>
+                            [
+                                "room",
+                                "lobby",
+                                "strategy",
+                                "answer",
+                                "boost",
+                                "ranking",
+                                "leave",
+                            ].includes(step.id),
+                        ),
                 );
                 for (const step of getGuide().steps) {
                     const available = Boolean(
@@ -104,7 +108,16 @@ export function registerParticipantTests({
                     );
                     assert.equal(
                         step.when({ targetAvailable: available }),
-                        available,
+                        available &&
+                            [
+                                "room",
+                                "lobby",
+                                "strategy",
+                                "answer",
+                                "boost",
+                                "ranking",
+                                "leave",
+                            ].includes(step.id),
                     );
                     assert.equal(step.interaction, "free");
                 }

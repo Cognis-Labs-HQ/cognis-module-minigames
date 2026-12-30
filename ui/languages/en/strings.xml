@@ -212,6 +212,10 @@
     <string name="module.minigames.guide.queues">Join Duel for 1v1 or Territory for 4v4. Confirm within 30 seconds. Choose whether to show your monthly rankings. Leaving a match costs rating. The numerical practice deck changes each day. If room creation fails, choose Ready again before the deadline. A match-found notification appears even when you are browsing the catalogue. Confirm at the top of Games before time runs out.</string>
     <string name="module.minigames.guide.history">Review your recent scores, daily and weekly goals, badges and monthly standings. Hide your rankings here.</string>
     <string name="module.minigames.guide.booster">Select one earned booster before a solo game. It increases XP for that completion only.</string>
+    <string name="module.minigames.guide.owner.lobby">Invite players and start once the minimum number are present.</string>
+    <string name="module.minigames.guide.owner.share">Use Share to invite accounts or guests into the lobby.</string>
+    <string name="module.minigames.guide.owner.start">Start when enough players are present. New seats close on the first round.</string>
+    <string name="module.minigames.guide.owner.leave">Leave as host. Use Reconnect to return within 60 seconds; the room closes if you do not return.</string>
     <string name="module.minigames.guide.participant.room">Your seat and room code are shown here.</string>
     <string name="module.minigames.guide.participant.lobby">Wait for the host to start when enough players have joined.</string>
     <string name="module.minigames.guide.participant.strategy">Choose an eligible hex or action before answering. Correct answers power the chosen action.</string>

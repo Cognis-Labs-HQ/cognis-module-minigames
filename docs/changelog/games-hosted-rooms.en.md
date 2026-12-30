@@ -50,6 +50,10 @@ A still-valid Share link can resolve a live room after it fills or starts, so a 
 
 Authenticated hosts can use their controls from the Share page. Leaving reserves the seat for 60 seconds without holding up the other players; return from the same Share page or reconnect by room code. Removing a player still takes effect immediately.
 
+## Role-specific shared game help
+
+The shared help explains owner controls only when the signed-in host has them; participants receive the appropriate join and leave guidance. It remains available on demand without pausing play.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -66,3 +70,4 @@ Authenticated hosts can use their controls from the Share page. Leaving reserves
 - [93b2383](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/93b23832d917818a7ecd410c4bf8545a73750d31)
 - [d0901ed](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d0901edfe97634ead1a08fc5143fd6c7372f4873)
 - [5a4228f](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/5a4228f932829250a5748f8057cd3df7015d8e2f)
+- [a41f372](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a41f372d074a7267041da5effca1afc7e1207cc5)

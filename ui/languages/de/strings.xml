@@ -212,6 +212,10 @@
     <string name="module.minigames.guide.queues">Wähle Duell für 1 gegen 1 oder Gebiet für 4 gegen 4. Bestätige in 30 Sekunden. Du entscheidest, ob deine Platzierung sichtbar ist. Wer abbricht, verliert Punkte. Die Zahlenaufgaben wechseln täglich. Schlägt die Raumerstellung fehl, bestätige vor Ablauf der Frist erneut. Auch beim Durchsehen des Katalogs erscheint eine Benachrichtigung, wenn ein Ranglistenspiel gefunden wurde. Bestätige oben auf der Spieleseite, bevor die Zeit abläuft.</string>
     <string name="module.minigames.guide.history">Prüfe Ergebnisse, Tages- und Wochenaufgaben, Abzeichen und Monatsranglisten. Hier kannst du deine Platzierungen ausblenden.</string>
     <string name="module.minigames.guide.booster">Wähle vor dem Solospiel einen Bonus. Er erhöht nur die EP dieses Abschlusses.</string>
+    <string name="module.minigames.guide.owner.lobby">Lade Spieler ein und starte, sobald genügend Spieler anwesend sind.</string>
+    <string name="module.minigames.guide.owner.share">Lade Konten oder Gäste über Teilen in die Lobby ein.</string>
+    <string name="module.minigames.guide.owner.start">Starte, wenn genügend Spieler anwesend sind. Ab der ersten Runde gibt es keine neuen Plätze.</string>
+    <string name="module.minigames.guide.owner.leave">Verlasse den Raum als Gastgeber. Kehre innerhalb von 60 Sekunden über Wieder verbinden zurück, andernfalls schließt der Raum.</string>
     <string name="module.minigames.guide.participant.room">Hier stehen dein Platz und der Raumcode.</string>
     <string name="module.minigames.guide.participant.lobby">Warte, bis die Spielleitung mit genügend Spielern startet.</string>
     <string name="module.minigames.guide.participant.strategy">Wähle vor der Antwort ein zulässiges Sechseck oder eine Aktion. Richtige Antworten ermöglichen die gewählte Aktion.</string>
