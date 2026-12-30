@@ -2,6 +2,7 @@ import { button, element, optionsRow, timer } from "../reuse/controls.js";
 import { answerControls, promptText, feedbackText } from "./boards.js";
 import { modes } from "./modes.js";
 import { difficulties } from "../reuse/rounds.js";
+import { catalogLabels } from "../reuse/catalog-labels.js";
 
 function joinForm(translate) {
     const form = element("form", "join");
@@ -77,46 +78,43 @@ export function renderCatalog(panel, games, filter, translate) {
     const facets = element("div", "facets");
     const labels = new Map();
     const entries = games.map((game) => {
-        const languages = new Set();
-        const categories = [];
-        for (const tag of game.tags) {
-            const language = { english: "en", japanese: "ja", 日本語: "ja" }[
-                tag.toLowerCase()
-            ];
-            if (typeof language === "string")
-                languages.add(translate("language." + language));
-            else categories.push(tag);
+        const { topics, languages } = catalogLabels(game.tags, translate);
+        if (!topics.size) {
+            const fallback = languages.size ? "language" : "category";
+            topics.set("default:" + fallback, translate(fallback));
         }
-        const properties = {
-            topic: categories.length
-                ? categories
-                : [translate(languages.size ? "language" : "category")],
-            language: [...languages],
-            mechanic: game.modes,
-            players: Array.from({ length: game.players }, (_, index) =>
-                String(index + 1),
+        const presentation = {
+            topic: topics,
+            language: languages,
+            mechanic: new Map(
+                game.modes.map((name) => [name, translate(name)]),
+            ),
+            players: new Map(
+                Array.from({ length: game.players }, (_, index) => {
+                    const value = String(index + 1);
+                    return [value, value];
+                }),
             ),
         };
-        for (const [name, values] of Object.entries(properties)) {
-            if (!labels.has(name)) labels.set(name, new Set());
-            for (const value of values) labels.get(name).add(value);
+        const properties = Object.fromEntries(
+            Object.entries(presentation).map(([name, values]) => [
+                name,
+                [...values.keys()],
+            ]),
+        );
+        for (const [name, values] of Object.entries(presentation)) {
+            if (!labels.has(name)) labels.set(name, new Map());
+            for (const [value, label] of values)
+                labels.get(name).set(value, label);
         }
-        return { game, properties };
+        return { game, properties, topicLabels: [...topics.values()] };
     });
     for (const [name, values] of labels) {
         const select = element("select", "facet");
         select.dataset.name = name;
         select.setAttribute("aria-label", translate(name));
-        for (const value of ["", ...values]) {
-            const option = element(
-                "option",
-                "option",
-                value
-                    ? name === "mechanic"
-                        ? translate(value)
-                        : value
-                    : translate(name),
-            );
+        for (const [value, label] of [["", translate(name)], ...values]) {
+            const option = element("option", "option", label);
             option.value = value;
             select.append(option);
         }
@@ -128,7 +126,7 @@ export function renderCatalog(panel, games, filter, translate) {
         facets.append(select);
     }
     const list = element("div", "list");
-    for (const { game, properties } of entries) {
+    for (const { game, properties, topicLabels } of entries) {
         const link = element("a", "card");
         link.href = game.url;
         link.dataset.defaultUrl = game.url;
@@ -145,7 +143,7 @@ export function renderCatalog(panel, games, filter, translate) {
             element(
                 "span",
                 "detail",
-                properties.topic.join(" · ") +
+                topicLabels.join(" · ") +
                     " · " +
                     translate("players") +
                     " " +
@@ -159,7 +157,9 @@ export function renderCatalog(panel, games, filter, translate) {
             game.rounds + " " + translate("rounds"),
         );
         badge.dir = "auto";
-        link.dataset.search = game.searchText.toLowerCase();
+        link.dataset.search = [game.searchText, ...topicLabels]
+            .join(" ")
+            .toLowerCase();
         link.append(
             badge,
             element("strong", "title", game.label),

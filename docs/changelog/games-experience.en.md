@@ -18,6 +18,10 @@ Practice the first 20 element symbols and atomic numbers, read hexadecimal numer
 
 Practice Boolean truth tables in a consistent input order and identify polygons in an original visual scene.
 
+## Localize catalogue filters and summaries
+
+Category and language labels in filters, cards and search use the current interface language. The underlying identifiers remain stable, and provider-supplied topic labels remain content.
+
 ## Commits
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)

@@ -1,4 +1,5 @@
 import { modes } from "../games/modes.js";
+import { catalogLabels } from "./catalog-labels.js";
 
 export const uiCtx = globalThis[Symbol.for("cognis.uiCtx")];
 const resources = uiCtx?.capabilities.get("ui:reuse");
@@ -20,7 +21,15 @@ export function describe(game, i18n) {
     const availability = i18n.t(
         "module.minigames." + (multiplayer ? "group" : "one"),
     );
-    const description = [mode, availability, ...game.tags].join(" · ");
+    const { topics, languages } = catalogLabels(game.tags, (key) =>
+        i18n.t("module.minigames." + key),
+    );
+    const description = [
+        mode,
+        availability,
+        ...languages.values(),
+        ...topics.values(),
+    ].join(" · ");
     return {
         id: "minigames:" + game.url,
         label: game.title,
@@ -34,6 +43,7 @@ export function describe(game, i18n) {
         searchText: [
             game.title,
             description,
+            ...game.tags,
             i18n.t("module.minigames.name"),
         ].join(" "),
     };

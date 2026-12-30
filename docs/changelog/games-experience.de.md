@@ -18,6 +18,10 @@ Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort ode
 
 Übe boolesche Wahrheitstabellen mit fester Eingabereihenfolge und erkenne Vielecke in einer eigenen visuellen Szene.
 
+## Katalogfilter und Zusammenfassungen lokalisieren
+
+Kategorie- und Sprachbezeichnungen in Filtern, Karten und Suche verwenden die aktuelle Oberflächensprache. Die zugrunde liegenden Kennungen bleiben stabil, vom Anbieter gelieferte Themenbezeichnungen bleiben Inhalt.
+
 ## Commits
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)

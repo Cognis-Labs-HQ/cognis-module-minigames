@@ -18,6 +18,10 @@ Latih lambang dan nomor atom 20 unsur pertama, konversi heksadesimal ke desimal,
 
 Latih tabel kebenaran Boolean dalam urutan masukan tetap dan kenali poligon dalam adegan visual asli.
 
+## Lokalkan filter dan ringkasan katalog
+
+Label kategori dan bahasa pada filter, kartu, dan pencarian menggunakan bahasa antarmuka saat ini. Pengenal tetap stabil dan label topik dari penyedia tetap merupakan konten.
+
 ## Komit
 
 - [2ee9259](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/2ee9259cf938d45254e01183602830f3652e53e4)

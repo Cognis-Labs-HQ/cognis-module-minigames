@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.3.3",
+    "version": "1.3.4",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -279,27 +279,27 @@
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "60d23d26c4f67a9a80726ad745a53446debb71c330bf0ddac1d061eeaa52f913"
+            "sha256": "fc2e0cd0daa0bc671463664b28852c75dffc1e44cfad3fad1ed85cb60e251676"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "2b329601f94c9e9350fa666be35840f73e15a7db20d33395eb03ee85b7c23f15"
+            "sha256": "ab1e6a4c2f7cf3d44250840e8d5389b7e2f714760dd8ed8504339fc6e7dcdf24"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "fa8250233d127b68c6342511d7cd4e58c607d2c905479ac4a989620417541a1f"
+            "sha256": "2304a6561e8513f9702aee8dfd76e8501fd2bfeefb2b38fc502957c493749c84"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "557b814882d95b1d56388de601fbc4f2653e6385cce0e24ab6ad9bca27327851"
+            "sha256": "a7783ae320098b759d1604aca56288d82bdb15bd01dfec7d9b5a869134d949e4"
         },
         {
             "path": "package-lock.json",
-            "sha256": "cc57c4a196e3113b7801022d4213108322c7a4ba93c8c4026ef6a98f97be82f6"
+            "sha256": "37b879dbeba8dfbfcbaaf338ad427bdb713d35469ea7c16b0d5781362e167731"
         },
         {
             "path": "package.json",
-            "sha256": "adbf33a54bc46c104f81e17ca2ec37ada37867c1d532b2e9fe92abe9637710e8"
+            "sha256": "165f8c1d9a457a4c87973b594fcd3137d17e0de14bda4d6851bffa97111c2cc4"
         },
         {
             "path": "routes.json",
@@ -391,7 +391,7 @@
         },
         {
             "path": "ui/games/render.js",
-            "sha256": "c316f4f7086b7f2a86a3fb7244b11903e19b768946294aad8495c79779b18b11"
+            "sha256": "d75e6f655b09659908667e66aedd493c32e273918011db7834f1cd3e59aa9d69"
         },
         {
             "path": "ui/games/tutorial.js",
@@ -403,19 +403,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "a075d35a2900e7b4564d6599044ad11f676a290fbab81f14286d4a958b80449a"
+            "sha256": "9623411a327c2cbc7914f0978590765a28220bc5aac6aa5cb76373b6fdfe19a5"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "49f6caa5f6e5e0c36c45a1d00c9e293c4b055e05f2af0746cbc2ad78dc6945af"
+            "sha256": "136d840f06da6d560b5865a3fd2dfd2c9b0c05ed89070c0f5b9312dc084e3958"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "0219d13a4888b4f6ddfe3f1af207d41bbe6101981f8d5bdf348005ffa4f46ce0"
+            "sha256": "af5b43dd00a915637412f25cd20d1c14180e0ee4abd6c39b878f35eeca54f149"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "d83c5a0e1c572feff37575f99c1e79fc8552c216857a540665abe79d769175c3"
+            "sha256": "63bf4b67d34df4408deb6f79a75504e9cbdff89d841820a4412f18e9c1608a11"
         },
         {
             "path": "ui/navbar.js",
@@ -424,6 +424,10 @@
         {
             "path": "ui/provider.js",
             "sha256": "b35d5bfc0be0b554f14756c903d01b932f9521dce54b9d64734a9c86902e5f48"
+        },
+        {
+            "path": "ui/reuse/catalog-labels.js",
+            "sha256": "55857821622485f439bf661f2bb4fe4560ff9417ab77d005a76117560e6910e7"
         },
         {
             "path": "ui/reuse/clock.js",
@@ -439,7 +443,7 @@
         },
         {
             "path": "ui/reuse/resources.js",
-            "sha256": "3dec5e5327661cb24adbfafef54a53e45a483997bf90861ccb7748046cbb4669"
+            "sha256": "7f87782d6d9c0e4d9d44fd71eb888c5d17008f674719fe12ff6ea2332872123d"
         },
         {
             "path": "ui/reuse/room.js",
@@ -460,6 +464,10 @@
         {
             "path": "ui/tests/browser.integration.js",
             "sha256": "1b6729b5f10f30e490d6938b226c628a5478e55008dd1bb63af121055bdcd653"
+        },
+        {
+            "path": "ui/tests/catalog-labels.test.js",
+            "sha256": "acdaf6c82613b5fc596a1179031fc31009025140b9df6ba35956ab1ef383c58e"
         },
         {
             "path": "ui/tests/engine.test.js",
