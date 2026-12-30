@@ -54,6 +54,10 @@
 
 ログイン済み主催者の操作は利用可能な場合だけ説明し、参加者には入退室に合った案内を表示します。ゲームを止めずに必要なときに開けます。
 
+## 在席中の人数に応じた協力目標
+
+試合開始時に在席しているプレイヤーの人数からチーム目標を決めます。離席中の予約席は目標を増やさず、復帰したプレイヤーも引き続き貢献できます。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -71,3 +75,4 @@
 - [d0901ed](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/d0901edfe97634ead1a08fc5143fd6c7372f4873)
 - [5a4228f](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/5a4228f932829250a5748f8057cd3df7015d8e2f)
 - [a41f372](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a41f372d074a7267041da5effca1afc7e1207cc5)
+- [66490fb](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/66490fb35fc919843e6e3a1c6b9bb26e5098ca31)

@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.5.25",
+    "version": "1.5.26",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -187,7 +187,7 @@
         },
         {
             "path": "api/rooms/index.js",
-            "sha256": "3c7dda3eb5b1b755c0621901d44c7aec36c421839a283aacfb00c2bd38689570"
+            "sha256": "5e2747ce8e9f97b01798e36b8fd34f4e11a1ca3939edc6202d3b916d2acead07"
         },
         {
             "path": "api/rooms/sharing.js",
@@ -267,7 +267,7 @@
         },
         {
             "path": "api/tests/rooms.test.js",
-            "sha256": "2b84e68c0770464d7f5750a1382a66241db684f091eb4b9db53154ed12059372"
+            "sha256": "5af00d83c2619c7a3b1fe353f9959bc29eae590c13a164cff0129e588597e2b6"
         },
         {
             "path": "api/tests/sharing.test.js",
@@ -367,11 +367,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "11d2f1e43ff66266fb201d497cc03a33c8d8610fd980f725ac12c42a22c1e557"
+            "sha256": "a3246fa5758f55f76877c7dbeadf47563b7e97f42baa0943f7da0ebd3beec5cc"
         },
         {
             "path": "package.json",
-            "sha256": "3fc58d40c3d3f871847982ed18f0f6795a860e462c8554beb0de563d44f64017"
+            "sha256": "d06ea1e91f159472b9e20e9999bfe1e2af1276b5357ea61e5967ca566970cf76"
         },
         {
             "path": "routes.json",

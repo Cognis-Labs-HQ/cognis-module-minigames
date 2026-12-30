@@ -305,6 +305,49 @@ test("a reserved lobby seat cannot satisfy minimum until its owner returns", () 
     assert.equal(send("host-account", "start").phase, "playing");
 });
 
+for (const reconnect of [false, true]) {
+    test(`co-op counts only present players at start without forfeiting reserved seats (reconnect: ${reconnect})`, () => {
+        const { send, answer, elapse } = setup("team");
+        send("present", "join");
+        const reserved = send("away", "join");
+        send("away", "leave");
+        const first = send("host-account", "start");
+        assert.equal(first.ranking.length, 3);
+        assert.equal(
+            first.ranking.find((entry) => entry.seat === reserved.seat).away,
+            true,
+        );
+        assert.equal(first.goal, 3);
+        if (reconnect) {
+            const resumed = send("away", "join");
+            assert.equal(resumed.seat, reserved.seat);
+            assert.equal(resumed.goal, 3);
+            send("away", "answer", { value: answer(first.board), round: 1 });
+        }
+        send("present", "answer", { value: answer(first.board), round: 1 });
+        const reveal = send("host-account", "answer", {
+            value: answer(first.board),
+            round: 1,
+        });
+        assert.equal(reveal.teamHits, reconnect ? 3 : 2);
+        assert.equal(reveal.goal, 3);
+        if (reconnect) send("away", "leave");
+        elapse(3500);
+        const second = send("host-account", "poll");
+        send("present", "answer", { value: answer(second.board), round: 2 });
+        const finalReveal = send("host-account", "answer", {
+            value: answer(second.board),
+            round: 2,
+        });
+        assert.equal(finalReveal.teamHits, reconnect ? 5 : 4);
+        assert.equal(finalReveal.goal, 3);
+        elapse(3500);
+        const finished = send("host-account", "poll");
+        assert.equal(finished.phase, "finished");
+        assert.ok(finished.teamHits >= finished.goal);
+    });
+}
+
 test("co-op retains earned hits when a stale guest seat expires", () => {
     const { send, answer, elapse } = setup("team", 5);
     send("guest", "join");
