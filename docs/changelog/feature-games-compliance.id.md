@@ -19,3 +19,5 @@ Tuan rumah membuat dan mengelola undangan dengan izin terbatas melalui Bagikan C
 Keempat bahasa menjelaskan 19 dek bawaan beserta nama mode terlokalisasi, konvensi aset, dan perilaku undangan.
 
 ## Komit
+
+- [4ce7d8f](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ce7d8f794e098c514fd00ac89e6136b0b6d86f3)

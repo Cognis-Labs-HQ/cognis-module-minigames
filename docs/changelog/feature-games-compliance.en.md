@@ -19,3 +19,5 @@ Room hosts use Cognis Share to create and manage scoped invitations. The invitat
 All four language bundles describe the actual 19 built-in decks and their localized modes, asset conventions and invitation behavior.
 
 ## Commits
+
+- [4ce7d8f](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ce7d8f794e098c514fd00ac89e6136b0b6d86f3)

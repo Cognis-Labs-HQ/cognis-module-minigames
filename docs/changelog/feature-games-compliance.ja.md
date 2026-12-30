@@ -19,3 +19,5 @@
 4言語すべてで実際に内蔵される19デッキ、各言語のゲーム形式名、画像の配置規約、招待の動作を説明します。
 
 ## コミット
+
+- [4ce7d8f](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ce7d8f794e098c514fd00ac89e6136b0b6d86f3)

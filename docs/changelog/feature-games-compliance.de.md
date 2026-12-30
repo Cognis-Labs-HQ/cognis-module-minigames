@@ -19,3 +19,5 @@ Raumgastgeber erstellen und verwalten begrenzte Einladungen über Teilen in Cogn
 Alle vier Sprachpakete beschreiben die 19 integrierten Kartensätze mit ihren lokalisierten Spielarten, Bildpfaden und dem Einladungsverhalten.
 
 ## Commits
+
+- [4ce7d8f](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ce7d8f794e098c514fd00ac89e6136b0b6d86f3)
