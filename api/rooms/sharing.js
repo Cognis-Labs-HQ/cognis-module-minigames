@@ -95,7 +95,7 @@ export function registerSharing(ctx, rooms) {
                 entry.tokenRecord?.resourceType === resourceType,
         )?.tokenRecord;
         if (!record) return null;
-        const room = rooms.invitation(
+        const room = rooms.resolveSharedRoom(
             record.resourceId,
             "account:" + record.ownerAccountId,
         );

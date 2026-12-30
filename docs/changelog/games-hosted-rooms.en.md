@@ -42,6 +42,10 @@ Correct answers already accepted count toward the original team goal even after 
 
 Solo play and reconnecting to an existing seat remain available without Share. Hosting requires the invitation and admission capabilities; games with hosted formats show an explanation when Share is unavailable.
 
+## Reopen existing live-game invitations
+
+A still-valid Share link can resolve a live room after it fills or starts, so a seated participant can reconnect. Old invitations never admit new seats; host rotation, removal, and expiry still apply.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

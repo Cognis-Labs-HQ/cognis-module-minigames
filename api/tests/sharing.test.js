@@ -133,3 +133,145 @@ test("the Share token owner can revoke hosted room invitations without granting 
     );
     assert.equal(await authorize({ sub: "owner" }, { rejection: true }), null);
 });
+
+test("retained Share links resolve a live room without reopening admission", async () => {
+    let now = 100;
+    const runtime = createFlowRuntime();
+    runtime.registerFlow({
+        id: "mint-share-token",
+        stages: ["validate-resource", "authorize-minter"],
+    });
+    runtime.registerFlow({
+        id: "resolve-share-token",
+        stages: ["validate-token", "resolve-resource", "check-access"],
+    });
+    runtime.flow.extend(
+        "resolve-share-token",
+        "validate-token",
+        { id: "test:validatedShare" },
+        ({ input }) => ({ valid: true, tokenRecord: input }),
+    );
+    const rooms = createRooms(
+        {
+            read: () => ({
+                ...english.games[0],
+                modes: ["choice"],
+                rounds: 3,
+                title: { en: "Test" },
+            }),
+        },
+        () => now,
+    );
+    const owner = "account:owner";
+    const host = rooms.run(owner, {
+        action: "create",
+        key: "english/game",
+        mode: "choice",
+        difficulty: "standard",
+        style: "race",
+    });
+    const { code, invitation } = host;
+    const participant = registerSharing(
+        {
+            ...runtime,
+            getCapability: (key) =>
+                key === "share:liveGuest"
+                    ? (request) => ({
+                          subject: request.subject,
+                          matches: (candidate) =>
+                              candidate.subject === request.subject,
+                      })
+                    : undefined,
+        },
+        rooms,
+    );
+    const join = async (subject, resourceId = invitation) => {
+        const command = { action: "join", code, invitation: resourceId };
+        const identity = await participant({ subject }, command, () => null);
+        return rooms.run(identity.actor, command, identity.grant);
+    };
+    const validate = async (resourceId, override = {}) => {
+        const { stageResults } = await runtime.flow.run("resolve-share-token", {
+            resourceType: "minigamesRoom",
+            resourceId,
+            ownerAccountId: "owner",
+            grantedCapabilities: ["minigames:participate"],
+            ...override,
+        });
+        return stageResults["resolve-resource"][0];
+    };
+    const mint = async (resourceId) =>
+        (
+            await runtime.flow.run("mint-share-token", {
+                resourceType: "minigamesRoom",
+                resourceId,
+                ownerAccountId: "owner",
+                grantedCapabilities: ["minigames:participate"],
+            })
+        ).stageResults["validate-resource"][0].valid;
+    const expected = {
+        resolved: true,
+        resourceType: "minigamesRoom",
+        resourceId: invitation,
+        payload: { code, invitation },
+    };
+    try {
+        assert.equal(await mint(invitation), true);
+        assert.deepEqual(await validate(invitation), expected);
+        const first = await join("visitor");
+        for (let i = 0; i < 6; i++) await join("participant" + i);
+        assert.equal(
+            rooms.run(owner, { action: "poll", code }).ranking.length,
+            8,
+        );
+        assert.equal(await mint(invitation), false);
+        assert.deepEqual(await validate(invitation), expected);
+        assert.equal((await join("visitor")).seat, first.seat);
+        await assert.rejects(join("outsider"), /capacity/);
+        // Free a seat and rotate again: the old grant can still navigate,
+        // but cannot admit any new guest or a kicked guest.
+        const kicked = rooms.run(owner, { action: "kick", code, value: 3 });
+        assert.ok(kicked.invitation && kicked.invitation !== invitation);
+        assert.equal(await mint(kicked.invitation), true);
+        assert.deepEqual(await validate(invitation), expected);
+        await assert.rejects(join("outsider"), /unavailable/);
+        await assert.rejects(
+            join("participant0", kicked.invitation),
+            /unavailable/,
+        );
+        assert.equal((await join("visitor")).seat, first.seat);
+        await join("replacement", kicked.invitation);
+        const started = rooms.run(owner, { action: "start", code });
+        assert.equal(started.phase, "playing");
+        assert.deepEqual(await validate(invitation), expected);
+        assert.equal(await mint(kicked.invitation), false);
+        assert.equal((await join("visitor")).seat, first.seat);
+        await assert.rejects(
+            join("outsider", kicked.invitation),
+            /unavailable/,
+        );
+        for (const result of [
+            await validate(invitation, { ownerAccountId: "other" }),
+            await validate("unknown"),
+            await validate(invitation, { grantedCapabilities: [] }),
+        ]) {
+            assert.deepEqual(result, {
+                resolved: false,
+                reason: "resource_unavailable",
+            });
+        }
+        // An expired member cannot use a retained grant to regain a seat.
+        now += 30000;
+        rooms.run(owner, { action: "poll", code });
+        now += 30001;
+        assert.deepEqual(await validate(invitation), expected);
+        await assert.rejects(join("visitor"), /unavailable/);
+        now += 30000;
+        assert.deepEqual(await validate(invitation), {
+            resolved: false,
+            reason: "resource_unavailable",
+        });
+    } finally {
+        rooms.dispose();
+    }
+});

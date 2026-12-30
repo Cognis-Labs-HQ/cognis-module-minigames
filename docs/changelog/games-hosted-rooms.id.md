@@ -42,6 +42,10 @@ Jawaban benar yang telah diterima tetap dihitung untuk target awal tim meskipun 
 
 Permainan solo serta kembali ke kursi yang sudah ditempati tetap tersedia tanpa Bagikan. Untuk menjadi tuan rumah, kemampuan undangan dan penerimaan peserta harus tersedia. Pesan penjelasan muncul jika Bagikan tidak tersedia.
 
+## Buka kembali undangan permainan langsung
+
+Tautan Bagikan yang masih berlaku dapat membuka ruang yang penuh atau sudah dimulai agar peserta dapat kembali ke kursinya. Undangan lama tidak menerima peserta baru. Rotasi, pengeluaran peserta, dan kedaluwarsa tetap berlaku.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

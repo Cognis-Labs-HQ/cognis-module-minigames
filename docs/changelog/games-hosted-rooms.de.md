@@ -42,6 +42,10 @@ Bereits akzeptierte richtige Antworten zählen weiterhin zum ursprünglichen Tea
 
 Einzelspiele und die Rückkehr zu einem bestehenden Platz bleiben auch ohne die Freigabefunktion möglich. Zum Hosten sind Einladungs- und Zugangsberechtigungen erforderlich. Fehlt die Freigabefunktion, wird ein entsprechender Hinweis angezeigt.
 
+## Bestehende Spieleinladungen erneut öffnen
+
+Ein noch gültiger Freigabelink kann einen laufenden oder vollen Raum öffnen, damit Teilnehmer zu ihrem Platz zurückkehren können. Alte Einladungen vergeben keine neuen Plätze. Einladungswechsel, Entfernung und Ablauf bleiben wirksam.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
