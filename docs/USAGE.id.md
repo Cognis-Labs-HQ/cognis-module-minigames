@@ -22,6 +22,8 @@ Panduan Wilayah menyorot petak yang dapat dipilih pada halaman ruangan biasa dan
 
 Panduan Benteng menyorot tombol peran di lobi dan tombol tindakan sebelum menjawab gelombang, pada halaman biasa maupun bersama. Perannya tetap, sedangkan tindakan dipilih kembali sebelum mengirim jawaban. Panduan tidak menjeda pertandingan.
 
+Mengeluarkan peserta lain saat ronde masih dapat dijawab memperbarui kontrol strategi dan peringkat tanpa mengganti papan jawaban atau pewaktu. Pergantian ronde atau pengiriman jawaban tetap mengganti papan lama.
+
 ## Prasyarat
 
 Masuk setelah administrator mengaktifkan Permainan.

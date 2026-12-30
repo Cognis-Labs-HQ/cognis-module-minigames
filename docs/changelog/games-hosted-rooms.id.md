@@ -70,6 +70,10 @@ Panduan Wilayah menyorot petak yang dapat dipilih pada halaman ruangan biasa dan
 
 Panduan Benteng menyorot tombol peran di lobi dan tombol tindakan sebelum menjawab gelombang, pada halaman biasa maupun bersama. Perannya tetap, sedangkan tindakan dipilih kembali sebelum mengirim jawaban. Panduan tidak menjeda pertandingan.
 
+## Pertahankan draf jawaban selama moderasi
+
+Mengeluarkan peserta lain saat ronde masih dapat dijawab memperbarui kontrol strategi dan peringkat tanpa mengganti papan jawaban atau pewaktu. Pergantian ronde atau pengiriman jawaban tetap mengganti papan lama.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

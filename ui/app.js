@@ -91,7 +91,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 await importReuseModule("offline-state.js");
             if (!signal.aborted && isOffline()) await recheckConnectivity();
         },
-        renderPlan() {
+        renderRoundControls() {
             const panel = root.querySelector(".minigames-panel");
             if (!signal.aborted && panel) {
                 renderRoomStrategy(panel, connection.current(), translate);

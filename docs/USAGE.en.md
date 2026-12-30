@@ -22,6 +22,8 @@ The Territory guide highlights selectable hexes on the normal and shared room pa
 
 The Bastion guide highlights the actual role buttons in the lobby and the action buttons before answering a wave, on both normal and shared room pages. These are distinct steps: the role persists, while an action is selected anew before each submission. The guides do not pause the match.
 
+Removing another participant during an unchanged answerable round refreshes strategy and ranking controls without replacing the answer board or timer. An actual round or submission transition still replaces the old board.
+
 ## Prerequisites
 
 Sign in after an administrator enables Games.

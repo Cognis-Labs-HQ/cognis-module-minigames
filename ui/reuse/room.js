@@ -171,7 +171,7 @@ export function roomConnection({
     signal,
     render,
     renderRoster,
-    renderPlan,
+    renderRoundControls,
     recover,
     report,
     onBoost,
@@ -246,21 +246,33 @@ export function roomConnection({
             }
             const showBoost =
                 room?.submitted && room?.boosted !== snapshot?.boosted;
-            const planOnly =
-                command.action === "plan" &&
+            // Moderation and strategy updates can leave the answerable board
+            // unchanged. Retain its live DOM (including composition/tiles),
+            // but rebuild it when the server advances or locks the round.
+            const sameAnswerableRound =
+                ["plan", "kick"].includes(command.action) &&
                 room?.code === snapshot?.code &&
                 room?.phase === "playing" &&
                 snapshot?.phase === "playing" &&
                 room.round === snapshot.round &&
                 room.difficulty === snapshot.difficulty &&
+                room.mode === snapshot.mode &&
+                room.style === snapshot.style &&
+                room.seat === snapshot.seat &&
+                room.host === snapshot.host &&
                 room.invitation === snapshot.invitation &&
                 !room.submitted &&
-                !snapshot.submitted;
+                !snapshot.submitted &&
+                Boolean(room.board) &&
+                JSON.stringify(room.board) === JSON.stringify(snapshot.board);
+            if (sameAnswerableRound && snapshot.boosted && !room.boosted)
+                onBoost(snapshot.remainingMs);
             room = snapshot && {
                 ...snapshot,
                 deadline: Date.now() + snapshot.remainingMs,
             };
-            if (planOnly && renderPlan) renderPlan();
+            if (sameAnswerableRound && renderRoundControls)
+                renderRoundControls();
             else if (changed || showBoost) render();
             else if (rosterChanged) renderRoster();
         } catch (error) {

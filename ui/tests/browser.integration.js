@@ -1,3 +1,4 @@
+import { registerKickDraftTests } from "./fixtures/kick-draft.js";
 import { registerHostedControlsTests } from "./fixtures/hosted-controls.js";
 import { registerHostingTests } from "./fixtures/hosting.js";
 import assert from "node:assert/strict";
@@ -604,6 +605,17 @@ for (const mode of ["recall", "tiles"]) {
         }
     });
 }
+registerKickDraftTests({
+    page,
+    root,
+    window,
+    setHosting: (value) => {
+        hosting = value;
+    },
+    setParticipation: (value) => {
+        participation = value;
+    },
+});
 test("search and direct browse launch the same CTX games, even after remount", async () => {
     window.location.pathname = "/games";
     const initialDestructions = destroyed;
