@@ -117,6 +117,13 @@
     <string name="module.minigames.mechanic">Mechanic</string>
     <string name="module.minigames.players">Players</string>
     <string name="module.minigames.topic">Category</string>
+    <string name="module.minigames.topic.mathematics">Mathematics</string>
+    <string name="module.minigames.topic.chemistry">Chemistry</string>
+    <string name="module.minigames.topic.logic">Logic</string>
+    <string name="module.minigames.topic.geometry">Geometry</string>
+    <string name="module.minigames.topic.kana">Kana</string>
+    <string name="module.minigames.topic.airport">Airports</string>
+    <string name="module.minigames.topic.verbs">Verbs</string>
     <string name="module.minigames.language">Language</string>
     <string name="module.minigames.language.en">English</string>
     <string name="module.minigames.language.ja">Japanese</string>
@@ -127,7 +134,7 @@
     <string name="module.minigames.guide.mechanics">Choose how you want to play. Each mechanic has its own link.</string>
     <string name="module.minigames.guide.count">Select the number of rounds before starting.</string>
     <string name="module.minigames.guide.pause">Pause solo play with Escape or by switching tabs. Resume to continue or restart to clear the score.</string>
-    <string name="module.minigames.guide.facets">Select a mechanic to open matching games in that format.</string>
+    <string name="module.minigames.guide.facets">Choose a category or language in your current interface language, then choose a mechanic to open matching games.</string>
     <string name="module.minigames.territory">Territory</string>
     <string name="module.minigames.bastion">Bastion</string>
     <string name="module.minigames.attack">Attack</string>
