@@ -370,22 +370,6 @@
             "sha256": "b0f2531f66575ff0a523574204801eab63a61ca22fc87ebf71548a81b353e8d9"
         },
         {
-            "path": "package-lock.json",
-            "sha256": "b0f2531f66575ff0a523574204801eab63a61ca22fc87ebf71548a81b353e8d9"
-        },
-        {
-            "path": "package-lock.json",
-            "sha256": "b0f2531f66575ff0a523574204801eab63a61ca22fc87ebf71548a81b353e8d9"
-        },
-        {
-            "path": "package.json",
-            "sha256": "40af372c98fa142dcfa27ff5250e0fa546260d08d7d7da462fd33cfb7698c3ef"
-        },
-        {
-            "path": "package.json",
-            "sha256": "40af372c98fa142dcfa27ff5250e0fa546260d08d7d7da462fd33cfb7698c3ef"
-        },
-        {
             "path": "package.json",
             "sha256": "40af372c98fa142dcfa27ff5250e0fa546260d08d7d7da462fd33cfb7698c3ef"
         },
@@ -522,14 +506,6 @@
             "sha256": "0bd27918f6f3de779a10f88a629d769b3ce1a09a1aae381f8b0b1b21ffb9cd26"
         },
         {
-            "path": "ui/games/tutorial.js",
-            "sha256": "0bd27918f6f3de779a10f88a629d769b3ce1a09a1aae381f8b0b1b21ffb9cd26"
-        },
-        {
-            "path": "ui/games/tutorial.js",
-            "sha256": "0bd27918f6f3de779a10f88a629d769b3ce1a09a1aae381f8b0b1b21ffb9cd26"
-        },
-        {
             "path": "ui/index.html",
             "sha256": "f9534e8e62d37bc573f10f960441993125282a37b97845ebed8eef7362c097e7"
         },
@@ -604,14 +580,6 @@
         {
             "path": "ui/tests/ambiguous-names.test.js",
             "sha256": "40566e9fe5c892cfa41c37f4f3595c91f2f1a86ca454988c2f537000e4985106"
-        },
-        {
-            "path": "ui/tests/browser.integration.js",
-            "sha256": "fc2871d4be9c6065f99e39a7c7f3a29396c2c922b50a928e56fe1c29dd96d3fb"
-        },
-        {
-            "path": "ui/tests/browser.integration.js",
-            "sha256": "fc2871d4be9c6065f99e39a7c7f3a29396c2c922b50a928e56fe1c29dd96d3fb"
         },
         {
             "path": "ui/tests/browser.integration.js",
