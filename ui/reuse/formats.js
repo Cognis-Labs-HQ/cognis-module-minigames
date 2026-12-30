@@ -84,16 +84,17 @@ export function renderStrategy(panel, room, translate) {
         (room.phase === "lobby" ||
             (room.phase === "playing" && !room.submitted))
     ) {
-        panel.append(
-            optionsRow(
-                ["attack", "repair", "shield"],
-                room.phase === "lobby"
-                    ? (room.role ?? "attack")
-                    : (room.target ?? "attack"),
-                translate,
-                "plan",
-            ),
+        const choices = optionsRow(
+            ["attack", "repair", "shield"],
+            room.phase === "lobby"
+                ? (room.role ?? "attack")
+                : (room.target ?? "attack"),
+            translate,
+            "plan",
         );
+        choices.dataset.planPurpose =
+            room.phase === "lobby" ? "role" : "action";
+        panel.append(choices);
     }
 }
 

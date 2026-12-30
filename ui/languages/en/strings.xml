@@ -171,7 +171,8 @@
     <string name="module.minigames.style.bastion">Bastion</string>
     <string name="module.minigames.guide.share">The host invites accounts or guests through Share and starts once enough players join.</string>
     <string name="module.minigames.guide.strategy">Territory / Bastion</string>
-    <string name="module.minigames.guide.plan">2–24 players. Pick a role in the lobby, then an action before answering. Correct answers power it. Your role triples the effect when ready. Defend the fort and coordinate every fifth wave against a boss.</string>
+    <string name="module.minigames.guide.plan">Choose Attack, Repair or Shield for this wave before submitting your answer. A correct answer powers the selected action. Use your matching role when its ability is ready to triple the effect; the action locks on submission.</string>
+    <string name="module.minigames.guide.bastion.role">Choose Attack, Repair or Shield as your role before the host starts. It stays with you during the match; when its ability is ready, choosing the matching action triples its effect.</string>
     <string name="module.minigames.levelname">Level</string>
     <string name="module.minigames.best">Personal best</string>
     <string name="module.minigames.history">Results, challenges and awards</string>
