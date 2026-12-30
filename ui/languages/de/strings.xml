@@ -52,6 +52,7 @@
     <string name="module.minigames.practice.private">Diese Übungen nutzen deine aktuelle Lernbibliothek, einschließlich deiner eigenen und der für deine Klassen zugänglichen Karten. Einzelübungen bringen keine Spiele-EP oder Rangwertung.</string>
     <string name="module.minigames.practice.review">Falsche Karten wiederholen</string>
     <string name="module.minigames.practice.review.unavailable">Diese Karten sind nicht mehr verfügbar. Starte eine neue Übung mit dem aktuellen Deck.</string>
+    <string name="module.minigames.share.unavailable">Zum Hosten von Spielen ist die Freigabefunktion erforderlich. Einzelspiele sind weiterhin verfügbar.</string>
     <string name="module.minigames.rooms.help">Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern. Wenn der Gastgeber nicht innerhalb von 60 Sekunden zurückkehrt, schließt der Raum.</string>
     <string name="module.minigames.code">Raumcode</string>
     <string name="module.minigames.join">Wieder verbinden</string>

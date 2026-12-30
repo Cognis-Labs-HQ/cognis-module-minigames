@@ -38,6 +38,10 @@ The Share room header offers a participant guide for invited accounts and guests
 
 Correct answers already accepted count toward the original team goal even after a participant leaves, is removed, or their seat expires.
 
+## Hosted games require Share
+
+Solo play and reconnecting to an existing seat remain available without Share. Hosting requires the invitation and admission capabilities; games with hosted formats show an explanation when Share is unavailable.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -50,3 +54,4 @@ Correct answers already accepted count toward the original team goal even after 
 - [4ba9a6b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ba9a6b4ecedf53fb48dc4913a11844edb8ea10d)
 - [1fc2bf2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1fc2bf22805f9246bfd137220629b8e0e458f3c5)
 - [0f235f4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0f235f497a4159356dd240682ef47c0e2518f613)
+- [e59faa2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/e59faa2320dd37e283702b06df6da2b58c5e7fe8)

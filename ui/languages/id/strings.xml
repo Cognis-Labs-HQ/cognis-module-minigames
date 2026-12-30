@@ -52,6 +52,7 @@
     <string name="module.minigames.practice.private">Latihan ini menggunakan Pustaka Study saat ini, termasuk kartu pribadi dan kartu kelas yang dapat kamu akses. Latihan sendiri tidak memberikan XP atau peringkat Games.</string>
     <string name="module.minigames.practice.review">Ulangi kartu yang salah</string>
     <string name="module.minigames.practice.review.unavailable">Kartu yang salah itu tidak lagi tersedia. Mulai latihan baru dengan dek terkini.</string>
+    <string name="module.minigames.share.unavailable">Untuk menjadi tuan rumah permainan, fitur Bagikan harus tersedia. Permainan solo tetap tersedia.</string>
     <string name="module.minigames.rooms.help">Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup. Ruang ditutup jika tuan rumah tidak kembali dalam 60 detik.</string>
     <string name="module.minigames.code">Kode ruang</string>
     <string name="module.minigames.join">Hubungkan kembali</string>

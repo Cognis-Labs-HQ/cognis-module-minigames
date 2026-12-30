@@ -52,6 +52,7 @@
     <string name="module.minigames.practice.private">This practice uses your current Study Library, including cards you and your classes can access. Solo practice does not award Games XP or rank.</string>
     <string name="module.minigames.practice.review">Review missed cards</string>
     <string name="module.minigames.practice.review.unavailable">Those missed cards are no longer available. Start a new practice session with the current deck.</string>
+    <string name="module.minigames.share.unavailable">Hosted games require Share. Solo games are still available.</string>
     <string name="module.minigames.rooms.help">The host invites accounts or guests through Share and starts once enough players join. If the host leaves, the room closes after 60 seconds without a reconnect.</string>
     <string name="module.minigames.code">Room code</string>
     <string name="module.minigames.join">Reconnect</string>

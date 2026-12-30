@@ -38,6 +38,10 @@
 
 受理済みの正解は、参加者が退出・除外された場合や席の有効期限が切れた場合も、当初のチーム目標に向けて加算されたままになります。
 
+## ゲームの主催には共有機能が必要
+
+共有機能がなくても一人でのプレイや既存の席への再接続は可能です。主催するには招待・参加認可の機能が必要で、共有機能が利用できない場合は説明が表示されます。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -50,3 +54,4 @@
 - [4ba9a6b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ba9a6b4ecedf53fb48dc4913a11844edb8ea10d)
 - [1fc2bf2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1fc2bf22805f9246bfd137220629b8e0e458f3c5)
 - [0f235f4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0f235f497a4159356dd240682ef47c0e2518f613)
+- [e59faa2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/e59faa2320dd37e283702b06df6da2b58c5e7fe8)
