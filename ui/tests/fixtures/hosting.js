@@ -1,3 +1,4 @@
+import { registerKickDraftTests } from "./kick-draft.js";
 import { registerHostedControlsTests } from "./hosted-controls.js";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -22,6 +23,14 @@ export function registerHostingTests({
             window,
             setParticipation,
             setHosting,
+        });
+    if (setParticipation)
+        registerKickDraftTests({
+            page,
+            root,
+            window,
+            setHosting,
+            setParticipation,
         });
     test("hosted formats require both live Share UI capabilities and solo remains playable", async () => {
         const gateway = { mountTrigger: () => ({ destroy() {} }) };

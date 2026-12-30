@@ -24,6 +24,8 @@ Die Gebietsanleitung hebt auf der normalen und geteilten Raumseite auswählbare 
 
 Die Bastion-Anleitung hebt auf normalen und geteilten Raumseiten die Rollen-Schaltflächen in der Lobby und die Aktions-Schaltflächen vor der Antwort hervor. Die Schritte unterscheiden sich: Die Rolle bleibt erhalten, die Aktion wird vor jeder Abgabe gewählt. Die Anleitung pausiert das Spiel nicht.
 
+Beim Entfernen anderer Teilnehmer in einer unveränderten beantwortbaren Runde werden Strategie und Rangliste aktualisiert, ohne Antwortbereich oder Timer zu ersetzen. Ein tatsächlicher Rundenwechsel oder eine Abgabe ersetzt weiterhin den alten Antwortbereich.
+
 ## Voraussetzungen
 
 Melde dich an, nachdem ein Administrator Spiele aktiviert hat.

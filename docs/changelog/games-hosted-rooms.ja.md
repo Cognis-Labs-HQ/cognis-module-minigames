@@ -70,6 +70,10 @@
 
 通常画面と共有ルームの砦ガイドでは、ロビーの役割ボタンと各波の回答前の行動ボタンを強調します。役割は試合中に維持されますが、行動は回答を送信する前に選択します。ガイドは試合を一時停止しません。
 
+## 参加者の管理中も回答入力を保持
+
+回答可能な同じラウンド中に他の参加者を退出させると、回答画面やタイマーを再生成せずに戦略操作と順位表示を更新します。ラウンドの変更や回答送信時には古い回答画面を切り替えます。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -91,3 +95,4 @@
 - [be2d791](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/be2d7917ce3d24399e4d85b6322348470a755e50)
 - [41bca71](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/41bca71a7acdea138258d71eb674c33f9bfe104c)
 - [0ba2583](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0ba258313b52ae2b4fe9872f1fd07c6c16551e0a)
+- [ecb0919](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ecb09194f1277a99320fdb4df834e5f5e492017e)
