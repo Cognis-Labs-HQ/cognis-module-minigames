@@ -14,7 +14,7 @@ Di Benteng, pilih Serang, Perbaiki, atau Perisai di lobi. Peran tetap aktif saat
 
 Memilih strategi tidak menghapus jawaban yang belum selesai. Jika menjawab saat rencana dikonfirmasi, Permainan mengirim jawaban sekali setelah konfirmasi selama ronde yang sama masih berlangsung.
 
-Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah kursi saat ini; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
+Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah pemain yang hadir; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
 
 Keluar dari ruang yang sudah selesai tidak menghapus imbalan yang diperoleh, meskipun perhitungan masih berlangsung. Dalam Wilayah berperingkat, jika kedua tim mengundurkan diri bersamaan, pemain yang tersisa mendapat hasil seri, sedangkan setiap pemain yang mengundurkan diri kehilangan rating. Jika waktu pertandingan habis tanpa pemenang peta, hasilnya seri. Pemain yang mengundurkan diri melihat hasil pengunduran dirinya.
 
@@ -31,6 +31,8 @@ Saat pemain lain menyambung ulang, jawaban yang belum selesai tetap utuh. Hasil 
 Pertandingan peringkat memakai rotasi harian UTC sembilan dek milik modul: angka Romawi, kuadrat sempurna, pangkat dua, bilangan biner dan heksadesimal, panjang dan volume metrik, nomor atom, dan tabel kebenaran Boolean. Jika koneksi terputus, Permainan menampilkan status penyambungan ulang dan memeriksa antreanmu secara otomatis. Jika pembuatan ruang gagal, pilih Siap lagi sebelum batas konfirmasi.
 
 Untuk undangan multipemain, tuan rumah memakai tombol Bagikan agar pengguna atau tamu dapat bergabung, lalu memulai ketika peserta cukup. Jika Bagikan tidak tersedia, tombol undangan tidak ditampilkan. Peserta yang sudah memiliki kursi masih dapat terhubung kembali menggunakan kode ruang dalam 60 detik.
+
+Saat keluar dari ruang yang dihosting, kursimu tetap tersedia selama 60 detik tanpa menunda pemain lain. Gunakan Hubungkan kembali di halaman Bagikan yang sama atau kode ruang untuk kembali.
 
 Pada host dengan izin masuk akun langsung, peserta yang sudah masuk tetap menggunakan akunnya walaupun bergabung lewat tautan Bagikan publik. Permainan santai yang memenuhi syarat memberi XP tanpa mengubah peringkat. Tamu bisa bermain tetapi tidak menerima hadiah akun.
 

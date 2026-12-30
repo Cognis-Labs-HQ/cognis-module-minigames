@@ -14,7 +14,7 @@ In Bastion, choose Attack, Repair or Shield in the lobby. The selected role rema
 
 Selecting a strategy does not clear your unfinished answer. If you answer while the plan is being confirmed, Games submits it once after the plan, provided the same round is still open.
 
-When a player joins, leaves or reconnects, the roster and seat count update without rebuilding the lobby controls. The Start button follows the current seat count; the invitation trigger and keyboard focus are retained unless the invitation itself changes.
+When a player joins, leaves or reconnects, the roster and seat count update without rebuilding the lobby controls. Start follows the number of present players; the invitation trigger and keyboard focus are retained unless the invitation itself changes.
 
 Leaving an already completed room never removes earned rewards, even if settlement is still in progress. In ranked Territory, a simultaneous forfeit by both teams results in a draw for remaining players, while each player who forfeited loses rating. If the match expires without a map winner, it is a draw. Players who forfeited see their own forfeit result.
 
@@ -31,6 +31,8 @@ While another player reconnects, your unfinished answer remains in place. Ranked
 Ranked matches use a shared UTC daily rotation of nine owned decks: Roman numerals, perfect squares, powers of two, binary and hexadecimal numbers, metric length and volume, atomic numbers, and Boolean truth tables. If the connection drops, Games shows Reconnecting and checks your current queue again automatically. If room creation fails, choose Ready again before the confirmation deadline.
 
 For multiplayer invitations, use the host’s Share button to grant access to users or guests and start when enough players join. If Share is unavailable, no invitation button appears; an existing participant can still reconnect using their room code within 60 seconds.
+
+Leaving a hosted room reserves your seat for 60 seconds without delaying the other players. Use Reconnect on the same Share page, or the room code from Games.
 
 On a host with live account admission, signed-in participants retain their own account even when joining a public Share link, and eligible casual play earns XP without changing ranked standings. Guests can play but earn no account rewards.
 

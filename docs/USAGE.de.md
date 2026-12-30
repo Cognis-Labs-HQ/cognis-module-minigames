@@ -14,7 +14,7 @@ Wähle in Bastion Angriff, Reparatur oder Schild in der Lobby. Die Rolle bleibt 
 
 Die Strategieauswahl löscht deine begonnene Antwort nicht. Antwortest du während der Bestätigung, wird die Antwort einmal danach übermittelt, sofern dieselbe Runde noch läuft.
 
-Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste und Platzanzahl aktualisiert, ohne die Lobby-Steuerung neu aufzubauen. Start folgt der aktuellen Platzanzahl; Einladungssteuerung und Tastaturfokus bleiben erhalten, solange sich die Einladung selbst nicht ändert.
+Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste und Platzanzahl aktualisiert, ohne die Lobby-Steuerung neu aufzubauen. Start folgt der Anzahl anwesender Spieler; Einladungssteuerung und Tastaturfokus bleiben erhalten, solange sich die Einladung selbst nicht ändert.
 
 Das Verlassen eines abgeschlossenen Raums entfernt keine verdienten Belohnungen, auch während der Abrechnung. Geben in der Ranglistenvariante Gebiet beide Teams gleichzeitig auf, erhalten die verbleibenden Spieler ein Unentschieden; jeder aufgebende Spieler verliert Wertungspunkte. Läuft das Spiel ohne Kartensieger ab, endet es unentschieden. Aufgebende Spieler sehen ihr eigenes Aufgabeergebnis.
 
@@ -31,6 +31,8 @@ Wenn sich andere Spieler erneut verbinden, bleibt deine begonnene Antwort erhalt
 Gewertete Spiele wechseln täglich nach UTC zwischen neun moduleigenen Bereichen: römische Zahlen, Quadratzahlen, Zweierpotenzen, Binär- und Hexadezimalzahlen, Längen- und Volumeneinheiten, Ordnungszahlen und boolesche Wahrheitstabellen. Bei Verbindungsproblemen zeigt Spiele die erneute Verbindung an und prüft die Warteschlange automatisch. Schlägt die Raumerstellung fehl, bestätige vor Ablauf der Frist erneut.
 
 Für Mehrspielereinladungen nutzt der Gastgeber die Schaltfläche „Teilen“, um Benutzern oder Gästen Zugang zu gewähren, und startet mit genügend Teilnehmern. Ist Teilen nicht verfügbar, erscheint keine Einladungsschaltfläche. Bestehende Teilnehmer können sich weiterhin innerhalb von 60 Sekunden mit ihrem Raumcode wieder verbinden.
+
+Beim Verlassen eines gehosteten Raums bleibt der Platz 60 Sekunden reserviert, ohne die anderen Spieler aufzuhalten. Kehre über Wieder verbinden auf derselben Freigabeseite oder über den Raumcode zurück.
 
 Auf einem Host mit Live-Kontozugang behalten angemeldete Teilnehmer auch bei öffentlichen Freigabelinks ihr Konto. Berechtigte Gelegenheitsspiele bringen EP ohne Änderung der Rangliste. Gäste können mitspielen, erhalten jedoch keine Kontobelohnungen.
 
