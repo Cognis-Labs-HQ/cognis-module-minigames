@@ -564,6 +564,10 @@ export function createRooms(
                 room.shares.has(resourceId),
             );
         },
+        hasSeat(code, actor) {
+            sweep();
+            return rooms.get(code)?.members.has(actor) === true;
+        },
         guest(code, request) {
             sweep();
             for (const [actor, player] of rooms.get(code)?.members ?? [])

@@ -223,4 +223,5 @@
     <string name="module.minigames.guide.participant.boost">Verlängere nach deiner Antwort bei Verfügbarkeit einmal pro Runde die Zeit für dein Team.</string>
     <string name="module.minigames.guide.participant.ranking">Verfolge hier den Fortschritt deines Teams und der anderen Teilnehmenden.</string>
     <string name="module.minigames.guide.participant.leave">Verlasse den Raum. Mit Wieder verbinden kannst du innerhalb von 60 Sekunden zu deinem Platz zurückkehren.</string>
+    <string name="module.minigames.guide.territory.plan">Wähle vor der Antwort eines der verfügbaren Sechsecke: ein eigenes zur Verstärkung oder ein benachbartes zur Eroberung oder zum Angriff. Richtige Antworten finanzieren die gewählte Aktion; nach der Abgabe ist die Auswahl gesperrt.</string>
 </resources>

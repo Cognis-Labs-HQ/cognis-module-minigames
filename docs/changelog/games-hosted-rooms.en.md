@@ -62,6 +62,10 @@ The team goal is based on players present when the match starts. An away lobby s
 
 Territory balances present players before placing reserved seats. Bastion scales waves from present, connected players. Normal host tutorials select the first available control in settings, strategy and removal groups.
 
+## Territory guidance and retained account seats
+
+The Territory guide highlights selectable hexes on the normal and shared room pages. Revoking an invitation prevents new admission, but an authenticated participant with a retained seat can reconnect within the grace period without a fresh Share grant. Kicked and expired seats remain unavailable.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -81,3 +85,4 @@ Territory balances present players before placing reserved seats. Bastion scales
 - [a41f372](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a41f372d074a7267041da5effca1afc7e1207cc5)
 - [66490fb](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/66490fb35fc919843e6e3a1c6b9bb26e5098ca31)
 - [be2d791](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/be2d7917ce3d24399e4d85b6322348470a755e50)
+- [41bca71](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/41bca71a7acdea138258d71eb674c33f9bfe104c)

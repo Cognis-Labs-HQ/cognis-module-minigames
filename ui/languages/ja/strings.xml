@@ -223,4 +223,5 @@
     <string name="module.minigames.guide.participant.boost">回答後、利用できる場合は各ラウンドに一度、仲間の制限時間を延長できます。</string>
     <string name="module.minigames.guide.participant.ranking">ここでチームや他の参加者の進捗を確認できます。</string>
     <string name="module.minigames.guide.participant.leave">ルームから退出します。60秒以内に「再接続」で元の席に戻れます。</string>
+    <string name="module.minigames.guide.territory.plan">回答前に選択可能な六角形のマスを選びます。自陣のマスは防御を強化し、隣接するマスは獲得または攻撃できます。正解で選択した行動の資源を得ます。回答を送信すると選択は固定されます。</string>
 </resources>

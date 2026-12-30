@@ -73,6 +73,8 @@ Gunakan huruf kecil, angka, dan tanda hubung untuk ID tetap. Paket berisi 1–10
 
 ## Perilaku
 
+Panduan Wilayah menyorot petak yang dapat dipilih pada halaman ruangan biasa dan bersama. Pencabutan undangan mencegah penerimaan baru, tetapi peserta terautentikasi dengan kursi yang masih disimpan dapat kembali dalam masa tenggang tanpa izin Bagikan baru. Kursi yang dihapus atau kedaluwarsa tetap tidak tersedia.
+
 Tampilan peserta bersama memasang panduan melalui ui:tutorials dengan allowGuest dan awal otomatis dinonaktifkan. Langkah dibatasi pada kontrol peserta yang terlihat dan mengizinkan interaksi bebas. Host menyimpan penyelesaian hanya untuk akun terautentikasi. Perubahan strategi pada ronde yang sama mengganti kontrol strategi dan peringkat tanpa mengganti papan jawaban. Kegagalan pemeriksaan sementara dicatat tanpa pemberitahuan; kegagalan terminal dilaporkan.
 
 Panduan menunggu tampilan awal permainan, umpan balik, ronde, dan hasil. Setiap penantian terikat pada langkah aktif. Melewati tindakan setelah umpan balik juga melewati panduan ronde yang tersisa.

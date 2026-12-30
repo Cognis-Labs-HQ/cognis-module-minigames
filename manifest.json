@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.5.27",
+    "version": "1.5.29",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -187,11 +187,11 @@
         },
         {
             "path": "api/rooms/index.js",
-            "sha256": "5e2747ce8e9f97b01798e36b8fd34f4e11a1ca3939edc6202d3b916d2acead07"
+            "sha256": "c33d4d60c58fa775e6992e9d7a28eb46d19304fe5bdba958629f5cea8f11a0b3"
         },
         {
             "path": "api/rooms/sharing.js",
-            "sha256": "d57f3a0e56b0da1b05c024979c417f4719edecd3c18f098e5abbcecf34b56e7b"
+            "sha256": "77482ee6e6496b0c089f5c9924a11eac7b5a5eee4d9bed22951727354d8a95de"
         },
         {
             "path": "api/routes/games/index.js",
@@ -271,7 +271,7 @@
         },
         {
             "path": "api/tests/sharing.test.js",
-            "sha256": "b9c01cee5cad220a212af59b7b7f2ac07bc119771b31d24f0b6afbcb128d924e"
+            "sha256": "5d4c2be359d39b79c0865ce4748dcdade6814d011d26d3099aa2bba5689ab730"
         },
         {
             "path": "api/tests/structural-compliance.test.js",
@@ -335,43 +335,59 @@
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "2f19b85944a153d7e182f5e1841c10ab0890f70a55e6999ea242c545ea2a4aeb"
+            "sha256": "d0876a4caffeabf5dbfa8def7b0755d6710ad4fa8c8a9067fd90ab14ee0b530b"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "bb8afa4e362f24c4b396531a87f5e14f9ac72de0322027beb2b6c7abd62812c2"
+            "sha256": "16cf370ba63bd6f35ad9d681554a90993fbeb523b61dc847d9f4fe6f29ca4d7f"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "8de572f11a3e5464023b9e40fb8160bd9e237c6a6a65f1a0da273189ec75d982"
+            "sha256": "c9a0e0f3a8f58dd82dae88fcba809cd73104412b68fe5a65001cc761bad1ddb6"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "fcb389f19e03bc33b87a22ae3e13438d0ae6f31b2ffdf4fc54f064afc845b9f7"
+            "sha256": "08d7a07a7d0ff352bc48638d75b85c12b66bc0e7cb23e70c98b1f7cad2159fbb"
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "c4a34584ed3f10f744571ec8c16a21b06374b4a1beb4f32f55ee71edf5950ed2"
+            "sha256": "1fc523d82ccc9ac70cc3febfa9484a312f02e3c2dffdb379701666c47fb77998"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "09fc1e194dddba1d9290256faa04bc5da6f861fb7637da66f74b5c61807cd8da"
+            "sha256": "fe60bd532207f5cdc02fb832763411cd82ed829f56706d2bc0397e9d8ffe7191"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "0ed6e1bba5a9c11a9bb1277d742eaf2850de54b031b6af898d151208d5d83365"
+            "sha256": "8828a8877c06d0aa7873f67413522f1db49089ba26d4123e56311331517dca83"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "2234e5ab9531f10429923e1cddebd1120e422c1d3eb471374d2284e20761e96e"
+            "sha256": "1b360719672d3500ee5542b15fc68afc354a340248ae3050afce141f9b43e6bb"
         },
         {
             "path": "package-lock.json",
-            "sha256": "11d0577799fbc3c2211009c53d7b5b18c063bc87101fe2362eca97ed0cb69984"
+            "sha256": "e608a873a2e3e06e94a596aa479cdbbd239f1427841e3030554c6b391046a762"
+        },
+        {
+            "path": "package-lock.json",
+            "sha256": "e608a873a2e3e06e94a596aa479cdbbd239f1427841e3030554c6b391046a762"
+        },
+        {
+            "path": "package-lock.json",
+            "sha256": "e608a873a2e3e06e94a596aa479cdbbd239f1427841e3030554c6b391046a762"
         },
         {
             "path": "package.json",
-            "sha256": "c1d488d8c864a0f5c934e6a53cca19c526206f50bc575990bcd09dd8aa7ee666"
+            "sha256": "6242ec47fee5ad4ac2ef31f3bf46b05d24751f7c157e0cc7eb5f9c11e7afea3f"
+        },
+        {
+            "path": "package.json",
+            "sha256": "6242ec47fee5ad4ac2ef31f3bf46b05d24751f7c157e0cc7eb5f9c11e7afea3f"
+        },
+        {
+            "path": "package.json",
+            "sha256": "6242ec47fee5ad4ac2ef31f3bf46b05d24751f7c157e0cc7eb5f9c11e7afea3f"
         },
         {
             "path": "routes.json",
@@ -503,7 +519,7 @@
         },
         {
             "path": "ui/games/tutorial.js",
-            "sha256": "13e34f8e093faf58cea94bc943827272f8c49d7e07e04e9a025cc5e170a30d7b"
+            "sha256": "0bd27918f6f3de779a10f88a629d769b3ce1a09a1aae381f8b0b1b21ffb9cd26"
         },
         {
             "path": "ui/index.html",
@@ -511,19 +527,19 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "2e90b5a09a9c69cd6674348d57c3ebe695ea3d57d769ec57897cd09de86cb96f"
+            "sha256": "dfe23603ad4e9b22d1261732ce6a6edfb2e52be18139c1ae5a321e14c2d8665b"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "13f9ebf1cb229d0c3dd41239dc3d25de6b66a4af11342163d73f121ad4d40119"
+            "sha256": "2554524edc3c1b87194f3fa564ac2cb1e476c62f9e0608ba0cb1aa1bea569d24"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "3cbbc204bff1bb48ceecd05c356ad148b39e6395600c56dc15f1fac82e6e2331"
+            "sha256": "da3303d0456afb91bd0ebe8bfbf5b9172a02ae8f476ba4fc203993e0b6633050"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "f2a893a7638058fedb11142a91b55f2e91f999bc66070454e097ce1d06406ba2"
+            "sha256": "06f481026cb865008e4087cc69ae5a5bc6306c21930a2c0d6cc14598b630e341"
         },
         {
             "path": "ui/navbar.js",
@@ -615,7 +631,7 @@
         },
         {
             "path": "ui/tests/fixtures/participant.js",
-            "sha256": "5ca6f234545749edafdf3be25093f4abb1fa8b81bff1361e1e2854adb400bde6"
+            "sha256": "8e153ec2c0fad64050d0135989457bc37b26f9047b27770d1cd0533a5c38c0eb"
         },
         {
             "path": "ui/tests/fixtures/private-practice.js",
@@ -639,7 +655,7 @@
         },
         {
             "path": "ui/tests/room.integration.js",
-            "sha256": "2a260a6dd65b00f7834b2459e9957ca0e5b12513c756f276818ad1efdbcd866f"
+            "sha256": "e79f857985d171f9c26684edca6f992440aeb9949e2183838dc8885b35937f8f"
         },
         {
             "path": "ui/tests/sharing.test.js",
