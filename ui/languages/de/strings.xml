@@ -124,6 +124,13 @@
     <string name="module.minigames.mechanic">Spielart</string>
     <string name="module.minigames.players">Spielerzahl</string>
     <string name="module.minigames.topic">Kategorie</string>
+    <string name="module.minigames.topic.mathematics">Mathematik</string>
+    <string name="module.minigames.topic.chemistry">Chemie</string>
+    <string name="module.minigames.topic.logic">Logik</string>
+    <string name="module.minigames.topic.geometry">Geometrie</string>
+    <string name="module.minigames.topic.kana">Kana</string>
+    <string name="module.minigames.topic.airport">Flughäfen</string>
+    <string name="module.minigames.topic.verbs">Verben</string>
     <string name="module.minigames.language">Sprache</string>
     <string name="module.minigames.language.en">Englisch</string>
     <string name="module.minigames.language.ja">Japanisch</string>
@@ -134,7 +141,7 @@
     <string name="module.minigames.guide.mechanics">Wähle eine Spielart über ihren eigenen Link.</string>
     <string name="module.minigames.guide.count">Lege vor dem Start die Rundenzahl fest.</string>
     <string name="module.minigames.guide.pause">Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort oder starte mit null Punkten neu. Wird eine Antwort im verifizierten Solospiel unterbrochen, warte auf die Wiederverbindung. Angenommene Spielzüge werden nicht erneut gesendet. Kann die Sitzung innerhalb einer Minute nicht wiederhergestellt werden, starte ein neues Spiel.</string>
-    <string name="module.minigames.guide.facets">Wähle eine Spielart, um passende Spiele direkt darin zu öffnen.</string>
+    <string name="module.minigames.guide.facets">Wähle eine Kategorie oder Sprache in deiner aktuellen Oberflächensprache und dann eine Spielmechanik, um passende Spiele zu öffnen.</string>
     <string name="module.minigames.territory">Gebiet</string>
     <string name="module.minigames.bastion">Bastion</string>
     <string name="module.minigames.attack">Angreifen</string>

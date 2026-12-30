@@ -585,11 +585,11 @@ test("ranked queue polling recovers after a lost status response without repeati
 
 test("new science, conversion, logic and geometry games use the existing topic facets and one catalog entry each", async () => {
     const topics = new Map([
-        ["atomic-numbers", "Science"],
-        ["hexadecimal", "Mathematics"],
-        ["metric-capacity", "Mathematics"],
-        ["logic-tables", "Mathematics"],
-        ["polygon-sides", "Mathematics"],
+        ["atomic-numbers", ["group:science", "chemistry"]],
+        ["hexadecimal", ["mathematics"]],
+        ["metric-capacity", ["mathematics"]],
+        ["logic-tables", ["mathematics", "logic"]],
+        ["polygon-sides", ["mathematics", "geometry"]],
     ]);
     catalog = builtins.games
         .filter((entry) => topics.has(entry.id))
@@ -611,14 +611,15 @@ test("new science, conversion, logic and geometry games use the existing topic f
                 candidate.href.includes("/" + entry.id + "/"),
             );
             assert.ok(card);
-            assert.deepEqual(JSON.parse(card.dataset.properties).topic, [
+            assert.deepEqual(
+                JSON.parse(card.dataset.properties).topic,
                 topics.get(entry.id),
-            ]);
+            );
             assert.ok(card.querySelector(".minigames-art").textContent.trim());
         }
         const topic = root.querySelector('[data-name="topic"]');
         [...topic.options].find(
-            (option) => option.value === "Science",
+            (option) => option.value === "group:science",
         ).selected = true;
         topic.dispatchEvent(new window.Event("change", { bubbles: true }));
         assert.equal(

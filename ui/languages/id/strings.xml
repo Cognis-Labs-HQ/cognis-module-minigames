@@ -124,6 +124,13 @@
     <string name="module.minigames.mechanic">Mode</string>
     <string name="module.minigames.players">Pemain</string>
     <string name="module.minigames.topic">Kategori</string>
+    <string name="module.minigames.topic.mathematics">Matematika</string>
+    <string name="module.minigames.topic.chemistry">Kimia</string>
+    <string name="module.minigames.topic.logic">Logika</string>
+    <string name="module.minigames.topic.geometry">Geometri</string>
+    <string name="module.minigames.topic.kana">Kana</string>
+    <string name="module.minigames.topic.airport">Bandara</string>
+    <string name="module.minigames.topic.verbs">Kata kerja</string>
     <string name="module.minigames.language">Bahasa</string>
     <string name="module.minigames.language.en">Inggris</string>
     <string name="module.minigames.language.ja">Jepang</string>
@@ -134,7 +141,7 @@
     <string name="module.minigames.guide.mechanics">Pilih cara bermain lewat tautan masing-masing mode.</string>
     <string name="module.minigames.guide.count">Tentukan jumlah ronde sebelum mulai.</string>
     <string name="module.minigames.guide.pause">Tekan Escape atau pindah tab untuk menjeda permainan solo. Lanjutkan atau mulai ulang dari nol. Jika respons permainan solo terverifikasi terputus, tunggu hingga tersambung kembali. Langkah yang telah diterima tidak dikirim ulang. Jika sesi tidak dapat dipulihkan dalam satu menit, mulai permainan baru.</string>
-    <string name="module.minigames.guide.facets">Pilih mode untuk langsung membuka permainan yang sesuai.</string>
+    <string name="module.minigames.guide.facets">Pilih kategori atau bahasa dalam bahasa antarmuka saat ini, lalu pilih mekanisme untuk membuka permainan yang sesuai.</string>
     <string name="module.minigames.territory">Wilayah</string>
     <string name="module.minigames.bastion">Benteng</string>
     <string name="module.minigames.attack">Serang</string>
