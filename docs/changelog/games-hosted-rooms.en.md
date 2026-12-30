@@ -34,6 +34,10 @@ During a short connection loss, Games retains the current live view and checks t
 
 The Share room header offers a participant guide for invited accounts and guests. Open it when needed; it never starts automatically or pauses the match. Selecting a strategy within the same unanswered round retains typed or tile answers. Short polling failures are retried silently; a terminal loss of the seat shows an error.
 
+## Keep earned co-op contributions
+
+Correct answers already accepted count toward the original team goal even after a participant leaves, is removed, or their seat expires.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -45,3 +49,4 @@ The Share room header offers a participant guide for invited accounts and guests
 - [85abc9b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/85abc9b8c0782e772a12248c7de6555a047775fc)
 - [4ba9a6b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ba9a6b4ecedf53fb48dc4913a11844edb8ea10d)
 - [1fc2bf2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1fc2bf22805f9246bfd137220629b8e0e458f3c5)
+- [0f235f4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0f235f497a4159356dd240682ef47c0e2518f613)

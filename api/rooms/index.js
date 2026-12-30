@@ -98,6 +98,18 @@ function advance(room, now) {
     }
 }
 
+function removeMember(room, actor) {
+    const player = room.members.get(actor);
+    if (!player) return;
+    if (room.style === "team") {
+        // Correct submissions already accepted by the server are earned
+        // even if the round has not reached its shared reveal yet.
+        room.departedTeamHits +=
+            player.hits + Number(room.phase === "playing" && player.correct);
+    }
+    room.members.delete(actor);
+}
+
 function snapshot(room, actor, now) {
     const player = room.members.get(actor);
     const ranking = [...room.members.values()]
@@ -159,7 +171,10 @@ function snapshot(room, actor, now) {
         ranking,
         submitted: player.submitted,
         boosted: room.boosted,
-        teamHits: ranking.reduce((sum, entry) => sum + entry.hits, 0),
+        teamHits: ranking.reduce(
+            (sum, entry) => sum + entry.hits,
+            room.departedTeamHits,
+        ),
         goal: Math.ceil(game.rounds * room.initialSize * 0.7),
     };
     if (phase === "playing" && !player.submitted)
@@ -240,7 +255,7 @@ export function createRooms(
                 close(room);
             else
                 for (const [actor, player] of room.members) {
-                    if (now - player.seen >= 60000) room.members.delete(actor);
+                    if (now - player.seen >= 60000) removeMember(room, actor);
                 }
         }
         for (const [actor, limit] of attempts)
@@ -303,6 +318,7 @@ export function createRooms(
             round: 0,
             deadline: 0,
             initialSize: 0,
+            departedTeamHits: 0,
             durationMs: duration(modes[mode], difficulty, true),
         };
         rotate(room);
@@ -361,7 +377,7 @@ export function createRooms(
             if (room.phase === "finished") return null;
             if (room.ranked) player.abandoned = true;
             else if (actor === room.host) player.seen = now;
-            else room.members.delete(actor);
+            else removeMember(room, actor);
             return null;
         }
         room.lastSeen = now;
@@ -374,7 +390,7 @@ export function createRooms(
             );
             requireState(target && target[0] !== actor);
             room.removed.add(target[0]);
-            room.members.delete(target[0]);
+            removeMember(room, target[0]);
             rotate(room);
         } else if (action === "settings") {
             requireState(
@@ -462,7 +478,7 @@ export function createRooms(
                     room.members.delete(actor);
                     if (room.phase !== "finished") finishMatch(room, clock());
                 } else if (room.host === actor) close(room);
-                else room.members.delete(actor);
+                else removeMember(room, actor);
             }
             // A settlement already underway must finish before ratings are
             // cleared, so even an earlier write cannot recreate the account.

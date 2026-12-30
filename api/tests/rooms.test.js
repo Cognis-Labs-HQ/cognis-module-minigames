@@ -164,6 +164,97 @@ test("co-op shares a target and grants a single time extension per round", () =>
     assert.equal(result.goal, result.teamHits);
 });
 
+for (const removal of ["leave", "kick"]) {
+    test(`co-op keeps completed hits on ${removal} and can still reach its original goal`, () => {
+        const { send, answer, elapse } = setup("team");
+        send("guest", "join");
+        const first = send("host-account", "start");
+        const value = answer(first.board);
+        send("guest", "answer", { value, round: 1 });
+        assert.equal(
+            send("host-account", "answer", { value, round: 1 }).teamHits,
+            2,
+        );
+        if (removal === "leave") send("guest", "leave");
+        else send("host-account", "kick", { value: 2 });
+        assert.throws(() => send("guest", "poll"), /unavailable/);
+        const remaining = send("host-account", "poll");
+        assert.equal(remaining.teamHits, 2);
+        assert.equal(remaining.ranking.length, 1);
+        assert.equal(remaining.goal, 3);
+        elapse(3500);
+        const second = send("host-account", "poll");
+        const reveal = send("host-account", "answer", {
+            value: answer(second.board),
+            round: 2,
+        });
+        assert.equal(reveal.teamHits, reveal.goal);
+        elapse(3500);
+        const result = send("host-account", "poll");
+        assert.equal(result.phase, "finished");
+        assert.equal(result.teamHits, 3);
+    });
+}
+
+for (const correct of [true, false]) {
+    test(`co-op banks only an accepted correct pending submission on departure: ${correct}`, () => {
+        const { send, answer } = setup("team");
+        send("guest", "join");
+        const first = send("host-account", "start");
+        const value = answer(first.board);
+        send("guest", "answer", { value: correct ? value : "wrong", round: 1 });
+        send("guest", "leave");
+        assert.throws(() => send("guest", "leave"), /unavailable/);
+        const reveal = send("host-account", "answer", { value, round: 1 });
+        assert.equal(reveal.teamHits, correct ? 2 : 1);
+    });
+}
+
+test("co-op keeps anonymous earned hits when an account is deleted", async () => {
+    const { send, answer, service, elapse } = setup("team");
+    send("account:member", "join");
+    const first = send("host-account", "start");
+    const value = answer(first.board);
+    send("account:member", "answer", { value, round: 1 });
+    send("host-account", "answer", { value, round: 1 });
+    await service.removeAccount("member");
+    assert.throws(() => send("account:member", "poll"), /unavailable/);
+    const remaining = send("host-account", "poll");
+    assert.equal(remaining.teamHits, 2);
+    assert.equal(remaining.ranking.length, 1);
+    assert.ok(!JSON.stringify(remaining).includes("account:member"));
+    elapse(3500);
+    const second = send("host-account", "poll");
+    assert.equal(
+        send("host-account", "answer", {
+            value: answer(second.board),
+            round: 2,
+        }).teamHits,
+        remaining.goal,
+    );
+});
+
+test("co-op retains earned hits when a stale guest seat expires", () => {
+    const { send, answer, elapse } = setup("team", 5);
+    send("guest", "join");
+    const first = send("host-account", "start");
+    const value = answer(first.board);
+    send("guest", "answer", { value, round: 1 });
+    send("host-account", "answer", { value, round: 1 });
+    elapse(30000);
+    send("host-account", "poll");
+    elapse(29999);
+    const before = send("host-account", "poll");
+    assert.equal(before.teamHits, 2);
+    assert.equal(before.ranking.length, 2);
+    elapse(1);
+    const after = send("host-account", "poll");
+    assert.equal(after.teamHits, 2);
+    assert.equal(after.ranking.length, 1);
+    assert.equal(after.goal, before.goal);
+    assert.throws(() => send("guest", "poll"), /unavailable/);
+});
+
 test("codes alone cannot admit, old invitations are sealed at capacity and removals survive rotation", () => {
     const { host, service, send, elapse } = setup();
     const join = {
