@@ -558,3 +558,55 @@ test("runtime artwork lives under assets and all registered scene and stylesheet
         host.routes.dispose();
     }
 });
+
+test("authorized Library detail returns every valid pair beyond the static pack limit", async () => {
+    const host = fixture();
+    const alice = { sub: "alice", role: "user" };
+    const bob = { sub: "bob", role: "user" };
+    const pairs = Array.from({ length: 1501 }, (_, index) => [
+        "prompt-" + index,
+        "answer-" + index,
+    ]);
+    const remove = host.contribute(
+        "language",
+        {
+            async read(actor) {
+                return {
+                    games:
+                        actor.accountId === "alice"
+                            ? [
+                                  {
+                                      id: "library-large",
+                                      title: "Large authorized deck",
+                                      modes: ["recall"],
+                                      pairs,
+                                  },
+                              ]
+                            : [],
+                };
+            },
+        },
+        1,
+        "gameSource",
+    );
+    host.enable();
+    try {
+        const key = "?game=language%2Flibrary-large";
+        const detail = await host.request(key, alice);
+        assert.equal(detail.status, 200);
+        assert.equal(detail.body.data.soloOnly, true);
+        assert.deepEqual(detail.body.data.pairs, pairs);
+        assert.equal((await host.request(key, bob)).status, 404);
+        assert.equal(
+            (await host.request(key, { ...alice, purpose: "share" })).status,
+            404,
+        );
+        const metadata = (await host.request("", alice)).body.data.find(
+            (game) => game.id === "library-large",
+        );
+        assert.equal(metadata.pairs, undefined);
+    } finally {
+        remove();
+        host.routes.dispose();
+    }
+});

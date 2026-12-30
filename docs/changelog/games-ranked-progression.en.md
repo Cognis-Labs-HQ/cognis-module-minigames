@@ -50,6 +50,10 @@ Queue polling now updates the countdown in place, so holding or focusing Ready a
 
 Language modules can publish `<moduleId>:gameSource` version 1, an object with a `read(actor)` function returning `{ games }`. Use the authenticated account ID and role only through the host Library authorization contract. Game IDs start with `library-`; an empty list is allowed if no suitable content is visible. Each valid deck is isolated from invalid siblings, and the catalogue does not include answers. Unlike the public gamePack, this source is resolved afresh for each account and never used for rooms, ranked play or XP. Launch and restart re-read the deck; an already loaded round stays in the browser and is not persisted. Sentence Workshop (`sequence`) assembles exact sentences from 2–24 Unicode word-like segments, retaining punctuation and spaces; it is solo-only and untimed. Library practice pauses on feedback until Next is selected. Review missed cards re-reads the authorized deck, selects only exact still-visible missed pairs, and keeps the new score and missed-card list in the browser only.
 
+## Complete authorized Library practice
+
+Live game-source decks preserve all validated pairs beyond 1,000. The authenticated detail route returns the complete deck for solo practice; catalogue metadata stays answer-free and private content stays out of rooms and progression.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)
@@ -71,3 +75,4 @@ Language modules can publish `<moduleId>:gameSource` version 1, an object with a
 - [dfe21dc](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dfe21dc8190cfc42c2a6b1c88122bedd0651473b)
 - [b3f2ea8](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b3f2ea8c25329169947e51aa950bcb37b38de704)
 - [da1dce4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/da1dce402c74f2e0910aaf304b61b7b5ca4d1a8f)
+- [7b71339](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/7b71339186d21ba7c655a345fe2d3e51bc9fe9f0)

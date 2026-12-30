@@ -82,8 +82,9 @@ function readScene({ image, targets }, owner, cards) {
 function gameDefinition(
     { id, title, tags = [], modes = ["choice"], pairs, rounds, scene },
     owner,
+    maximumPairs = 1000,
 ) {
-    const cards = list(pairs, 1000, (pair) => {
+    const cards = list(pairs, maximumPairs, (pair) => {
         ensure(Array.isArray(pair) && pair.length === 2);
         return Array.from(pair, label);
     });
@@ -119,4 +120,11 @@ export function validatePack({ id, games }) {
     ensure(entries.length);
     distinct(entries.map((game) => game.id));
     return { id: owner, games: entries };
+}
+
+// Live Library content is already scoped by its authorized server provider.
+// It has no caller-requested pair limit. Keep the published static v1 pack
+// contract unchanged, including its explicit 1,000-pair maximum.
+export function validatePracticeGame(game, owner) {
+    return gameDefinition(game, identifier(owner), Infinity);
 }

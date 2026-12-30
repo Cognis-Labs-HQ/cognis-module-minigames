@@ -50,6 +50,10 @@
 
 言語モジュールは `<moduleId>:gameSource` バージョン1のオブジェクトとして、`{ games }` を返す `read(actor)` 関数を公開できます。検証済みアカウントIDとロールはホストのライブラリ認可コントラクトを介してのみ利用します。ゲームIDは `library-` で始まり、適切なコンテンツがなければ空配列を返せます。不正なデッキは他の有効なデッキに影響せず、カタログには答えを含めません。公開gamePackとは異なり、アカウントごとに最新内容を取得し、ルーム・ランク戦・XPには利用しません。開始・再開始時に再取得し、読み込んだラウンドはブラウザ内にのみ保持されます。文の組み立て（`sequence`）は空白や句読点を保持した2～24個のUnicode単語区分を並べて正確な文を作る、一人用で時間制限のない遊び方です。 ライブラリ練習では次へを選ぶまでフィードバックを表示します。復習は認可済みデッキを再取得し、変更されていない閲覧可能な誤答ペアだけを選び、新しいスコアと誤答一覧をブラウザ内にのみ保持します。
 
+## 認可されたライブラリ全体で練習
+
+ライブゲームソースは1,000組を超えても検証済みの全ペアを保持します。認証済みの詳細ルートから一人用練習に全デッキを返し、一覧に答えを含めず、非公開データはルームや進捗には使いません。
+
 ## コミット
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)
@@ -71,3 +75,4 @@
 - [dfe21dc](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dfe21dc8190cfc42c2a6b1c88122bedd0651473b)
 - [b3f2ea8](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b3f2ea8c25329169947e51aa950bcb37b38de704)
 - [da1dce4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/da1dce402c74f2e0910aaf304b61b7b5ca4d1a8f)
+- [7b71339](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/7b71339186d21ba7c655a345fe2d3e51bc9fe9f0)

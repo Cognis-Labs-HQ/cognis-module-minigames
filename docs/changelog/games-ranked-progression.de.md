@@ -50,6 +50,10 @@ Die Warteschlange aktualisiert den Countdown direkt, ohne den Fokus oder einen l
 
 Sprachmodule können `<moduleId>:gameSource` Version 1 als Objekt mit `read(actor)` veröffentlichen, das `{ games }` zurückgibt. Verwende die verifizierte Konto-ID und Rolle nur über die Bibliotheksberechtigung des Hosts. Spiel-IDs beginnen mit `library-`; ohne geeignete sichtbare Inhalte ist eine leere Liste zulässig. Gültige Decks bleiben unabhängig von fehlerhaften Decks, und der Katalog enthält keine Antworten. Anders als das öffentliche gamePack wird diese Quelle pro Konto neu aufgelöst und nie für Räume, Ranglisten oder EP verwendet. Start und Neustart lesen neu; bereits geladene Runden bleiben im Browser und werden nicht gespeichert. Die Satzwerkstatt (`sequence`) setzt exakte Sätze aus 2–24 Unicode-Wortsegmenten mit Satzzeichen und Leerzeichen zusammen, allein und ohne Zeitlimit. Bibliotheksübungen warten nach der Rückmeldung auf Weiter. Die Wiederholung liest das berechtigte Deck neu, wählt nur unveränderte, weiterhin sichtbare falsch beantwortete Paare und hält Punktestand und Fehlerliste ausschließlich im Browser.
 
+## Vollständige autorisierte Bibliotheksübungen
+
+Live-Spielquellen behalten alle geprüften Paare über 1.000 hinaus. Die authentifizierte Detailroute liefert den vollständigen Stapel für Einzelübungen; Katalogdaten enthalten keine Antworten, private Inhalte bleiben außerhalb von Räumen und Fortschritt.
+
 ## Commits
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)
@@ -71,3 +75,4 @@ Sprachmodule können `<moduleId>:gameSource` Version 1 als Objekt mit `read(acto
 - [dfe21dc](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dfe21dc8190cfc42c2a6b1c88122bedd0651473b)
 - [b3f2ea8](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b3f2ea8c25329169947e51aa950bcb37b38de704)
 - [da1dce4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/da1dce402c74f2e0910aaf304b61b7b5ca4d1a8f)
+- [7b71339](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/7b71339186d21ba7c655a345fe2d3e51bc9fe9f0)

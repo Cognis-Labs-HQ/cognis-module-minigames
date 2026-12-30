@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { createCatalog } from "../catalog/index.js";
+import { validatePack, validatePracticeGame } from "../catalog/validate.js";
 import { practiceActor } from "../catalog/personal.js";
 import { createRooms } from "../rooms/index.js";
 import { createSessions } from "../progression/sessions.js";
@@ -143,4 +144,34 @@ test("sentence workshop shuffles whole words, preserves punctuation and repeated
         game.act("answer", answer);
         assert.equal(game.view().feedback.correct, true);
     }
+});
+
+test("private practice can sample and answer the last pair of a large authorized deck", (context) => {
+    const pairs = Array.from({ length: 1501 }, (_, index) => [
+        "prompt-" + index,
+        "answer-" + index,
+    ]);
+    const definition = {
+        id: "library-large",
+        title: "Large practice",
+        modes: ["recall"],
+        pairs,
+        rounds: 2,
+    };
+    assert.throws(
+        () => validatePack({ id: "language", games: [definition] }),
+        /invalid_game_pack/,
+    );
+    const game = validatePracticeGame(definition, "language");
+    assert.equal(game.pairs.length, pairs.length);
+    let index = pairs.length - 1;
+    context.mock.method(crypto, "getRandomValues", (sample) => {
+        sample[0] = index === pairs.length - 1 ? 0 : Math.max(0, index);
+        index--;
+        return sample;
+    });
+    const session = startGame(game, "recall", "standard");
+    assert.equal(session.view().board.prompt, pairs.at(-1)[0]);
+    session.act("answer", pairs.at(-1)[1]);
+    assert.equal(session.view().feedback.correct, true);
 });

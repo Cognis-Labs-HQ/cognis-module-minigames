@@ -50,6 +50,10 @@ Pembaruan antrean mengubah hitung mundur tanpa mengganggu fokus atau tekanan tom
 
 Modul bahasa dapat menerbitkan `<moduleId>:gameSource` versi 1 berupa objek dengan fungsi `read(actor)` yang mengembalikan `{ games }`. Gunakan ID akun dan peran terverifikasi hanya melalui kontrak otorisasi Pustaka host. ID permainan diawali `library-`; daftar kosong diperbolehkan jika tidak ada konten yang cocok. Dek yang valid tidak terpengaruh dek yang tidak valid, dan katalog tidak memuat jawaban. Berbeda dengan gamePack publik, sumber ini dibaca ulang per akun dan tidak digunakan untuk ruang, peringkat, atau XP. Mulai dan mulai ulang mengambil dek baru; ronde yang sudah dimuat tetap di peramban dan tidak disimpan. Bengkel Kalimat (`sequence`) menyusun kalimat tepat dari 2–24 segmen kata Unicode dengan spasi dan tanda baca, sendiri tanpa batas waktu. Latihan Pustaka menunggu pilihan Berikutnya setelah umpan balik. Pengulangan membaca ulang dek yang diizinkan, memilih hanya pasangan salah yang tidak berubah dan masih terlihat, serta menyimpan skor baru dan daftar kesalahan hanya di peramban.
 
+## Latihan Perpustakaan lengkap yang diizinkan
+
+Dek sumber permainan langsung mempertahankan semua pasangan tervalidasi melebihi 1.000. Rute detail terautentikasi mengembalikan dek lengkap untuk latihan solo; katalog tanpa jawaban dan konten privat tidak masuk ruang atau progres.
+
 ## Komit
 
 - [a48f094](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a48f094f1b6c8dbe78a55a7104637d5298d58e57)
@@ -71,3 +75,4 @@ Modul bahasa dapat menerbitkan `<moduleId>:gameSource` versi 1 berupa objek deng
 - [dfe21dc](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/dfe21dc8190cfc42c2a6b1c88122bedd0651473b)
 - [b3f2ea8](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/b3f2ea8c25329169947e51aa950bcb37b38de704)
 - [da1dce4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/da1dce402c74f2e0910aaf304b61b7b5ca4d1a8f)
+- [7b71339](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/7b71339186d21ba7c655a345fe2d3e51bc9fe9f0)
