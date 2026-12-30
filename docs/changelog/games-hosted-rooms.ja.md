@@ -34,6 +34,10 @@
 
 共有ルームの見出しから、招待されたアカウントとゲストは参加者向けガイドを開けます。ガイドは自動開始せず、試合も一時停止しません。同じ未回答ラウンド内で戦略を変えても、入力中の文字やタイルは保持されます。一時的な通信エラーは通知せず再試行し、席を完全に失った場合はエラーを表示します。
 
+## 協力プレイの正解数を保持
+
+受理済みの正解は、参加者が退出・除外された場合や席の有効期限が切れた場合も、当初のチーム目標に向けて加算されたままになります。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -45,3 +49,4 @@
 - [85abc9b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/85abc9b8c0782e772a12248c7de6555a047775fc)
 - [4ba9a6b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/4ba9a6b4ecedf53fb48dc4913a11844edb8ea10d)
 - [1fc2bf2](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/1fc2bf22805f9246bfd137220629b8e0e458f3c5)
+- [0f235f4](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0f235f497a4159356dd240682ef47c0e2518f613)
