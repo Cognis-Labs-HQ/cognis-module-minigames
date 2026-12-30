@@ -171,5 +171,5 @@
     <string name="module.minigames.guide.participant.answer">Beantworte die aktuelle Aufgabe, bevor die Zeit abläuft.</string>
     <string name="module.minigames.guide.participant.boost">Verlängere nach deiner Antwort bei Verfügbarkeit einmal pro Runde die Zeit für dein Team.</string>
     <string name="module.minigames.guide.participant.ranking">Verfolge hier den Fortschritt deines Teams und der anderen Teilnehmenden.</string>
-    <string name="module.minigames.guide.participant.leave">Verlasse den Raum. Dein bestehender Platz kann innerhalb von 60 Sekunden wiederhergestellt werden.</string>
+    <string name="module.minigames.guide.participant.leave">Verlasse den Raum. Mit Wieder verbinden kannst du innerhalb von 60 Sekunden zu deinem Platz zurückkehren.</string>
 </resources>

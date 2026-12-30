@@ -171,5 +171,5 @@
     <string name="module.minigames.guide.participant.answer">Jawab soal saat ini sebelum waktu habis.</string>
     <string name="module.minigames.guide.participant.boost">Setelah menjawab, tambahkan waktu untuk rekan setim sekali per ronde jika tersedia.</string>
     <string name="module.minigames.guide.participant.ranking">Pantau kemajuan tim dan peserta lain di sini.</string>
-    <string name="module.minigames.guide.participant.leave">Keluar dari ruangan. Kursimu yang sudah ada dapat dipulihkan dalam 60 detik.</string>
+    <string name="module.minigames.guide.participant.leave">Keluar dari ruangan. Gunakan Hubungkan kembali untuk kembali ke kursimu dalam 60 detik.</string>
 </resources>

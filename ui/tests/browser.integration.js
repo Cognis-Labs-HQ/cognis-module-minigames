@@ -1,3 +1,4 @@
+import { registerHostedControlsTests } from "./fixtures/hosted-controls.js";
 import { registerHostingTests } from "./fixtures/hosting.js";
 import assert from "node:assert/strict";
 import test from "node:test";
@@ -137,6 +138,17 @@ await mountProvider(ctx);
 const navbar = await import("../navbar.js");
 const page = await import("../app.js");
 const client = registry.get("minigames:client");
+registerHostedControlsTests({
+    page,
+    root,
+    window,
+    setParticipation: (value) => {
+        participation = value;
+    },
+    setHosting: (value) => {
+        hosting = value;
+    },
+});
 registerHostingTests({
     page,
     root,

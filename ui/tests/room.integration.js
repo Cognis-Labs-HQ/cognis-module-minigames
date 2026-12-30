@@ -373,3 +373,60 @@ test("transient room polling failures recover without dropping the current seat 
     assert.deepEqual(actions, ["join", "poll", "poll", "poll"]);
     assert.equal(root.querySelector(".minigames-input").value, "draft");
 });
+
+for (const host of [true, false]) {
+    test(`shared ${host ? "owner" : "participant"} uses the correct endpoint after server seat recognition`, async () => {
+        const lifetime = new AbortController();
+        const requests = [];
+        const room = {
+            host,
+            phase: "lobby",
+            code: "AABBCCDD",
+            difficulty: "standard",
+            round: 0,
+            remainingMs: 0,
+            ranking: [],
+        };
+        const connection = roomConnection({
+            signal: lifetime.signal,
+            shared: true,
+            client: {
+                async room({ command, shared }) {
+                    requests.push([command.action, shared]);
+                    return command.action === "leave" ? null : room;
+                },
+            },
+            render() {},
+        });
+        try {
+            await connection.send({ action: "join", code: room.code });
+            if (host) {
+                await connection.send({ action: "settings", value: "easy" });
+                await connection.send({ action: "kick", value: 2 });
+                await connection.send({ action: "start" });
+            } else await connection.send({ action: "plan", value: "shield" });
+            await connection.send({ action: "leave" });
+            await connection.send({ action: "join", code: room.code });
+            assert.deepEqual(
+                requests,
+                host
+                    ? [
+                          ["join", true],
+                          ["settings", false],
+                          ["kick", false],
+                          ["start", false],
+                          ["leave", false],
+                          ["join", true],
+                      ]
+                    : [
+                          ["join", true],
+                          ["plan", true],
+                          ["leave", true],
+                          ["join", true],
+                      ],
+            );
+        } finally {
+            lifetime.abort();
+        }
+    });
+}

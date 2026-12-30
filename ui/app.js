@@ -12,6 +12,7 @@ import {
 } from "./reuse/room.js";
 import { pauseDialog } from "./reuse/pause.js";
 import { createClock } from "./reuse/clock.js";
+import { button } from "./reuse/controls.js";
 import { fire, aimWithKeys } from "./games/orbit.js";
 import { editTiles } from "./games/boards.js";
 import {
@@ -76,6 +77,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     let difficulty = "standard";
     let filter = "";
     let pending = false;
+    let sharedJoinAttempted = false;
     let closePause;
     const connection = roomConnection({
         client,
@@ -116,6 +118,15 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         },
     });
     const watch = createClock(signal, act);
+
+    async function joinShared() {
+        sharedJoinAttempted = true;
+        return await connection.send({
+            action: "join",
+            code: shareContext.payload.code,
+            invitation: shareContext.payload.invitation,
+        });
+    }
 
     function report(error, notify = true) {
         if (signal.aborted) return;
@@ -187,6 +198,12 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                         },
                     });
             } else container?.remove();
+        } else if (shared) {
+            panel.replaceChildren(
+                ...(sharedJoinAttempted
+                    ? [button("rejoin", translate("join"))]
+                    : []),
+            );
         } else if (games) renderCatalog(panel, games, filter, translate);
         else if (game && !current)
             renderSetup(
@@ -238,6 +255,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 )?.focus();
                 return;
             }
+            if (shared && action === "rejoin") return await joinShared();
             if (action === "join")
                 return await connection.send({
                     action,
@@ -460,12 +478,9 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         if (signal.aborted) return;
         if (shared) {
             try {
-                await connection.send({
-                    action: "join",
-                    code: shareContext.payload.code,
-                    invitation: shareContext.payload.invitation,
-                });
+                await joinShared();
             } catch (error) {
+                render();
                 report(error);
             }
             if (signal.aborted) return;

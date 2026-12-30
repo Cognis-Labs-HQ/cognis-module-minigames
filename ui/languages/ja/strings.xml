@@ -171,5 +171,5 @@
     <string name="module.minigames.guide.participant.answer">制限時間内に現在の問題に答えましょう。</string>
     <string name="module.minigames.guide.participant.boost">回答後、利用できる場合は各ラウンドに一度、仲間の制限時間を延長できます。</string>
     <string name="module.minigames.guide.participant.ranking">ここでチームや他の参加者の進捗を確認できます。</string>
-    <string name="module.minigames.guide.participant.leave">ルームから退出します。60秒以内なら元の席に復帰できます。</string>
+    <string name="module.minigames.guide.participant.leave">ルームから退出します。60秒以内に「再接続」で元の席に戻れます。</string>
 </resources>

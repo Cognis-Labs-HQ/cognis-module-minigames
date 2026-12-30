@@ -58,6 +58,8 @@ test("room membership, invitation, owner, capacity and lifecycle boundaries", ()
     assert.equal(send("guest0", "join").seat, 2);
     assert.throws(() => send("guest0", "start"), /waiting/);
     send("guest0", "leave");
+    assert.throws(() => send("overflow", "join"), /capacity/);
+    send("host-account", "kick", { value: 2 });
     assert.equal(send("overflow", "join").ranking.length, 8);
     send("host-account", "leave");
     elapse(60001);
@@ -151,7 +153,12 @@ for (const removal of ["leave", "kick"]) {
         assert.throws(() => send("guest", "poll"), /unavailable/);
         const remaining = send("host-account", "poll");
         assert.equal(remaining.teamHits, 2);
-        assert.equal(remaining.ranking.length, 1);
+        assert.equal(remaining.ranking.length, removal === "leave" ? 2 : 1);
+        if (removal === "leave")
+            assert.equal(
+                remaining.ranking.find((entry) => entry.seat === 2).away,
+                true,
+            );
         assert.equal(remaining.goal, 3);
         elapse(3500);
         const second = send("host-account", "poll");
@@ -175,11 +182,75 @@ for (const correct of [true, false]) {
         const value = answer(first.board);
         send("guest", "answer", { value: correct ? value : "wrong", round: 1 });
         send("guest", "leave");
-        assert.throws(() => send("guest", "leave"), /unavailable/);
+        assert.equal(send("guest", "leave"), null);
+        assert.throws(() => send("guest", "poll"), /unavailable/);
         const reveal = send("host-account", "answer", { value, round: 1 });
         assert.equal(reveal.teamHits, correct ? 2 : 1);
     });
 }
+
+test("explicit leave reserves the same seat and locked answer, while late polls cannot reclaim it", () => {
+    const { send, answer, elapse } = setup("team", 5);
+    send("guest", "join");
+    send("other", "join");
+    const first = send("host-account", "start");
+    const value = answer(first.board);
+    send("guest", "answer", { value, round: 1 });
+    send("guest", "leave");
+    assert.throws(() => send("guest", "poll"), /unavailable/);
+    const away = send("host-account", "poll").ranking.find(
+        (entry) => entry.seat === 2,
+    );
+    assert.equal(away.connected, false);
+    assert.equal(away.away, true);
+    elapse(1);
+    const resumed = send("guest", "join");
+    assert.equal(resumed.seat, 2);
+    assert.equal(resumed.submitted, true);
+    assert.equal(resumed.board, undefined);
+    assert.equal(resumed.ranking.find((entry) => entry.seat === 2).away, false);
+    send("host-account", "answer", { value, round: 1 });
+    assert.equal(send("other", "answer", { value, round: 1 }).teamHits, 3);
+    elapse(3500);
+    const second = send("host-account", "poll");
+    send("guest", "leave");
+    send("host-account", "answer", { value: answer(second.board), round: 2 });
+    const reveal = send("other", "answer", {
+        value: answer(second.board),
+        round: 2,
+    });
+    assert.equal(reveal.phase, "reveal");
+    assert.equal(reveal.teamHits, 5);
+});
+
+test("an explicitly departed seat expires at 60 seconds even on repeated leave", () => {
+    const { send, answer, elapse } = setup("team", 5);
+    send("guest", "join");
+    const first = send("host-account", "start");
+    const value = answer(first.board);
+    send("guest", "answer", { value, round: 1 });
+    send("host-account", "answer", { value, round: 1 });
+    send("guest", "leave");
+    elapse(30000);
+    send("host-account", "poll");
+    elapse(29999);
+    send("guest", "leave");
+    assert.equal(send("host-account", "poll").ranking.length, 2);
+    elapse(1);
+    const remaining = send("host-account", "poll");
+    assert.equal(remaining.ranking.length, 1);
+    assert.equal(remaining.teamHits, 2);
+    assert.throws(() => send("guest", "join"), /unavailable/);
+});
+
+test("a reserved lobby seat cannot satisfy minimum until its owner returns", () => {
+    const { send } = setup();
+    const first = send("guest", "join");
+    send("guest", "leave");
+    assert.throws(() => send("host-account", "start"), /waiting/);
+    assert.equal(send("guest", "join").seat, first.seat);
+    assert.equal(send("host-account", "start").phase, "playing");
+});
 
 test("co-op retains earned hits when a stale guest seat expires", () => {
     const { send, answer, elapse } = setup("team", 5);

@@ -12,7 +12,7 @@ Lies bei booleschen Wahrheitstabellen die vier Eingaben AB in der angezeigten Re
 
 Wähle in Bastion Angriff, Reparatur oder Schild in der Lobby. Die Rolle bleibt beim Spielstart erhalten. In Gebiet sind nur eigene oder benachbarte Felder auswählbar.
 
-Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste und Platzanzahl aktualisiert, ohne die Lobby-Steuerung neu aufzubauen. Start folgt der aktuellen Platzanzahl; Einladungssteuerung und Tastaturfokus bleiben erhalten, solange sich die Einladung selbst nicht ändert.
+Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste und Platzanzahl aktualisiert, ohne die Lobby-Steuerung neu aufzubauen. Start folgt der Anzahl anwesender Spieler; Einladungssteuerung und Tastaturfokus bleiben erhalten, solange sich die Einladung selbst nicht ändert.
 
 Bei einer kurzen Verbindungsunterbrechung behält Games die aktuelle Live-Ansicht und prüft den vorhandenen Platz nach Wiederherstellung erneut. Antworten und Strategieaktionen werden nicht wiederholt. Die Wiederverbindung eines Mitspielers löscht deine laufende Eingabe nicht.
 
@@ -31,6 +31,7 @@ Wähle bei römischen Zahlen eine Antwort aus, etwa 4 für IV. Beim Zuordnen wä
 Leicht, Normal und Schwer bieten bis zu 3, 4 und 6 Optionen. Räume und fallende Ziele haben 30, 18 oder 10 Sekunden. Auf Schwer läuft immer die Uhr. Beim Merken bleibt die Vorschau 6, 4 oder 2 Sekunden. Zuordnung und Gedächtnisspiel sind Einzelspiele.
 
 Mit dem Raumcode kannst du innerhalb von 60 Sekunden auf deinen Platz zurückkehren. Wenn der Gastgeber nicht innerhalb von 60 Sekunden zurückkehrt, schließt der Raum. Entferne einen Teilnehmer und widerrufe alte Einladungen.
+Beim Verlassen eines gehosteten Raums bleibt der Platz 60 Sekunden reserviert, ohne die anderen Spieler aufzuhalten. Kehre über Wieder verbinden auf derselben Freigabeseite oder über den Raumcode zurück.
 
 Gebiet — 4–24 Spieler. Wähle ein Nachbarfeld zum Erobern oder Angreifen oder ein eigenes zur Verstärkung. Richtige Antworten ermöglichen gleichzeitige Aktionen. Verbundene Felder erhalten Schutz. Doppelt unterstrichene Felder zählen dreifach. Nach zehn Runden entscheidet der Punktestand oder eine Zusatzfrage.
 

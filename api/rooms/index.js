@@ -26,6 +26,7 @@ function member(seat, seen, credential) {
     return {
         seat,
         seen,
+        away: false,
         credential,
         points: 0,
         hits: 0,
@@ -54,10 +55,11 @@ function beginRound(room, now) {
 }
 
 function advance(room, now) {
+    const active = [...room.members.values()].filter((player) => !player.away);
     if (
         room.phase === "playing" &&
         (now >= room.deadline ||
-            [...room.members.values()].every((player) => player.submitted))
+            (active.length > 0 && active.every((player) => player.submitted)))
     ) {
         for (const player of room.members.values()) {
             player.points += player.earned;
@@ -90,15 +92,18 @@ function removeMember(room, actor) {
 function snapshot(room, actor, now) {
     const player = room.members.get(actor);
     const ranking = [...room.members.values()]
-        .map(({ seat, points, hits, seen, team, role, contribution }) => ({
-            seat,
-            points,
-            hits,
-            connected: now - seen < 5000,
-            team,
-            role,
-            contribution,
-        }))
+        .map(
+            ({ seat, points, hits, seen, away, team, role, contribution }) => ({
+                seat,
+                points,
+                hits,
+                connected: !away && now - seen < 5000,
+                away,
+                team,
+                role,
+                contribution,
+            }),
+        )
         .sort(
             (left, right) =>
                 right.points - left.points || left.seat - right.seat,
@@ -301,10 +306,18 @@ export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
         const player = room.members.get(actor);
         requireState(player, "unavailable");
         if (action === "leave") {
-            if (actor === room.host) player.seen = now;
-            else removeMember(room, actor);
+            // Retain a seat for the same grace period as a connection loss,
+            // but do not keep other players waiting for an absent answer.
+            if (!player.away) {
+                player.away = true;
+                player.seen = now;
+                advance(room, now);
+            }
             return null;
         }
+        // A late poll from the view being left must not reclaim the seat.
+        requireState(!player.away || action === "join", "unavailable");
+        player.away = false;
         room.lastSeen = now;
         player.seen = now;
         advance(room, now);
@@ -338,7 +351,8 @@ export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
             requireState(
                 actor === room.host &&
                     room.phase === "lobby" &&
-                    room.members.size >= formats[room.style].minimum,
+                    [...room.members.values()].filter((member) => !member.away)
+                        .length >= formats[room.style].minimum,
                 "waiting",
             );
             room.initialSize = room.members.size;

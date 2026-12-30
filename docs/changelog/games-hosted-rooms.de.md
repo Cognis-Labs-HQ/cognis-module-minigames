@@ -46,6 +46,10 @@ Einzelspiele und die Rückkehr zu einem bestehenden Platz bleiben auch ohne die 
 
 Ein noch gültiger Freigabelink kann einen laufenden oder vollen Raum öffnen, damit Teilnehmer zu ihrem Platz zurückkehren können. Alte Einladungen vergeben keine neuen Plätze. Einladungswechsel, Entfernung und Ablauf bleiben wirksam.
 
+## Host-Steuerung und Wiederverbindungsfrist
+
+Angemeldete Gastgeber können die Steuerung auf der Freigabeseite nutzen. Beim Verlassen bleibt der Platz 60 Sekunden reserviert, ohne andere Spieler aufzuhalten. Kehre auf derselben Freigabeseite oder über den Raumcode zurück. Das Entfernen eines Spielers bleibt sofort wirksam.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

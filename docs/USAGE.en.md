@@ -12,7 +12,7 @@ For Boolean Truth Tables, read the four inputs AB in the printed order 00, 01, 1
 
 In Bastion, choose Attack, Repair or Shield in the lobby. The selected role remains active when the host starts the match. In Territory, only owned or adjacent hexes are selectable.
 
-When a player joins, leaves or reconnects, the roster and seat count update without rebuilding the lobby controls. The Start button follows the current seat count; the invitation trigger and keyboard focus are retained unless the invitation itself changes.
+When a player joins, leaves or reconnects, the roster and seat count update without rebuilding the lobby controls. Start follows the number of present players; the invitation trigger and keyboard focus are retained unless the invitation itself changes.
 
 During a short connection loss, Games retains the current live view and checks the existing seat again when connectivity returns. It does not replay answer or strategy submissions. A peer reconnect does not clear the answer you are typing.
 
@@ -31,6 +31,7 @@ For Roman Numerals, choose Multiple choice and select the number equal to IV whe
 Easy, Normal and Hard allow up to 3, 4 and 6 choices. Rooms and falling targets use 30, 18 and 10 seconds respectively. Hard times all games. Memory previews last 6, 4 or 2 seconds. Matching and memory are solo only.
 
 Use your room code only to return to an existing seat within 60 seconds. If the host leaves, the room closes after 60 seconds without a reconnect. Remove a participant from this room and invalidate old invitations.
+Leaving a hosted room reserves your seat for 60 seconds without delaying the other players. Use Reconnect to return on the same Share page, or the room code from Games.
 
 Territory — 4–24 players. Choose a neighboring hex to capture or challenge, or your own to reinforce. Correct answers fund simultaneous actions. Connected hexes gain defense. Double underlines mark triple points. Lead after ten rounds or win the tiebreak.
 

@@ -12,7 +12,7 @@ Pada tabel kebenaran Boolean, baca empat masukan AB sesuai urutan 00, 01, 10, 11
 
 Di Benteng, pilih Serang, Perbaiki, atau Perisai di lobi. Peran tetap aktif saat tuan rumah memulai permainan. Di Wilayah, hanya petak sendiri atau tetangga yang bisa dipilih.
 
-Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah kursi saat ini; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
+Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah pemain yang hadir; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
 
 Saat koneksi terputus sebentar, Games mempertahankan tampilan langsung dan memeriksa kembali kursi yang ada setelah koneksi pulih. Jawaban atau tindakan strategi tidak dikirim ulang. Pemain lain yang terhubung kembali tidak menghapus jawaban yang sedang kamu ketik.
 
@@ -31,6 +31,7 @@ Pada Angka Romawi, pilih jawaban 4 untuk IV. Dalam mode pasangan, pilih angka Ro
 Mudah, Sedang, dan Mahir menyediakan hingga 3, 4, dan 6 pilihan. Ruang dan sasaran jatuh memakai waktu 30, 18, atau 10 detik. Tingkat Mahir selalu berbatas waktu. Pratinjau ingatan berlangsung 6, 4, atau 2 detik. Mode pasangan dan ingatan hanya untuk satu pemain.
 
 Gunakan kode ruang untuk kembali ke kursi yang sudah ditempati dalam 60 detik. Ruang ditutup jika tuan rumah tidak kembali dalam 60 detik. Keluarkan peserta dan batalkan undangan lama.
+Saat keluar dari ruang yang dihosting, kursimu tetap tersedia selama 60 detik tanpa menunda pemain lain. Gunakan Hubungkan kembali di halaman Bagikan yang sama atau kode ruang untuk kembali.
 
 Wilayah — 4–24 pemain. Pilih petak tetangga untuk merebut atau menyerang, atau petak sendiri untuk memperkuat. Jawaban benar mendanai aksi serentak. Petak terhubung mendapat pertahanan ekstra. Garis bawah ganda menandai poin tiga kali lipat. Raih poin terbanyak setelah sepuluh ronde atau menangi babak penentu.
 

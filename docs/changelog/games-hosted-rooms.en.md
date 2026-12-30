@@ -46,6 +46,10 @@ Solo play and reconnecting to an existing seat remain available without Share. H
 
 A still-valid Share link can resolve a live room after it fills or starts, so a seated participant can reconnect. Old invitations never admit new seats; host rotation, removal, and expiry still apply.
 
+## Shared host controls and reconnect grace
+
+Authenticated hosts can use their controls from the Share page. Leaving reserves the seat for 60 seconds without holding up the other players; return from the same Share page or reconnect by room code. Removing a player still takes effect immediately.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
