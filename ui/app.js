@@ -4,7 +4,12 @@ import {
     translations,
     describe,
 } from "./reuse/resources.js";
-import { renderRoom, renderRoomRoster, roomConnection } from "./reuse/room.js";
+import {
+    renderRoom,
+    renderRoomRoster,
+    renderRoomStrategy,
+    roomConnection,
+} from "./reuse/room.js";
 import { pauseDialog } from "./reuse/pause.js";
 import { createClock } from "./reuse/clock.js";
 import { fire, aimWithKeys } from "./games/orbit.js";
@@ -15,7 +20,11 @@ import {
     renderGame,
     renderSetup,
 } from "./games/render.js";
-import { announceTransition, tutorial } from "./games/tutorial.js";
+import {
+    announceTransition,
+    participantTutorial,
+    tutorial,
+} from "./games/tutorial.js";
 
 const [{ createPageComposer }, { mountWhenDirect }, { escapeHtml }] =
     await Promise.all([
@@ -80,6 +89,13 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 await importReuseModule("offline-state.js");
             if (!signal.aborted && isOffline()) await recheckConnectivity();
         },
+        renderPlan() {
+            const panel = root.querySelector(".minigames-panel");
+            if (!signal.aborted && panel) {
+                renderRoomStrategy(panel, connection.current(), translate);
+                renderRoomRoster(panel, connection.current(), translate);
+            }
+        },
         renderRoster() {
             const panel = root.querySelector(".minigames-panel");
             if (!signal.aborted && panel)
@@ -101,12 +117,13 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     });
     const watch = createClock(signal, act);
 
-    function report(error) {
+    function report(error, notify = true) {
         if (signal.aborted) return;
         if (error.code === "missing_translation") throw error;
         uiCtx.capabilities.get("ui:log")("error", "minigames.play.failed", {
             operation: "play",
         });
+        if (!notify) return;
         const key = ["capacity", "waiting", "unavailable", "invalid"].includes(
             error.roomCode,
         )
@@ -421,15 +438,22 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             } catch (error) {
                 report(error);
             }
-            return;
+            if (signal.aborted) return;
         }
         const dispose = await uiCtx.capabilities.get("ui:tutorials").mountPage({
             owner: "minigames",
             root,
             signal,
             i18n,
-            minRole: "user",
-            definitions: [tutorial(pathname, game ? mode : null)],
+            ...(shared
+                ? {
+                      allowGuest: true,
+                      definitions: [participantTutorial(pathname)],
+                  }
+                : {
+                      minRole: "user",
+                      definitions: [tutorial(pathname, game ? mode : null)],
+                  }),
         });
         if (signal.aborted) dispose();
         else signal.addEventListener("abort", dispose, { once: true });

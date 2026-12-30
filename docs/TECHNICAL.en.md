@@ -57,6 +57,8 @@ Use lowercase letters, digits and hyphens in stable IDs. Each pack contains 1–
 
 ## Behavior
 
+Shared participants mount the guide through ui:tutorials with allowGuest and automatic disabled. Steps are scoped to visible participant controls and allow free interaction. The host stores completion only for authenticated accounts. Same-round plan updates replace strategy and ranking controls without replacing the answer board. Transient polling failures are logged without toasts; terminal failures are reported.
+
 The play tutorial waits for rendered launch, feedback, round and result states. Each wait belongs to the current tutorial step. Skipping the feedback action excludes the dependent remaining-round guide.
 
 Publish an immutable games array. Each registration is validated as a unit. Add any supported modes to the same pair list. Orbit accepts answers up to 16 UTF-16 units and tiles accepts 2–32. The tiles keep Unicode graphemes together. The default mystery uses the harbor targets listed in the mode registry.

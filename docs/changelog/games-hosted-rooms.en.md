@@ -30,6 +30,10 @@ When a player joins, leaves or reconnects, the roster and seat count update with
 
 During a short connection loss, Games retains the current live view and checks the existing seat again when connectivity returns. It does not replay answer or strategy submissions. A peer reconnect does not clear the answer you are typing.
 
+## Participant guides and stable answer drafts
+
+The Share room header offers a participant guide for invited accounts and guests. Open it when needed; it never starts automatically or pauses the match. Selecting a strategy within the same unanswered round retains typed or tile answers. Short polling failures are retried silently; a terminal loss of the seat shows an error.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

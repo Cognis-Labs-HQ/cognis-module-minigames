@@ -16,6 +16,8 @@ Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste
 
 Bei einer kurzen Verbindungsunterbrechung behält Games die aktuelle Live-Ansicht und prüft den vorhandenen Platz nach Wiederherstellung erneut. Antworten und Strategieaktionen werden nicht wiederholt. Die Wiederverbindung eines Mitspielers löscht deine laufende Eingabe nicht.
 
+Die Kopfzeile des geteilten Raums bietet eingeladenen Konten und Gästen eine Anleitung. Öffne sie bei Bedarf; sie startet nicht automatisch und pausiert das Spiel nicht. Eine Strategieänderung in derselben unbeantworteten Runde erhält Text- und Buchstabenstein-Eingaben. Kurze Abfragefehler werden still erneut versucht; ein endgültiger Platzverlust wird gemeldet.
+
 ## Voraussetzungen
 
 Melde dich an, nachdem ein Administrator Spiele aktiviert hat.

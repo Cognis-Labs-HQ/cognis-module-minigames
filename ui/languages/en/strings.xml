@@ -164,4 +164,11 @@
     <string name="module.minigames.guide.share">The host invites accounts or guests through Share and starts once enough players join.</string>
     <string name="module.minigames.guide.strategy">Territory / Bastion</string>
     <string name="module.minigames.guide.plan">2–24 players. Pick a role in the lobby, then an action before answering. Correct answers power it. Your role triples the effect when ready. Defend the fort and coordinate every fifth wave against a boss.</string>
+    <string name="module.minigames.guide.participant.room">Your seat and room code are shown here.</string>
+    <string name="module.minigames.guide.participant.lobby">Wait for the host to start when enough players have joined.</string>
+    <string name="module.minigames.guide.participant.strategy">Choose an eligible hex or action before answering. Correct answers power the chosen action.</string>
+    <string name="module.minigames.guide.participant.answer">Answer the current prompt before the timer runs out.</string>
+    <string name="module.minigames.guide.participant.boost">After submitting, extend the clock for your teammates once per round if available.</string>
+    <string name="module.minigames.guide.participant.ranking">Follow your team's progress and the other participants here.</string>
+    <string name="module.minigames.guide.participant.leave">Leave the room. Your existing seat can be recovered within 60 seconds.</string>
 </resources>
