@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { parseHTML } from "linkedom";
 import { roomConnection, renderRoom, renderRoomRoster } from "../reuse/room.js";
 import { editTiles, answerControls } from "../games/boards.js";
+import { tutorial } from "../games/tutorial.js";
 
 const { document } = parseHTML("<main></main>");
 globalThis.document = document;
@@ -478,3 +479,42 @@ for (const host of [true, false]) {
         }
     });
 }
+
+test("normal host tutorials select concrete controls for multi-button groups", () => {
+    const room = {
+        phase: "lobby",
+        code: "AABBCCDD",
+        title: { en: "Room" },
+        seat: 1,
+        host: true,
+        mode: "recall",
+        style: "bastion",
+        difficulty: "standard",
+        invitation: "existing-share",
+        capacity: 24,
+        minimum: 2,
+        round: 0,
+        total: 5,
+        remainingMs: 0,
+        role: "attack",
+        ranking: [1, 2, 3].map((seat) => ({
+            seat,
+            points: 0,
+            connected: true,
+        })),
+    };
+    renderRoom(root, room, translate, "en");
+    for (const guide of [
+        tutorial("/games"),
+        tutorial("/games/minigames/squares/recall", "recall"),
+    ]) {
+        for (const id of ["settings", "plan", "kick"]) {
+            const step = guide.steps.find((step) => step.id === id);
+            const controls = root.querySelectorAll(step.selector);
+            assert.ok(controls.length > 1);
+            assert.equal(step.targetMatch, "first");
+            assert.equal(step.when({ targetAvailable: true }), true);
+            assert.equal(step.when({ targetAvailable: false }), false);
+        }
+    }
+});

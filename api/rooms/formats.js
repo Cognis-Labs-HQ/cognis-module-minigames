@@ -30,7 +30,13 @@ function territory() {
 export function prepareFormat(room) {
     if (room.style === "territory") {
         room.map = territory();
-        const players = shuffle([...room.members.values()]);
+        const roster = [...room.members.values()];
+        // Balance the players who can act first; reserved seats stay assigned
+        // for a later reconnect without compromising the starting squads.
+        const players = [
+            ...shuffle(roster.filter((player) => !player.away)),
+            ...shuffle(roster.filter((player) => player.away)),
+        ];
         players.forEach((player, index) => {
             player.team = player.team || (index % 2) + 1;
             player.resources = 0;
@@ -51,7 +57,7 @@ export function prepareWave(room) {
     if (!room.fort) return;
     const active =
         [...room.members.values()].filter(
-            (player) => room.lastSeen - player.seen < 5000,
+            (player) => !player.away && room.lastSeen - player.seen < 5000,
         ).length || 1;
     room.fort.boss = room.round % 5 === 0;
     room.fort.required = Math.ceil(active * (room.fort.boss ? 0.6 : 0.25));

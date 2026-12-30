@@ -1,4 +1,4 @@
-import { validatePack } from "./validate.js";
+import { validatePracticeGame } from "./validate.js";
 
 export function practiceActor(claims) {
     const accountId = claims?.accountId ?? claims?.sub;
@@ -47,10 +47,7 @@ export async function readPersonalGames(contracts, log, actor, key) {
                         )
                             throw new Error("invalid_game_pack");
                         if (requested && game.id !== gameId) continue;
-                        const validated = validatePack({
-                            id: provider,
-                            games: [game],
-                        }).games[0];
+                        const validated = validatePracticeGame(game, provider);
                         games.push({
                             ...validated,
                             key: provider + "/" + validated.id,

@@ -58,6 +58,10 @@
 
 試合開始時に在席しているプレイヤーの人数からチーム目標を決めます。離席中の予約席は目標を増やさず、復帰したプレイヤーも引き続き貢献できます。
 
+## 在席プレイヤーに応じた戦略調整と主催者ガイド
+
+陣取りは予約席より先に在席プレイヤーを均等に振り分けます。砦の防衛は在席・接続中の人数に応じて敵の強さを調整します。通常の主催者ガイドでは設定、戦略、除外の操作群から利用可能な最初の操作を選びます。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -76,3 +80,4 @@
 - [5a4228f](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/5a4228f932829250a5748f8057cd3df7015d8e2f)
 - [a41f372](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/a41f372d074a7267041da5effca1afc7e1207cc5)
 - [66490fb](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/66490fb35fc919843e6e3a1c6b9bb26e5098ca31)
+- [be2d791](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/be2d7917ce3d24399e4d85b6322348470a755e50)
