@@ -341,6 +341,60 @@ test("codes alone cannot admit, old invitations are sealed at capacity and remov
     assert.throws(() => send("participant1", "poll"), /unavailable/);
 });
 
+test("Bastion wave pressure and contributor minimum ignore reserved away seats", () => {
+    const { send, answer, elapse } = setup("bastion", 5);
+    send("host-account", "settings", { value: "standard" });
+    for (let index = 1; index <= 23; index++) send("guest" + index, "join");
+    for (let index = 2; index <= 23; index++) send("guest" + index, "leave");
+    const first = send("host-account", "start");
+    assert.equal(first.ranking.length, 24);
+    assert.equal(first.fort.required, 1);
+    assert.equal(first.fort.enemy, 2);
+    send("guest1", "answer", { value: answer(first.board), round: 1 });
+    const reveal = send("host-account", "answer", {
+        value: answer(first.board),
+        round: 1,
+    });
+    assert.equal(reveal.fort.health, 100);
+    assert.equal(reveal.fort.defeated, 1);
+    const resumed = send("guest2", "join");
+    assert.equal(resumed.seat, 3);
+    elapse(2500);
+    const next = send("host-account", "poll");
+    assert.equal(next.round, 2);
+    assert.equal(next.fort.required, 1);
+    assert.equal(next.fort.enemy, 3);
+});
+
+test("Territory balances present players before assigning reconnectable away seats", (context) => {
+    context.mock.method(crypto, "getRandomValues", (samples) => {
+        samples.fill(0);
+        return samples;
+    });
+    const { send } = setup("territory", 10);
+    const present = new Set([2, 4, 6]);
+    for (let index = 1; index <= 23; index++) send("guest" + index, "join");
+    for (let index = 1; index <= 23; index++)
+        if (!present.has(index)) send("guest" + index, "leave");
+    const started = send("host-account", "start");
+    assert.equal(started.ranking.length, 24);
+    const active = started.ranking.filter((entry) => !entry.away);
+    assert.equal(active.filter((entry) => entry.team === 1).length, 2);
+    assert.equal(active.filter((entry) => entry.team === 2).length, 2);
+    assert.equal(
+        started.ranking.filter((entry) => entry.team === 1).length,
+        12,
+    );
+    assert.equal(
+        started.ranking.filter((entry) => entry.team === 2).length,
+        12,
+    );
+    const reserved = started.ranking.find((entry) => entry.seat === 2);
+    const resumed = send("guest1", "join");
+    assert.equal(resumed.seat, reserved.seat);
+    assert.equal(resumed.team, reserved.team);
+});
+
 test("Bastion players choose a role before the fort exists and retain it through the first wave", () => {
     const { send, answer } = setup("bastion", 5);
     send("guest", "join");

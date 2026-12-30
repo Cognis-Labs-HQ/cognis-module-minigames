@@ -58,6 +58,10 @@ Panduan menjelaskan kontrol tuan rumah yang masuk hanya jika tersedia; peserta m
 
 Target tim dihitung berdasarkan pemain yang hadir saat pertandingan dimulai. Kursi yang dicadangkan tidak menaikkan target; pemain yang kembali tetap dapat berkontribusi.
 
+## Keseimbangan strategi pemain yang hadir dan panduan tuan rumah
+
+Wilayah menyeimbangkan pemain hadir sebelum kursi cadangan. Benteng menyesuaikan gelombang dengan pemain hadir yang terhubung. Panduan tuan rumah biasa memilih kontrol pertama yang tersedia dalam grup pengaturan, strategi dan pengeluaran peserta.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

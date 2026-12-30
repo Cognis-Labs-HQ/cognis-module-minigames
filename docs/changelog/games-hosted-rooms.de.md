@@ -58,6 +58,10 @@ Die Hilfe erklärt die Steuerung des angemeldeten Gastgebers nur, wenn diese ver
 
 Das Teamziel richtet sich nach den beim Start anwesenden Spielern. Ein reservierter Platz eines abwesenden Spielers erhöht das Ziel nicht; nach der Rückkehr kann er weiterhin beitragen.
 
+## Strategieausgleich nach anwesenden Spielern und Host-Hilfe
+
+Gebiet verteilt anwesende Spieler vor reservierten Plätzen. Bastion bemisst Wellen nach anwesenden, verbundenen Spielern. Die normale Host-Hilfe wählt das erste verfügbare Element in den Gruppen für Einstellungen, Strategie und Entfernen.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

@@ -68,6 +68,7 @@ export function tutorial(page, mode) {
         controls: ".minigames-turn",
         feedback: ".minigames-session .minigames-feedback",
         complete: ".minigames-session",
+        plan: ".minigames-plan:not(:disabled)",
     };
     return {
         id,
@@ -88,6 +89,9 @@ export function tutorial(page, mode) {
                 targetAvailable &&
                 (name !== "progress" || !skipped.includes("controls")),
             selector: targets[name] ?? ".minigames-" + name,
+            ...(["settings", "plan", "kick"].includes(name)
+                ? { targetMatch: "first" }
+                : {}),
             titleKey: "module.minigames.name",
             bodyKey:
                 "module.minigames." +

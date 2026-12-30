@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.4.16",
+    "version": "1.4.17",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -147,7 +147,7 @@
         },
         {
             "path": "api/rooms/formats.js",
-            "sha256": "5b06b8de6cfa5acc4ad0fa5c2c1523b9c71b9b530c66f7fabe9c9de05e8b8f80"
+            "sha256": "1fb726129f9f80cf60ca4355303b965090d4f468a25c0ee7a52eda94779fa909"
         },
         {
             "path": "api/rooms/index.js",
@@ -219,7 +219,7 @@
         },
         {
             "path": "api/tests/rooms.test.js",
-            "sha256": "00cbe6020f022e486f0703016df1fc4223ef163e0453b581695bdc0587cad5fe"
+            "sha256": "da04426016df2ee5c3caf9c934ce4a8e262885bdbec8115a154a8dde69cb1f2c"
         },
         {
             "path": "api/tests/sharing.test.js",
@@ -315,11 +315,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "2f5f6cbefb2b0029e7d12b29e160c048c3262ece3413074927e508a26193fe9a"
+            "sha256": "f8ebaac3e43944018dadb5228256c8f11801d860c6fc078d3bc5539e508de800"
         },
         {
             "path": "package.json",
-            "sha256": "89a49bc77765018767431f66e724d6fc9d9a613fada60c6cea655db3ffad168f"
+            "sha256": "6672aaeaf9704b595d57729c3219e9dbea4b76f688ff7678dee6df5a1dee1920"
         },
         {
             "path": "routes.json",
@@ -415,7 +415,7 @@
         },
         {
             "path": "ui/games/tutorial.js",
-            "sha256": "5c199755e121c92dbc4ac4cd35aff7e8ed473a548231070c52399231ade165c4"
+            "sha256": "f96d9f2cc5864d0f088bd06f785668ce2dc48faf7fff12049a00316625f3de12"
         },
         {
             "path": "ui/index.html",
@@ -527,7 +527,7 @@
         },
         {
             "path": "ui/tests/room.integration.js",
-            "sha256": "3ee949f19020fe34a0ee1ca7c2749ed623c2c50d1efe3e55bfeadfb48fa3ed88"
+            "sha256": "1b125a7e72a7a5816e55565f7b14b5679e9096d9e2307200fb22c3ee41b254f6"
         }
     ],
     "documentation": {

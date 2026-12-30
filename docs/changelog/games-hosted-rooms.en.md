@@ -58,6 +58,10 @@ The shared help explains owner controls only when the signed-in host has them; p
 
 The team goal is based on players present when the match starts. An away lobby seat remains reserved but does not raise the goal; returning players can still contribute.
 
+## Present-player strategy balance and host guidance
+
+Territory balances present players before placing reserved seats. Bastion scales waves from present, connected players. Normal host tutorials select the first available control in settings, strategy and removal groups.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
