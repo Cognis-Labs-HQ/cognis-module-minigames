@@ -70,6 +70,8 @@ Use lowercase letters, digits and hyphens in stable IDs. Each pack contains 1–
 
 ## Behavior
 
+The module normalizes the host translation resolver at its boundary and uses descriptive translate calls across the catalogue, lobby, shared participant page and guide. Both host contracts preserve the selected locale and strict missing-key errors.
+
 Removing another participant during an unchanged answerable round refreshes strategy and ranking controls without replacing the answer board or timer. An actual round or submission transition still replaces the old board.
 
 The Bastion guide highlights the actual role buttons in the lobby and the action buttons before answering a wave, on both normal and shared room pages. These are distinct steps: the role persists, while an action is selected anew before each submission. The guides do not pause the match.

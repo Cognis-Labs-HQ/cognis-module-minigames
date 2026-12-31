@@ -74,6 +74,10 @@
 
 回答可能な同じラウンド中に他の参加者を退出させると、回答画面やタイマーを再生成せずに戦略操作と順位表示を更新します。ラウンドの変更や回答送信時には古い回答画面を切り替えます。
 
+## ホスト型ゲームの翻訳互換性
+
+モジュール境界でホストの翻訳 API を統一し、カタログ、ロビー、共有参加画面、ガイドで translate を使用します。両方のホスト API で選択言語と未定義キーのエラーを維持します。
+
 ## コミット
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -96,3 +100,4 @@
 - [41bca71](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/41bca71a7acdea138258d71eb674c33f9bfe104c)
 - [0ba2583](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0ba258313b52ae2b4fe9872f1fd07c6c16551e0a)
 - [ecb0919](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ecb09194f1277a99320fdb4df834e5f5e492017e)
+- [8bce8ce](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/8bce8ce2e8a74b128f24436a472559ad58222140)

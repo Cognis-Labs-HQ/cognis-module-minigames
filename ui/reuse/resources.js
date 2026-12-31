@@ -1,3 +1,4 @@
+import { normalizeTranslationResolver } from "./translation-resolver.js";
 import { modes } from "../games/modes.js";
 import { catalogLabels } from "./catalog-labels.js";
 
@@ -11,12 +12,7 @@ export async function translations() {
     const resolver = await createI18n({
         componentStringBaseUrls: ["/static/modules/minigames/languages"],
     });
-    if (typeof resolver.translate === "function") return resolver;
-    // Released hosts still publish the original resolver contract while the
-    // descriptive method lands in the host's translation migration.
-    if (typeof resolver.t !== "function")
-        throw new Error("missing_translation_resolver");
-    return { ...resolver, translate: resolver.t.bind(resolver) };
+    return normalizeTranslationResolver(resolver);
 }
 
 export function describe(game, i18n) {
