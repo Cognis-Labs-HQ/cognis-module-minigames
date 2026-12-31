@@ -37,7 +37,7 @@ function translator(locale) {
         assert.ok(value, "missing " + key);
         return value;
     }
-    return { locale, t: translate, translate };
+    return { locale, translate };
 }
 
 const decks = [builtins, workshop, english, japanese].flatMap(

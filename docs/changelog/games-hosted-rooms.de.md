@@ -74,6 +74,10 @@ Die Bastion-Anleitung hebt auf normalen und geteilten Raumseiten die Rollen-Scha
 
 Beim Entfernen anderer Teilnehmer in einer unveränderten beantwortbaren Runde werden Strategie und Rangliste aktualisiert, ohne Antwortbereich oder Timer zu ersetzen. Ein tatsächlicher Rundenwechsel oder eine Abgabe ersetzt weiterhin den alten Antwortbereich.
 
+## Übersetzungskompatibilität für gehostete Spiele
+
+Das Modul vereinheitlicht die Übersetzungsschnittstelle des Hosts an seiner Grenze und verwendet translate für Katalog, Lobby, geteilte Teilnehmerseite und Anleitung. Beide Host-Schnittstellen erhalten die gewählte Sprache und Fehler bei fehlenden Schlüsseln.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)
@@ -96,3 +100,4 @@ Beim Entfernen anderer Teilnehmer in einer unveränderten beantwortbaren Runde w
 - [41bca71](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/41bca71a7acdea138258d71eb674c33f9bfe104c)
 - [0ba2583](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0ba258313b52ae2b4fe9872f1fd07c6c16551e0a)
 - [ecb0919](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ecb09194f1277a99320fdb4df834e5f5e492017e)
+- [8bce8ce](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/8bce8ce2e8a74b128f24436a472559ad58222140)
