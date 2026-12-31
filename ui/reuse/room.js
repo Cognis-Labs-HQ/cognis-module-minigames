@@ -1,5 +1,28 @@
+import { renderLobby, renderStrategy, updateLobbyRoster } from "./formats.js";
 import { button, element, timer } from "./controls.js";
 import { answerControls, feedbackText, promptText } from "../games/boards.js";
+
+export function renderRoomStrategy(panel, room, translate) {
+    if (!["territory", "bastion"].includes(room.style)) return;
+    const previous = panel.querySelector(".minigames-strategy-controls");
+    const focused = panel.ownerDocument.activeElement;
+    const focusValue =
+        previous?.contains(focused) && focused?.dataset.action === "plan"
+            ? focused.value
+            : null;
+    const controls = element("div", "strategy-controls");
+    renderStrategy(controls, room, translate);
+    if (previous) previous.replaceWith(controls);
+    else panel.append(controls);
+    if (focusValue !== null)
+        [
+            ...controls.querySelectorAll(
+                'button[data-action="plan"]:not(:disabled)',
+            ),
+        ]
+            .find((control) => control.value === focusValue)
+            ?.focus();
+}
 
 export function renderRoom(panel, room, translate, locale) {
     const { phase, mode, code, style, ranking, title, seat, round, total } =
@@ -28,16 +51,18 @@ export function renderRoom(panel, room, translate, locale) {
         element("strong", "pin", translate("code") + " " + code),
     );
     panel.replaceChildren(heading);
-    if (phase === "lobby") {
-        panel.append(element("p", "invite", translate("invite")));
-        if (room.host) {
-            const start = button("start", translate("start"));
-            start.disabled = ranking.length < 2;
-            panel.append(start);
-        } else panel.append(element("p", "waiting", translate("waiting")));
-    } else if (phase === "finished") {
-        const outcome =
-            style === "team"
+    renderRoomStrategy(panel, room, translate);
+    if (phase === "lobby") renderLobby(panel, room, translate);
+    else if (phase === "finished") {
+        const outcome = room.map
+            ? translate("winner") +
+              " " +
+              translate("squad") +
+              " " +
+              room.map.winner
+            : room.fort
+              ? translate(room.fort.health > 0 ? "won" : "retry")
+              : style === "team"
                 ? translate(room.teamHits >= room.goal ? "won" : "retry")
                 : translate("winner") +
                   " " +
@@ -76,14 +101,25 @@ export function renderRoom(panel, room, translate, locale) {
     }
     if (room.boosted && phase === "playing")
         panel.append(element("p", "boosted", translate("boosted")));
-    if (style === "team" && phase !== "lobby")
-        panel.append(
-            element(
-                "strong",
-                "goal",
-                translate("goal") + " " + room.teamHits + " / " + room.goal,
-            ),
-        );
+    renderRoomRoster(panel, room, translate);
+    const leave = button("leave", translate(room.host ? "end" : "leave"));
+    leave.classList.replace(
+        "btn-confirm",
+        room.host ? "btn-cancel" : "btn-neutral",
+    );
+    panel.append(leave);
+}
+
+export function renderRoomRoster(panel, room, translate) {
+    const { phase, style, ranking, seat } = room;
+    if (phase === "lobby") updateLobbyRoster(panel, room, translate);
+    if (style === "team" && phase !== "lobby") {
+        const goalText =
+            translate("goal") + " " + room.teamHits + " / " + room.goal;
+        const goal = panel.querySelector(".minigames-goal");
+        if (goal) goal.textContent = goalText;
+        else panel.append(element("strong", "goal", goalText));
+    }
     const list = element("ol", "ranking");
     for (const entry of ranking) {
         const score = style === "team" ? entry.hits : entry.points;
@@ -93,42 +129,92 @@ export function renderRoom(panel, room, translate, locale) {
             translate("player") + " " + entry.seat + " · " + score,
         );
         if (seat === entry.seat) row.setAttribute("aria-current", "true");
+        if (entry.team)
+            row.append(" · " + translate("squad") + " " + entry.team);
+        if (entry.role)
+            row.append(
+                " · " +
+                    translate(entry.role) +
+                    " · " +
+                    (entry.contribution ?? 0),
+            );
+        if (entry.connected === false)
+            row.append(" · " + translate("reconnecting"));
+        if (room.host && entry.seat !== seat && phase !== "finished") {
+            const kick = button(
+                "kick",
+                translate("kick") + " " + entry.seat,
+                String(entry.seat),
+            );
+            kick.classList.replace("btn-confirm", "btn-cancel");
+            row.append(kick);
+        }
         list.append(row);
     }
-    const leave = button("leave", translate(room.host ? "end" : "leave"));
-    leave.classList.replace(
-        "btn-confirm",
-        room.host ? "btn-cancel" : "btn-neutral",
-    );
-    panel.append(list, leave);
+    const previous = panel.querySelector(".minigames-ranking");
+    const focused = panel.ownerDocument.activeElement;
+    const focusedSeat =
+        previous?.contains(focused) && focused?.dataset.action === "kick"
+            ? focused.value
+            : null;
+    if (previous) previous.replaceWith(list);
+    else panel.append(list);
+    if (focusedSeat)
+        [...list.querySelectorAll(".minigames-kick")]
+            .find((control) => control.value === focusedSeat)
+            ?.focus();
 }
 
 // Polls are superseded by player actions. Preserve active inputs across unchanged snapshots.
-export function roomConnection({ client, signal, render, report, onBoost }) {
+export function roomConnection({
+    client,
+    signal,
+    render,
+    renderRoster,
+    renderRoundControls,
+    recover,
+    report,
+    onBoost,
+    shared,
+}) {
     let room;
     let revision = 0;
     let handle;
-    let failures = 0;
+    let connectedAt = Date.now();
     signal.addEventListener("abort", () => clearTimeout(handle), {
         once: true,
     });
 
-    function schedule() {
+    function schedule(delay = 900) {
         clearTimeout(handle);
         if (signal.aborted || !room || room.phase === "finished") return;
-        handle = setTimeout(() => void poll(), 900);
+        handle = setTimeout(() => void poll(), delay);
     }
 
     async function poll() {
+        const request = revision + 1;
         try {
             await send({ action: "poll" });
         } catch (error) {
-            if (signal.aborted) return;
-            if (error.roomCode || ++failures >= 3) {
+            if (signal.aborted || request !== revision) return;
+            clearTimeout(handle);
+            if (
+                (error.roomCode && error.roomCode !== "error") ||
+                Date.now() - connectedAt >= 60000
+            ) {
                 room = null;
-                clearTimeout(handle);
                 render();
                 report(error);
+                return;
+            }
+            report(error, false);
+            try {
+                await recover();
+            } catch (recoveryError) {
+                if (!signal.aborted && request === revision)
+                    report(recoveryError, false);
+            } finally {
+                if (!signal.aborted && request === revision) schedule(3000);
             }
         }
     }
@@ -140,14 +226,19 @@ export function roomConnection({ client, signal, render, report, onBoost }) {
             const snapshot = await client.room({
                 command: { code: room?.code, round: room?.round, ...command },
                 signal,
+                shared: shared && !room?.host,
             });
             if (signal.aborted || revision !== request) return;
-            failures = 0;
+            connectedAt = Date.now();
             const changed =
                 command.action !== "poll" ||
+                room.difficulty !== snapshot.difficulty ||
+                room.invitation !== snapshot.invitation ||
                 room.phase !== snapshot.phase ||
                 room.round !== snapshot.round ||
-                room.submitted !== snapshot.submitted ||
+                room.submitted !== snapshot.submitted;
+            const rosterChanged =
+                !changed &&
                 JSON.stringify(room.ranking) !==
                     JSON.stringify(snapshot.ranking);
             if (!changed && snapshot.boosted && !room.boosted) {
@@ -155,11 +246,35 @@ export function roomConnection({ client, signal, render, report, onBoost }) {
             }
             const showBoost =
                 room?.submitted && room?.boosted !== snapshot?.boosted;
+            // Moderation and strategy updates can leave the answerable board
+            // unchanged. Retain its live DOM (including composition/tiles),
+            // but rebuild it when the server advances or locks the round.
+            const sameAnswerableRound =
+                ["plan", "kick"].includes(command.action) &&
+                room?.code === snapshot?.code &&
+                room?.phase === "playing" &&
+                snapshot?.phase === "playing" &&
+                room.round === snapshot.round &&
+                room.difficulty === snapshot.difficulty &&
+                room.mode === snapshot.mode &&
+                room.style === snapshot.style &&
+                room.seat === snapshot.seat &&
+                room.host === snapshot.host &&
+                room.invitation === snapshot.invitation &&
+                !room.submitted &&
+                !snapshot.submitted &&
+                Boolean(room.board) &&
+                JSON.stringify(room.board) === JSON.stringify(snapshot.board);
+            if (sameAnswerableRound && snapshot.boosted && !room.boosted)
+                onBoost(snapshot.remainingMs);
             room = snapshot && {
                 ...snapshot,
                 deadline: Date.now() + snapshot.remainingMs,
             };
-            if (changed || showBoost) render();
+            if (sameAnswerableRound && renderRoundControls)
+                renderRoundControls();
+            else if (changed || showBoost) render();
+            else if (rosterChanged) renderRoster();
         } catch (error) {
             if (request === revision) throw error;
         } finally {

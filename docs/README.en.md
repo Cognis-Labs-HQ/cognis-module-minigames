@@ -26,7 +26,7 @@ Sign in after an administrator enables Games.
 
 ## Get Started
 
-Choose a card and a difficulty, then play solo or host a room. Each participant needs a separate signed-in account on the same server.
+The host invites accounts or guests through Share and starts once enough players join.
 
 ## Learn More
 

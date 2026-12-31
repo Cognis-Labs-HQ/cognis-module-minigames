@@ -26,7 +26,7 @@ Melde dich an, nachdem ein Administrator Spiele aktiviert hat.
 
 ## Erste Schritte
 
-Wähle eine Karte und den Schwierigkeitsgrad. Spiele allein oder erstelle einen Raum. Jede Person braucht ein eigenes angemeldetes Konto auf demselben Server.
+Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.
 
 ## Weitere Informationen
 

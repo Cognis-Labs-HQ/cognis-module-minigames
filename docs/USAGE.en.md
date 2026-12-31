@@ -10,19 +10,38 @@ Explore atomic numbers of the first 20 elements, hexadecimal-to-decimal conversi
 
 For Boolean Truth Tables, read the four inputs AB in the printed order 00, 01, 10, 11 and choose or enter the four output bits. For Find the Polygon by Side Count, select the polygon with the indicated number of sides n.
 
+In Bastion, choose Attack, Repair or Shield in the lobby. The selected role remains active when the host starts the match. In Territory, only owned or adjacent hexes are selectable.
+
+When a player joins, leaves or reconnects, the roster and seat count update without rebuilding the lobby controls. Start follows the number of present players; the invitation trigger and keyboard focus are retained unless the invitation itself changes.
+
+During a short connection loss, Games retains the current live view and checks the existing seat again when connectivity returns. It does not replay answer or strategy submissions. A peer reconnect does not clear the answer you are typing.
+
+The Share room header offers a participant guide for invited accounts and guests. Open it when needed; it never starts automatically or pauses the match. Selecting a strategy within the same unanswered round retains typed or tile answers. Short polling failures are retried silently; a terminal loss of the seat shows an error.
+
+The Territory guide highlights selectable hexes on the normal and shared room pages. Revoking an invitation prevents new admission, but an authenticated participant with a retained seat can reconnect within the grace period without a fresh Share grant. Kicked and expired seats remain unavailable.
+
+The Bastion guide highlights the actual role buttons in the lobby and the action buttons before answering a wave, on both normal and shared room pages. These are distinct steps: the role persists, while an action is selected anew before each submission. The guides do not pause the match.
+
+Removing another participant during an unchanged answerable round refreshes strategy and ranking controls without replacing the answer board or timer. An actual round or submission transition still replaces the old board.
+
 ## Prerequisites
 
 Sign in after an administrator enables Games.
 
 ## Examples
 
-Choose a card and a difficulty, then play solo or host a room. Each participant needs a separate signed-in account on the same server.
+The host invites accounts or guests through Share and starts once enough players join.
 
 For Roman Numerals, choose Multiple choice and select the number equal to IV when it appears. In Match pairs, select a numeral first, then its value. For Perfect Squares, choose Typed recall, enter 49 for 7² and check your answer.
 
 Easy, Normal and Hard allow up to 3, 4 and 6 choices. Rooms and falling targets use 30, 18 and 10 seconds respectively. Hard times all games. Memory previews last 6, 4 or 2 seconds. Matching and memory are solo only.
 
-To play together, share the eight-character room code privately. Up to seven others enter it on the Games page and select Join room. Wait for the player list, then start. New seats close once the first question appears. Enter the same code to reconnect. Leave room lets other players continue. Only the host sees Close room for everyone, which immediately ends the game and clears all scores.
+Use your room code only to return to an existing seat within 60 seconds. If the host leaves, the room closes after 60 seconds without a reconnect. Remove a participant from this room and invalidate old invitations.
+Leaving a hosted room reserves your seat for 60 seconds without delaying the other players. Use Reconnect to return on the same Share page, or the room code from Games.
+
+Territory — 4–24 players. Choose a neighboring hex to capture or challenge, or your own to reinforce. Correct answers fund simultaneous actions. Connected hexes gain defense. Double underlines mark triple points. Lead after ten rounds or win the tiebreak.
+
+Bastion — 2–24 players. Pick a role in the lobby, then an action before answering. Correct answers power it. Your role triples the effect when ready. Defend the fort and coordinate every fifth wave against a boss.
 
 | Modes            | How to play                                                                                                      |
 | ---------------- | ---------------------------------------------------------------------------------------------------------------- |

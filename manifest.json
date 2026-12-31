@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.3.4",
+    "version": "1.4.21",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -111,19 +111,19 @@
         },
         {
             "path": "README.de.md",
-            "sha256": "23732530ad3a61229f4b4bfcfc9f53cfaeff2fe3060759688d5d09fb67721c28"
+            "sha256": "f00cc251ad3ec04c60ba0894e1bd39f2071e87a73806df81e84911ff5b779b71"
         },
         {
             "path": "README.en.md",
-            "sha256": "a2c9960c3a1a58574ad9e2b19a81172b5c0323194f636f57f594ad741bdf80d5"
+            "sha256": "96e23779c244fbfd3516427fe8ae0ee447fabc1d8742798bc2c704d62a773beb"
         },
         {
             "path": "README.id.md",
-            "sha256": "f11ece72b8e4cd8cd01295de45b894ed45bcd2b04c010dc0096eb5f8242d97d3"
+            "sha256": "e682cb226282a8be5d86925b6c0590c956c8300c2fef31d4617cc16410b6a51a"
         },
         {
             "path": "README.ja.md",
-            "sha256": "3ffbfadb90737829068906532a379223c0bee407af514f4e0aa50729ea484479"
+            "sha256": "4f1e9b5056b2be729a04b98397d6edbc9e8bfb92a9f27c2d590a575e6d5771ad"
         },
         {
             "path": "api/catalog/index.js",
@@ -135,7 +135,7 @@
         },
         {
             "path": "api/index.js",
-            "sha256": "eedd79d9b142cb203967ce7b2585054ad45640d64ed8f191f2b19c60ebaedda2"
+            "sha256": "7dbfb9362d922f66bbb56f6daa1c6e34190087ed60a668e74186c96a73583418"
         },
         {
             "path": "api/reuse/flow.js",
@@ -146,8 +146,16 @@
             "sha256": "8e2f9e5f6713cfbf95af697fc3342d2c5311d8eca4663007abe4b2dd6c765005"
         },
         {
+            "path": "api/rooms/formats.js",
+            "sha256": "1fb726129f9f80cf60ca4355303b965090d4f468a25c0ee7a52eda94779fa909"
+        },
+        {
             "path": "api/rooms/index.js",
-            "sha256": "158ea629d1ece2ee372e96e056bde19f5b09dc890a99a5e22d413dab14629968"
+            "sha256": "d4436a267be22e442cb51bf9fe5b2a479907c9fe611ee918fbd63640f35422e8"
+        },
+        {
+            "path": "api/rooms/sharing.js",
+            "sha256": "eb09d39f0136cc3e5af741e112b0d3c4f9bbc275573ccb3d773020d22d45e193"
         },
         {
             "path": "api/routes/games/index.js",
@@ -155,11 +163,11 @@
         },
         {
             "path": "api/routes/rooms/index.js",
-            "sha256": "a84be981b03f1fec2560dac062086cde60766c289e3a5800618ae62f4013be33"
+            "sha256": "dfd3f1b40ca38614f34c5a50232ca56e1d3e457fdb2055e7c3e28e3463c58bda"
         },
         {
             "path": "api/tests/catalog.test.js",
-            "sha256": "e4de06bc2c730c7b7c0d2165d9e7194265c5ec45bb0243caac117a4ecb0195f6"
+            "sha256": "e086403d4541beee11e29bf3ad869271367849202b84f93eda5f3d1f4110fadb"
         },
         {
             "path": "api/tests/documentation-content.test.js",
@@ -186,8 +194,16 @@
             "sha256": "f235da6994f8b9ee0e384582acff27b32c419c9ab0cb769ef99384ec0f5651a9"
         },
         {
+            "path": "api/tests/fixtures/share.js",
+            "sha256": "d9ec8e147df66970ef7df6617411c5fdfeaed17cc7aa329d4927551069dd4860"
+        },
+        {
             "path": "api/tests/flow-runtime-fake.js",
-            "sha256": "57a085c1236f0c48bf32df467557e4e479a6cdf5273f212168204d6f7bc725dd"
+            "sha256": "7653503ae3e9a9864620faff9959ff49ea53fe8891c14faef0a29cd79615079d"
+        },
+        {
+            "path": "api/tests/hosting-availability.test.js",
+            "sha256": "43869a8180b892be9ab856dd977aec93a8f35ac7ddb4210c09fc11e1a9114295"
         },
         {
             "path": "api/tests/logging-boundary.test.js",
@@ -203,7 +219,11 @@
         },
         {
             "path": "api/tests/rooms.test.js",
-            "sha256": "15c524790a73858c4b988a2bc93ac285341d1ec4fc85f8dbe6da48ad695ab160"
+            "sha256": "da04426016df2ee5c3caf9c934ce4a8e262885bdbec8115a154a8dde69cb1f2c"
+        },
+        {
+            "path": "api/tests/sharing.test.js",
+            "sha256": "ba75e40867685767639599f596af97f03df5c3f607362245735e6e76031f7354"
         },
         {
             "path": "api/tests/structural-compliance.test.js",
@@ -247,59 +267,59 @@
         },
         {
             "path": "docs/README.de.md",
-            "sha256": "8c6dae6cf90c463792f970602c8fb31a277196ac48386e0eabe81ae4f588796d"
+            "sha256": "9cbe7f145359d634b765b8a6194396dcbcdd8d7f92a9ecc111e38592f5403a67"
         },
         {
             "path": "docs/README.en.md",
-            "sha256": "f61ffe87f04f7140a15434f729f26e41ad41fd984b84b0a8d480e4bf8b99dcff"
+            "sha256": "60115cffabecf82e976202d77c3070212e181afddf6cdbcb60bb14168ccf9c53"
         },
         {
             "path": "docs/README.id.md",
-            "sha256": "e60ea4d71d8b9e476092370b6ccbaa75062f309ebd4b0357635cdd877191111d"
+            "sha256": "40ca511ced16a88d17258546836865cf5dca1311534bb980d0e88f0008102b13"
         },
         {
             "path": "docs/README.ja.md",
-            "sha256": "c38c5acfbb4017bce6fb7ffbd56a1a8f93a14c46471c8e839683c312c6fd12c2"
+            "sha256": "042c4ad6559567466c63e8358f4f6f1f4305bd67cbc6739b8c7f47c803cac109"
         },
         {
             "path": "docs/TECHNICAL.de.md",
-            "sha256": "ff0eef8089cc15e46421731e380d01ff86e13f10d1a151ded4a88a0717de42f8"
+            "sha256": "d0f5cb68d681912ffaa8343d437b8fecdfc1dd6c3c82770d4a56c5fd35e27e10"
         },
         {
             "path": "docs/TECHNICAL.en.md",
-            "sha256": "54970446cb97892b24a288914948ea1ca52c7c6a7fe7891ac36b35176729abe7"
+            "sha256": "d1073b11af449edcfc16aa975c3e2a7495bbb8f8dfac2a27e5d45e1c1517d7ba"
         },
         {
             "path": "docs/TECHNICAL.id.md",
-            "sha256": "0e471a8c9c11638df0cd1b49c017aec39ed66969fec337a20bd34149bab556c0"
+            "sha256": "c415f1896a48807bdcc9721cbfe7eaa4f3c49094a69aa616c105719d6f473ba6"
         },
         {
             "path": "docs/TECHNICAL.ja.md",
-            "sha256": "aeb8089dfffae37de1b48722f9453a67198cd105d178d46e4c8b16e176ef90f2"
+            "sha256": "19733ec9cf323310c59faa5419c002fa833e1ac68bb7bc77810aa313cc7bb416"
         },
         {
             "path": "docs/USAGE.de.md",
-            "sha256": "fc2e0cd0daa0bc671463664b28852c75dffc1e44cfad3fad1ed85cb60e251676"
+            "sha256": "c8727daa7854d4e3a2d55f3951ded1b43e4aff1600ff0ba6ef90853d27cdfd9c"
         },
         {
             "path": "docs/USAGE.en.md",
-            "sha256": "ab1e6a4c2f7cf3d44250840e8d5389b7e2f714760dd8ed8504339fc6e7dcdf24"
+            "sha256": "a6db86ec1ecb1f69d34bc86173c6c5382be71841229973b5a2d49b9e42314639"
         },
         {
             "path": "docs/USAGE.id.md",
-            "sha256": "2304a6561e8513f9702aee8dfd76e8501fd2bfeefb2b38fc502957c493749c84"
+            "sha256": "36358101d6fa1320837a689b2938d5e6823038c7d79e92f2f63a9ecc3cb07380"
         },
         {
             "path": "docs/USAGE.ja.md",
-            "sha256": "a7783ae320098b759d1604aca56288d82bdb15bd01dfec7d9b5a869134d949e4"
+            "sha256": "af92d6ece766302649dee62c1b1f5e308a593fb86aea39db12ebf874df974079"
         },
         {
             "path": "package-lock.json",
-            "sha256": "37b879dbeba8dfbfcbaaf338ad427bdb713d35469ea7c16b0d5781362e167731"
+            "sha256": "259343c9eb00c094f94de3eafb00f431c1cc96be5e1ea3ab293f8c8151c25211"
         },
         {
             "path": "package.json",
-            "sha256": "165f8c1d9a457a4c87973b594fcd3137d17e0de14bda4d6851bffa97111c2cc4"
+            "sha256": "0b5505da1adf4634e5425ff0c715fa7f38ed62e08bd68a13e9724c17e318a3ef"
         },
         {
             "path": "routes.json",
@@ -359,7 +379,7 @@
         },
         {
             "path": "ui/app.js",
-            "sha256": "4a259673132b4d63dbcc782f646e3929d075bb49a36d1fc13ea9a37e4c0fc5de"
+            "sha256": "b9a805a09ea20afd0be14a5e9ed200f296f729dd850d437a61dc24f01020af7c"
         },
         {
             "path": "ui/art/harbor.svg",
@@ -391,11 +411,11 @@
         },
         {
             "path": "ui/games/render.js",
-            "sha256": "d75e6f655b09659908667e66aedd493c32e273918011db7834f1cd3e59aa9d69"
+            "sha256": "0dffcee65d1cc1e9f2b3b0f5b44703c17145fa817dec74e8099e5512dba49696"
         },
         {
             "path": "ui/games/tutorial.js",
-            "sha256": "c3bdc4bf3a56841a74e76c4c963faeab85c084a3474fd12d1a3df8f50389d4a2"
+            "sha256": "7008fd66e0810d77455b1ad99f47869d90d43b97cbe450f6bf83e55e015611c8"
         },
         {
             "path": "ui/index.html",
@@ -403,27 +423,27 @@
         },
         {
             "path": "ui/languages/de/strings.xml",
-            "sha256": "9623411a327c2cbc7914f0978590765a28220bc5aac6aa5cb76373b6fdfe19a5"
+            "sha256": "6ae17f2457db6aa6912ed141ad8db0017e6d19bf952ae8fdba90776f175bd31a"
         },
         {
             "path": "ui/languages/en/strings.xml",
-            "sha256": "136d840f06da6d560b5865a3fd2dfd2c9b0c05ed89070c0f5b9312dc084e3958"
+            "sha256": "8bc36bcc293c93671ea4209f934bb9d3cefdb6007640d146a46cf76d27a8d05c"
         },
         {
             "path": "ui/languages/id/strings.xml",
-            "sha256": "af5b43dd00a915637412f25cd20d1c14180e0ee4abd6c39b878f35eeca54f149"
+            "sha256": "cd683e6a0f2fe66c0d6456921c084d9f3984669c859e4e5bf8222d4c5ec0322c"
         },
         {
             "path": "ui/languages/ja/strings.xml",
-            "sha256": "63bf4b67d34df4408deb6f79a75504e9cbdff89d841820a4412f18e9c1608a11"
+            "sha256": "6196eede5161dc850d90365954d1cb4637c2c6d675f1e01219a9d143092f1157"
         },
         {
             "path": "ui/navbar.js",
-            "sha256": "71ca12803e6e7b97c2d707563718ad6864e988fed4dd82456b7612604b3ef5b2"
+            "sha256": "88756ea0b26d2c64cdc9cf72d269d43db440a3e3a8b9e684a39de99cf7e4f9e0"
         },
         {
             "path": "ui/provider.js",
-            "sha256": "b35d5bfc0be0b554f14756c903d01b932f9521dce54b9d64734a9c86902e5f48"
+            "sha256": "dee10cd62480a519e86642a81d33ce0fbba80a47491f2949c7908ffc912d95bb"
         },
         {
             "path": "ui/reuse/catalog-labels.js",
@@ -435,7 +455,11 @@
         },
         {
             "path": "ui/reuse/controls.js",
-            "sha256": "b587860ca115d9c7fd4e14e0ec1120f5abfdafcd7ce3b38979922f833ea3ef0a"
+            "sha256": "b8f6f55873c1b8fe20495b76f125df26ee4aafc88fc1453cab589866d35343c3"
+        },
+        {
+            "path": "ui/reuse/formats.js",
+            "sha256": "5ed4818932e79a04755ee8a3c57eb39d71659daf9b19f7019b4df3e26210f3db"
         },
         {
             "path": "ui/reuse/pause.js",
@@ -443,19 +467,27 @@
         },
         {
             "path": "ui/reuse/resources.js",
-            "sha256": "7f87782d6d9c0e4d9d44fd71eb888c5d17008f674719fe12ff6ea2332872123d"
+            "sha256": "2e3e6cbbd32cd9a3a4c70037dae6fdf9d51a3859e0cd751dd5fec93d334ebba8"
         },
         {
             "path": "ui/reuse/room.js",
-            "sha256": "4c75aaaa42799861155093cd41f8b2370ead3451950370ea6026bc36bf480216"
+            "sha256": "68a074ae074b9a9e9e18977dd4b788ec57602b47ab74cce19b1437e8f974420f"
         },
         {
             "path": "ui/reuse/rounds.js",
             "sha256": "174352b9e4aba8e830fccdc4969e2874b62226dc1c019f165e95e463931bcaf7"
         },
         {
+            "path": "ui/reuse/territory.js",
+            "sha256": "0abc697590eaaa3abdf424e02a7352e0574acd6c9cc8ed31f704ab0791b9fa39"
+        },
+        {
+            "path": "ui/reuse/translation-resolver.js",
+            "sha256": "f2f59a4b66f5532d9c609ff728ad3e02f743c0f67cc48897da041a4b7cb1b8e3"
+        },
+        {
             "path": "ui/styles/games.css",
-            "sha256": "57a2228b749e6d282c79bf49dbb04b352a38a21cd589d19c97b0f0194c186895"
+            "sha256": "4da23f7dcad92d41e0801810b28b4320ffd9f881eacd8a5dc1b3686797f23f86"
         },
         {
             "path": "ui/tests/ambiguous-names.test.js",
@@ -463,15 +495,27 @@
         },
         {
             "path": "ui/tests/browser.integration.js",
-            "sha256": "1b6729b5f10f30e490d6938b226c628a5478e55008dd1bb63af121055bdcd653"
+            "sha256": "3a206b96d7a73033297bc58166ff18ea7bb58f80c6890c1141cd22f6b2e3c230"
         },
         {
             "path": "ui/tests/catalog-labels.test.js",
-            "sha256": "acdaf6c82613b5fc596a1179031fc31009025140b9df6ba35956ab1ef383c58e"
+            "sha256": "d5428ccb88a99882547d2df93a473bed3aeaf09eb93ec47fedd3e4a592781c27"
         },
         {
             "path": "ui/tests/engine.test.js",
             "sha256": "17461d562cfa0c7b1a093dfaaab0e5b84a89138925b5966ffc2d0706fa985b2c"
+        },
+        {
+            "path": "ui/tests/fixtures/hosted-controls.js",
+            "sha256": "4049f9cbdf8089472ea028adf4c7fc02c004012132a65394f06237abbf8ff1d0"
+        },
+        {
+            "path": "ui/tests/fixtures/hosting.js",
+            "sha256": "c4462f49c53b5ccf6c17a107f22b3a49ce0d1e2ade2d62bd16c28b5beb146685"
+        },
+        {
+            "path": "ui/tests/fixtures/kick-draft.js",
+            "sha256": "d7e76fd96389813f72810b5c0e8305d3d25d170896063c92dbeab452ccdf071f"
         },
         {
             "path": "ui/tests/fixtures/naming-cases.json",
@@ -491,7 +535,11 @@
         },
         {
             "path": "ui/tests/room.integration.js",
-            "sha256": "ec1bce4073006171b41d8bc1f359436494622a6226afac7809072844b3dfe907"
+            "sha256": "5da0513fa16fada786561a883f0d6f9069c40a1619e27f942b2b64afab4767f0"
+        },
+        {
+            "path": "ui/tests/translation-resolver.test.js",
+            "sha256": "a029abc5328911dcfc391751f640e0aaf34ada97770185c9920abe0a92b0e336"
         }
     ],
     "documentation": {

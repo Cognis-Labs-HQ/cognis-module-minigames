@@ -4,9 +4,15 @@ import {
     translations,
     describe,
 } from "./reuse/resources.js";
-import { renderRoom, roomConnection } from "./reuse/room.js";
+import {
+    renderRoom,
+    renderRoomRoster,
+    renderRoomStrategy,
+    roomConnection,
+} from "./reuse/room.js";
 import { pauseDialog } from "./reuse/pause.js";
 import { createClock } from "./reuse/clock.js";
+import { button } from "./reuse/controls.js";
 import { fire, aimWithKeys } from "./games/orbit.js";
 import { editTiles } from "./games/boards.js";
 import {
@@ -15,7 +21,11 @@ import {
     renderGame,
     renderSetup,
 } from "./games/render.js";
-import { announceTransition, tutorial } from "./games/tutorial.js";
+import {
+    announceTransition,
+    participantTutorial,
+    tutorial,
+} from "./games/tutorial.js";
 
 const [{ createPageComposer }, { mountWhenDirect }, { escapeHtml }] =
     await Promise.all([
@@ -30,7 +40,7 @@ export function unmount(root) {
     controllers.delete(root);
 }
 
-export async function mount(root, { signal: parent } = {}) {
+export async function mount(root, { signal: parent, shareContext } = {}) {
     if (parent?.aborted) return;
     unmount(root);
     const controller = new AbortController();
@@ -44,30 +54,55 @@ export async function mount(root, { signal: parent } = {}) {
     ]);
     const pathname = window.location.pathname;
     const [, , pack, gameId, mode] = pathname.split("/");
-    const key = pack ? pack + "/" + gameId : null;
+    const shared = shareContext?.resourceType === "minigamesRoom";
+    const key = !shared && pack ? pack + "/" + gameId : null;
     const i18n = await translations();
-    const translate = (name) => i18n.t("module.minigames." + name);
+    const translate = (name) => i18n.translate("module.minigames." + name);
     if (signal.aborted) return;
     let payload;
     try {
-        payload = await client.load({ key, signal, locale: i18n.locale });
+        payload = shared
+            ? []
+            : await client.load({ key, signal, locale: i18n.locale });
     } catch (error) {
         if (signal.aborted) return;
         throw error;
     }
     if (signal.aborted) return;
-    const games = key ? null : payload.map((game) => describe(game, i18n));
+    const games =
+        key || shared ? null : payload.map((game) => describe(game, i18n));
     const game = key && payload?.modes.includes(mode) ? payload : null;
     let current = null;
     let rounds = game?.rounds;
     let difficulty = "standard";
     let filter = "";
     let pending = false;
+    let sharedJoinAttempted = false;
     let closePause;
     const connection = roomConnection({
         client,
+        shared,
         signal,
         render,
+        async recover() {
+            if (signal.aborted || globalThis.navigator?.onLine === false)
+                return;
+            const { isOffline, recheckConnectivity } =
+                await importReuseModule("offline-state.js");
+            if (!signal.aborted && isOffline()) await recheckConnectivity();
+        },
+        renderRoundControls() {
+            const panel = root.querySelector(".minigames-panel");
+            if (!signal.aborted && panel) {
+                renderRoomStrategy(panel, connection.current(), translate);
+                renderRoomRoster(panel, connection.current(), translate);
+            }
+        },
+        renderRoster() {
+            const panel = root.querySelector(".minigames-panel");
+            if (!signal.aborted && panel)
+                renderRoomRoster(panel, connection.current(), translate);
+        },
         report,
         onBoost(remaining) {
             const panel = root.querySelector(".minigames-panel");
@@ -84,15 +119,29 @@ export async function mount(root, { signal: parent } = {}) {
     });
     const watch = createClock(signal, act);
 
-    function report(error) {
+    async function joinShared() {
+        sharedJoinAttempted = true;
+        return await connection.send({
+            action: "join",
+            code: shareContext.payload.code,
+            invitation: shareContext.payload.invitation,
+        });
+    }
+
+    function report(error, notify = true) {
         if (signal.aborted) return;
         if (error.code === "missing_translation") throw error;
         uiCtx.capabilities.get("ui:log")("error", "minigames.play.failed", {
             operation: "play",
         });
-        const key = ["capacity", "waiting", "unavailable", "invalid"].includes(
-            error.roomCode,
-        )
+        if (!notify) return;
+        const key = [
+            "capacity",
+            "waiting",
+            "unavailable",
+            "invalid",
+            "share.unavailable",
+        ].includes(error.roomCode)
             ? error.roomCode
             : "error";
         uiCtx.capabilities.get("ui:showToast")(translate(key), {
@@ -100,14 +149,62 @@ export async function mount(root, { signal: parent } = {}) {
         });
     }
 
+    let hostingRejected = false;
+    function canHost() {
+        return (
+            !hostingRejected &&
+            typeof uiCtx.capabilities.get("share:uiGateway")?.mountTrigger ===
+                "function" &&
+            typeof uiCtx.capabilities.get("share:openPopup") === "function"
+        );
+    }
+
+    let trigger;
     function render() {
         if (signal.aborted) return;
         const panel = root.querySelector(".minigames-panel");
         if (!panel) return;
         const room = connection.current();
         announceTransition(panel, room, current?.state);
-        if (room) renderRoom(panel, room, translate, i18n.locale);
-        else if (games) renderCatalog(panel, games, filter, translate);
+        trigger?.destroy();
+        if (room) {
+            renderRoom(panel, room, translate, i18n.locale);
+            const container = panel.querySelector(".minigames-share");
+            if (container && canHost()) {
+                trigger = uiCtx.capabilities
+                    .get("share:uiGateway")
+                    ?.mountTrigger(container, {
+                        signal,
+                        onActivate: async () => {
+                            try {
+                                await uiCtx.capabilities.get("share:openPopup")(
+                                    {
+                                        resourceType: "minigamesRoom",
+                                        resourceId: room.invitation,
+                                        contentUrl: "/games",
+                                        grantedCapabilities: [
+                                            "minigames:participate",
+                                        ],
+                                        supportsReadOnly: true,
+                                        allowedPermissions: ["read"],
+                                        title:
+                                            room.title[i18n.locale] ||
+                                            room.title.en,
+                                    },
+                                );
+                            } catch (error) {
+                                report(error);
+                            }
+                        },
+                    });
+            } else container?.remove();
+        } else if (shared) {
+            panel.replaceChildren(
+                ...(sharedJoinAttempted
+                    ? [button("rejoin", translate("join"))]
+                    : []),
+            );
+        } else if (games) renderCatalog(panel, games, filter, translate);
         else if (game && !current)
             renderSetup(
                 panel,
@@ -116,6 +213,7 @@ export async function mount(root, { signal: parent } = {}) {
                 translate,
                 { ...game, key },
                 rounds,
+                canHost(),
             );
         else renderGame(panel, current?.state, translate);
         watch(panel, current?.state);
@@ -157,12 +255,23 @@ export async function mount(root, { signal: parent } = {}) {
                 )?.focus();
                 return;
             }
+            if (shared && action === "rejoin") return await joinShared();
             if (action === "join")
                 return await connection.send({
                     action,
                     code: value.trim().toUpperCase(),
                 });
-            if (action === "launch" && value !== "solo")
+            if (action === "launch" && value !== "solo") {
+                if (!canHost()) {
+                    render();
+                    uiCtx.capabilities.get("ui:showToast")(
+                        translate("share.unavailable"),
+                        {
+                            variant: "error",
+                        },
+                    );
+                    return;
+                }
                 return await connection.send({
                     action: "create",
                     style: value,
@@ -171,7 +280,13 @@ export async function mount(root, { signal: parent } = {}) {
                     rounds,
                     mode,
                 });
-            if (room) return await connection.send({ action, value });
+            }
+            if (room)
+                return await connection.send({
+                    action,
+                    value:
+                        action === "plan" && room.map ? Number(value) : value,
+                });
             current = await client.play({
                 game: { ...game, rounds },
                 mode,
@@ -216,6 +331,10 @@ export async function mount(root, { signal: parent } = {}) {
                     : ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
             )?.focus();
         } catch (error) {
+            if (error.roomCode === "share.unavailable") {
+                hostingRejected = true;
+                render();
+            }
             report(error);
         } finally {
             pending = false;
@@ -311,6 +430,14 @@ export async function mount(root, { signal: parent } = {}) {
     const composer = createPageComposer(root, {
         i18n,
         allowCustomization: false,
+        ...(shared
+            ? {
+                  requireAccountSession: false,
+                  enableAccountEnhancements: false,
+                  showNavbar: false,
+                  persistLayoutPreferences: false,
+              }
+            : {}),
         pageContext: {
             title,
             subtitle: escapeHtml(translate(game ? mode + ".help" : "summary")),
@@ -329,6 +456,7 @@ export async function mount(root, { signal: parent } = {}) {
     signal.addEventListener(
         "abort",
         () => {
+            trigger?.destroy();
             closePause?.();
             composer.destroy();
             root.querySelector(".minigames-panel")?.replaceChildren();
@@ -337,14 +465,45 @@ export async function mount(root, { signal: parent } = {}) {
     );
     try {
         await composer.init();
+        if (!signal.aborted)
+            uiCtx.capabilities.get("offline:registerLiveView")?.(root, {
+                signal,
+                active: () =>
+                    Boolean(
+                        connection.current() &&
+                        connection.current().phase !== "finished",
+                    ),
+                view: () => root.querySelector(".minigames-panel"),
+            });
         if (signal.aborted) return;
+        if (shared) {
+            try {
+                await joinShared();
+            } catch (error) {
+                render();
+                report(error);
+            }
+            if (signal.aborted) return;
+        }
         const dispose = await uiCtx.capabilities.get("ui:tutorials").mountPage({
             owner: "minigames",
             root,
             signal,
             i18n,
-            minRole: "user",
-            definitions: [tutorial(pathname, game ? mode : null)],
+            ...(shared
+                ? {
+                      allowGuest: true,
+                      definitions: [
+                          participantTutorial(
+                              pathname,
+                              () => connection.current()?.host === true,
+                          ),
+                      ],
+                  }
+                : {
+                      minRole: "user",
+                      definitions: [tutorial(pathname, game ? mode : null)],
+                  }),
         });
         if (signal.aborted) dispose();
         else signal.addEventListener("abort", dispose, { once: true });

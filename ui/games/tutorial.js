@@ -1,5 +1,18 @@
 const roundSteps = ["controls", "progress", "feedback", "next", "complete"];
-const roomSteps = ["room", "start", "boost", "ranking", "leave"];
+const roomSteps = [
+    "room",
+    "strategy",
+    "share",
+    "bastion-role",
+    "plan",
+    "territory-plan",
+    "settings",
+    "kick",
+    "start",
+    "boost",
+    "ranking",
+    "leave",
+];
 
 // Announce accepted transitions on the outgoing control while it still belongs
 // to the page. The host evaluates the next target after the synchronous render.
@@ -57,6 +70,10 @@ export function tutorial(page, mode) {
         controls: ".minigames-turn",
         feedback: ".minigames-session .minigames-feedback",
         complete: ".minigames-session",
+        "bastion-role":
+            '[data-plan-purpose="role"] .minigames-plan:not(:disabled)',
+        plan: '[data-plan-purpose="action"] .minigames-plan:not(:disabled)',
+        "territory-plan": ".minigames-hex:not(:disabled)",
     };
     return {
         id,
@@ -65,6 +82,9 @@ export function tutorial(page, mode) {
         steps: steps[id].map((name) => ({
             id: name,
             highlightNext: !gates[name],
+            ...(["bastion-role", "plan"].includes(name) && {
+                interaction: "free",
+            }),
             ...(gates[name] && {
                 interaction: "target",
                 advance: gates[name],
@@ -77,6 +97,15 @@ export function tutorial(page, mode) {
                 targetAvailable &&
                 (name !== "progress" || !skipped.includes("controls")),
             selector: targets[name] ?? ".minigames-" + name,
+            ...([
+                "settings",
+                "bastion-role",
+                "plan",
+                "territory-plan",
+                "kick",
+            ].includes(name)
+                ? { targetMatch: "first" }
+                : {}),
             titleKey: "module.minigames.name",
             bodyKey:
                 "module.minigames." +
@@ -84,7 +113,70 @@ export function tutorial(page, mode) {
                     ? mode + ".help"
                     : name === "formats"
                       ? "guide.launch"
-                      : "guide." + name),
+                      : name === "bastion-role"
+                        ? "guide.bastion.role"
+                        : name === "territory-plan"
+                          ? "guide.territory.plan"
+                          : "guide." + name),
+        })),
+    };
+}
+
+// Shared help is manual and role-aware. Use the live server-owned seat,
+// not the link or a local role, so reconnects update the available steps.
+export function participantTutorial(page, isHost) {
+    const targets = [
+        ["room", ".minigames-room", "participant.room"],
+        ["lobby", ".minigames-seats", "participant.lobby", false],
+        ["owner-lobby", ".minigames-seats", "owner.lobby", true],
+        ["strategy", ".minigames-strategy", "participant.strategy"],
+        [
+            "bastion-role",
+            '[data-plan-purpose="role"] .minigames-plan:not(:disabled)',
+            "bastion.role",
+            undefined,
+            "first",
+        ],
+        [
+            "plan",
+            '[data-plan-purpose="action"] .minigames-plan:not(:disabled)',
+            "plan",
+            undefined,
+            "first",
+        ],
+        [
+            "territory-plan",
+            ".minigames-hex:not(:disabled)",
+            "territory.plan",
+            undefined,
+            "first",
+        ],
+        ["share", ".minigames-share button", "owner.share", true],
+        ["settings", ".minigames-settings", "settings", true, "first"],
+        ["kick", ".minigames-kick", "kick", true, "first"],
+        ["start", ".minigames-start", "owner.start", true],
+        ["answer", ".minigames-roomhelp", "participant.answer"],
+        ["boost", ".minigames-boost", "participant.boost"],
+        ["ranking", ".minigames-ranking", "participant.ranking"],
+        ["leave", ".minigames-leave", "participant.leave", false],
+        ["owner-leave", ".minigames-leave", "owner.leave", true],
+    ];
+    return {
+        id: "participant",
+        page,
+        automatic: false,
+        visibleWhen: ".minigames-room",
+        titleKey: "module.minigames.name",
+        steps: targets.map(([id, selector, body, host, targetMatch]) => ({
+            id,
+            selector,
+            ...(targetMatch ? { targetMatch } : {}),
+            highlightNext: true,
+            interaction: "free",
+            when: ({ targetAvailable }) =>
+                targetAvailable && (host === undefined || isHost() === host),
+            titleKey: "module.minigames.name",
+            bodyKey: "module.minigames.guide." + body,
         })),
     };
 }

@@ -10,19 +10,38 @@ Wähle einen Spielartfilter, um passende Spiele direkt in dieser Spielart zu öf
 
 Lies bei booleschen Wahrheitstabellen die vier Eingaben AB in der angezeigten Reihenfolge 00, 01, 10, 11 und wähle oder gib die vier Ausgabebits ein. Wähle beim Vieleckspiel das Vieleck mit der angegebenen Seitenzahl n.
 
+Wähle in Bastion Angriff, Reparatur oder Schild in der Lobby. Die Rolle bleibt beim Spielstart erhalten. In Gebiet sind nur eigene oder benachbarte Felder auswählbar.
+
+Wenn Spieler beitreten, gehen oder die Verbindung wiederherstellen, werden Liste und Platzanzahl aktualisiert, ohne die Lobby-Steuerung neu aufzubauen. Start folgt der Anzahl anwesender Spieler; Einladungssteuerung und Tastaturfokus bleiben erhalten, solange sich die Einladung selbst nicht ändert.
+
+Bei einer kurzen Verbindungsunterbrechung behält Games die aktuelle Live-Ansicht und prüft den vorhandenen Platz nach Wiederherstellung erneut. Antworten und Strategieaktionen werden nicht wiederholt. Die Wiederverbindung eines Mitspielers löscht deine laufende Eingabe nicht.
+
+Die Kopfzeile des geteilten Raums bietet eingeladenen Konten und Gästen eine Anleitung. Öffne sie bei Bedarf; sie startet nicht automatisch und pausiert das Spiel nicht. Eine Strategieänderung in derselben unbeantworteten Runde erhält Text- und Buchstabenstein-Eingaben. Kurze Abfragefehler werden still erneut versucht; ein endgültiger Platzverlust wird gemeldet.
+
+Die Gebietsanleitung hebt auf der normalen und geteilten Raumseite auswählbare Felder hervor. Der Widerruf einer Einladung verhindert neue Beitritte; authentifizierte Teilnehmer mit reserviertem Platz können innerhalb der Frist ohne neue Freigabe zurückkehren. Entfernte und abgelaufene Plätze bleiben unzugänglich.
+
+Die Bastion-Anleitung hebt auf normalen und geteilten Raumseiten die Rollen-Schaltflächen in der Lobby und die Aktions-Schaltflächen vor der Antwort hervor. Die Schritte unterscheiden sich: Die Rolle bleibt erhalten, die Aktion wird vor jeder Abgabe gewählt. Die Anleitung pausiert das Spiel nicht.
+
+Beim Entfernen anderer Teilnehmer in einer unveränderten beantwortbaren Runde werden Strategie und Rangliste aktualisiert, ohne Antwortbereich oder Timer zu ersetzen. Ein tatsächlicher Rundenwechsel oder eine Abgabe ersetzt weiterhin den alten Antwortbereich.
+
 ## Voraussetzungen
 
 Melde dich an, nachdem ein Administrator Spiele aktiviert hat.
 
 ## Beispiele
 
-Wähle eine Karte und den Schwierigkeitsgrad. Spiele allein oder erstelle einen Raum. Jede Person braucht ein eigenes angemeldetes Konto auf demselben Server.
+Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern.
 
 Wähle bei römischen Zahlen eine Antwort aus, etwa 4 für IV. Beim Zuordnen wählst du zuerst das Zahlzeichen und dann den Wert. Gib bei den Quadratzahlen für 7² die Zahl 49 ein und prüfe die Antwort.
 
 Leicht, Normal und Schwer bieten bis zu 3, 4 und 6 Optionen. Räume und fallende Ziele haben 30, 18 oder 10 Sekunden. Auf Schwer läuft immer die Uhr. Beim Merken bleibt die Vorschau 6, 4 oder 2 Sekunden. Zuordnung und Gedächtnisspiel sind Einzelspiele.
 
-Teile den achtstelligen Raumcode privat. Bis zu sieben weitere Personen geben ihn unter Spiele ein und treten bei. Prüfe die Liste und starte. Ab der ersten Frage gibt es keine neuen Plätze mehr. Mit demselben Code kannst du zurückkehren. Mit „Raum verlassen“ können die anderen weiterspielen. Nur der Gastgeber sieht „Raum für alle schließen“. Das beendet das Spiel sofort und löscht alle Punktestände.
+Mit dem Raumcode kannst du innerhalb von 60 Sekunden auf deinen Platz zurückkehren. Wenn der Gastgeber nicht innerhalb von 60 Sekunden zurückkehrt, schließt der Raum. Entferne einen Teilnehmer und widerrufe alte Einladungen.
+Beim Verlassen eines gehosteten Raums bleibt der Platz 60 Sekunden reserviert, ohne die anderen Spieler aufzuhalten. Kehre über Wieder verbinden auf derselben Freigabeseite oder über den Raumcode zurück.
+
+Gebiet — 4–24 Spieler. Wähle ein Nachbarfeld zum Erobern oder Angreifen oder ein eigenes zur Verstärkung. Richtige Antworten ermöglichen gleichzeitige Aktionen. Verbundene Felder erhalten Schutz. Doppelt unterstrichene Felder zählen dreifach. Nach zehn Runden entscheidet der Punktestand oder eine Zusatzfrage.
+
+Bastion — 2–24 Spieler. Wähle in der Lobby eine Rolle und vor jeder Antwort eine Aktion. Richtige Antworten aktivieren sie. Eine bereite Rollenfähigkeit verdreifacht die Wirkung. Verteidigt die Festung und bekämpft jede fünfte Welle gemeinsam einen Boss.
 
 | Spielarten          | Spielanleitung                                                                                                                           |
 | ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------- |

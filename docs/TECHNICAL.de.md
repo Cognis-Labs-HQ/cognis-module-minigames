@@ -14,7 +14,7 @@ Der Katalog liegt unter `/games`. Spiellinks folgen `/games/{module}/{game}/{mod
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `{"action":"join","code":"1A2B3C4D"}`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
 
 ## Konfiguration
 
@@ -57,11 +57,21 @@ Verwende Kleinbuchstaben, Ziffern und Bindestriche für stabile IDs. Jedes Paket
 
 ## Verhalten
 
+Das Modul vereinheitlicht die Übersetzungsschnittstelle des Hosts an seiner Grenze und verwendet translate für Katalog, Lobby, geteilte Teilnehmerseite und Anleitung. Beide Host-Schnittstellen erhalten die gewählte Sprache und Fehler bei fehlenden Schlüsseln.
+
+Beim Entfernen anderer Teilnehmer in einer unveränderten beantwortbaren Runde werden Strategie und Rangliste aktualisiert, ohne Antwortbereich oder Timer zu ersetzen. Ein tatsächlicher Rundenwechsel oder eine Abgabe ersetzt weiterhin den alten Antwortbereich.
+
+Die Bastion-Anleitung hebt auf normalen und geteilten Raumseiten die Rollen-Schaltflächen in der Lobby und die Aktions-Schaltflächen vor der Antwort hervor. Die Schritte unterscheiden sich: Die Rolle bleibt erhalten, die Aktion wird vor jeder Abgabe gewählt. Die Anleitung pausiert das Spiel nicht.
+
+Die Gebietsanleitung hebt auf der normalen und geteilten Raumseite auswählbare Felder hervor. Der Widerruf einer Einladung verhindert neue Beitritte; authentifizierte Teilnehmer mit reserviertem Platz können innerhalb der Frist ohne neue Freigabe zurückkehren. Entfernte und abgelaufene Plätze bleiben unzugänglich.
+
+Geteilte Teilnehmeransichten binden die Anleitung über ui:tutorials mit allowGuest und deaktiviertem automatischem Start ein. Schritte beschränken sich auf sichtbare Teilnehmersteuerungen und erlauben freie Interaktion. Der Host speichert den Abschluss nur für authentifizierte Konten. Strategieänderungen innerhalb derselben Runde ersetzen Strategie- und Ranglistensteuerungen, nicht die Antwortfläche. Vorübergehende Abfragefehler werden ohne Meldungsfenster protokolliert; endgültige Fehler werden gemeldet.
+
 Die Spielanleitung wartet auf die Anzeige von Spielstart, Rückmeldung, Runde und Ergebnis. Jeder Wartevorgang gehört zum aktuellen Schritt. Wer die Aktion nach der Rückmeldung überspringt, überspringt auch die Anleitung zu den übrigen Runden.
 
 Veröffentliche eine unveränderliche Spielliste. Die Prüfung gilt für das ganze Paket. Eine Paarliste kann mehrere Spielarten nutzen. Für orbit sind höchstens 16 UTF-16-Einheiten zulässig, für tiles 2–32. Die Buchstabensteine trennen keine Unicode-Grapheme. Das Suchspiel nutzt standardmäßig die Hafenobjekte aus der Spielartenliste.
 
-Der Raumendpunkt akzeptiert JSON bis 4096 Byte. Aktive Spieler fragen alle 900 ms ab. Der Server steuert die Runden und lässt nur Mitglieder zu. Er wertet die erste Abgabe je Platz und Runde und veröffentlicht Punkte mit der Lösung. Plätze bleiben nach dem Start reserviert. Pro Gastgeber ist ein Raum möglich. Ein Serverprozess verwaltet maximal 200 Räume mit 2–8 Spielern. Nach zehn Minuten Inaktivität oder zwei Stunden Gesamtdauer verfallen sie. Ein Neustart oder erneutes Laden des Moduls leert die Räume.
+Der Gastgeber lädt Konten oder Gäste über Teilen ein und startet mit genügend Spielern. Mit dem Raumcode kannst du innerhalb von 60 Sekunden auf deinen Platz zurückkehren. Wenn der Gastgeber nicht innerhalb von 60 Sekunden zurückkehrt, schließt der Raum. (2–8 / 4–24 / 2–24)
 
 Lege für ein eigenes Suchbild eine Bilddatei im Ordner ui des Moduls ab und ergänze das Spiel um eine Szene. Die Zielnamen entsprechen den Antworten. Die Rechtecke geben Mittelpunkt x, Mittelpunkt y, Breite und Höhe in Prozent an. Verwende 2–64 Ziele innerhalb des Bildes. Externe URLs sind ausgeschlossen.
 
@@ -97,6 +107,8 @@ Spiele lädt diese sechs Kartensätze automatisch aus [workshop.json](https://gi
 ## Sicherheit
 
 Veröffentliche nur allgemein zugängliches Übungsmaterial für angemeldete Benutzer. Über Spiellinks lassen sich Antworten abrufen. Es werden keine Noten, XP oder dauerhaften Ergebnisse gespeichert. Kontokennungen und Antworten erscheinen nicht in Raumprotokollen.
+
+Der Freigabeeigentümer kann einzelne Spieleinladungen auch bei vollem oder geschlossenem Raum widerrufen. Der Widerruf verhindert neue Beitritte, ohne Plätze mit gültigen Zugangsdaten zu entfernen.
 
 ## Referenz
 

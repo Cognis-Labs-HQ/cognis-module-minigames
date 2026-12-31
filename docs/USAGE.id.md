@@ -10,19 +10,38 @@ Latih nomor atom 20 unsur pertama, konversi heksadesimal ke desimal, dan volume 
 
 Pada tabel kebenaran Boolean, baca empat masukan AB sesuai urutan 00, 01, 10, 11 dan pilih atau masukkan empat bit keluaran. Pada permainan poligon, pilih poligon dengan jumlah sisi n yang ditampilkan.
 
+Di Benteng, pilih Serang, Perbaiki, atau Perisai di lobi. Peran tetap aktif saat tuan rumah memulai permainan. Di Wilayah, hanya petak sendiri atau tetangga yang bisa dipilih.
+
+Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah pemain yang hadir; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
+
+Saat koneksi terputus sebentar, Games mempertahankan tampilan langsung dan memeriksa kembali kursi yang ada setelah koneksi pulih. Jawaban atau tindakan strategi tidak dikirim ulang. Pemain lain yang terhubung kembali tidak menghapus jawaban yang sedang kamu ketik.
+
+Judul ruangan bersama menawarkan panduan bagi akun undangan dan tamu. Buka jika diperlukan; panduan tidak dimulai otomatis atau menjeda pertandingan. Mengubah strategi pada ronde yang sama sebelum menjawab mempertahankan teks atau ubin jawaban. Kegagalan pemeriksaan singkat dicoba ulang tanpa pemberitahuan; kehilangan kursi secara permanen menampilkan kesalahan.
+
+Panduan Wilayah menyorot petak yang dapat dipilih pada halaman ruangan biasa dan bersama. Pencabutan undangan mencegah penerimaan baru, tetapi peserta terautentikasi dengan kursi yang masih disimpan dapat kembali dalam masa tenggang tanpa izin Bagikan baru. Kursi yang dihapus atau kedaluwarsa tetap tidak tersedia.
+
+Panduan Benteng menyorot tombol peran di lobi dan tombol tindakan sebelum menjawab gelombang, pada halaman biasa maupun bersama. Perannya tetap, sedangkan tindakan dipilih kembali sebelum mengirim jawaban. Panduan tidak menjeda pertandingan.
+
+Mengeluarkan peserta lain saat ronde masih dapat dijawab memperbarui kontrol strategi dan peringkat tanpa mengganti papan jawaban atau pewaktu. Pergantian ronde atau pengiriman jawaban tetap mengganti papan lama.
+
 ## Prasyarat
 
 Masuk setelah administrator mengaktifkan Permainan.
 
 ## Contoh
 
-Pilih kartu dan tingkat kesulitan, lalu main sendiri atau buat ruang. Tiap peserta memerlukan akun terpisah di server yang sama dan harus masuk.
+Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup.
 
 Pada Angka Romawi, pilih jawaban 4 untuk IV. Dalam mode pasangan, pilih angka Romawi lalu nilainya. Pada Bilangan Kuadrat, ketik 49 untuk 7² dan periksa jawaban.
 
 Mudah, Sedang, dan Mahir menyediakan hingga 3, 4, dan 6 pilihan. Ruang dan sasaran jatuh memakai waktu 30, 18, atau 10 detik. Tingkat Mahir selalu berbatas waktu. Pratinjau ingatan berlangsung 6, 4, atau 2 detik. Mode pasangan dan ingatan hanya untuk satu pemain.
 
-Bagikan kode delapan karakter secara pribadi. Hingga tujuh orang memasukkan kode di Permainan lalu memilih Gabung ruang. Periksa daftar pemain sebelum memulai. Setelah soal pertama muncul, pemain baru tidak bisa masuk. Gunakan kode yang sama untuk kembali. Jika kamu memilih Keluar ruang, pemain lain bisa terus bermain. Hanya tuan rumah yang melihat Tutup ruang untuk semua. Tindakan ini langsung mengakhiri permainan dan menghapus semua skor.
+Gunakan kode ruang untuk kembali ke kursi yang sudah ditempati dalam 60 detik. Ruang ditutup jika tuan rumah tidak kembali dalam 60 detik. Keluarkan peserta dan batalkan undangan lama.
+Saat keluar dari ruang yang dihosting, kursimu tetap tersedia selama 60 detik tanpa menunda pemain lain. Gunakan Hubungkan kembali di halaman Bagikan yang sama atau kode ruang untuk kembali.
+
+Wilayah — 4–24 pemain. Pilih petak tetangga untuk merebut atau menyerang, atau petak sendiri untuk memperkuat. Jawaban benar mendanai aksi serentak. Petak terhubung mendapat pertahanan ekstra. Garis bawah ganda menandai poin tiga kali lipat. Raih poin terbanyak setelah sepuluh ronde atau menangi babak penentu.
+
+Benteng — 2–24 pemain. Pilih peran di lobi lalu tindakan sebelum menjawab. Jawaban benar mengaktifkannya. Peran yang siap melipatgandakan efek tiga kali. Pertahankan benteng bersama dan lawan bos setiap gelombang kelima.
 
 | Mode               | Cara bermain                                                                                                            |
 | ------------------ | ----------------------------------------------------------------------------------------------------------------------- |

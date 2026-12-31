@@ -14,7 +14,7 @@ The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. T
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `{"action":"join","code":"1A2B3C4D"}`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
 
 ## Configuration
 
@@ -57,11 +57,21 @@ Use lowercase letters, digits and hyphens in stable IDs. Each pack contains 1–
 
 ## Behavior
 
+The module normalizes the host translation resolver at its boundary and uses descriptive translate calls across the catalogue, lobby, shared participant page and guide. Both host contracts preserve the selected locale and strict missing-key errors.
+
+Removing another participant during an unchanged answerable round refreshes strategy and ranking controls without replacing the answer board or timer. An actual round or submission transition still replaces the old board.
+
+The Bastion guide highlights the actual role buttons in the lobby and the action buttons before answering a wave, on both normal and shared room pages. These are distinct steps: the role persists, while an action is selected anew before each submission. The guides do not pause the match.
+
+The Territory guide highlights selectable hexes on the normal and shared room pages. Revoking an invitation prevents new admission, but an authenticated participant with a retained seat can reconnect within the grace period without a fresh Share grant. Kicked and expired seats remain unavailable.
+
+Shared participants mount the guide through ui:tutorials with allowGuest and automatic disabled. Steps are scoped to visible participant controls and allow free interaction. The host stores completion only for authenticated accounts. Same-round plan updates replace strategy and ranking controls without replacing the answer board. Transient polling failures are logged without toasts; terminal failures are reported.
+
 The play tutorial waits for rendered launch, feedback, round and result states. Each wait belongs to the current tutorial step. Skipping the feedback action excludes the dependent remaining-round guide.
 
 Publish an immutable games array. Each registration is validated as a unit. Add any supported modes to the same pair list. Orbit accepts answers up to 16 UTF-16 units and tiles accepts 2–32. The tiles keep Unicode graphemes together. The default mystery uses the harbor targets listed in the mode registry.
 
-The room endpoint takes JSON up to 4096 bytes. Players poll every 900 ms while active. The server owns turns and rejects nonmembers. It locks the first submission per seat and round and publishes scores at reveal. Seats remain reserved after start. A host may own one room. This single-process service holds at most 200 rooms of 2–8 players. Rooms expire after ten idle minutes or two hours total. Restarting or refreshing the module clears them.
+The host invites accounts or guests through Share and starts once enough players join. Use your room code only to return to an existing seat within 60 seconds. If the host leaves, the room closes after 60 seconds without a reconnect. (2–8 / 4–24 / 2–24)
 
 For a custom mystery, put an image under your module’s ui folder and add a scene to the game. Each target name must equal its answer. Rectangles specify center x, center y, width and height as percentages. Use 2–64 targets inside the image. No external URLs are accepted.
 
@@ -97,6 +107,8 @@ Games loads these six decks automatically from [workshop.json](https://github.co
 ## Security
 
 Publish only public practice material for signed-in users. A game link can fetch its deck, so this is casual practice. No grades, XP or long-term results are stored. Account IDs and answers stay out of room logs.
+
+The Share owner can revoke an individual game invitation even when a room is full or closed. Revocation blocks new admissions without removing seats with valid credentials.
 
 ## Reference
 

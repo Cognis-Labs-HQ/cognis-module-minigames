@@ -1,3 +1,6 @@
+import { registerKickDraftTests } from "./fixtures/kick-draft.js";
+import { registerHostedControlsTests } from "./fixtures/hosted-controls.js";
+import { registerHostingTests } from "./fixtures/hosting.js";
 import assert from "node:assert/strict";
 import test from "node:test";
 import { readFileSync } from "node:fs";
@@ -27,6 +30,9 @@ let available = true;
 let catalog = [game];
 let navigationLink, search, direct, guide;
 let destroyed = 0;
+let participation, guideOptions, hosting;
+const roomLogs = [];
+const roomToasts = [];
 const resources = {
     "escape-html.js": {
         escapeHtml(value) {
@@ -36,7 +42,10 @@ const resources = {
         },
     },
     "api-client.js": {
-        async apiFetch(url, { signal }) {
+        async apiFetch(url, { signal, body }) {
+            if (url.endsWith("/rooms")) return hosting(JSON.parse(body));
+            if (url.endsWith("/participation"))
+                return participation(JSON.parse(body));
             signal.throwIfAborted();
             if (url.endsWith("?game=japanese-learning%2Fkana"))
                 return available
@@ -69,7 +78,7 @@ const resources = {
     "i18n.js": {
         createI18n: () => ({
             locale: "en",
-            t(key) {
+            translate(key) {
                 assert.ok(strings.has(key), key);
                 return strings.get(key);
             },
@@ -96,12 +105,17 @@ const registry = new Map(
                 };
             },
         },
+        "ui:log": (...args) => roomLogs.push(args),
+        "ui:showToast": (...args) => roomToasts.push(args),
         "ui:tutorials": {
-            mountPage({ definitions, i18n }) {
+            mountPage(options) {
+                const { definitions, i18n } = options;
+                guideOptions = options;
                 guide = definitions[0];
-                for (const step of guide.steps) i18n.t(step.bodyKey);
+                for (const step of guide.steps) i18n.translate(step.bodyKey);
                 return () => {
                     guide = null;
+                    guideOptions = null;
                 };
             },
         },
@@ -125,6 +139,29 @@ await mountProvider(ctx);
 const navbar = await import("../navbar.js");
 const page = await import("../app.js");
 const client = registry.get("minigames:client");
+registerHostedControlsTests({
+    registry,
+    getGuide: () => guide,
+    page,
+    root,
+    window,
+    setParticipation: (value) => {
+        participation = value;
+    },
+    setHosting: (value) => {
+        hosting = value;
+    },
+});
+registerHostingTests({
+    page,
+    root,
+    window,
+    registry,
+    setHosting: (value) => {
+        hosting = value;
+    },
+    toasts: roomToasts,
+});
 
 test("browser contract resolves preferred, English and missing titles", async () => {
     const load = (locale) => client.load({ locale, signal: controller.signal });
@@ -398,6 +435,247 @@ test("mechanic and player filters open a compatible mechanic directly", async ()
         page.unmount(root);
         dispose();
         catalog = [game];
+    }
+});
+
+for (const mode of ["recall", "tiles"]) {
+    test(`shared ${mode} participant preserves answer draft and guide across plans and quiet retries`, async (context) => {
+        context.mock.timers.enable({ apis: ["setTimeout"] });
+        const lifetime = new AbortController();
+        const actions = [];
+        let failures = 0;
+        let nextRound = false;
+        let terminal = false;
+        const room = {
+            phase: "playing",
+            round: 1,
+            total: 3,
+            title: { en: "Bastion" },
+            seat: 2,
+            code: "AABBCCDD",
+            difficulty: "standard",
+            mode,
+            style: "bastion",
+            board:
+                mode === "recall"
+                    ? { prompt: "question" }
+                    : { prompt: "word", pieces: ["a", "b"] },
+            remainingMs: 10000,
+            ranking: [{ seat: 2, points: 0, hits: 0 }],
+            fort: {
+                health: 100,
+                shield: 0,
+                enemy: 10,
+                required: 1,
+                defeated: 0,
+            },
+            ready: true,
+            target: "attack",
+        };
+        participation = (command) => {
+            actions.push(command);
+            if (command.action === "plan") room.target = command.value;
+            if (command.action === "poll" && terminal)
+                return Response.json(
+                    { error: { code: "unavailable" } },
+                    { status: 403 },
+                );
+            if (command.action === "poll" && failures++ < 2)
+                return Response.json(
+                    { error: { code: "error" } },
+                    { status: 503 },
+                );
+            if (nextRound && command.action === "plan") room.round++;
+            return Response.json({ data: room });
+        };
+        resources["offline-state.js"] = {
+            isOffline: () => true,
+            recheckConnectivity: async () => {},
+        };
+        window.location.pathname = "/share/abc";
+        roomLogs.length = 0;
+        roomToasts.length = 0;
+        try {
+            await page.mount(root, {
+                signal: lifetime.signal,
+                shareContext: {
+                    resourceType: "minigamesRoom",
+                    payload: { code: room.code, invitation: "invitation" },
+                },
+            });
+            assert.equal(guideOptions.allowGuest, true);
+            assert.equal(guideOptions.minRole, undefined);
+            assert.equal(guide.automatic, false);
+            assert.equal(guide.page, "/share/abc");
+            assert.equal(guideOptions.signal.aborted, false);
+            assert.equal(guide.visibleWhen, ".minigames-room");
+            assert.ok(
+                guide.steps
+                    .filter((step) => step.when({ targetAvailable: true }))
+                    .every((step) =>
+                        [
+                            "room",
+                            "lobby",
+                            "strategy",
+                            "territory-plan",
+                            "bastion-role",
+                            "plan",
+                            "answer",
+                            "boost",
+                            "ranking",
+                            "leave",
+                        ].includes(step.id),
+                    ),
+            );
+            for (const step of guide.steps) {
+                const available = Boolean(root.querySelector(step.selector));
+                assert.equal(
+                    step.when({ targetAvailable: available }),
+                    available &&
+                        [
+                            "room",
+                            "lobby",
+                            "strategy",
+                            "territory-plan",
+                            "bastion-role",
+                            "plan",
+                            "answer",
+                            "boost",
+                            "ranking",
+                            "leave",
+                        ].includes(step.id),
+                );
+                assert.equal(step.interaction, "free");
+            }
+            const selector =
+                mode === "recall" ? ".minigames-input" : ".minigames-word";
+            const draft = root.querySelector(selector);
+            if (mode === "recall") draft.value = "unfinished";
+            else {
+                root.querySelector(".minigames-piece").click();
+                await tick();
+            }
+            const timer = root.querySelector(".minigames-timer");
+            [...root.querySelectorAll(".minigames-plan")]
+                .find((control) => control.value === "repair")
+                .click();
+            await tick();
+            assert.equal(root.querySelector(selector), draft);
+            assert.equal(root.querySelector(".minigames-timer"), timer);
+            assert.equal(
+                mode === "recall" ? draft.value : draft.textContent,
+                mode === "recall" ? "unfinished" : "a",
+            );
+            assert.equal(
+                [...root.querySelectorAll(".minigames-plan")]
+                    .find((control) => control.value === "repair")
+                    .getAttribute("aria-pressed"),
+                "true",
+            );
+            for (const delay of [950, 3100, 3100]) {
+                context.mock.timers.tick(delay);
+                await tick();
+            }
+            assert.equal(roomLogs.length, 2);
+            assert.equal(roomToasts.length, 0);
+            assert.equal(root.querySelector(selector), draft);
+            nextRound = true;
+            [...root.querySelectorAll(".minigames-plan")]
+                .find((control) => control.value === "shield")
+                .click();
+            await tick();
+            assert.notEqual(root.querySelector(selector), draft);
+            terminal = true;
+            context.mock.timers.tick(950);
+            await tick();
+            assert.equal(roomToasts.length, 1);
+            assert.equal(roomLogs.length, 3);
+            assert.equal(root.querySelector(".minigames-room"), null);
+            assert.deepEqual(
+                actions.map(({ action }) => action),
+                ["join", "plan", "poll", "poll", "poll", "plan", "poll"],
+            );
+        } finally {
+            lifetime.abort();
+            page.unmount(root);
+            participation = null;
+            window.location.pathname = "/games";
+            assert.equal(guide, null);
+            assert.equal(root.children.length, 0);
+        }
+    });
+}
+registerKickDraftTests({
+    page,
+    root,
+    window,
+    setHosting: (value) => {
+        hosting = value;
+    },
+    setParticipation: (value) => {
+        participation = value;
+    },
+});
+test("legacy host still renders the Games navbar, catalogue and both shared roles", async () => {
+    const resource = resources["i18n.js"];
+    const createI18n = resource.createI18n;
+    const original = window.location.pathname;
+    resource.createI18n = () => ({ locale: "en", t: createI18n().translate });
+    const dispose = await navbar.mountProvider(ctx);
+    try {
+        window.location.pathname = "/games";
+        await page.mount(root);
+        assert.equal(
+            navigationLink.label,
+            strings.get("module.minigames.name"),
+        );
+        assert.ok(root.querySelector(".minigames-card"));
+        const [{ items }] = await search();
+        assert.ok(items[0].modes.includes("choice"));
+        assert.ok(
+            items[0].description.includes(
+                strings.get("module.minigames.choice"),
+            ),
+        );
+        for (const host of [true, false]) {
+            const room = {
+                code: "AABBCCDD",
+                phase: "lobby",
+                host,
+                seat: host ? 1 : 2,
+                difficulty: "standard",
+                mode: "recall",
+                style: "bastion",
+                title: { en: "Bastion" },
+                ranking: [
+                    { seat: 1, points: 0 },
+                    { seat: 2, points: 0 },
+                ],
+                round: 0,
+                total: 2,
+                capacity: 24,
+                minimum: 2,
+                remainingMs: 0,
+            };
+            participation = () => Response.json({ data: room });
+            window.location.pathname = "/share/legacy";
+            await page.mount(root, {
+                shareContext: {
+                    resourceType: "minigamesRoom",
+                    payload: { code: room.code, invitation: "legacy" },
+                },
+            });
+            assert.ok(root.querySelector(".minigames-room"));
+            assert.ok(root.querySelector(".minigames-plan"));
+            assert.equal(Boolean(root.querySelector(".minigames-start")), host);
+            assert.equal(guide.id, "participant");
+        }
+    } finally {
+        page.unmount(root);
+        dispose();
+        participation = null;
+        window.location.pathname = original;
+        resource.createI18n = createI18n;
     }
 });
 
