@@ -13,3 +13,4 @@
 ## コミット
 
 - [ed781d7](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/ed781d70b5714d688ae6b792a233572a46f84eee)
+- [0405b3b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/0405b3b225c81c6a78306403c9883583c706cdd6)
