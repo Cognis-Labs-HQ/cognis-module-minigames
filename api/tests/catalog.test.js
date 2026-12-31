@@ -244,23 +244,23 @@ test("logic tables and polygon identification have independent correct solutions
         [1, 0],
         [1, 1],
     ];
-    const gates = {
-        AND: (inputA, inputB) => inputA & inputB,
-        NAND: (inputA, inputB) => 1 - (inputA & inputB),
-        OR: (inputA, inputB) => inputA | inputB,
-        NOR: (inputA, inputB) => 1 - (inputA | inputB),
-        XOR: (inputA, inputB) => inputA ^ inputB,
-        XNOR: (inputA, inputB) => 1 - (inputA ^ inputB),
-        A: (inputA) => inputA,
-        B: (_, inputB) => inputB,
-        "NOT A": (inputA) => 1 - inputA,
-        "NOT B": (_, inputB) => 1 - inputB,
-        "A → B": (inputA, inputB) => Number(!inputA || inputB),
-        "B → A": (inputA, inputB) => Number(!inputB || inputA),
-    };
+    const gates = [
+        ["AND", (inputA, inputB) => inputA & inputB],
+        ["NAND", (inputA, inputB) => 1 - (inputA & inputB)],
+        ["OR", (inputA, inputB) => inputA | inputB],
+        ["NOR", (inputA, inputB) => 1 - (inputA | inputB)],
+        ["XOR", (inputA, inputB) => inputA ^ inputB],
+        ["XNOR", (inputA, inputB) => 1 - (inputA ^ inputB)],
+        ["A", (inputA) => inputA],
+        ["B", (_, inputB) => inputB],
+        ["NOT A", (inputA) => 1 - inputA],
+        ["NOT B", (_, inputB) => 1 - inputB],
+        ["A → B", (inputA, inputB) => Number(!inputA || inputB)],
+        ["B → A", (inputA, inputB) => Number(!inputB || inputA)],
+    ];
     assert.deepEqual(
         logic.pairs,
-        Object.entries(gates).map(([label, calculate]) => [
+        gates.map(([label, calculate]) => [
             label + " · AB: 00 01 10 11",
             inputs
                 .map(([inputA, inputB]) => calculate(inputA, inputB))

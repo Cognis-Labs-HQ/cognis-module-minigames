@@ -46,7 +46,7 @@ export async function mount(root, { signal: parent } = {}) {
     const [, , pack, gameId, mode] = pathname.split("/");
     const key = pack ? pack + "/" + gameId : null;
     const i18n = await translations();
-    const translate = (name) => i18n.t("module.minigames." + name);
+    const translate = (name) => i18n.translate("module.minigames." + name);
     if (signal.aborted) return;
     let payload;
     try {

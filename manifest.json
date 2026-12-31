@@ -2,7 +2,7 @@
     "id": "minigames",
     "uuid": "4adbab5d-209d-4de3-933f-57eb32b129e7",
     "name": "module.minigames.name",
-    "version": "1.3.4",
+    "version": "1.3.5",
     "class": "extension",
     "coreApiVersion": "v1",
     "capabilities": ["minigames:gamePack"],
@@ -39,7 +39,7 @@
     "files": [
         {
             "path": ".github/copilot-instructions.md",
-            "sha256": "1bfd604c9c80cb3c9541980f74ab31ec4d29749cc6ff940370330bd6bb8f46fd"
+            "sha256": "8ad3f45f66c3ad4cf482079d6eb86bcfc8a9d2bd80b8f4870c69e08e49f2b275"
         },
         {
             "path": ".github/documentation/README.de.md",
@@ -159,7 +159,7 @@
         },
         {
             "path": "api/tests/catalog.test.js",
-            "sha256": "e4de06bc2c730c7b7c0d2165d9e7194265c5ec45bb0243caac117a4ecb0195f6"
+            "sha256": "e6baf0097b999574e2b607324d55ce39d5955b57c9da987d54cae97c1dc3642c"
         },
         {
             "path": "api/tests/documentation-content.test.js",
@@ -295,11 +295,11 @@
         },
         {
             "path": "package-lock.json",
-            "sha256": "37b879dbeba8dfbfcbaaf338ad427bdb713d35469ea7c16b0d5781362e167731"
+            "sha256": "430665eaac18b280033b46bab55f069009da179c3c7c639361d8275ba56a174a"
         },
         {
             "path": "package.json",
-            "sha256": "165f8c1d9a457a4c87973b594fcd3137d17e0de14bda4d6851bffa97111c2cc4"
+            "sha256": "0a7903e8a745fa0c830a3d34445d4edf881e835a1c1df95c74e91d2ce064957f"
         },
         {
             "path": "routes.json",
@@ -343,7 +343,7 @@
         },
         {
             "path": "tooling/reuse/ambiguous-names.js",
-            "sha256": "a1b37d839e684e5dd73076e80a8338c5b820cb6a3bac2ffa9a3bdc8a13368e89"
+            "sha256": "0212e2223a8d28f31c2406ea48b09bbfa4ca3719d17eab3606a7cc38f5685e1e"
         },
         {
             "path": "tooling/reuse/source-files.js",
@@ -359,7 +359,7 @@
         },
         {
             "path": "ui/app.js",
-            "sha256": "4a259673132b4d63dbcc782f646e3929d075bb49a36d1fc13ea9a37e4c0fc5de"
+            "sha256": "b92cd91199cb16fd3113ade1301829f8d270ee3f773ba6dbff1b029185eed36f"
         },
         {
             "path": "ui/art/harbor.svg",
@@ -419,7 +419,7 @@
         },
         {
             "path": "ui/navbar.js",
-            "sha256": "71ca12803e6e7b97c2d707563718ad6864e988fed4dd82456b7612604b3ef5b2"
+            "sha256": "88756ea0b26d2c64cdc9cf72d269d43db440a3e3a8b9e684a39de99cf7e4f9e0"
         },
         {
             "path": "ui/provider.js",
@@ -443,7 +443,7 @@
         },
         {
             "path": "ui/reuse/resources.js",
-            "sha256": "7f87782d6d9c0e4d9d44fd71eb888c5d17008f674719fe12ff6ea2332872123d"
+            "sha256": "45744f3e0e05ae527a399faf5c8a3abe83254be54cc2752eae31a12d048ec484"
         },
         {
             "path": "ui/reuse/room.js",
@@ -454,20 +454,24 @@
             "sha256": "174352b9e4aba8e830fccdc4969e2874b62226dc1c019f165e95e463931bcaf7"
         },
         {
+            "path": "ui/reuse/translation-resolver.js",
+            "sha256": "f2f59a4b66f5532d9c609ff728ad3e02f743c0f67cc48897da041a4b7cb1b8e3"
+        },
+        {
             "path": "ui/styles/games.css",
             "sha256": "57a2228b749e6d282c79bf49dbb04b352a38a21cd589d19c97b0f0194c186895"
         },
         {
             "path": "ui/tests/ambiguous-names.test.js",
-            "sha256": "82aefaaefafa5916288c7ad02d60be1de85c0b371f7cf3fcf19a8c8271f92924"
+            "sha256": "a6960eb16b9ad57d5697bb852ff2827f9cc2e5c025d82be1549791ae07604e48"
         },
         {
             "path": "ui/tests/browser.integration.js",
-            "sha256": "1b6729b5f10f30e490d6938b226c628a5478e55008dd1bb63af121055bdcd653"
+            "sha256": "aac04d4b66f9b03b2b6bd95dea7baabff7cca64ebe54a12017df9ae137ecc85c"
         },
         {
             "path": "ui/tests/catalog-labels.test.js",
-            "sha256": "acdaf6c82613b5fc596a1179031fc31009025140b9df6ba35956ab1ef383c58e"
+            "sha256": "d5428ccb88a99882547d2df93a473bed3aeaf09eb93ec47fedd3e4a592781c27"
         },
         {
             "path": "ui/tests/engine.test.js",
@@ -475,7 +479,7 @@
         },
         {
             "path": "ui/tests/fixtures/naming-cases.json",
-            "sha256": "262bd84ff7483a61a4cba4162e2567d68466fff68ee6b3b1cae263a0cc332289"
+            "sha256": "296260f50d95cd2e0afae881f24099882564a647be84859ac66225c671dc7d32"
         },
         {
             "path": "ui/tests/localization-quality.test.js",
@@ -492,6 +496,10 @@
         {
             "path": "ui/tests/room.integration.js",
             "sha256": "ec1bce4073006171b41d8bc1f359436494622a6226afac7809072844b3dfe907"
+        },
+        {
+            "path": "ui/tests/translation-resolver.test.js",
+            "sha256": "a029abc5328911dcfc391751f640e0aaf34ada97770185c9920abe0a92b0e336"
         }
     ],
     "documentation": {
