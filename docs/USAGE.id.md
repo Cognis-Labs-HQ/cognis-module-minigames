@@ -12,11 +12,11 @@ Pada tabel kebenaran Boolean, baca empat masukan AB sesuai urutan 00, 01, 10, 11
 
 Di Benteng, pilih Serang, Perbaiki, atau Perisai di lobi. Peran tetap aktif saat tuan rumah memulai permainan. Di Wilayah, hanya petak sendiri atau tetangga yang bisa dipilih.
 
-Memilih strategi tidak menghapus jawaban yang belum selesai. Jika menjawab saat rencana dikonfirmasi, Games mengirim jawaban sekali setelah konfirmasi selama ronde yang sama masih berlangsung.
+Memilih strategi tidak menghapus jawaban yang belum selesai. Jika menjawab saat rencana dikonfirmasi, Permainan mengirim jawaban sekali setelah konfirmasi selama ronde yang sama masih berlangsung.
 
 Saat pemain bergabung, keluar, atau terhubung kembali, daftar pemain dan jumlah kursi diperbarui tanpa membangun ulang kontrol lobi. Tombol Mulai mengikuti jumlah pemain yang hadir; kontrol undangan dan fokus papan ketik dipertahankan selama undangan tidak berubah.
 
-Keluar dari ruang yang sudah selesai tidak menghapus imbalan yang diperoleh, meskipun perhitungan masih berlangsung. Dalam Territory berperingkat, jika kedua tim mengundurkan diri bersamaan, pemain yang tersisa mendapat hasil seri, sedangkan setiap pemain yang mengundurkan diri kehilangan rating. Jika waktu pertandingan habis tanpa pemenang peta, hasilnya seri. Pemain yang mengundurkan diri melihat hasil pengunduran dirinya.
+Keluar dari ruang yang sudah selesai tidak menghapus imbalan yang diperoleh, meskipun perhitungan masih berlangsung. Dalam Wilayah berperingkat, jika kedua tim mengundurkan diri bersamaan, pemain yang tersisa mendapat hasil seri, sedangkan setiap pemain yang mengundurkan diri kehilangan rating. Jika waktu pertandingan habis tanpa pemenang peta, hasilnya seri. Pemain yang mengundurkan diri melihat hasil pengunduran dirinya.
 
 Judul ruangan bersama menawarkan panduan bagi akun undangan dan tamu. Buka jika diperlukan; panduan tidak dimulai otomatis atau menjeda pertandingan. Mengubah strategi pada ronde yang sama sebelum menjawab mempertahankan teks atau ubin jawaban. Kegagalan pemeriksaan singkat dicoba ulang tanpa pemberitahuan; kehilangan kursi secara permanen menampilkan kesalahan.
 
@@ -36,13 +36,13 @@ Saat pemain lain menyambung ulang, jawaban yang belum selesai tetap utuh. Hasil 
 
 Pertandingan peringkat memakai rotasi harian UTC sembilan dek milik modul: angka Romawi, kuadrat sempurna, pangkat dua, bilangan biner dan heksadesimal, panjang dan volume metrik, nomor atom, dan tabel kebenaran Boolean. Jika koneksi terputus, Permainan menampilkan status penyambungan ulang dan memeriksa antreanmu secara otomatis. Jika pembuatan ruang gagal, pilih Siap lagi sebelum batas konfirmasi.
 
-Tuan rumah mengundang pengguna atau tamu lewat Bagikan dan memulai setelah pemain cukup.
+Untuk undangan multipemain, tuan rumah memakai tombol Bagikan agar pengguna atau tamu dapat bergabung, lalu memulai ketika peserta cukup. Jika Bagikan tidak tersedia, tombol undangan tidak ditampilkan. Peserta yang sudah memiliki kursi masih dapat terhubung kembali menggunakan kode ruang dalam 60 detik.
 
 Saat keluar dari ruang yang dihosting, kursimu tetap tersedia selama 60 detik tanpa menunda pemain lain. Gunakan Hubungkan kembali di halaman Bagikan yang sama atau kode ruang untuk kembali.
 
 Pada host dengan izin masuk akun langsung, peserta yang sudah masuk tetap menggunakan akunnya walaupun bergabung lewat tautan Bagikan publik. Permainan santai yang memenuhi syarat memberi XP tanpa mengubah peringkat. Tamu bisa bermain tetapi tidak menerima hadiah akun.
 
-Selesaikan permainan untuk mendapatkan XP. Setiap level membutuhkan 100 XP lebih banyak. Pilih Duel 1 lawan 1 atau Wilayah 4 lawan 4. Konfirmasi dalam 30 detik. Kamu bisa memilih untuk menampilkan peringkat bulanan. Keluar dari pertandingan mengurangi nilai. Periksa hasil terbaru, target harian dan mingguan, lencana serta peringkat bulanan. Kamu bisa menyembunyikan peringkat di sini. Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu. Notifikasi pertandingan muncul meskipun kamu sedang melihat katalog. Konfirmasi di bagian atas halaman Games sebelum waktu habis.
+Selesaikan permainan untuk mendapatkan XP. Setiap level membutuhkan 100 XP lebih banyak. Pilih Duel 1 lawan 1 atau Wilayah 4 lawan 4. Konfirmasi dalam 30 detik. Kamu bisa memilih untuk menampilkan peringkat bulanan. Keluar dari pertandingan mengurangi nilai. Periksa hasil terbaru, target harian dan mingguan, lencana serta peringkat bulanan. Kamu bisa menyembunyikan peringkat di sini. Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu. Notifikasi pertandingan muncul meskipun kamu sedang melihat katalog. Konfirmasi di bagian atas halaman Permainan sebelum waktu habis.
 
 Pada Angka Romawi, pilih jawaban 4 untuk IV. Dalam mode pasangan, pilih angka Romawi lalu nilainya. Pada Bilangan Kuadrat, ketik 49 untuk 7² dan periksa jawaban.
 

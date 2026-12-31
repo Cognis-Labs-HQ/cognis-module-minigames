@@ -18,11 +18,14 @@ Signed-in link admission uses `share:liveAccount` against the verified account a
 
 The host’s confirmed account-deletion flow removes the account from active rooms, solo sessions and ranked queues. An unfinished ranked match ends as a forfeit, preserving the remaining participants’ results without recreating the deleted account’s rating. Previously started rating or preference writes are awaited before clearing records. Authenticated room and progression routes recheck access after reading the bounded request body.
 
+Browser images belong under `ui/assets/` in Games, exposed as `/static/modules/minigames/assets/` by the module static UI registration. The navbar contributes a stable link through `ui:navbarLinks`; the label and search category use the Games XML bundle in the current display language. Invitations use `share:uiGateway.mountTrigger` and `share:openPopup` with the scoped participation capability. Room codes only reconnect existing seats; Games does not mint Share tokens.
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
 - `ui:reuse` → `registerSearchIndex`
 - `ui:navbarLinks`, `ui:tutorials`
+- `share:uiGateway`, `share:openPopup`
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
@@ -86,7 +89,7 @@ Publish an immutable games array. Each registration is validated as a unit. Add 
 
 The host invites accounts or guests through Share and starts once enough players join. Use your room code only to return to an existing seat within 60 seconds. If the host leaves, the room closes after 60 seconds without a reconnect. (2–8 / 4–24 / 2–24)
 
-For a custom mystery, put an image under your module’s ui folder and add a scene to the game. Each target name must equal its answer. Rectangles specify center x, center y, width and height as percentages. Use 2–64 targets inside the image. No external URLs are accepted.
+For a custom mystery, put an image under your module’s registered UI directory under `assets/` and add a scene to the game. Each target name must equal its answer. Rectangles specify center x, center y, width and height as percentages. Use 2–64 targets inside the image. No external URLs are accepted.
 
 ```json
 {
@@ -98,7 +101,7 @@ For a custom mystery, put an image under your module’s ui folder and add a sce
         ["Write", "pen"]
     ],
     "scene": {
-        "image": "art/desk.webp",
+        "image": "assets/desk.webp",
         "targets": { "book": [50, 50, 20, 10], "pen": [20, 10, 10, 10] }
     }
 }

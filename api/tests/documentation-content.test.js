@@ -86,3 +86,62 @@ for (const language of ["en", "de", "id", "ja"]) {
         );
     });
 }
+
+test("all locale overview tables match the actual owned deck catalog and localized mode labels", () => {
+    const games = ["builtin", "workshop"].flatMap(
+        (name) =>
+            JSON.parse(
+                readFileSync(
+                    resolve(root, "data/games", name + ".json"),
+                    "utf8",
+                ),
+            ).games,
+    );
+    for (const language of ["en", "de", "id", "ja"]) {
+        const overview = readFileSync(
+            resolve(root, "docs", "README." + language + ".md"),
+            "utf8",
+        );
+        const strings = new Map(
+            [
+                ...readFileSync(
+                    resolve(root, "ui/languages", language, "strings.xml"),
+                    "utf8",
+                ).matchAll(
+                    /<string name="module\.minigames\.([^"]+)">([^<]*)</g,
+                ),
+            ].map((match) => [match[1], match[2]]),
+        );
+        const rows = overview
+            .split("\n")
+            .filter((line) => line.startsWith("| "))
+            .slice(2)
+            .map((line) =>
+                line
+                    .slice(1, -1)
+                    .split("|")
+                    .map((cell) => cell.trim()),
+            );
+        assert.deepEqual(
+            rows,
+            games.map((game) => [
+                game.title[language],
+                game.modes.map((mode) => strings.get(mode)).join(", "),
+            ]),
+        );
+        const technical = readFileSync(
+            resolve(root, "docs", "TECHNICAL." + language + ".md"),
+            "utf8",
+        );
+        for (const reference of [
+            "ui/assets/",
+            "share:uiGateway",
+            "share:openPopup",
+            "ui:navbarLinks",
+        ])
+            assert.ok(
+                technical.includes(reference),
+                language + " " + reference,
+            );
+    }
+});

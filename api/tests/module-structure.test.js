@@ -12,7 +12,7 @@ test("module layout follows the template concern paths", async () => {
     );
 });
 
-test("structure validation rejects misplaced CSS and flat route handlers", async (context) => {
+test("structure validation rejects misplaced CSS, artwork and flat route handlers", async (context) => {
     const root = await mkdtemp(join(tmpdir(), "module-structure-"));
     context.after(() => rm(root, { recursive: true, force: true }));
     for (const file of [
@@ -29,7 +29,9 @@ test("structure validation rejects misplaced CSS and flat route handlers", async
     assert.deepEqual(await validateModuleStructure(root), []);
     await writeFile(join(root, "ui/example.css"), "");
     await writeFile(join(root, "api/example-routes.js"), "");
-    assert.equal((await validateModuleStructure(root)).length, 2);
+    await mkdir(join(root, "ui/art"));
+    await writeFile(join(root, "ui/art/example.svg"), "");
+    assert.equal((await validateModuleStructure(root)).length, 3);
 });
 
 test("module locale keys use period-delimited segments", async () => {

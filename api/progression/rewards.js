@@ -143,7 +143,7 @@ export function createRewards(ctx) {
             ...badges[id],
             id,
             evaluate,
-            icon: "/static/modules/minigames/art/" + id + ".svg",
+            icon: "/static/modules/minigames/assets/" + id + ".svg",
         });
     }
 

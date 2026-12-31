@@ -18,11 +18,14 @@
 
 ホストでアカウント削除が確定した場合、参加中のルーム、一人用セッション、ランク戦の待ち行列から該当アカウントを除外します。進行中のランク戦は棄権扱いで終了し、残りの参加者の結果は保存しますが、削除済みアカウントのレーティングは再作成しません。開始済みのレーティングや表示設定の書き込みが終わってからレコードを削除します。認証付きルーム・進捗リクエストは、サイズ制限付きリクエスト本文を読み取った後にアクセス権を再確認します。
 
+ゲームのブラウザー用画像は `ui/assets/` に置き、モジュールの静的UI登録により `/static/modules/minigames/assets/` で配信します。ナビゲーションは `ui:navbarLinks` で固定リンクを登録し、ラベルと検索カテゴリは現在の表示言語のゲームXMLを使います。招待は参加権限に限定して `share:uiGateway.mountTrigger` と `share:openPopup` を利用します。ルームコードは既存の席への再接続専用で、ゲーム独自の共有トークンは発行しません。
+
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
 - `minigames:client` → `minigames:load`, `minigames:play`
 - `ui:reuse` → `registerSearchIndex`
 - `ui:navbarLinks`, `ui:tutorials`
+- `share:uiGateway`, `share:openPopup`
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
@@ -86,7 +89,7 @@ export function bootstrapModule(ctx) {
 
 主催者は共有からユーザーやゲストを招待し、参加者がそろったら開始します。 ルームコードは60秒以内に自分の席へ戻る場合だけ使えます。 主催者が60秒以内に戻らなければルームは閉じます。 (2–8 / 4–24 / 2–24)
 
-独自の謎解きではモジュールの ui フォルダーに画像を置き、ゲームにシーンを追加します。対象名は答えと一致させます。長方形は中心の x、中心の y、幅、高さを百分率で指定します。画像内に2～64個の対象を置けます。外部 URL は使えません。
+独自の謎解きではモジュールに登録したUIディレクトリの `assets/`に画像を置き、ゲームにシーンを追加します。対象名は答えと一致させます。長方形は中心の x、中心の y、幅、高さを百分率で指定します。画像内に2～64個の対象を置けます。外部 URL は使えません。
 
 ```json
 {
@@ -98,7 +101,7 @@ export function bootstrapModule(ctx) {
         ["Write", "pen"]
     ],
     "scene": {
-        "image": "art/desk.webp",
+        "image": "assets/desk.webp",
         "targets": { "book": [50, 50, 20, 10], "pen": [20, 10, 10, 10] }
     }
 }

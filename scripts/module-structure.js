@@ -32,6 +32,14 @@ export async function validateModuleStructure(root) {
                     failures.push(`${name}: use an owned reuse directory`);
                 await scan(path);
             } else if (entry.isFile()) {
+                if (
+                    /\.(?:svg|png|webp|jpe?g)$/i.test(name) &&
+                    !name.startsWith("ui/assets/") &&
+                    !name.startsWith("assets/")
+                )
+                    failures.push(
+                        `${name}: images belong under assets/ or ui/assets/`,
+                    );
                 if (name.endsWith(".css") && !name.startsWith("ui/styles/"))
                     failures.push(`${name}: styles belong under ui/styles/`);
                 if (/^api\/[^/]+-routes?\.js$/.test(name))
