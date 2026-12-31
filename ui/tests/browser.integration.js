@@ -78,7 +78,7 @@ const resources = {
     "i18n.js": {
         createI18n: () => ({
             locale: "en",
-            t(key) {
+            translate(key) {
                 assert.ok(strings.has(key), key);
                 return strings.get(key);
             },
@@ -112,7 +112,7 @@ const registry = new Map(
                 const { definitions, i18n } = options;
                 guideOptions = options;
                 guide = definitions[0];
-                for (const step of guide.steps) i18n.t(step.bodyKey);
+                for (const step of guide.steps) i18n.translate(step.bodyKey);
                 return () => {
                     guide = null;
                     guideOptions = null;
@@ -616,6 +616,69 @@ registerKickDraftTests({
         participation = value;
     },
 });
+test("legacy host still renders the Games navbar, catalogue and both shared roles", async () => {
+    const resource = resources["i18n.js"];
+    const createI18n = resource.createI18n;
+    const original = window.location.pathname;
+    resource.createI18n = () => ({ locale: "en", t: createI18n().translate });
+    const dispose = await navbar.mountProvider(ctx);
+    try {
+        window.location.pathname = "/games";
+        await page.mount(root);
+        assert.equal(
+            navigationLink.label,
+            strings.get("module.minigames.name"),
+        );
+        assert.ok(root.querySelector(".minigames-card"));
+        const [{ items }] = await search();
+        assert.ok(items[0].modes.includes("choice"));
+        assert.ok(
+            items[0].description.includes(
+                strings.get("module.minigames.choice"),
+            ),
+        );
+        for (const host of [true, false]) {
+            const room = {
+                code: "AABBCCDD",
+                phase: "lobby",
+                host,
+                seat: host ? 1 : 2,
+                difficulty: "standard",
+                mode: "recall",
+                style: "bastion",
+                title: { en: "Bastion" },
+                ranking: [
+                    { seat: 1, points: 0 },
+                    { seat: 2, points: 0 },
+                ],
+                round: 0,
+                total: 2,
+                capacity: 24,
+                minimum: 2,
+                remainingMs: 0,
+            };
+            participation = () => Response.json({ data: room });
+            window.location.pathname = "/share/legacy";
+            await page.mount(root, {
+                shareContext: {
+                    resourceType: "minigamesRoom",
+                    payload: { code: room.code, invitation: "legacy" },
+                },
+            });
+            assert.ok(root.querySelector(".minigames-room"));
+            assert.ok(root.querySelector(".minigames-plan"));
+            assert.equal(Boolean(root.querySelector(".minigames-start")), host);
+            assert.equal(guide.id, "participant");
+        }
+    } finally {
+        page.unmount(root);
+        dispose();
+        participation = null;
+        window.location.pathname = original;
+        resource.createI18n = createI18n;
+    }
+});
+
 test("search and direct browse launch the same CTX games, even after remount", async () => {
     window.location.pathname = "/games";
     const initialDestructions = destroyed;

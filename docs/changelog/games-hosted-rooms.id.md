@@ -74,6 +74,10 @@ Panduan Benteng menyorot tombol peran di lobi dan tombol tindakan sebelum menjaw
 
 Mengeluarkan peserta lain saat ronde masih dapat dijawab memperbarui kontrol strategi dan peringkat tanpa mengganti papan jawaban atau pewaktu. Pergantian ronde atau pengiriman jawaban tetap mengganti papan lama.
 
+## Kompatibilitas terjemahan permainan bersama
+
+Modul menormalkan layanan terjemahan host pada batas modul dan menggunakan translate untuk katalog, lobi, halaman peserta bersama, dan panduan. Kedua kontrak host mempertahankan bahasa pilihan dan galat kunci yang hilang.
+
 ## Komit
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

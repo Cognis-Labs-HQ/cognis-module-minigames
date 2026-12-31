@@ -74,6 +74,10 @@ The Bastion guide highlights the actual role buttons in the lobby and the action
 
 Removing another participant during an unchanged answerable round refreshes strategy and ranking controls without replacing the answer board or timer. An actual round or submission transition still replaces the old board.
 
+## Translation compatibility for hosted Games
+
+The module normalizes the host translation resolver at its boundary and uses descriptive translate calls across the catalogue, lobby, shared participant page and guide. Both host contracts preserve the selected locale and strict missing-key errors.
+
 ## Commits
 
 - [623ab8b](https://github.com/Cognis-Labs-HQ/cognis-module-minigames/commit/623ab8b9939821ddd82093bb87c011f921f9075f)

@@ -57,7 +57,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     const shared = shareContext?.resourceType === "minigamesRoom";
     const key = !shared && pack ? pack + "/" + gameId : null;
     const i18n = await translations();
-    const translate = (name) => i18n.t("module.minigames." + name);
+    const translate = (name) => i18n.translate("module.minigames." + name);
     if (signal.aborted) return;
     let payload;
     try {
