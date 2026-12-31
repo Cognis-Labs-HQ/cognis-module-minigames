@@ -29,7 +29,7 @@ for (const missing of [null, ...capabilities, "flows"]) {
             log() {},
         };
         const game = { ...english.games[0], modes: ["choice"], rounds: 2 };
-        registerApi(ctx, { read: () => game });
+        registerApi(ctx, { read: () => game, readForActor: () => game });
         const execute = (command) =>
             runtime.flow.run("minigames:room", {
                 actor: "account:host",
@@ -45,8 +45,12 @@ for (const missing of [null, ...capabilities, "flows"]) {
         try {
             // Catalogue continues to function independently of Share.
             assert.equal(
-                (await runtime.flow.run("minigames:read", "english/verbs")).data
-                    .status,
+                (
+                    await runtime.flow.run("minigames:read", {
+                        key: "english/verbs",
+                        actor: { accountId: "host" },
+                    })
+                ).data.status,
                 200,
             );
             if (missing) {

@@ -4,7 +4,19 @@ Permainan menemukan paket CTX publik berversi saat membaca katalog. Urutan pemua
 
 ## Antarmuka
 
-Katalog tersedia di `/games`. Tautan permainan mengikuti `/games/{module}/{game}/{mode}`. API dengan autentikasi mengembalikan metadata tanpa jawaban. Tambahkan `?game=minigames/roman` untuk mengambil satu permainan lengkap.
+Katalog tersedia di `/games`. Tautan permainan mengikuti `/games/{module}/{game}/{mode}`. API dengan autentikasi mengembalikan metadata tanpa jawaban.
+
+Jawaban sesi terverifikasi tetap di server. Ruang dan antrean berjalan dalam satu proses. Buku besar menyimpan hadiah dan basis data menyimpan nilai bulanan. Peringkat tersembunyi sampai diaktifkan. Target harian berganti tengah malam UTC dan target mingguan setiap Senin.
+
+Aksi state solo yang terautentikasi membaca sesi saat ini berdasarkan ID tanpa menaikkan revisinya. Setelah respons langkah tidak pasti, klien memeriksa koneksi dan meminta status alih-alih mengulangi langkah. Waktu pemulihan adalah 60 detik.
+
+Permainan peringkat memakai rotasi sembilan dek milik modul yang tidak bergantung bahasa berdasarkan hari UTC, dengan sepuluh ronde pilihan ganda terjadwal dan babak penentu Wilayah jika perlu. Kegagalan membuat ruang memungkinkan konfirmasi terakhir diulang. Setelah respons yang tidak pasti, peramban memeriksa status antrean tanpa mengulang perubahan. Membatalkan pencarian peringkat yang belum selesai membuang hasilnya. Pencarian yang melewati batas bulan UTC harus diulang pada musim baru. Pembaruan antrean mengubah hitung mundur tanpa mengganggu fokus atau tekanan tombol Siap dan Batal. Notifikasi mengumumkan setiap konfirmasi baru.
+
+Pembaruan daftar pemain saja mempertahankan kontrol jawaban aktif pada ronde yang sama. Hasil peringkat menunjukkan hasil pemain saat ini atau timnya. Gangguan server atau koneksi sementara memicu pemeriksaan konektivitas bersama dan pembacaan ulang setiap tiga detik dalam batas waktu kursi; perubahan tidak diulang. Pada host yang kompatibel, tampilan pertandingan langsung ditangguhkan sementara saat terputus tanpa membuka konten permainan offline atau mengulang tindakan.
+
+Akses akun melalui tautan memakai `share:liveAccount` untuk memeriksa akun terverifikasi dan ID Bagikan yang baru diselesaikan jika tidak ada izin pengguna langsung. Kursi yang sudah ada memeriksa autentikasi akun pada setiap tindakan; tautan yang dicabut atau kedaluwarsa tidak menerima kursi baru.
+
+Alur penghapusan akun yang dikonfirmasi host mengeluarkan akun dari ruang aktif, sesi solo, dan antrean peringkat. Pertandingan peringkat yang sedang berlangsung berakhir sebagai kekalahan karena keluar; hasil peserta lain dipertahankan tanpa membuat ulang peringkat akun yang dihapus. Penulisan peringkat atau preferensi yang sudah dimulai ditunggu sebelum catatan dihapus. Rute ruang dan progres yang terautentikasi memeriksa akses kembali setelah membaca badan permintaan terbatas.
 
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
@@ -14,7 +26,8 @@ Katalog tersedia di `/games`. Tautan permainan mengikuti `/games/{module}/{game}
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:liveAccount`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/progression` → `minigames:progression`, `engagement:recordActivity`, `engagement:ledger`, `engagement:achievements`, `engagement:leaderboards`, `db:executor`
 
 ## Konfigurasi
 
@@ -104,9 +117,13 @@ Permainan memuat enam dek ini secara otomatis dari [workshop.json](https://githu
 - **Tim Kompas** (`match`, `choice`, `orbit`) Cocokkan sudut dengan arah mata angin lalu bernavigasi bersama dalam ronde cepat. Sudut yang berdekatan menjadi pengecoh.
 - **Jaga Malam Bahasa Jepang** (`mystery`) Ikuti petunjuk bahasa Jepang di gambar pelabuhan. Tingkat Mudah menandai sasaran. Pemain yang selesai lebih awal dapat menambah waktu pencarian tim.
 
+### Latihan Pustaka langsung dan susunan kalimat
+
+Modul bahasa dapat menerbitkan `<moduleId>:gameSource` versi 1 berupa objek dengan fungsi `read(actor)` yang mengembalikan `{ games }`. Gunakan ID akun dan peran terverifikasi hanya melalui kontrak otorisasi Pustaka host. ID permainan diawali `library-`; daftar kosong diperbolehkan jika tidak ada konten yang cocok. Dek yang valid tidak terpengaruh dek yang tidak valid, dan katalog tidak memuat jawaban. Dek Perpustakaan langsung mempertahankan semua pasangan yang tervalidasi dan diizinkan, termasuk dek dengan lebih dari 1.000 pasangan. Setiap latihan mengambil sampel dari seluruh dek. Batas eksplisit gamePack publik statis tetap berlaku. Berbeda dengan gamePack publik, sumber ini dibaca ulang per akun dan tidak digunakan untuk ruang, peringkat, atau XP. Mulai dan mulai ulang mengambil dek baru; ronde yang sudah dimuat tetap di peramban dan tidak disimpan. Bengkel Kalimat (`sequence`) menyusun kalimat tepat dari 2–24 segmen kata Unicode dengan spasi dan tanda baca, sendiri tanpa batas waktu. Latihan Pustaka menunggu pilihan Berikutnya setelah umpan balik. Pengulangan membaca ulang dek yang diizinkan, memilih hanya pasangan salah yang tidak berubah dan masih terlihat, serta menyimpan skor baru dan daftar kesalahan hanya di peramban.
+
 ## Keamanan
 
-Terbitkan hanya materi latihan umum untuk pengguna yang masuk. Tautan permainan dapat mengambil jawaban. Nilai, XP, dan hasil jangka panjang tidak disimpan. ID akun dan jawaban tidak masuk log ruang.
+Selesaikan permainan untuk mendapatkan XP. Setiap level membutuhkan 100 XP lebih banyak. Pilih pengganda sebelum bermain solo. Pengganda hanya menambah XP untuk permainan itu.
 
 Pemilik berbagi dapat mencabut undangan permainan bahkan jika ruang penuh atau ditutup. Pencabutan menolak peserta baru tanpa menghapus kursi dengan kredensial yang sah.
 

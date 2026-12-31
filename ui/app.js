@@ -5,6 +5,12 @@ import {
     describe,
 } from "./reuse/resources.js";
 import {
+    dashboard,
+    boosterSelect,
+    queueControls,
+    renderRewards,
+} from "./reuse/progression.js";
+import {
     renderRoom,
     renderRoomRoster,
     renderRoomStrategy,
@@ -71,26 +77,38 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     if (signal.aborted) return;
     const games =
         key || shared ? null : payload.map((game) => describe(game, i18n));
-    const game = key && payload?.modes.includes(mode) ? payload : null;
+    let game = key && payload?.modes.includes(mode) ? payload : null;
+    let stats;
+    let queue;
+    let queueFailed = false;
+    let dismissReadyNotice;
+    let timer;
+    let generation = 0;
+    signal.addEventListener(
+        "abort",
+        () => {
+            clearTimeout(timer);
+            dismissReadyNotice?.();
+        },
+        { once: true },
+    );
     let current = null;
     let rounds = game?.rounds;
     let difficulty = "standard";
     let filter = "";
     let pending = false;
     let sharedJoinAttempted = false;
+    let pendingPlan;
+    let recoveringSolo = false;
+    let recoveryDeadline;
     let closePause;
     const connection = roomConnection({
         client,
         shared,
         signal,
         render,
-        async recover() {
-            if (signal.aborted || globalThis.navigator?.onLine === false)
-                return;
-            const { isOffline, recheckConnectivity } =
-                await importReuseModule("offline-state.js");
-            if (!signal.aborted && isOffline()) await recheckConnectivity();
-        },
+        report,
+        recover: recoverConnectivity,
         renderRoundControls() {
             const panel = root.querySelector(".minigames-panel");
             if (!signal.aborted && panel) {
@@ -103,7 +121,6 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             if (!signal.aborted && panel)
                 renderRoomRoster(panel, connection.current(), translate);
         },
-        report,
         onBoost(remaining) {
             const panel = root.querySelector(".minigames-panel");
             const counter = panel?.querySelector(".minigames-timer");
@@ -125,7 +142,85 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             action: "join",
             code: shareContext.payload.code,
             invitation: shareContext.payload.invitation,
+            shareId: shareContext.shareId,
         });
+    }
+
+    async function recoverConnectivity() {
+        if (signal.aborted || globalThis.navigator?.onLine === false) return;
+        const { isOffline, recheckConnectivity } =
+            await importReuseModule("offline-state.js");
+        if (!signal.aborted && isOffline()) await recheckConnectivity();
+    }
+
+    function showPause(panel) {
+        closePause = pauseDialog(panel, translate, () => void act("resume"));
+    }
+
+    function scheduleSoloRecovery() {
+        clearTimeout(timer);
+        if (!signal.aborted) timer = setTimeout(() => void recoverSolo(), 3000);
+    }
+
+    async function recoverSolo() {
+        if (signal.aborted || !recoveringSolo) return;
+        try {
+            await recoverConnectivity();
+            if (signal.aborted) return;
+            const previous = current;
+            current = await client.play({
+                signal,
+                game: { ...game, rounds },
+                session: previous.session,
+                action: "state",
+            });
+            if (signal.aborted) return;
+            recoveringSolo = false;
+            const panel = root.querySelector(".minigames-panel");
+            if (
+                previous.session.revision === current.session.revision &&
+                !current.state.rewards
+            ) {
+                const counter = panel.querySelector(".minigames-timer");
+                if (counter)
+                    counter.dataset.deadline =
+                        current.state.previewUntil ||
+                        current.state.feedbackUntil ||
+                        current.state.deadline;
+                watch(panel, current.state);
+            } else {
+                closePause?.();
+                closePause = null;
+                render();
+                if (current.state.paused) showPause(panel);
+                else
+                    panel
+                        .querySelector(
+                            ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-review,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
+                        )
+                        ?.focus();
+            }
+            if (
+                document.hidden &&
+                !closePause &&
+                (current.state.board || current.state.feedback)
+            )
+                void act("pause");
+        } catch (error) {
+            if (signal.aborted) return;
+            report(error, false);
+            if (
+                error.roomCode === "unavailable" ||
+                Date.now() >= recoveryDeadline
+            ) {
+                recoveringSolo = false;
+                closePause?.();
+                closePause = null;
+                current = null;
+                render();
+                report(new Error("solo_recovery_failed"));
+            } else scheduleSoloRecovery();
+        }
     }
 
     function report(error, notify = true) {
@@ -134,7 +229,6 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         uiCtx.capabilities.get("ui:log")("error", "minigames.play.failed", {
             operation: "play",
         });
-        if (!notify) return;
         const key = [
             "capacity",
             "waiting",
@@ -144,9 +238,71 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         ].includes(error.roomCode)
             ? error.roomCode
             : "error";
-        uiCtx.capabilities.get("ui:showToast")(translate(key), {
-            variant: "error",
-        });
+        if (notify)
+            uiCtx.capabilities.get("ui:showToast")(translate(key), {
+                variant: "error",
+            });
+    }
+
+    async function refreshStats(command = { action: "dashboard" }) {
+        stats = await client.progression({ signal, command });
+        for (const entry of games ?? []) entry.best = stats.best[entry.key];
+    }
+
+    function scheduleQueue(delay) {
+        clearTimeout(timer);
+        if (signal.aborted || connection.current()) return;
+        timer = setTimeout(
+            () => void queueAction("queue").catch(report),
+            delay,
+        );
+    }
+
+    async function queueAction(action, format) {
+        const request = ++generation;
+        clearTimeout(timer);
+        try {
+            const status = await client.progression({
+                signal,
+                command: { action, format },
+            });
+            if (request !== generation || signal.aborted) return;
+            const readyCheck =
+                status.confirm &&
+                !status.ready &&
+                (!queue?.confirm || queue.ready);
+            queue = status;
+            if (!status.confirm || status.ready || readyCheck) {
+                dismissReadyNotice?.();
+                dismissReadyNotice = null;
+            }
+            if (status.code) {
+                await connection.send({ action: "join", code: status.code });
+                if (request !== generation || signal.aborted) return;
+                queue = null;
+                queueFailed = false;
+                return;
+            }
+            queueFailed = false;
+            queueControls(root, status, translate);
+            if (readyCheck)
+                dismissReadyNotice = uiCtx.capabilities.get("ui:showToast")(
+                    translate("rank.ready.notice"),
+                    { variant: "info", duration: status.remaining * 1000 },
+                );
+            if (status.format) scheduleQueue(1500);
+        } catch (error) {
+            if (request !== generation || signal.aborted) return;
+            if (error.code === "missing_translation") throw error;
+            const firstFailure = !queueFailed;
+            queueFailed = true;
+            if (firstFailure) queueControls(root, queue, translate, true);
+            // Read current server state after an uncertain action or poll.
+            // Never replay a mutation (enqueue, ready, cancel).
+            scheduleQueue(3000);
+            if (action !== "queue" || firstFailure) throw error;
+            report(error, false);
+        }
     }
 
     let hostingRejected = false;
@@ -204,8 +360,13 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                     ? [button("rejoin", translate("join"))]
                     : []),
             );
-        } else if (games) renderCatalog(panel, games, filter, translate);
-        else if (game && !current)
+        } else if (games) {
+            renderCatalog(panel, games, filter, translate);
+            if (stats) {
+                dashboard(panel, stats, games, i18n.locale, translate);
+                queueControls(panel, queue, translate, queueFailed);
+            }
+        } else if (game && !current)
             renderSetup(
                 panel,
                 mode,
@@ -216,6 +377,14 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 canHost(),
             );
         else renderGame(panel, current?.state, translate);
+        if (game && !game.soloOnly && !current && !room)
+            boosterSelect(panel, stats, translate);
+        renderRewards(
+            panel,
+            room?.rewards ?? current?.state.rewards,
+            i18n.locale,
+            translate,
+        );
         watch(panel, current?.state);
         if (room?.board)
             panel
@@ -226,8 +395,15 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
     }
 
     async function act(action, value, target) {
+        // A player can choose a strategy and immediately submit an answer.
+        // Keep only the first answer until the server confirms that plan.
+        if (pending && pendingPlan && action === "answer" && !signal.aborted) {
+            pendingPlan.answer ??= value;
+            return;
+        }
         if (
             pending ||
+            recoveringSolo ||
             signal.aborted ||
             (closePause && !["restart", "resume"].includes(action))
         )
@@ -235,6 +411,15 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         pending = true;
         try {
             const room = connection.current();
+            if (["enqueue", "ready", "cancel"].includes(action))
+                return await queueAction(action, value);
+            if (action === "visibility") {
+                await refreshStats({ action, visible: value === "true" });
+                render();
+                const details = root.querySelector(".minigames-history");
+                if (details) details.open = true;
+                return;
+            }
             if (action === "piece" || action === "undo") {
                 editTiles(
                     root,
@@ -256,6 +441,7 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 return;
             }
             if (shared && action === "rejoin") return await joinShared();
+            if (action === "join" && queue?.format) await queueAction("cancel");
             if (action === "join")
                 return await connection.send({
                     action,
@@ -281,13 +467,70 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                     mode,
                 });
             }
-            if (room)
-                return await connection.send({
-                    action,
-                    value:
-                        action === "plan" && room.map ? Number(value) : value,
+            if (
+                room &&
+                action === "leave" &&
+                stats &&
+                room.phase === "finished"
+            ) {
+                await connection.send({ action });
+                await refreshStats();
+                render();
+                return;
+            }
+            if (room) {
+                if (action === "plan" && room.phase === "playing") {
+                    const plan = { code: room.code, round: room.round };
+                    pendingPlan = plan;
+                    await connection.send({
+                        action,
+                        value: room.map ? Number(value) : value,
+                    });
+                    const updated = connection.current();
+                    if (
+                        plan.answer !== undefined &&
+                        !signal.aborted &&
+                        updated?.code === plan.code &&
+                        updated.round === plan.round &&
+                        updated.phase === "playing" &&
+                        !updated.submitted
+                    )
+                        await connection.send({
+                            action: "answer",
+                            value: plan.answer,
+                        });
+                    return;
+                }
+                return await connection.send({ action, value });
+            }
+            if (
+                game?.soloOnly &&
+                ["launch", "restart", "review"].includes(action)
+            ) {
+                const fresh = await client.load({
+                    key,
+                    signal,
+                    locale: i18n.locale,
                 });
+                if (signal.aborted) return;
+                if (!fresh?.soloOnly || !fresh.modes.includes(mode)) {
+                    game = null;
+                    current = null;
+                    render();
+                    uiCtx.capabilities.get("ui:showToast")(
+                        translate("missing"),
+                        { variant: "error" },
+                    );
+                    return;
+                }
+                game = fresh;
+                rounds = Math.min(rounds, fresh.rounds);
+                if (action !== "review") current = null;
+            }
             current = await client.play({
+                signal,
+                key,
+                booster: root.querySelector(".minigames-booster")?.value,
                 game: { ...game, rounds },
                 mode,
                 difficulty,
@@ -296,16 +539,21 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
                 value,
             });
             if (signal.aborted) return;
+            if (action === "review" && !current.state) {
+                current = null;
+                render();
+                uiCtx.capabilities.get("ui:showToast")(
+                    translate("practice.review.unavailable"),
+                    { variant: "info" },
+                );
+                return;
+            }
             if (shot) await shot;
             if (signal.aborted) return;
             const panel = root.querySelector(".minigames-panel");
-            if (action === "pause") {
+            if (action === "pause" && current.state.paused) {
                 watch(panel, current.state);
-                closePause = pauseDialog(
-                    panel,
-                    translate,
-                    () => void act("resume"),
-                );
+                showPause(panel);
                 return;
             }
             if (closePause) {
@@ -328,15 +576,41 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
             root.querySelector(
                 action === "select"
                     ? ".minigames-answer"
-                    : ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
+                    : ".minigames-input,.minigames-answer:not(:disabled),.minigames-next,.minigames-review,.minigames-restart,.minigames-select,.minigames-target,.minigames-piece,.minigames-spot",
             )?.focus();
         } catch (error) {
             if (error.roomCode === "share.unavailable") {
                 hostingRejected = true;
                 render();
             }
-            report(error);
+            if (
+                game?.verified &&
+                current &&
+                !connection.current() &&
+                [
+                    "select",
+                    "answer",
+                    "next",
+                    "pause",
+                    "resume",
+                    "hide",
+                    "timeout",
+                ].includes(action)
+            ) {
+                if (signal.aborted) return;
+                report(error, false);
+                uiCtx.capabilities.get("ui:showToast")(
+                    translate("reconnecting"),
+                    {
+                        variant: "info",
+                    },
+                );
+                recoveringSolo = true;
+                recoveryDeadline = Date.now() + 60000;
+                scheduleSoloRecovery();
+            } else report(error);
         } finally {
+            pendingPlan = undefined;
             pending = false;
             if (
                 document.hidden &&
@@ -464,17 +738,31 @@ export async function mount(root, { signal: parent, shareContext } = {}) {
         { once: true },
     );
     try {
+        if (game?.verified || payload?.[0]?.verified) {
+            try {
+                await refreshStats();
+            } catch (error) {
+                report(error);
+            }
+        }
+        if (signal.aborted) return;
         await composer.init();
         if (!signal.aborted)
             uiCtx.capabilities.get("offline:registerLiveView")?.(root, {
                 signal,
                 active: () =>
                     Boolean(
-                        connection.current() &&
-                        connection.current().phase !== "finished",
+                        (connection.current() &&
+                            connection.current().phase !== "finished") ||
+                        (game?.verified &&
+                            current &&
+                            (current.state.board ||
+                                current.state.feedback ||
+                                recoveringSolo)),
                     ),
                 view: () => root.querySelector(".minigames-panel"),
             });
+        if (games && stats?.ranked) await queueAction("queue").catch(report);
         if (signal.aborted) return;
         if (shared) {
             try {

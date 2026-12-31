@@ -4,7 +4,19 @@ Games discovers versioned public CTX packs at read time. Providers can start bef
 
 ## Interfaces
 
-The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. The authenticated API returns metadata without answers. Append `?game=minigames/roman` to fetch one full game.
+The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. The authenticated API returns metadata without answers.
+
+Verified sessions keep answers on the server. Rooms and queues run in one process. The ledger stores rewards and the database stores monthly ratings. Rankings are hidden until enabled. Daily goals reset at midnight UTC and weekly goals reset on Monday.
+
+The authenticated solo state action reads the current session by ID without advancing its revision. Following an uncertain turn response, the client checks the connection and requests state rather than replaying the turn. The recovery window is 60 seconds.
+
+Ranked play uses nine locale-neutral module-owned decks rotated by UTC day, with ten scheduled multiple-choice rounds and Territory tiebreaks as needed. Failed room allocation leaves the final confirmation retryable; the browser reconciles queue status after an uncertain response without repeating a mutation. Cancelling while a rating lookup is pending discards that lookup rather than entering a cancelled queue. A lookup crossing a UTC month boundary must be retried in the new season. Queue polling now updates the countdown in place, so holding or focusing Ready and Cancel is not interrupted. A notification announces each new ready check.
+
+Room roster-only updates preserve the active answer controls during the same round. Ranked results identify the current player's or team's outcome. A transient server or transport failure triggers a shared connectivity recheck and read-only poll retries every three seconds within the seat timeout; mutations are not repeated. On a compatible host the ongoing live view is temporarily suspended while disconnected, without exposing offline game content or replaying moves.
+
+Signed-in link admission uses `share:liveAccount` against the verified account and recently resolved Share ID when no explicit user grant applies. Existing seats continue to authenticate the account on each action; the link cannot admit new seats after revocation or expiry.
+
+The host’s confirmed account-deletion flow removes the account from active rooms, solo sessions and ranked queues. An unfinished ranked match ends as a forfeit, preserving the remaining participants’ results without recreating the deleted account’s rating. Previously started rating or preference writes are awaited before clearing records. Authenticated room and progression routes recheck access after reading the bounded request body.
 
 - `GET /api/v1/modules/minigames/games`
 - `minigames:read` → `validate`, `resolve`, `present`
@@ -14,7 +26,8 @@ The catalog lives at `/games`. Play links use `/games/{module}/{game}/{mode}`. T
 - `POST /api/v1/modules/minigames/rooms` → `minigames:room` (JSON)
 - `create` (key, mode, difficulty, style), `join`, `start`, `poll`, `answer` (round, value), `boost` (round), `leave`
 - `{"action":"create","key":"minigames/roman","mode":"choice","difficulty":"easy","style":"race"}`
-- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/participation` → `share:liveGuest`, `share:liveAccount`, `share:resolveUserAccess`
+- `POST /api/v1/modules/minigames/progression` → `minigames:progression`, `engagement:recordActivity`, `engagement:ledger`, `engagement:achievements`, `engagement:leaderboards`, `db:executor`
 
 ## Configuration
 
@@ -104,9 +117,13 @@ Games loads these six decks automatically from [workshop.json](https://github.co
 - **Compass Crew** (`match`, `choice`, `orbit`) Match bearings and compass points, then play a fast navigation round together. Adjacent bearings act as distractors.
 - **Japanese Night Watch** (`mystery`) Use Japanese clues with the built-in harbor illustration. Easy outlines the targets. In co-op, early finishers can extend the search for others.
 
+### Live Library practice and sentence ordering
+
+Language modules can publish `<moduleId>:gameSource` version 1, an object with a `read(actor)` function returning `{ games }`. Use the authenticated account ID and role only through the host Library authorization contract. Game IDs start with `library-`; an empty list is allowed if no suitable content is visible. Each valid deck is isolated from invalid siblings, and the catalogue does not include answers. Live Library decks retain every validated, authorized pair, including decks larger than 1,000 pairs. Each practice run samples from the whole deck rather than limiting the available cards. The static public gamePack contract retains its explicit limit. Unlike the public gamePack, this source is resolved afresh for each account and never used for rooms, ranked play or XP. Launch and restart re-read the deck; an already loaded round stays in the browser and is not persisted. Sentence Workshop (`sequence`) assembles exact sentences from 2–24 Unicode word-like segments, retaining punctuation and spaces; it is solo-only and untimed. Library practice pauses on feedback until Next is selected. Review missed cards re-reads the authorized deck, selects only exact still-visible missed pairs, and keeps the new score and missed-card list in the browser only.
+
 ## Security
 
-Publish only public practice material for signed-in users. A game link can fetch its deck, so this is casual practice. No grades, XP or long-term results are stored. Account IDs and answers stay out of room logs.
+Complete games to earn XP. Each level requires 100 more XP than the last. Select one earned booster before a solo game. It increases XP for that completion only.
 
 The Share owner can revoke an individual game invitation even when a room is full or closed. Revocation blocks new admissions without removing seats with valid credentials.
 

@@ -9,18 +9,18 @@ export const importReuseModule = (path) => resources.importModule(path);
 
 export async function translations() {
     const { createI18n } = await importReuseModule("i18n.js");
-    return normalizeTranslationResolver(
-        await createI18n({
-            componentStringBaseUrls: ["/static/modules/minigames/languages"],
-        }),
-    );
+    const resolver = await createI18n({
+        componentStringBaseUrls: ["/static/modules/minigames/languages"],
+    });
+    return normalizeTranslationResolver(resolver);
 }
 
 export function describe(game, i18n) {
     const mode = game.modes
         .map((name) => i18n.translate("module.minigames." + name))
         .join(" · ");
-    const multiplayer = game.modes.some((name) => !modes[name].soloOnly);
+    const multiplayer =
+        !game.soloOnly && game.modes.some((name) => !modes[name].soloOnly);
     const availability = i18n.translate(
         "module.minigames." + (multiplayer ? "group" : "one"),
     );
@@ -35,6 +35,7 @@ export function describe(game, i18n) {
     ].join(" · ");
     return {
         id: "minigames:" + game.url,
+        key: game.key,
         label: game.title,
         mode: game.mode,
         modes: game.modes,

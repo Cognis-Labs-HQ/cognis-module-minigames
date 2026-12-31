@@ -37,7 +37,9 @@ export function renderRoom(panel, room, translate, locale) {
                 " · " +
                 translate(mode) +
                 " · " +
-                translate("style." + style),
+                translate(
+                    room.ranked ? "rank." + room.ranked : "style." + style,
+                ),
         ),
         element(
             "span",
@@ -54,23 +56,34 @@ export function renderRoom(panel, room, translate, locale) {
     renderRoomStrategy(panel, room, translate);
     if (phase === "lobby") renderLobby(panel, room, translate);
     else if (phase === "finished") {
-        const outcome = room.map
-            ? translate("winner") +
-              " " +
-              translate("squad") +
-              " " +
-              room.map.winner
-            : room.fort
-              ? translate(room.fort.health > 0 ? "won" : "retry")
-              : style === "team"
-                ? translate(room.teamHits >= room.goal ? "won" : "retry")
-                : translate("winner") +
-                  " " +
-                  ranking
-                      .filter((entry) => entry.points === ranking[0].points)
-                      .map((entry) => entry.seat)
-                      .join(", ");
-        panel.append(element("h2", "finished", outcome));
+        const outcome = room.ranked
+            ? room.forfeited
+                ? translate("rank.forfeit")
+                : room.winner
+                  ? translate(
+                        (room.ranked === "duel" ? "rank." : "rank.team.") +
+                            (room.winner === room.team ? "win" : "loss"),
+                    )
+                  : translate("draw")
+            : room.map
+              ? translate("winner") +
+                " " +
+                translate("squad") +
+                " " +
+                room.map.winner
+              : room.fort
+                ? translate(room.fort.health > 0 ? "won" : "retry")
+                : style === "team"
+                  ? translate(room.teamHits >= room.goal ? "won" : "retry")
+                  : translate("winner") +
+                    " " +
+                    ranking
+                        .filter((entry) => entry.points === ranking[0].points)
+                        .map((entry) => entry.seat)
+                        .join(", ");
+        const result = element("h2", "finished", outcome);
+        result.setAttribute("aria-live", "polite");
+        panel.append(result);
     } else {
         const status = element("div", "status", round + " / " + total);
         status.append(timer(room.deadline, translate));
@@ -93,7 +106,7 @@ export function renderRoom(panel, room, translate, locale) {
                 element(
                     "h2",
                     "prompt",
-                    promptText(room.board.prompt, translate),
+                    promptText(room.board.prompt, translate, mode),
                 ),
                 answerControls(room, translate),
             );

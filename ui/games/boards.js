@@ -131,8 +131,10 @@ export function answerControls(
     return controls;
 }
 
-export function promptText(value, translate) {
-    return value?.startsWith("clue.") && Object.hasOwn(harbor, value.slice(5))
+export function promptText(value, translate, mode) {
+    return mode === "mystery" &&
+        value?.startsWith("clue.") &&
+        Object.hasOwn(harbor, value.slice(5))
         ? translate(value)
         : value;
 }
@@ -151,7 +153,7 @@ export function feedbackText(feedback, mode, translate) {
                   : "wrong",
         ) +
         " · " +
-        promptText(feedback.prompt, translate) +
+        promptText(feedback.prompt, translate, mode) +
         " → " +
         answer
     );

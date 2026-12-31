@@ -10,6 +10,7 @@ const roomSteps = [
     "kick",
     "start",
     "boost",
+    "finished",
     "ranking",
     "leave",
 ];
@@ -51,7 +52,17 @@ const gates = {
 export function tutorial(page, mode) {
     const id = page === "/games" ? "browse" : mode ? "play" : "missing";
     const steps = {
-        browse: ["join", "filter", "facets", "list", "empty", ...roomSteps],
+        browse: [
+            "dashboard",
+            "queues",
+            "history",
+            "join",
+            "filter",
+            "facets",
+            "list",
+            "empty",
+            ...roomSteps,
+        ],
         missing: ["back", "missing"],
         play: [
             "back",
@@ -59,9 +70,12 @@ export function tutorial(page, mode) {
             "count",
             "levels",
             "pause",
+            "booster",
+            "privatepractice",
             "formats",
             ...roundSteps,
             "result",
+            "review",
             "restart",
             ...roomSteps,
         ],
@@ -70,6 +84,7 @@ export function tutorial(page, mode) {
         controls: ".minigames-turn",
         feedback: ".minigames-session .minigames-feedback",
         complete: ".minigames-session",
+        finished: ".minigames-room ~ .minigames-finished",
         "bastion-role":
             '[data-plan-purpose="role"] .minigames-plan:not(:disabled)',
         plan: '[data-plan-purpose="action"] .minigames-plan:not(:disabled)',
@@ -109,15 +124,17 @@ export function tutorial(page, mode) {
             titleKey: "module.minigames.name",
             bodyKey:
                 "module.minigames." +
-                (name === "controls"
-                    ? mode + ".help"
-                    : name === "formats"
-                      ? "guide.launch"
-                      : name === "bastion-role"
-                        ? "guide.bastion.role"
-                        : name === "territory-plan"
-                          ? "guide.territory.plan"
-                          : "guide." + name),
+                (name === "privatepractice"
+                    ? "practice.private"
+                    : name === "controls"
+                      ? mode + ".help"
+                      : name === "formats"
+                        ? "guide.launch"
+                        : name === "bastion-role"
+                          ? "guide.bastion.role"
+                          : name === "territory-plan"
+                            ? "guide.territory.plan"
+                            : "guide." + name),
         })),
     };
 }

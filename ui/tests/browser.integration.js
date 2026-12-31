@@ -1,13 +1,18 @@
-import { registerKickDraftTests } from "./fixtures/kick-draft.js";
-import { registerHostedControlsTests } from "./fixtures/hosted-controls.js";
+import {
+    registerParticipantTests,
+    createParticipantHarness,
+} from "./fixtures/participant.js";
 import { registerHostingTests } from "./fixtures/hosting.js";
+import { registerCatalogContractTests } from "./fixtures/catalog-contract.js";
 import assert from "node:assert/strict";
+import { registerPrivatePracticeTests } from "./fixtures/private-practice.js";
 import test from "node:test";
 import { readFileSync } from "node:fs";
 import { parseHTML } from "linkedom";
 import { setImmediate as tick } from "node:timers/promises";
 import { createFlowRuntime } from "../../api/tests/flow-runtime-fake.js";
 import { mountProvider } from "../provider.js";
+import { createSessions } from "../../api/progression/sessions.js";
 import builtins from "../../data/games/builtin.json" with { type: "json" };
 import japanese from "../../data/games/japanese.json" with { type: "json" };
 
@@ -27,13 +32,15 @@ const strings = new Map(
 );
 const game = { ...japanese.games[0], rounds: 2, key: "japanese-learning/kana" };
 let available = true;
+let verifiedSessions;
+let lostAction, hosting;
+const sentActions = [];
 let catalog = [game];
 let navigationLink, search, direct, guide;
 let destroyed = 0;
-let participation, guideOptions, hosting;
-const roomLogs = [];
-const roomToasts = [];
+const participant = createParticipantHarness();
 const resources = {
+    "offline-state.js": { isOffline: () => false },
     "escape-html.js": {
         escapeHtml(value) {
             const text = document.createElement("div");
@@ -45,7 +52,23 @@ const resources = {
         async apiFetch(url, { signal, body }) {
             if (url.endsWith("/rooms")) return hosting(JSON.parse(body));
             if (url.endsWith("/participation"))
-                return participation(JSON.parse(body));
+                return participant.request(JSON.parse(body));
+            if (url.endsWith("/progression")) {
+                const command = JSON.parse(body);
+                if (command.action === "dashboard")
+                    return Response.json({ data: { best: {}, boosters: [] } });
+                const action = command.turn.action;
+                sentActions.push(action);
+                const result = await verifiedSessions.play(
+                    "alice",
+                    command.turn,
+                );
+                if (action === lostAction) {
+                    lostAction = null;
+                    throw new Error("response_lost");
+                }
+                return Response.json({ data: result });
+            }
             signal.throwIfAborted();
             if (url.endsWith("?game=japanese-learning%2Fkana"))
                 return available
@@ -97,6 +120,8 @@ const resources = {
 const registry = new Map(
     Object.entries({
         "ui:reuse": { importModule: (path) => resources[path] },
+        "ui:log": participant.log,
+        "ui:showToast": participant.toast,
         "ui:navbarLinks": {
             contribute(id, link) {
                 navigationLink = link;
@@ -105,17 +130,15 @@ const registry = new Map(
                 };
             },
         },
-        "ui:log": (...args) => roomLogs.push(args),
-        "ui:showToast": (...args) => roomToasts.push(args),
         "ui:tutorials": {
             mountPage(options) {
                 const { definitions, i18n } = options;
-                guideOptions = options;
+                participant.options = options;
                 guide = definitions[0];
                 for (const step of guide.steps) i18n.translate(step.bodyKey);
                 return () => {
                     guide = null;
-                    guideOptions = null;
+                    participant.options = null;
                 };
             },
         },
@@ -139,19 +162,6 @@ await mountProvider(ctx);
 const navbar = await import("../navbar.js");
 const page = await import("../app.js");
 const client = registry.get("minigames:client");
-registerHostedControlsTests({
-    registry,
-    getGuide: () => guide,
-    page,
-    root,
-    window,
-    setParticipation: (value) => {
-        participation = value;
-    },
-    setHosting: (value) => {
-        hosting = value;
-    },
-});
 registerHostingTests({
     page,
     root,
@@ -160,18 +170,11 @@ registerHostingTests({
     setHosting: (value) => {
         hosting = value;
     },
-    toasts: roomToasts,
+    toasts: participant.roomToasts,
+    setParticipation: participant.setParticipation,
+    getGuide: () => guide,
 });
-
-test("browser contract resolves preferred, English and missing titles", async () => {
-    const load = (locale) => client.load({ locale, signal: controller.signal });
-    assert.equal((await load("ja-JP"))[0].title, "ひらがな");
-    assert.equal((await load("de"))[0].title, "Hiragana");
-    const original = game.title;
-    game.title = { ja: "ひらがな" };
-    await assert.rejects(load("de"), /missing_game_title/);
-    game.title = original;
-});
+registerCatalogContractTests({ client, controller, game });
 
 function trackStep(id) {
     const step = guide.steps.find((candidate) => candidate.id === id);
@@ -185,7 +188,6 @@ function trackStep(id) {
     });
     return () => advanced;
 }
-
 function visibleSteps(completed = [], skipped = []) {
     return guide.steps
         .filter(
@@ -199,7 +201,6 @@ function visibleSteps(completed = [], skipped = []) {
         )
         .map((step) => step.id);
 }
-
 test("tutorial follows accepted answers through feedback, all remaining rounds, results and replay", async () => {
     window.location.pathname = "/games/japanese-learning/kana/choice";
     await page.mount(root);
@@ -249,7 +250,6 @@ test("tutorial follows accepted answers through feedback, all remaining rounds, 
     page.unmount(root);
     assert.equal(guide, null);
 });
-
 test("a timed round advances on expiry but not on an empty submission", async (context) => {
     context.mock.timers.enable({ apis: ["Date", "setTimeout"], now: 1000 });
     window.location.pathname = "/games/japanese-learning/kana/recall";
@@ -278,7 +278,6 @@ test("a timed round advances on expiry but not on an empty submission", async (c
     assert.ok(visibleSteps().includes("feedback"));
     page.unmount(root);
 });
-
 for (const [difficulty, style, delay] of [
     ["easy", "btn-confirm", 4000],
     ["standard", "btn-neutral", 2500],
@@ -352,6 +351,37 @@ for (const [difficulty, style, delay] of [
     );
 }
 
+test("a lost automatic next response reconciles without replaying the turn", async (context) => {
+    context.mock.timers.enable({ apis: ["Date", "setTimeout"], now: 1000 });
+    game.verified = true;
+    verifiedSessions = createSessions(
+        { read: () => game },
+        { settle: assert.fail },
+    );
+    sentActions.length = 0;
+    window.location.pathname = "/games/japanese-learning/kana/choice";
+    try {
+        await page.mount(root);
+        root.querySelector(".minigames-launch").click();
+        await tick();
+        root.querySelector(".minigames-answer").click();
+        await tick();
+        assert.ok(root.querySelector(".minigames-feedback"));
+        lostAction = "next";
+        context.mock.timers.tick(2500);
+        await tick();
+        context.mock.timers.tick(3000);
+        await tick();
+        assert.ok(root.querySelector(".minigames-answer"));
+        assert.deepEqual(sentActions, ["launch", "answer", "next", "state"]);
+    } finally {
+        page.unmount(root);
+        delete game.verified;
+        verifiedSessions.dispose();
+        lostAction = null;
+    }
+});
+
 test("Roman Numerals and Perfect Squares appear once with every mechanic indexed", async () => {
     catalog = builtins.games
         .filter((entry) => ["roman", "squares"].includes(entry.id))
@@ -384,6 +414,234 @@ test("Roman Numerals and Perfect Squares appear once with every mechanic indexed
                     ),
                 );
         }
+    } finally {
+        page.unmount(root);
+        dispose();
+        catalog = [game];
+    }
+});
+
+test("verified catalogue shows earned progress and handles matchmaking readiness and cancellation", async () => {
+    const calls = [];
+    const originalProgression = client.progression;
+    client.progression = async ({ command }) => {
+        calls.push(command.action);
+        if (command.action === "dashboard")
+            return {
+                level: 2,
+                earned: 15,
+                required: 200,
+                xp: 115,
+                best: { [game.key]: 100 },
+                games: [],
+                challenges: [],
+                achievements: [],
+                boosters: [],
+                ranked: {
+                    visible: false,
+                    boards: [
+                        {
+                            month: "2026-12",
+                            format: "duel",
+                            rows: [{ rank: 1, self: false, rating: 1016 }],
+                        },
+                    ],
+                },
+            };
+        if (command.action === "enqueue")
+            return {
+                format: command.format,
+                rating: 1000,
+                confirm: true,
+                remaining: 30,
+            };
+        return {};
+    };
+    game.verified = true;
+    window.location.pathname = "/games";
+    try {
+        await page.mount(root);
+        assert.match(
+            root.querySelector(".minigames-dashboard").textContent,
+            /1016 Elo/,
+        );
+        root.querySelector(".minigames-enqueue").click();
+        await tick();
+        assert.ok(root.querySelector(".minigames-ready"));
+        root.querySelector(".minigames-cancel").click();
+        await tick();
+        assert.deepEqual(calls, ["dashboard", "queue", "enqueue", "cancel"]);
+    } finally {
+        page.unmount(root);
+        delete game.verified;
+        client.progression = originalProgression;
+    }
+});
+
+test("ranked queue polling recovers after a lost status response without repeating writes", async (context) => {
+    context.mock.timers.enable({ apis: ["Date", "setTimeout"], now: 1000 });
+    const calls = [];
+    const notices = [];
+    const originalProgression = client.progression;
+    const originalLog = registry.get("ui:log");
+    const originalToast = registry.get("ui:showToast");
+    registry.set("ui:log", () => {});
+    const dismissed = [];
+    registry.set("ui:showToast", (message) => {
+        notices.push(message);
+        return () => dismissed.push(message);
+    });
+    let reads = 0;
+    let accepted = false;
+    client.progression = async ({ command }) => {
+        calls.push(command.action);
+        if (command.action === "dashboard")
+            return {
+                level: 1,
+                earned: 0,
+                required: 100,
+                xp: 0,
+                best: {},
+                games: [],
+                challenges: [],
+                achievements: [],
+                boosters: [],
+                ranked: { visible: false, boards: [] },
+            };
+        if (command.action === "enqueue")
+            return {
+                format: "duel",
+                rating: 1000,
+                confirm: true,
+                remaining: 30,
+            };
+        if (command.action === "ready") {
+            accepted = true;
+            throw new Error("network_unavailable");
+        }
+        if (command.action === "queue") {
+            reads++;
+            if (reads === 1) return {};
+            if (reads < 4) throw new Error("network_unavailable");
+            return {
+                format: "duel",
+                rating: 1000,
+                confirm: true,
+                ready: accepted,
+                remaining: 20,
+            };
+        }
+        return {};
+    };
+    game.verified = true;
+    window.location.pathname = "/games";
+    try {
+        await page.mount(root);
+        root.querySelector(".minigames-enqueue").click();
+        await tick();
+        assert.equal(
+            notices[0],
+            strings.get("module.minigames.rank.ready.notice"),
+        );
+        const ready = root.querySelector(".minigames-ready");
+        const cancel = root.querySelector(".minigames-cancel");
+        context.mock.timers.tick(1500);
+        await tick();
+        assert.equal(notices.length, 2);
+        assert.equal(
+            root.querySelector(".minigames-queue-status").getAttribute("role"),
+            "status",
+        );
+        assert.equal(root.querySelector(".minigames-ready").disabled, true);
+        assert.ok(root.querySelector(".minigames-ready") === ready);
+        assert.ok(root.querySelector(".minigames-cancel") === cancel);
+        context.mock.timers.tick(3000);
+        await tick();
+        assert.equal(reads, 3);
+        assert.equal(notices.length, 2);
+        context.mock.timers.tick(3000);
+        await tick();
+        assert.equal(reads, 4);
+        assert.equal(root.querySelector(".minigames-queue-status"), null);
+        assert.equal(root.querySelector(".minigames-ready").disabled, false);
+        assert.ok(root.querySelector(".minigames-ready") === ready);
+        assert.ok(root.querySelector(".minigames-cancel") === cancel);
+        assert.match(
+            root.querySelector(".minigames-estimate").textContent,
+            /20/,
+        );
+        assert.equal(calls.filter((action) => action === "enqueue").length, 1);
+        root.querySelector(".minigames-ready").click();
+        await tick();
+        assert.equal(notices.length, 3);
+        context.mock.timers.tick(3000);
+        await tick();
+        assert.equal(reads, 5);
+        assert.equal(root.querySelector(".minigames-ready").disabled, true);
+        assert.equal(calls.filter((action) => action === "ready").length, 1);
+        assert.deepEqual(dismissed, [
+            strings.get("module.minigames.rank.ready.notice"),
+        ]);
+        page.unmount(root);
+        context.mock.timers.tick(6000);
+        await tick();
+        assert.equal(reads, 5);
+    } finally {
+        page.unmount(root);
+        delete game.verified;
+        client.progression = originalProgression;
+        registry.set("ui:log", originalLog);
+        registry.set("ui:showToast", originalToast);
+    }
+});
+
+test("new science, conversion, logic and geometry games use the existing topic facets and one catalog entry each", async () => {
+    const topics = new Map([
+        ["atomic-numbers", ["group:science", "chemistry"]],
+        ["hexadecimal", ["mathematics"]],
+        ["metric-capacity", ["mathematics"]],
+        ["logic-tables", ["mathematics", "logic"]],
+        ["polygon-sides", ["mathematics", "geometry"]],
+    ]);
+    catalog = builtins.games
+        .filter((entry) => topics.has(entry.id))
+        .map((entry) => ({
+            ...entry,
+            key: "minigames/" + entry.id,
+            rounds: Math.min(10, entry.pairs.length),
+        }));
+    window.location.pathname = "/games";
+    const dispose = await navbar.mountProvider(ctx);
+    try {
+        await page.mount(root);
+        const [{ items }] = await search();
+        assert.equal(items.length, 5);
+        const cards = [...root.querySelectorAll(".minigames-card")];
+        assert.equal(cards.length, 5);
+        for (const entry of catalog) {
+            const card = cards.find((candidate) =>
+                candidate.href.includes("/" + entry.id + "/"),
+            );
+            assert.ok(card);
+            assert.deepEqual(
+                JSON.parse(card.dataset.properties).topic,
+                topics.get(entry.id),
+            );
+            assert.ok(card.querySelector(".minigames-art").textContent.trim());
+        }
+        const topic = root.querySelector('[data-name="topic"]');
+        [...topic.options].find(
+            (option) => option.value === "group:science",
+        ).selected = true;
+        topic.dispatchEvent(new window.Event("change", { bubbles: true }));
+        assert.equal(
+            root.querySelectorAll(".minigames-card:not([hidden])").length,
+            1,
+        );
+        assert.match(
+            root.querySelector(".minigames-card:not([hidden])").href,
+            /atomic-numbers/,
+        );
     } finally {
         page.unmount(root);
         dispose();
@@ -438,247 +696,221 @@ test("mechanic and player filters open a compatible mechanic directly", async ()
     }
 });
 
-for (const mode of ["recall", "tiles"]) {
-    test(`shared ${mode} participant preserves answer draft and guide across plans and quiet retries`, async (context) => {
-        context.mock.timers.enable({ apis: ["setTimeout"] });
-        const lifetime = new AbortController();
-        const actions = [];
-        let failures = 0;
-        let nextRound = false;
-        let terminal = false;
-        const room = {
-            phase: "playing",
-            round: 1,
-            total: 3,
-            title: { en: "Bastion" },
-            seat: 2,
-            code: "AABBCCDD",
-            difficulty: "standard",
-            mode,
-            style: "bastion",
-            board:
-                mode === "recall"
-                    ? { prompt: "question" }
-                    : { prompt: "word", pieces: ["a", "b"] },
-            remainingMs: 10000,
-            ranking: [{ seat: 2, points: 0, hits: 0 }],
-            fort: {
-                health: 100,
-                shield: 0,
-                enemy: 10,
-                required: 1,
-                defeated: 0,
-            },
-            ready: true,
-            target: "attack",
-        };
-        participation = (command) => {
-            actions.push(command);
-            if (command.action === "plan") room.target = command.value;
-            if (command.action === "poll" && terminal)
-                return Response.json(
-                    { error: { code: "unavailable" } },
-                    { status: 403 },
-                );
-            if (command.action === "poll" && failures++ < 2)
-                return Response.json(
-                    { error: { code: "error" } },
-                    { status: 503 },
-                );
-            if (nextRound && command.action === "plan") room.round++;
-            return Response.json({ data: room });
-        };
-        resources["offline-state.js"] = {
-            isOffline: () => true,
-            recheckConnectivity: async () => {},
-        };
-        window.location.pathname = "/share/abc";
-        roomLogs.length = 0;
-        roomToasts.length = 0;
-        try {
-            await page.mount(root, {
-                signal: lifetime.signal,
-                shareContext: {
-                    resourceType: "minigamesRoom",
-                    payload: { code: room.code, invitation: "invitation" },
-                },
-            });
-            assert.equal(guideOptions.allowGuest, true);
-            assert.equal(guideOptions.minRole, undefined);
-            assert.equal(guide.automatic, false);
-            assert.equal(guide.page, "/share/abc");
-            assert.equal(guideOptions.signal.aborted, false);
-            assert.equal(guide.visibleWhen, ".minigames-room");
-            assert.ok(
-                guide.steps
-                    .filter((step) => step.when({ targetAvailable: true }))
-                    .every((step) =>
-                        [
-                            "room",
-                            "lobby",
-                            "strategy",
-                            "territory-plan",
-                            "bastion-role",
-                            "plan",
-                            "answer",
-                            "boost",
-                            "ranking",
-                            "leave",
-                        ].includes(step.id),
-                    ),
-            );
-            for (const step of guide.steps) {
-                const available = Boolean(root.querySelector(step.selector));
-                assert.equal(
-                    step.when({ targetAvailable: available }),
-                    available &&
-                        [
-                            "room",
-                            "lobby",
-                            "strategy",
-                            "territory-plan",
-                            "bastion-role",
-                            "plan",
-                            "answer",
-                            "boost",
-                            "ranking",
-                            "leave",
-                        ].includes(step.id),
-                );
-                assert.equal(step.interaction, "free");
-            }
-            const selector =
-                mode === "recall" ? ".minigames-input" : ".minigames-word";
-            const draft = root.querySelector(selector);
-            if (mode === "recall") draft.value = "unfinished";
-            else {
-                root.querySelector(".minigames-piece").click();
-                await tick();
-            }
-            const timer = root.querySelector(".minigames-timer");
-            [...root.querySelectorAll(".minigames-plan")]
-                .find((control) => control.value === "repair")
-                .click();
-            await tick();
-            assert.equal(root.querySelector(selector), draft);
-            assert.equal(root.querySelector(".minigames-timer"), timer);
-            assert.equal(
-                mode === "recall" ? draft.value : draft.textContent,
-                mode === "recall" ? "unfinished" : "a",
-            );
-            assert.equal(
-                [...root.querySelectorAll(".minigames-plan")]
-                    .find((control) => control.value === "repair")
-                    .getAttribute("aria-pressed"),
-                "true",
-            );
-            for (const delay of [950, 3100, 3100]) {
-                context.mock.timers.tick(delay);
-                await tick();
-            }
-            assert.equal(roomLogs.length, 2);
-            assert.equal(roomToasts.length, 0);
-            assert.equal(root.querySelector(selector), draft);
-            nextRound = true;
-            [...root.querySelectorAll(".minigames-plan")]
-                .find((control) => control.value === "shield")
-                .click();
-            await tick();
-            assert.notEqual(root.querySelector(selector), draft);
-            terminal = true;
-            context.mock.timers.tick(950);
-            await tick();
-            assert.equal(roomToasts.length, 1);
-            assert.equal(roomLogs.length, 3);
-            assert.equal(root.querySelector(".minigames-room"), null);
-            assert.deepEqual(
-                actions.map(({ action }) => action),
-                ["join", "plan", "poll", "poll", "poll", "plan", "poll"],
-            );
-        } finally {
-            lifetime.abort();
-            page.unmount(root);
-            participation = null;
-            window.location.pathname = "/games";
-            assert.equal(guide, null);
-            assert.equal(root.children.length, 0);
+test("a quick answer during an in-flight strategy choice is submitted once after the plan", async () => {
+    const oldRoom = client.room;
+    const calls = [];
+    let finishPlan;
+    const room = {
+        phase: "playing",
+        title: { en: "Bastion" },
+        code: "AABBCCDD",
+        round: 2,
+        total: 5,
+        style: "bastion",
+        mode: "choice",
+        difficulty: "standard",
+        remainingMs: 25000,
+        seat: 2,
+        ranking: [{ seat: 2, points: 0, role: "attack" }],
+        board: { prompt: "H", options: ["1", "2"] },
+        fort: { health: 100, shield: 0, enemy: 2, required: 1, defeated: 1 },
+        role: "attack",
+        ready: 3,
+    };
+    client.room = async ({ command }) => {
+        calls.push({
+            action: command.action,
+            value: command.value,
+            round: command.round,
+        });
+        if (command.action === "plan") {
+            await new Promise((resolve) => (finishPlan = resolve));
+            return { ...room, target: "attack" };
         }
-    });
-}
-registerKickDraftTests({
-    page,
-    root,
-    window,
-    setHosting: (value) => {
-        hosting = value;
-    },
-    setParticipation: (value) => {
-        participation = value;
-    },
-});
-test("legacy host still renders the Games navbar, catalogue and both shared roles", async () => {
-    const resource = resources["i18n.js"];
-    const createI18n = resource.createI18n;
-    const original = window.location.pathname;
-    resource.createI18n = () => ({ locale: "en", t: createI18n().translate });
-    const dispose = await navbar.mountProvider(ctx);
+        if (command.action === "answer")
+            return { ...room, submitted: true, board: undefined };
+        return room;
+    };
+    window.location.pathname = "/share/strategy";
     try {
-        window.location.pathname = "/games";
-        await page.mount(root);
-        assert.equal(
-            navigationLink.label,
-            strings.get("module.minigames.name"),
+        await page.mount(root, {
+            shareContext: {
+                resourceType: "minigamesRoom",
+                payload: { code: room.code, invitation: "synthetic" },
+            },
+        });
+        [...root.querySelectorAll('button[data-action="plan"]')]
+            .find((button) => button.value === "attack")
+            .click();
+        assert.ok(finishPlan);
+        [...root.querySelectorAll('button[data-action="answer"]')]
+            .find((button) => button.value === "1")
+            .click();
+        [...root.querySelectorAll('button[data-action="answer"]')]
+            .find((button) => button.value === "2")
+            .click();
+        assert.deepEqual(
+            calls.map((entry) => entry.action),
+            ["join", "plan"],
         );
-        assert.ok(root.querySelector(".minigames-card"));
-        const [{ items }] = await search();
-        assert.ok(items[0].modes.includes("choice"));
-        assert.ok(
-            items[0].description.includes(
-                strings.get("module.minigames.choice"),
-            ),
+        finishPlan();
+        await tick();
+        assert.deepEqual(
+            calls.map((entry) => entry.action),
+            ["join", "plan", "answer"],
         );
-        for (const host of [true, false]) {
-            const room = {
-                code: "AABBCCDD",
-                phase: "lobby",
-                host,
-                seat: host ? 1 : 2,
-                difficulty: "standard",
-                mode: "recall",
-                style: "bastion",
-                title: { en: "Bastion" },
-                ranking: [
-                    { seat: 1, points: 0 },
-                    { seat: 2, points: 0 },
-                ],
-                round: 0,
-                total: 2,
-                capacity: 24,
-                minimum: 2,
-                remainingMs: 0,
-            };
-            participation = () => Response.json({ data: room });
-            window.location.pathname = "/share/legacy";
-            await page.mount(root, {
-                shareContext: {
-                    resourceType: "minigamesRoom",
-                    payload: { code: room.code, invitation: "legacy" },
-                },
-            });
-            assert.ok(root.querySelector(".minigames-room"));
-            assert.ok(root.querySelector(".minigames-plan"));
-            assert.equal(Boolean(root.querySelector(".minigames-start")), host);
-            assert.equal(guide.id, "participant");
-        }
+        assert.deepEqual(calls.at(-1), {
+            action: "answer",
+            value: "1",
+            round: 2,
+        });
     } finally {
         page.unmount(root);
-        dispose();
-        participation = null;
-        window.location.pathname = original;
-        resource.createI18n = createI18n;
+        client.room = oldRoom;
     }
 });
 
+test("a strategy update preserves an unfinished recall answer and never queues it into a later round", async () => {
+    const oldRoom = client.room;
+    const actions = [];
+    let finishPlan;
+    let advance = false;
+    const room = {
+        phase: "playing",
+        title: { en: "Bastion" },
+        code: "AABBCCDD",
+        round: 2,
+        total: 5,
+        style: "bastion",
+        mode: "recall",
+        difficulty: "standard",
+        remainingMs: 25000,
+        seat: 2,
+        ranking: [{ seat: 2, points: 0, role: "attack" }],
+        board: { prompt: "H" },
+        fort: { health: 100, shield: 0, enemy: 2, required: 1, defeated: 1 },
+        role: "attack",
+        ready: 3,
+    };
+    client.room = async ({ command }) => {
+        actions.push(command.action);
+        if (command.action === "plan") {
+            await new Promise((resolve) => (finishPlan = resolve));
+            return advance
+                ? { ...room, round: 3, board: { prompt: "He" } }
+                : { ...room, target: "shield" };
+        }
+        return room;
+    };
+    window.location.pathname = "/share/strategy";
+    try {
+        await page.mount(root, {
+            shareContext: {
+                resourceType: "minigamesRoom",
+                payload: { code: room.code, invitation: "synthetic" },
+            },
+        });
+        const draft = root.querySelector(".minigames-input");
+        draft.value = "unfinished";
+        const plan = () =>
+            [...root.querySelectorAll('button[data-action="plan"]')].find(
+                (button) => button.value === "shield",
+            );
+        plan().click();
+        finishPlan();
+        await tick();
+        assert.ok(root.querySelector(".minigames-input") === draft);
+        assert.equal(draft.value, "unfinished");
+        assert.equal(plan().getAttribute("aria-pressed"), "true");
+        advance = true;
+        plan().click();
+        root.querySelector(".minigames-form").dispatchEvent(
+            new window.Event("submit", { bubbles: true, cancelable: true }),
+        );
+        finishPlan();
+        await tick();
+        assert.deepEqual(actions, ["join", "plan", "plan"]);
+        assert.equal(root.querySelector(".minigames-prompt").textContent, "He");
+        assert.equal(root.querySelector(".minigames-input").value, "");
+    } finally {
+        page.unmount(root);
+        client.room = oldRoom;
+    }
+});
+
+test("the active shared room registers only its own live view for suspension", async (context) => {
+    context.mock.timers.enable({ apis: ["setTimeout"] });
+    const originalRoom = client.room;
+    let lease;
+    const actions = [];
+    registry.set("offline:registerLiveView", (target, options) => {
+        assert.equal(target, root);
+        assert.equal(options.active(), false);
+        assert.equal(options.view(), root.querySelector(".minigames-panel"));
+        lease = options;
+    });
+    client.room = async ({ command }) => {
+        actions.push(command.action);
+        return {
+            phase: "lobby",
+            mode: "choice",
+            code: "AABBCCDD",
+            difficulty: "standard",
+            style: "team",
+            title: { en: "Test" },
+            seat: 2,
+            round: 0,
+            total: 3,
+            host: false,
+            capacity: 8,
+            minimum: 2,
+            ranking: [{ seat: 2, points: 0, hits: 0 }],
+        };
+    };
+    window.location.pathname = "/share/synthetic";
+    try {
+        await page.mount(root, {
+            shareContext: {
+                resourceType: "minigamesRoom",
+                payload: { code: "AABBCCDD", invitation: "synthetic" },
+            },
+        });
+        assert.ok(lease);
+        assert.equal(lease.active(), true);
+        assert.equal(lease.view(), root.querySelector(".minigames-panel"));
+        assert.deepEqual(actions, ["join"]);
+    } finally {
+        page.unmount(root);
+        registry.delete("offline:registerLiveView");
+        client.room = originalRoom;
+    }
+    assert.equal(lease.signal.aborted, true);
+    context.mock.timers.tick(3000);
+    assert.deepEqual(actions, ["join"]);
+});
+
+registerPrivatePracticeTests({
+    test,
+    page,
+    root,
+    window,
+    game,
+    sentActions,
+    visibleSteps,
+    resources,
+    setAvailable(value) {
+        available = value;
+    },
+});
+
+registerParticipantTests({
+    page,
+    root,
+    window,
+    resources,
+    ...participant,
+    getGuide: () => guide,
+});
 test("search and direct browse launch the same CTX games, even after remount", async () => {
     window.location.pathname = "/games";
     const initialDestructions = destroyed;

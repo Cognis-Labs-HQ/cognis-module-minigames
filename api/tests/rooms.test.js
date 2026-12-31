@@ -43,6 +43,35 @@ function setup(style = "race", rounds = 2) {
     };
 }
 
+test("account cleanup removes its casual seats and closes its hosted rooms without removing unrelated guests", async () => {
+    const game = { ...english.games[0], modes: ["choice"], rounds: 2 };
+    const revoked = [];
+    const service = createRooms(
+        { read: () => game },
+        () => 100,
+        (owner, id) => revoked.push({ owner, id }),
+    );
+    const host = service.run("account:host", {
+        action: "create",
+        style: "team",
+        key: "english/verbs",
+        mode: "choice",
+        difficulty: "easy",
+    });
+    const join = { action: "join", code: host.code };
+    const poll = { action: "poll", code: host.code };
+    service.run("account:member", join, { invitation: host.invitation });
+    service.run("guest:unrelated", join, { invitation: host.invitation });
+    await service.removeAccount("member");
+    assert.throws(() => service.run("account:member", poll), /unavailable/);
+    assert.equal(service.run("account:host", poll).ranking.length, 2);
+    assert.equal(service.run("guest:unrelated", poll).seat, 3);
+    await service.removeAccount("host");
+    assert.throws(() => service.run("guest:unrelated", poll), /unavailable/);
+    assert.deepEqual(revoked, [{ owner: "account:host", id: host.invitation }]);
+    service.dispose();
+});
+
 test("room membership, invitation, owner, capacity and lifecycle boundaries", () => {
     const { send, host, command, service, elapse } = setup();
     assert.match(host.code, /^[0-9A-F]{8}$/);
@@ -188,6 +217,30 @@ for (const correct of [true, false]) {
         assert.equal(reveal.teamHits, correct ? 2 : 1);
     });
 }
+
+test("co-op keeps anonymous earned hits when an account is deleted", async () => {
+    const { send, answer, service, elapse } = setup("team");
+    send("account:member", "join");
+    const first = send("host-account", "start");
+    const value = answer(first.board);
+    send("account:member", "answer", { value, round: 1 });
+    send("host-account", "answer", { value, round: 1 });
+    await service.removeAccount("member");
+    assert.throws(() => send("account:member", "poll"), /unavailable/);
+    const remaining = send("host-account", "poll");
+    assert.equal(remaining.teamHits, 2);
+    assert.equal(remaining.ranking.length, 1);
+    assert.ok(!JSON.stringify(remaining).includes("account:member"));
+    elapse(3500);
+    const second = send("host-account", "poll");
+    assert.equal(
+        send("host-account", "answer", {
+            value: answer(second.board),
+            round: 2,
+        }).teamHits,
+        remaining.goal,
+    );
+});
 
 test("explicit leave reserves the same seat and locked answer, while late polls cannot reclaim it", () => {
     const { send, answer, elapse } = setup("team", 5);

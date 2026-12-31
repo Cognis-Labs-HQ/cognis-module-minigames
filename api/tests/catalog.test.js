@@ -35,8 +35,8 @@ function fixture(share = false) {
             return values.get(id);
         },
     };
-    function contribute(id, pack, version = 1) {
-        const name = id + ":gamePack";
+    function contribute(id, pack, version = 1, kind = "gamePack") {
+        const name = id + ":" + kind;
         contracts.define(name, { version });
         values.set(name, pack);
         return () => {
@@ -250,23 +250,23 @@ test("logic tables and polygon identification have independent correct solutions
         [1, 0],
         [1, 1],
     ];
-    const gates = {
-        AND: (inputA, inputB) => inputA & inputB,
-        NAND: (inputA, inputB) => 1 - (inputA & inputB),
-        OR: (inputA, inputB) => inputA | inputB,
-        NOR: (inputA, inputB) => 1 - (inputA | inputB),
-        XOR: (inputA, inputB) => inputA ^ inputB,
-        XNOR: (inputA, inputB) => 1 - (inputA ^ inputB),
-        A: (inputA) => inputA,
-        B: (_, inputB) => inputB,
-        "NOT A": (inputA) => 1 - inputA,
-        "NOT B": (_, inputB) => 1 - inputB,
-        "A → B": (inputA, inputB) => Number(!inputA || inputB),
-        "B → A": (inputA, inputB) => Number(!inputB || inputA),
-    };
+    const gates = [
+        ["AND", (inputA, inputB) => inputA & inputB],
+        ["NAND", (inputA, inputB) => 1 - (inputA & inputB)],
+        ["OR", (inputA, inputB) => inputA | inputB],
+        ["NOR", (inputA, inputB) => 1 - (inputA | inputB)],
+        ["XOR", (inputA, inputB) => inputA ^ inputB],
+        ["XNOR", (inputA, inputB) => 1 - (inputA ^ inputB)],
+        ["A", (inputA) => inputA],
+        ["B", (_, inputB) => inputB],
+        ["NOT A", (inputA) => 1 - inputA],
+        ["NOT B", (_, inputB) => 1 - inputB],
+        ["A → B", (inputA, inputB) => Number(!inputA || inputB)],
+        ["B → A", (inputA, inputB) => Number(!inputB || inputA)],
+    ];
     assert.deepEqual(
         logic.pairs,
-        Object.entries(gates).map(([label, calculate]) => [
+        gates.map(([label, calculate]) => [
             label + " · AB: 00 01 10 11",
             inputs
                 .map(([inputA, inputB]) => calculate(inputA, inputB))
@@ -477,5 +477,106 @@ test("all workshop modes are available on enable without external providers", as
         const result = await host.request("?game=" + encodeURIComponent(key));
         assert.equal(result.status, 200);
         assert.deepEqual(result.body.data.pairs, deck.pairs);
+    }
+});
+
+test("authenticated catalogue routes ignore submitted identity, exclude Share principals, and keep private answers out of browse metadata", async () => {
+    const host = fixture();
+    const seen = [];
+    const remove = host.contribute(
+        "language",
+        {
+            async read(actor) {
+                seen.push(actor);
+                return {
+                    games: [
+                        {
+                            id: "library-private",
+                            title: "Private Practice",
+                            modes: ["recall"],
+                            pairs: [
+                                ["first", actor.accountId],
+                                ["second", "example"],
+                            ],
+                        },
+                    ],
+                };
+            },
+        },
+        1,
+        "gameSource",
+    );
+    host.enable();
+    const alice = { sub: "alice", role: "user" };
+    const bob = { sub: "bob", role: "teacher" };
+    const key = "?game=language%2Flibrary-private&accountId=bob&role=admin";
+    const detail = await host.request(key, alice);
+    assert.equal(detail.status, 200);
+    assert.equal(detail.body.data.pairs[0][1], "alice");
+    assert.equal(detail.body.data.soloOnly, true);
+    assert.deepEqual(seen[0], { accountId: "alice", role: "user" });
+    assert.equal((await host.request(key, bob)).body.data.pairs[0][1], "bob");
+    const browse = (await host.request("", alice)).body.data.find(
+        (game) => game.id === "library-private",
+    );
+    assert.equal(browse.soloOnly, true);
+    assert.equal(browse.pairs, undefined);
+    assert.equal(
+        (await host.request(key, { ...alice, purpose: "share" })).status,
+        404,
+    );
+    remove();
+    assert.equal((await host.request(key, alice)).status, 404);
+});
+
+test("authorized Library detail returns every valid pair beyond the static pack limit", async () => {
+    const host = fixture();
+    const alice = { sub: "alice", role: "user" };
+    const bob = { sub: "bob", role: "user" };
+    const pairs = Array.from({ length: 1501 }, (_, index) => [
+        "prompt-" + index,
+        "answer-" + index,
+    ]);
+    const remove = host.contribute(
+        "language",
+        {
+            async read(actor) {
+                return {
+                    games:
+                        actor.accountId === "alice"
+                            ? [
+                                  {
+                                      id: "library-large",
+                                      title: "Large authorized deck",
+                                      modes: ["recall"],
+                                      pairs,
+                                  },
+                              ]
+                            : [],
+                };
+            },
+        },
+        1,
+        "gameSource",
+    );
+    host.enable();
+    try {
+        const key = "?game=language%2Flibrary-large";
+        const detail = await host.request(key, alice);
+        assert.equal(detail.status, 200);
+        assert.equal(detail.body.data.soloOnly, true);
+        assert.deepEqual(detail.body.data.pairs, pairs);
+        assert.equal((await host.request(key, bob)).status, 404);
+        assert.equal(
+            (await host.request(key, { ...alice, purpose: "share" })).status,
+            404,
+        );
+        const metadata = (await host.request("", alice)).body.data.find(
+            (game) => game.id === "library-large",
+        );
+        assert.equal(metadata.pairs, undefined);
+    } finally {
+        remove();
+        host.routes.dispose();
     }
 });

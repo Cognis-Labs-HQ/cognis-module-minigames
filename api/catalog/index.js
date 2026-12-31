@@ -1,3 +1,4 @@
+import { readPersonalGames } from "./personal.js";
 import { validatePack } from "./validate.js";
 
 export function createCatalog(contracts, log) {
@@ -46,5 +47,20 @@ export function createCatalog(contracts, log) {
         }
         return requested ? null : result;
     }
-    return { read };
+    async function readForActor(key, actor) {
+        const publicGames = read(key);
+        if (key)
+            return (
+                publicGames ??
+                (await readPersonalGames(contracts, log, actor, key))
+            );
+        const personal = await readPersonalGames(contracts, log, actor, null);
+        const known = new Set(publicGames.map((game) => game.key));
+        return [
+            ...publicGames,
+            ...personal.filter((game) => !known.has(game.key)),
+        ];
+    }
+
+    return { read, readForActor };
 }

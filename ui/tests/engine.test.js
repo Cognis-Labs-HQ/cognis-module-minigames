@@ -150,3 +150,88 @@ test("pausing freezes the memory preview and timed answer independently", () => 
     }
     assert.equal(session.view().feedback.expired, true);
 });
+
+test("Library feedback waits and review uses only still-authorized exact missed pairs", () => {
+    let now = 100;
+    const source = {
+        soloOnly: true,
+        modes: ["recall", "choice"],
+        rounds: 4,
+        pairs: [
+            ["personal", "one"],
+            ["class revoked", "two"],
+            ["class edited", "three"],
+            ["known", "four"],
+        ],
+    };
+    const session = startGame(source, "recall", "standard", () => now);
+    const answers = new Map(source.pairs);
+    while (session.view().board) {
+        const { prompt } = session.view().board;
+        session.act(
+            "answer",
+            prompt === "known" ? answers.get(prompt) : "wrong",
+        );
+        assert.equal(session.view().feedbackUntil, 0);
+        now += 60000;
+        session.act("timeout");
+        assert.equal(session.view().feedback.prompt, prompt);
+        session.act("next");
+    }
+    assert.equal(session.view().score, 1);
+    assert.equal(session.view().missedCount, 3);
+    const fresh = {
+        ...source,
+        pairs: [
+            ["personal", "one"],
+            ["class edited", "new answer"],
+            ["known", "four"],
+            ["newly authored", "five"],
+        ],
+    };
+    const review = session.act("review", fresh);
+    assert.equal(review.view().total, 1);
+    assert.equal(review.view().board.prompt, "personal");
+    review.act("answer", "one");
+    review.act("next");
+    assert.equal(review.view().score, 1);
+    assert.equal(review.view().missedCount, 0);
+    assert.equal(review.act("review", fresh), null);
+    assert.equal(
+        session.act("review", { ...fresh, pairs: fresh.pairs.slice(1) }),
+        null,
+    );
+    assert.equal(session.act("review", { ...fresh, soloOnly: false }), null);
+});
+
+test("single missed choice round keeps current authorized distractors", () => {
+    const source = {
+        soloOnly: true,
+        modes: ["choice"],
+        rounds: 3,
+        pairs: [
+            ["one", "1"],
+            ["two", "2"],
+            ["three", "3"],
+        ],
+    };
+    const session = startGame(source, "choice");
+    let missed;
+    const answers = new Map(source.pairs);
+    while (session.view().board) {
+        const { prompt, options } = session.view().board;
+        const answer = answers.get(prompt);
+        if (!missed) {
+            missed = prompt;
+            session.act(
+                "answer",
+                options.find((option) => option !== answer),
+            );
+        } else session.act("answer", answer);
+        session.act("next");
+    }
+    const review = session.act("review", source);
+    assert.equal(review.view().total, 1);
+    assert.equal(review.view().board.prompt, missed);
+    assert.equal(review.view().board.options.length, 3);
+});

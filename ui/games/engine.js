@@ -7,7 +7,13 @@ import {
     shuffle,
 } from "../reuse/rounds.js";
 
-export function startGame(game, mode, difficulty = "standard", now = Date.now) {
+export function startGame(
+    game,
+    mode,
+    difficulty = "standard",
+    now = Date.now,
+    reviewPairs,
+) {
     if (
         !Object.hasOwn(modes, mode) ||
         !game.modes.includes(mode) ||
@@ -15,7 +21,12 @@ export function startGame(game, mode, difficulty = "standard", now = Date.now) {
     )
         throw new Error("unknown_game_mode");
     const format = modes[mode];
-    const remaining = shuffle(game.pairs).slice(0, game.rounds);
+    const remaining = shuffle(reviewPairs ?? game.pairs).slice(
+        0,
+        reviewPairs?.length ?? game.rounds,
+    );
+    const total = remaining.length;
+    const missed = [];
     const durationMs = duration(format, difficulty);
     let score = 0;
     let streak = 0;
@@ -46,8 +57,11 @@ export function startGame(game, mode, difficulty = "standard", now = Date.now) {
             longest,
             feedbackUntil,
             paused: pausedAt !== null,
-            total: game.rounds,
-            completed: game.rounds - remaining.length,
+            total,
+            completed: total - remaining.length,
+            ...(game.soloOnly && !board && !feedback
+                ? { missedCount: missed.length }
+                : {}),
             deadline,
             previewUntil,
             durationMs,
@@ -58,6 +72,18 @@ export function startGame(game, mode, difficulty = "standard", now = Date.now) {
 
     function act(action, value) {
         if (action === "restart") return startGame(game, mode, difficulty, now);
+        if (action === "review" && game.soloOnly && !board && !feedback) {
+            // Reconcile the exact missed pairs against the newly authorized deck.
+            // Changed or revoked content never enters a new review session.
+            if (!value?.soloOnly || !value.modes.includes(mode)) return null;
+            const missedAnswers = new Map(missed);
+            const eligible = value.pairs.filter(
+                ([prompt, answer]) => missedAnswers.get(prompt) === answer,
+            );
+            return eligible.length
+                ? startGame(value, mode, difficulty, now, eligible)
+                : null;
+        }
         if (pausedAt !== null) {
             if (action === "resume") {
                 const elapsed = now() - pausedAt;
@@ -97,9 +123,12 @@ export function startGame(game, mode, difficulty = "standard", now = Date.now) {
                     !expired &&
                     accepts(format.solution?.(board, answer) ?? answer, value);
                 if (correct) score++;
+                else if (game.soloOnly) missed.push([prompt, answer]);
                 streak = correct ? streak + 1 : 0;
                 longest = Math.max(streak, longest);
-                feedbackUntil = now() + difficulties[difficulty].feedbackMs;
+                feedbackUntil = game.soloOnly
+                    ? 0
+                    : now() + difficulties[difficulty].feedbackMs;
                 feedback = {
                     correct,
                     answer,

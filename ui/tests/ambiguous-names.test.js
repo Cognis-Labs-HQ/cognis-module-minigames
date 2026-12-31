@@ -13,7 +13,7 @@ const fixtures = JSON.parse(
     ),
 );
 
-test("all module bindings and table aliases use descriptive names", () => {
+test("all module bindings, methods and table aliases use descriptive names", () => {
     const violations = [];
     for (const file of sourceFiles(root)) {
         if (!/\.[cm]?[jt]sx?$/.test(file)) continue;

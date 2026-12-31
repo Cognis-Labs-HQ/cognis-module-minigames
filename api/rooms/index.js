@@ -1,3 +1,4 @@
+import { finishMatch } from "../progression/matches.js";
 import {
     formats,
     prepareFormat,
@@ -28,6 +29,7 @@ function member(seat, seen, credential) {
         seen,
         away: false,
         credential,
+        events: [],
         points: 0,
         hits: 0,
         submitted: false,
@@ -35,7 +37,22 @@ function member(seat, seen, credential) {
     };
 }
 
+function start(room, now) {
+    room.initialSize = presentPlayers(room).length;
+    room.cards = [];
+    while (room.cards.length < room.game.rounds)
+        room.cards.push(
+            ...shuffle(room.game.pairs).slice(
+                0,
+                room.game.rounds - room.cards.length,
+            ),
+        );
+    prepareFormat(room);
+    beginRound(room, now);
+}
+
 function beginRound(room, now) {
+    room.started = now;
     room.phase = "playing";
     room.round++;
     prepareWave(room);
@@ -51,6 +68,7 @@ function beginRound(room, now) {
         player.submitted = false;
         player.correct = false;
         player.earned = 0;
+        player.elapsed = null;
     }
 }
 
@@ -66,6 +84,11 @@ function advance(room, now) {
             (active.length > 0 && active.every((player) => player.submitted)))
     ) {
         for (const player of room.members.values()) {
+            player.events.push({
+                correct: player.correct,
+                hinted: !!room.challenge.board.hints,
+                durationMs: player.elapsed ?? room.durationMs,
+            });
             player.points += player.earned;
             if (player.correct) player.hits++;
         }
@@ -77,7 +100,7 @@ function advance(room, now) {
         if (room.map?.sudden && !room.map.winner)
             room.cards = shuffle(room.game.pairs, 1);
         if (room.cards.length && room.fort?.health !== 0) beginRound(room, now);
-        else room.phase = "finished";
+        else finishMatch(room, now);
     }
 }
 
@@ -135,6 +158,10 @@ function snapshot(room, actor, now) {
         total: game.rounds,
         remainingMs: Math.max(0, room.deadline - now),
         seat: player.seat,
+        ranked: room.ranked?.format,
+        forfeited: room.ranked ? Boolean(player.abandoned) : undefined,
+        rewards: player.rewards,
+        winner: room.ranked?.winner,
         host: actor === room.host,
         ...formats[style],
         invitation:
@@ -172,7 +199,13 @@ function snapshot(room, actor, now) {
     return result;
 }
 
-export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
+export function createRooms(
+    catalog,
+    clock = Date.now,
+    revoke = () => {},
+    settle,
+    report,
+) {
     const rooms = new Map();
     const attempts = new Map();
     let closed = false;
@@ -187,8 +220,43 @@ export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
         room.shares.add(room.invitation);
     }
 
+    function pay(room) {
+        if (settle && !room.paid && !room.pending) {
+            room.pending = settle(room)
+                .then(() => {
+                    room.paid = true;
+                })
+                .catch(report)
+                .finally(() => {
+                    room.pending = null;
+                });
+        }
+    }
     function sweep(now = clock()) {
-        for (const [code, room] of rooms) {
+        for (const room of rooms.values()) {
+            if (room.phase === "finished") {
+                pay(room);
+                if (
+                    now - Date.parse(room.completedAt) > 60000 &&
+                    (!settle || room.paid)
+                )
+                    close(room);
+                continue;
+            }
+            if (room.ranked) {
+                for (const entry of room.ranked.players) {
+                    const player = room.members.get("account:" + entry.actor);
+                    if (now - player.seen >= 60000 || player.abandoned)
+                        player.abandoned = entry.abandoned = true;
+                }
+                if (
+                    room.ranked.players.some((entry) => entry.abandoned) ||
+                    now - room.created > 2 * 60 * 60_000
+                )
+                    finishMatch(room, now);
+                else advance(room, now);
+                continue;
+            }
             if (
                 now - room.members.get(room.host).seen >= 60000 ||
                 now - room.created > 2 * 60 * 60_000
@@ -231,13 +299,15 @@ export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
             );
         }
         for (const room of rooms.values()) {
-            if (room.host === actor) close(room);
+            if (actor && room.host === actor) close(room);
         }
         let code;
         do code = randomBytes(4).toString("hex").toUpperCase();
         while (rooms.has(code));
         const room = {
             code,
+            id: randomUUID(),
+            key,
             game: {
                 ...game,
                 rounds:
@@ -310,9 +380,11 @@ export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
         const player = room.members.get(actor);
         requireState(player, "unavailable");
         if (action === "leave") {
-            // Retain a seat for the same grace period as a connection loss,
-            // but do not keep other players waiting for an absent answer.
-            if (!player.away) {
+            // Preserve ranked forfeiture and immutable completed matches.
+            if (room.ranked) {
+                advance(room, now);
+                if (room.phase !== "finished") player.abandoned = true;
+            } else if (room.phase !== "finished" && !player.away) {
                 player.away = true;
                 player.seen = now;
                 advance(room, now);
@@ -359,17 +431,7 @@ export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
                     startingPlayers >= formats[room.style].minimum,
                 "waiting",
             );
-            room.initialSize = startingPlayers;
-            room.cards = [];
-            while (room.cards.length < room.game.rounds)
-                room.cards.push(
-                    ...shuffle(room.game.pairs).slice(
-                        0,
-                        room.game.rounds - room.cards.length,
-                    ),
-                );
-            prepareFormat(room);
-            beginRound(room, now);
+            start(room, now);
         } else if (action === "boost") {
             requireState(
                 room.style === "team" &&
@@ -393,6 +455,8 @@ export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
                 room.round === input.round &&
                 !player.submitted
             ) {
+                player.answered = true;
+                player.elapsed = now - room.started;
                 player.submitted = true;
                 player.correct = accepts(room.challenge.answer, input.value);
                 player.earned = award(
@@ -416,6 +480,67 @@ export function createRooms(catalog, clock = Date.now, revoke = () => {}) {
     return {
         run,
         sweep,
+        async removeAccount(account) {
+            const actor = "account:" + account;
+            const pending = [];
+            attempts.delete(actor);
+            for (const room of rooms.values()) {
+                if (!room.members.has(actor)) continue;
+                if (room.pending) pending.push(room.pending);
+                if (room.ranked) {
+                    const entry = room.ranked.players.find(
+                        (player) => player.actor === account,
+                    );
+                    if (entry) {
+                        // Preserve the team and pre-match rating for the
+                        // surviving players, not the deleted account identity.
+                        entry.actor = null;
+                        entry.abandoned = true;
+                    }
+                    room.members.delete(actor);
+                    if (room.phase !== "finished") finishMatch(room, clock());
+                } else if (room.host === actor) close(room);
+                else removeMember(room, actor);
+            }
+            // A settlement already underway must finish before ratings are
+            // cleared, so even an earlier write cannot recreate the account.
+            await Promise.all(pending);
+        },
+        async completion(actor, code) {
+            sweep();
+            const room = rooms.get(code);
+            if (room?.phase !== "finished") return;
+            pay(room);
+            await room.pending;
+            if (settle && !room.paid) throw new RoomError("unavailable");
+            return room.members.get(actor)?.rewards;
+        },
+        ranked(match, key) {
+            const now = clock();
+            const { code } = create(
+                null,
+                {
+                    key,
+                    style: match.format === "duel" ? "race" : "territory",
+                    mode: "choice",
+                    difficulty: "standard",
+                },
+                now,
+            );
+            const room = rooms.get(code);
+            room.ranked = match;
+            room.members.clear();
+            room.shares.clear();
+            room.invitation = null;
+            match.players.forEach((entry, index) =>
+                room.members.set("account:" + entry.actor, {
+                    ...member(index + 1, now),
+                    team: entry.team,
+                }),
+            );
+            start(room, now);
+            return code;
+        },
         invitation(resourceId, owner) {
             const room = findSharedRoom(resourceId, owner);
             if (

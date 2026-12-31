@@ -4,6 +4,28 @@ import { modes } from "./modes.js";
 import { difficulties } from "../reuse/rounds.js";
 import { catalogLabels } from "../reuse/catalog-labels.js";
 
+const artwork = new Map([
+    ["minigames/roman", ["ⅩⅣ", "numbers"]],
+    ["minigames/squares", ["▦²", "numbers"]],
+    ["minigames/fractions", ["◑ ½", "numbers"]],
+    ["minigames/powers-of-two", ["2ⁿ", "numbers"]],
+    ["minigames/binary-numbers", ["1010₂", "numbers"]],
+    ["minigames/metric-length", ["↔", "numbers"]],
+    ["minigames/hexadecimal", ["A₁₆", "numbers"]],
+    ["minigames/metric-capacity", ["mL", "numbers"]],
+    ["minigames/logic-tables", ["A⊕B", "numbers"]],
+    ["minigames/polygon-sides", ["⬡", "numbers"]],
+    ["minigames/atomic-numbers", ["⚛", "science"]],
+    ["minigames/element-lab", ["⚗", "science"]],
+    ["minigames/boarding-gate", ["✈", "world"]],
+    ["minigames/timeline", ["⌛", "world"]],
+    ["minigames/compass", ["✥", "world"]],
+    ["minigames/kana-patrol", ["あ ア", "language"]],
+    ["minigames/harbor-japanese", ["⚓ 港", "language"]],
+    ["minigames/harbor", ["⚓", "language"]],
+    ["minigames/opposites", ["⇄", "language"]],
+]);
+
 function joinForm(translate) {
     const form = element("form", "join");
     const input = element("input", "code");
@@ -49,7 +71,7 @@ export function renderSetup(
     const back = element("a", "back", translate("back"));
     back.href = "/games";
     const formats =
-        !canHost || modes[mode].soloOnly
+        game.soloOnly || modes[mode].soloOnly || !canHost
             ? ["solo"]
             : ["solo", "race", "team", "territory", "bastion"];
     const levels = optionsRow(
@@ -68,11 +90,14 @@ export function renderSetup(
         element("strong", "leveltitle", translate("difficulty")),
         levels,
         element("p", "rule", translate(difficulty + ".help")),
+        ...(game.soloOnly
+            ? [element("p", "privatepractice", translate("practice.private"))]
+            : []),
         start,
     );
     if (formats.length > 1)
         panel.append(element("p", "rule", translate("rooms.help")));
-    else if (!modes[mode].soloOnly && !canHost)
+    else if (!game.soloOnly && !modes[mode].soloOnly && !canHost)
         panel.append(element("p", "rule", translate("share.unavailable")));
 }
 
@@ -91,7 +116,21 @@ export function renderCatalog(panel, games, filter, translate) {
     const facets = element("div", "facets");
     const labels = new Map();
     const entries = games.map((game) => {
-        const { topics, languages } = catalogLabels(game.tags, translate);
+        const { topics: taggedTopics, languages } = catalogLabels(
+            game.tags,
+            translate,
+        );
+        const design = artwork.get(game.key);
+        const group = design?.[1];
+        const topics = group
+            ? new Map([
+                  [
+                      group === "numbers" ? "mathematics" : "group:" + group,
+                      translate(group),
+                  ],
+                  ...taggedTopics,
+              ])
+            : taggedTopics;
         if (!topics.size) {
             const fallback = languages.size ? "language" : "category";
             topics.set("default:" + fallback, translate(fallback));
@@ -144,7 +183,11 @@ export function renderCatalog(panel, games, filter, translate) {
         link.href = game.url;
         link.dataset.defaultUrl = game.url;
         link.dataset.properties = JSON.stringify(properties);
-        const art = element("span", "art", Array.from(game.label)[0]);
+        const art = element(
+            "span",
+            "art",
+            artwork.get(game.key)?.[0] ?? Array.from(game.label)[0],
+        );
         art.setAttribute("aria-hidden", "true");
         const hue = Array.from(game.url).reduce(
             (sum, letter) => (sum * 31 + letter.codePointAt(0)) % 360,
@@ -178,6 +221,14 @@ export function renderCatalog(panel, games, filter, translate) {
             element("strong", "title", game.label),
             element("span", "detail", game.description),
         );
+        if (game.best !== undefined)
+            link.append(
+                element(
+                    "span",
+                    "detail",
+                    translate("best") + " " + game.best + "%",
+                ),
+            );
         list.append(link);
     }
     panel.replaceChildren(
@@ -280,7 +331,11 @@ export function renderGame(panel, state, translate) {
     } else if (board) {
         if (board.prompt)
             status.append(
-                element("h2", "prompt", promptText(board.prompt, translate)),
+                element(
+                    "h2",
+                    "prompt",
+                    promptText(board.prompt, translate, state.mode),
+                ),
             );
         turn.replaceChildren(status, answerControls(state, translate));
         session.append(turn);
@@ -297,6 +352,16 @@ export function renderGame(panel, state, translate) {
             ),
             element("p", "streak", translate("streak") + " " + state.longest),
         );
+        if (state.missedCount)
+            panel.append(
+                button(
+                    "review",
+                    translate("practice.review") +
+                        " (" +
+                        state.missedCount +
+                        ")",
+                ),
+            );
         panel.append(button("restart", translate("restart")));
     }
 }

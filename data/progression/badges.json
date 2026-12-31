@@ -1,0 +1,137 @@
+{
+    "first": {
+        "title": {
+            "en": "First finish",
+            "de": "Erster Abschluss",
+            "id": "Selesai pertama",
+            "ja": "初クリア"
+        },
+        "description": {
+            "en": "Complete a game",
+            "de": "Beende ein Spiel",
+            "id": "Selesaikan satu permainan",
+            "ja": "ゲームを完了する"
+        },
+        "difficulty": "normal"
+    },
+    "perfect": {
+        "title": {
+            "en": "Flawless",
+            "de": "Fehlerfrei",
+            "id": "Sempurna",
+            "ja": "全問正解"
+        },
+        "description": {
+            "en": "Answer every question correctly",
+            "de": "Beantworte alle Fragen richtig",
+            "id": "Jawab semua soal dengan benar",
+            "ja": "すべての問題に正解する"
+        },
+        "difficulty": "normal"
+    },
+    "hard": {
+        "title": {
+            "en": "Expert",
+            "de": "Profi",
+            "id": "Ahli",
+            "ja": "達人"
+        },
+        "description": {
+            "en": "Finish a perfect game on Hard",
+            "de": "Spiele auf Schwer fehlerfrei",
+            "id": "Raih nilai sempurna pada tingkat Mahir",
+            "ja": "むずかしいで全問正解する"
+        },
+        "difficulty": "legendary"
+    },
+    "streak": {
+        "title": {
+            "en": "On a roll",
+            "de": "In Serie",
+            "id": "Beruntun",
+            "ja": "連勝"
+        },
+        "description": {
+            "en": "Get five correct in a row",
+            "de": "Antworte fünfmal in Folge richtig",
+            "id": "Jawab benar lima kali berturut-turut",
+            "ja": "5問連続で正解する"
+        },
+        "difficulty": "rare"
+    },
+    "victory": {
+        "title": {
+            "en": "Victor",
+            "de": "Sieger",
+            "id": "Pemenang",
+            "ja": "勝者"
+        },
+        "description": {
+            "en": "Win a multiplayer match",
+            "de": "Gewinne eine Mehrspielerpartie",
+            "id": "Menangi pertandingan multipemain",
+            "ja": "対戦で勝利する"
+        },
+        "difficulty": "normal"
+    },
+    "fortress": {
+        "title": {
+            "en": "Guardian",
+            "de": "Wache",
+            "id": "Penjaga",
+            "ja": "守護者"
+        },
+        "description": {
+            "en": "Survive a Bastion defense",
+            "de": "Verteidige die Bastion erfolgreich",
+            "id": "Bertahan sampai akhir di Benteng",
+            "ja": "砦を守り抜く"
+        },
+        "difficulty": "rare"
+    },
+    "control": {
+        "title": {
+            "en": "Strategist",
+            "de": "Stratege",
+            "id": "Ahli strategi",
+            "ja": "戦略家"
+        },
+        "description": {
+            "en": "Win Territory",
+            "de": "Gewinne eine Gebietspartie",
+            "id": "Menangi Wilayah",
+            "ja": "陣取りで勝利する"
+        },
+        "difficulty": "rare"
+    },
+    "ranked": {
+        "title": {
+            "en": "Contender",
+            "de": "Herausforderer",
+            "id": "Penantang",
+            "ja": "挑戦者"
+        },
+        "description": {
+            "en": "Win a ranked match",
+            "de": "Gewinne ein Ranglistenspiel",
+            "id": "Menangi pertandingan peringkat",
+            "ja": "ランク戦で勝利する"
+        },
+        "difficulty": "legendary"
+    },
+    "consistent": {
+        "title": {
+            "en": "Regular",
+            "de": "Stammgast",
+            "id": "Pemain rutin",
+            "ja": "皆勤"
+        },
+        "description": {
+            "en": "Play three consecutive UTC days",
+            "de": "Spiele an drei aufeinanderfolgenden UTC-Tagen",
+            "id": "Bermain tiga hari UTC berturut-turut",
+            "ja": "UTCで3日連続プレイする"
+        },
+        "difficulty": "rare"
+    }
+}
