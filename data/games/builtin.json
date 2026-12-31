@@ -106,6 +106,224 @@
                 ["near", "far"],
                 ["left", "right"]
             ]
+        },
+        {
+            "id": "powers-of-two",
+            "title": {
+                "en": "Powers of Two",
+                "de": "Zweierpotenzen",
+                "id": "Pangkat Bilangan Dua",
+                "ja": "2の累乗"
+            },
+            "modes": ["choice", "recall", "verdict", "match"],
+            "pairs": [
+                ["2^1", "2"],
+                ["2^2", "4"],
+                ["2^3", "8"],
+                ["2^4", "16"],
+                ["2^5", "32"],
+                ["2^6", "64"],
+                ["2^7", "128"],
+                ["2^8", "256"],
+                ["2^9", "512"],
+                ["2^10", "1024"],
+                ["2^11", "2048"],
+                ["2^12", "4096"]
+            ]
+        },
+        {
+            "id": "binary-numbers",
+            "title": {
+                "en": "Binary Numbers",
+                "de": "Binärzahlen",
+                "id": "Bilangan Biner",
+                "ja": "2進数"
+            },
+            "modes": ["choice", "recall", "match", "verdict"],
+            "pairs": [
+                ["10₂", "2"],
+                ["11₂", "3"],
+                ["100₂", "4"],
+                ["101₂", "5"],
+                ["110₂", "6"],
+                ["111₂", "7"],
+                ["1000₂", "8"],
+                ["1001₂", "9"],
+                ["1010₂", "10"],
+                ["1011₂", "11"],
+                ["1100₂", "12"],
+                ["1101₂", "13"],
+                ["1110₂", "14"],
+                ["1111₂", "15"],
+                ["10000₂", "16"],
+                ["10001₂", "17"]
+            ]
+        },
+        {
+            "id": "metric-length",
+            "title": {
+                "en": "Metric Length Conversions",
+                "de": "Metrische Längenumrechnung",
+                "id": "Konversi Panjang Metrik",
+                "ja": "長さの単位換算"
+            },
+            "modes": ["choice", "match", "verdict"],
+            "pairs": [
+                ["1 cm", "10 mm"],
+                ["3 cm", "30 mm"],
+                ["½ m", "50 cm"],
+                ["2 m", "200 cm"],
+                ["10 m", "1000 cm"],
+                ["1 km", "1000 m"],
+                ["2½ km", "2500 m"],
+                ["⅒ km", "100 m"],
+                ["1½ m", "150 cm"],
+                ["5 m", "500 cm"]
+            ]
+        },
+        {
+            "id": "atomic-numbers",
+            "title": {
+                "en": "Chemical Symbols & Atomic Numbers",
+                "de": "Elementsymbole und Ordnungszahlen",
+                "id": "Lambang Unsur dan Nomor Atom",
+                "ja": "元素記号と原子番号"
+            },
+            "tags": ["chemistry"],
+            "modes": ["choice", "recall", "match", "verdict", "memory"],
+            "pairs": [
+                ["H", "1"],
+                ["He", "2"],
+                ["Li", "3"],
+                ["Be", "4"],
+                ["B", "5"],
+                ["C", "6"],
+                ["N", "7"],
+                ["O", "8"],
+                ["F", "9"],
+                ["Ne", "10"],
+                ["Na", "11"],
+                ["Mg", "12"],
+                ["Al", "13"],
+                ["Si", "14"],
+                ["P", "15"],
+                ["S", "16"],
+                ["Cl", "17"],
+                ["Ar", "18"],
+                ["K", "19"],
+                ["Ca", "20"]
+            ]
+        },
+        {
+            "id": "hexadecimal",
+            "title": {
+                "en": "Hexadecimal Numbers",
+                "de": "Hexadezimalzahlen",
+                "id": "Bilangan Heksadesimal",
+                "ja": "16進数"
+            },
+            "tags": ["mathematics"],
+            "modes": ["choice", "recall", "match", "verdict"],
+            "pairs": [
+                ["A₁₆", "10"],
+                ["B₁₆", "11"],
+                ["C₁₆", "12"],
+                ["D₁₆", "13"],
+                ["E₁₆", "14"],
+                ["F₁₆", "15"],
+                ["10₁₆", "16"],
+                ["1F₁₆", "31"],
+                ["20₁₆", "32"],
+                ["2A₁₆", "42"],
+                ["40₁₆", "64"],
+                ["64₁₆", "100"],
+                ["80₁₆", "128"],
+                ["FF₁₆", "255"]
+            ]
+        },
+        {
+            "id": "metric-capacity",
+            "title": {
+                "en": "Metric Volume Conversions",
+                "de": "Metrische Volumenumrechnung",
+                "id": "Konversi Volume Metrik",
+                "ja": "体積の単位換算"
+            },
+            "tags": ["mathematics"],
+            "modes": ["choice", "match", "verdict"],
+            "pairs": [
+                ["250 mL", "0.25 L"],
+                ["500 mL", "0.5 L"],
+                ["750 mL", "0.75 L"],
+                ["1 L", "1000 mL"],
+                ["1.25 L", "1250 mL"],
+                ["1.5 L", "1500 mL"],
+                ["2 L", "2000 mL"],
+                ["3 L", "3000 mL"],
+                ["5 L", "5000 mL"],
+                ["4 dm³", "4 L"],
+                ["1 cm³", "1 mL"],
+                ["2 m³", "2000 L"]
+            ]
+        },
+        {
+            "id": "logic-tables",
+            "title": {
+                "en": "Boolean Truth Tables (AB Order)",
+                "de": "Boolesche Wahrheitstabellen (AB-Reihenfolge)",
+                "id": "Tabel Kebenaran Boolean (Urutan AB)",
+                "ja": "論理演算の真理値表（ABの順）"
+            },
+            "tags": ["mathematics", "logic"],
+            "modes": ["choice", "recall", "match", "verdict"],
+            "pairs": [
+                ["AND · AB: 00 01 10 11", "0001"],
+                ["NAND · AB: 00 01 10 11", "1110"],
+                ["OR · AB: 00 01 10 11", "0111"],
+                ["NOR · AB: 00 01 10 11", "1000"],
+                ["XOR · AB: 00 01 10 11", "0110"],
+                ["XNOR · AB: 00 01 10 11", "1001"],
+                ["A · AB: 00 01 10 11", "0011"],
+                ["B · AB: 00 01 10 11", "0101"],
+                ["NOT A · AB: 00 01 10 11", "1100"],
+                ["NOT B · AB: 00 01 10 11", "1010"],
+                ["A → B · AB: 00 01 10 11", "1101"],
+                ["B → A · AB: 00 01 10 11", "1011"]
+            ]
+        },
+        {
+            "id": "polygon-sides",
+            "title": {
+                "en": "Find the Polygon by Side Count",
+                "de": "Vielecke nach Seitenzahl finden",
+                "id": "Cari Poligon Berdasarkan Jumlah Sisi",
+                "ja": "辺の数から多角形を探す"
+            },
+            "tags": ["mathematics", "geometry"],
+            "modes": ["mystery"],
+            "pairs": [
+                ["n = 3", "3"],
+                ["n = 4", "4"],
+                ["n = 5", "5"],
+                ["n = 6", "6"],
+                ["n = 7", "7"],
+                ["n = 8", "8"],
+                ["n = 9", "9"],
+                ["n = 10", "10"]
+            ],
+            "scene": {
+                "image": "art/polygons.svg",
+                "targets": {
+                    "5": [12.5, 25.0, 23, 44],
+                    "9": [37.5, 25.0, 23, 44],
+                    "3": [62.5, 25.0, 23, 44],
+                    "7": [87.5, 25.0, 23, 44],
+                    "10": [12.5, 75.0, 23, 44],
+                    "4": [37.5, 75.0, 23, 44],
+                    "8": [62.5, 75.0, 23, 44],
+                    "6": [87.5, 75.0, 23, 44]
+                }
+            }
         }
     ]
 }

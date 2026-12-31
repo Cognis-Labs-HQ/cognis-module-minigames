@@ -9,7 +9,7 @@ export function createClock(signal, act) {
     return function watch(panel, session) {
         clearTimeout(handle);
         const counter = panel.querySelector(".minigames-timer");
-        if (!counter || signal.aborted) return;
+        if (!counter || signal.aborted || session?.paused) return;
         const deadline = Number(counter.dataset.deadline);
         function tick() {
             if (signal.aborted) return;
@@ -17,7 +17,13 @@ export function createClock(signal, act) {
             updateTimer(counter, left);
             if (left > 0) handle = setTimeout(tick, Math.min(left, 250));
             else if (session)
-                void act(session.previewUntil ? "hide" : "timeout");
+                void act(
+                    session.feedbackUntil
+                        ? "next"
+                        : session.previewUntil
+                          ? "hide"
+                          : "timeout",
+                );
         }
         handle = setTimeout(tick, 50);
     };

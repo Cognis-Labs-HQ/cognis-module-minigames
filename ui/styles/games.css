@@ -329,3 +329,67 @@
     padding: 0.5rem;
     border-radius: 0.4rem;
 }
+.minigames-facets,
+.minigames-mechanics,
+.minigames-count {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+    align-items: center;
+}
+.minigames-facet,
+.minigames-roundcount {
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    border: 1px solid currentColor;
+    border-radius: 0.6rem;
+    padding: 0.6rem;
+    max-width: 100%;
+}
+.minigames-mechanic[aria-current="page"] {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+.minigames-art {
+    display: grid;
+    place-items: center;
+    min-height: 5rem;
+    font-size: 2.4rem;
+    font-weight: bold;
+    border-radius: 0.75rem;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 120%, #ffffff25 28%, transparent 29%),
+        repeating-linear-gradient(
+            125deg,
+            transparent 0 14px,
+            #ffffff0c 14px 16px
+        ),
+        linear-gradient(
+            130deg,
+            hsl(var(--hue) 68% 24%),
+            hsl(calc(var(--hue) + 55) 62% 37%)
+        );
+}
+.minigames-overlay[open] {
+    display: grid;
+    gap: 1rem;
+    border: 0;
+    border-radius: 1rem;
+    padding: 2rem;
+}
+.minigames-overlay::backdrop {
+    background: #101627ee;
+}
+@media (prefers-reduced-motion: no-preference) {
+    .minigames-feedback {
+        animation: minigames-arrive 0.18s ease-out;
+    }
+}
+@keyframes minigames-arrive {
+    from {
+        opacity: 0;
+        transform: translateY(0.4rem);
+    }
+}

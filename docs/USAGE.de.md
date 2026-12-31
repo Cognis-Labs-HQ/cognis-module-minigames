@@ -1,6 +1,14 @@
 # Spielen
 
-Filtere auf /games nach Thema oder Spielart.
+Filtere auf /games nach Thema oder Spielart. Kombiniere Filter für deine Gruppe. Öffne ein Spiel und wähle die Spielart. Lege vor dem Start die Rundenzahl fest. Pausiere allein mit Escape oder durch einen Tabwechsel. Setze das Spiel fort oder starte mit null Punkten neu. Auf Leicht, Normal oder Schwer geht es nach 4, 2,5 oder 1,5 Sekunden automatisch weiter. Mit Weiter geht es schneller.
+
+Wähle eine Kategorie oder Sprache in deiner Oberflächensprache aus. Ein Wechsel der Oberflächensprache ändert die ausgewählte Kategorie nicht.
+
+Wähle einen Spielartfilter, um passende Spiele direkt in dieser Spielart zu öffnen. Der Spielerfilter schließt für Gruppen reine Einzelspielarten aus. Übe Zweierpotenzen, Binärzahlen oder metrische Längenumrechnung.
+
+Übe die Ordnungszahlen der ersten 20 Elemente, die Umrechnung von Hexadezimalzahlen in Dezimalzahlen und metrische Volumina. Die Volumenantworten entsprechen verschiedenen Mengen, damit keine falsche Antwort gleichwertig ist.
+
+Lies bei booleschen Wahrheitstabellen die vier Eingaben AB in der angezeigten Reihenfolge 00, 01, 10, 11 und wähle oder gib die vier Ausgabebits ein. Wähle beim Vieleckspiel das Vieleck mit der angegebenen Seitenzahl n.
 
 ## Voraussetzungen
 

@@ -1,5 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { bootstrapModule } from "../../bootstrap.js";
 import { createFlowRuntime } from "./flow-runtime-fake.js";
 import workshop from "../../data/games/workshop.json" with { type: "json" };
@@ -113,7 +114,7 @@ test("user routes authorize before executing the staged read", async () => {
     assert.deepEqual(host.executions, []);
     const response = await host.request();
     assert.equal(response.status, 200);
-    assert.equal(response.body.data.length, 11);
+    assert.equal(response.body.data.length, 19);
     assert.ok(
         response.body.data.every((game) => !Object.hasOwn(game, "pairs")),
     );
@@ -126,6 +127,182 @@ test("user routes authorize before executing the staged read", async () => {
     assert.equal((await host.request("?game=missing/deck")).status, 404);
 });
 
+test("expanded numeric library is advertised and playable through the catalog", async () => {
+    const host = fixture();
+    host.enable();
+    const catalog = (await host.request()).body.data;
+    for (const [id, prompt, answer] of [
+        ["powers-of-two", "2^8", "256"],
+        ["binary-numbers", "1010₂", "10"],
+        ["metric-length", "1 km", "1000 m"],
+    ]) {
+        const key = "minigames/" + id;
+        assert.ok(catalog.find((entry) => entry.key === key));
+        const result = await host.request("?game=" + encodeURIComponent(key));
+        assert.equal(result.status, 200);
+        assert.ok(
+            result.body.data.pairs.some(
+                ([question, solution]) =>
+                    question === prompt && solution === answer,
+            ),
+        );
+        assert.deepEqual(Object.keys(result.body.data.title).sort(), [
+            "de",
+            "en",
+            "id",
+            "ja",
+        ]);
+    }
+});
+
+test("science and practical conversion decks contain accurate complete pairs", async () => {
+    const host = fixture();
+    host.enable();
+    const games = (await host.request()).body.data;
+    const expected = new Map([
+        [
+            "atomic-numbers",
+            "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca"
+                .split(" ")
+                .map((symbol, index) => [symbol, String(index + 1)]),
+        ],
+        [
+            "hexadecimal",
+            [
+                "A",
+                "B",
+                "C",
+                "D",
+                "E",
+                "F",
+                "10",
+                "1F",
+                "20",
+                "2A",
+                "40",
+                "64",
+                "80",
+                "FF",
+            ].map((hex) => [hex + "₁₆", String(Number.parseInt(hex, 16))]),
+        ],
+        [
+            "metric-capacity",
+            [
+                ["250 mL", "0.25 L"],
+                ["500 mL", "0.5 L"],
+                ["750 mL", "0.75 L"],
+                ["1 L", "1000 mL"],
+                ["1.25 L", "1250 mL"],
+                ["1.5 L", "1500 mL"],
+                ["2 L", "2000 mL"],
+                ["3 L", "3000 mL"],
+                ["5 L", "5000 mL"],
+                ["4 dm³", "4 L"],
+                ["1 cm³", "1 mL"],
+                ["2 m³", "2000 L"],
+            ],
+        ],
+    ]);
+    const millilitres = (quantity) => {
+        const [number, unit] = quantity.split(" ");
+        return (
+            Number(number) *
+            { mL: 1, L: 1000, "cm³": 1, "dm³": 1000, "m³": 1000000 }[unit]
+        );
+    };
+    const capacities = expected.get("metric-capacity");
+    for (const [prompt, answer] of capacities)
+        assert.equal(millilitres(prompt), millilitres(answer));
+    assert.equal(
+        new Set(capacities.map(([, answer]) => millilitres(answer))).size,
+        capacities.length,
+    );
+    for (const [id, pairs] of expected) {
+        const key = "minigames/" + id;
+        assert.ok(games.some((game) => game.key === key));
+        const response = await host.request("?game=" + encodeURIComponent(key));
+        assert.equal(response.status, 200);
+        assert.deepEqual(response.body.data.pairs, pairs);
+        assert.equal(response.body.data.rounds, 10);
+        assert.deepEqual(Object.keys(response.body.data.title).sort(), [
+            "de",
+            "en",
+            "id",
+            "ja",
+        ]);
+    }
+});
+
+test("logic tables and polygon identification have independent correct solutions and valid scene targets", async () => {
+    const host = fixture();
+    host.enable();
+    const logic = (await host.request("?game=minigames%2Flogic-tables")).body
+        .data;
+    const inputs = [
+        [0, 0],
+        [0, 1],
+        [1, 0],
+        [1, 1],
+    ];
+    const gates = [
+        ["AND", (inputA, inputB) => inputA & inputB],
+        ["NAND", (inputA, inputB) => 1 - (inputA & inputB)],
+        ["OR", (inputA, inputB) => inputA | inputB],
+        ["NOR", (inputA, inputB) => 1 - (inputA | inputB)],
+        ["XOR", (inputA, inputB) => inputA ^ inputB],
+        ["XNOR", (inputA, inputB) => 1 - (inputA ^ inputB)],
+        ["A", (inputA) => inputA],
+        ["B", (_, inputB) => inputB],
+        ["NOT A", (inputA) => 1 - inputA],
+        ["NOT B", (_, inputB) => 1 - inputB],
+        ["A → B", (inputA, inputB) => Number(!inputA || inputB)],
+        ["B → A", (inputA, inputB) => Number(!inputB || inputA)],
+    ];
+    assert.deepEqual(
+        logic.pairs,
+        gates.map(([label, calculate]) => [
+            label + " · AB: 00 01 10 11",
+            inputs
+                .map(([inputA, inputB]) => calculate(inputA, inputB))
+                .join(""),
+        ]),
+    );
+    assert.equal(logic.rounds, 10);
+    assert.equal(new Set(logic.pairs.map(([, answer]) => answer)).size, 12);
+    const geometry = (await host.request("?game=minigames%2Fpolygon-sides"))
+        .body.data;
+    assert.equal(
+        geometry.scene.image,
+        "/static/modules/minigames/art/polygons.svg",
+    );
+    const svg = readFileSync(
+        new URL("../../ui/art/polygons.svg", import.meta.url),
+        "utf8",
+    );
+    const shapes = [
+        ...svg.matchAll(/<polygon id="polygon-(\d+)" points="([^"]+)"/g),
+    ];
+    assert.equal(shapes.length, 8);
+    for (const [, count, points] of shapes) {
+        const vertices = points
+            .split(" ")
+            .map((point) => point.split(",").map(Number));
+        assert.equal(vertices.length, Number(count));
+        assert.ok(
+            geometry.pairs.some(
+                ([prompt, answer]) =>
+                    prompt === "n = " + count && answer === count,
+            ),
+        );
+        const [left, top, width, height] = geometry.scene.targets[count];
+        for (const [vertexX, vertexY] of vertices) {
+            assert.ok(Math.abs(vertexX / 8 - left) < width / 2);
+            assert.ok(Math.abs(vertexY / 4.8 - top) < height / 2);
+        }
+    }
+    assert.equal(geometry.rounds, 8);
+});
+
 test("providers load in either order and disappear or reactivate without stale games", async () => {
     const host = fixture();
     const remove = host.contribute("english-learning", english);
@@ -134,7 +311,7 @@ test("providers load in either order and disappear or reactivate without stale g
     host.contribute("future", english, 2);
     host.contribute("broken", { games: [{}] });
     const games = (await host.request()).body.data;
-    assert.equal(games.length, 13);
+    assert.equal(games.length, 21);
     assert.ok(games.some((entry) => entry.key === "japanese-learning/kana"));
     assert.deepEqual(host.errors, [["error", "minigames.pack.invalid"]]);
     const query = "?game=english-learning%2Fpast-tense";
@@ -285,7 +462,7 @@ test("all workshop modes are available on enable without external providers", as
     const host = fixture();
     host.enable();
     const catalog = (await host.request()).body.data;
-    assert.equal(catalog.flatMap((game) => game.modes).length, 30);
+    assert.equal(catalog.flatMap((game) => game.modes).length, 58);
     for (const deck of workshop.games) {
         const key = "minigames/" + deck.id;
         const entries = catalog.filter((game) => game.key === key);
